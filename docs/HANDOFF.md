@@ -1158,3 +1158,83 @@ each curl step failed on its own when run separately; with the fix all pass.
   hold hook in place of a finger).
 - A tap on the page area before the book is shown is not handled (there is no page to tap yet; the buttons are).
 - No fresh reviewer has looked at this change.
+
+## Fixes from the 30 Nov review (Builder, 30 Nov 2026)
+
+Status: all nine findings of `docs/reviews/site-review-30nov.md` fixed at their cause, each with a test that failed on
+a build of the unchanged code and passes now (Fixes table at the end of the review). Not committed. No new packages.
+`src/studio3d/`, `docs/film/`, `docs/previews/` and `content/` not touched.
+
+### What changed, in plain words
+1. **Turning the phone or tablet keeps the same page.** The reader now converts its place between one page and an
+   open book (the first page that was showing stays in view) instead of copying the number. A page still turning
+   lands first, and if it was an auto-flip the voice is told the converted page. (`Reader.tsx`)
+2. **A phone held sideways shows all the words.** Below a 420 px book area the reader shows one page across the whole
+   area instead of two 234 px pages; on such a wide page the top and bottom margin and the natural type size follow
+   its short side (upright and square pages are exactly as before; the minimum type sizes are unchanged). Checked in
+   the browser, every story in all four languages: before, 832 pages (English and Arabic alone) had hidden words at
+   844 x 390; now none at 844 x 390 or 667 x 375 at the normal text size. Where a family picks a larger text size and
+   the words still cannot fit, a fade and a visible **"More"** button (new word `stories.reader.moreText`, four
+   languages) show the rest; it disappears once the last line is in view. (`layout.ts`, `zone.ts`, `PageView.tsx`)
+3. **Back works at once after a swipe**, like after a button press. (`Reader.tsx`)
+4. **Test checkout, price removed while open:** it now says that this is the test checkout, that it still lets the
+   pass be tried, and that a real payment company will refuse a pass without a price (new `priceRemovedTestLead`).
+   The "cannot be bought right now" line stays for a real company. (`checkout.tsx`)
+5. **The reason comes first:** the no-price notice (and the test note) now sit right after the summary, above the
+   terms tick box.
+6. **No "other passes" when none has a price:** the notice then says the prices are not set yet, please come back
+   later, with a "Go to the library" button (new `noPriceNoneLead`). With another pass priced it keeps "look at the
+   other passes" and "See passes". Arabic is impersonal Modern Standard Arabic; Hebrew without gendered address.
+7. **Listen pressed during a turn** reads the page being turned to (before: the page being left, or one page too far
+   from the title page). (`Reader.tsx` `play()` counts from `engine.heading()`)
+8. **`window.__reader` only in test builds:** new build flag `__TEST_HOOKS__` (vite.config.ts, vitest.config.ts,
+   `src/env.d.ts`), false in a launch build like `__TEST_BACKEND__`.
+9. **Flat book (reduced motion): a tap on either half of the page turns it**, mirrored for Arabic and Hebrew; taps on
+   the words and buttons do not turn.
+
+### Tests added or changed
+- New `e2e/review-30nov.spec.ts` (24 runs, 18 run and 6 one-size skips): findings 1, 2 (all of b02 sideways at three
+  phone sizes, and the "More" button), 3, 7, 9. Against a build of the unchanged code all 18 failed; against the
+  fixed build all pass.
+- `e2e/checkout-no-price.spec.ts`: the notice is above the tick box; with no pass priced, the new words and the
+  library button; a new test with another pass priced (24 runs, was 16). All failed on the unchanged build.
+- `e2e/recheck-27nov.spec.ts` N4: expects the test-checkout words and now also presses Continue and reaches the test
+  payment page (the words promise that). Failed on the unchanged build.
+- `e2e/stage4b1.spec.ts`: the launch build has no `__reader` in any file (failed on a launch build of the unchanged
+  code, passes now); the served test build does have it.
+- Unit: `tests/zone.test.ts` (every story and language fits on a sideways phone page; failed on the old layout code),
+  `tests/layout.test.ts` (sideways stage), `tests/checkout-no-price.test.ts` (new words in four languages).
+
+### Checks
+- `nice -n 19 npm run typecheck`: 0 errors. `nice -n 19 npm test`: **511 passed in 41 files**, 0 skipped (was 454).
+- Whole Playwright suite on a private build (`BUILD_DIR=<scratchpad>/fix30/build`, port 4743, the default base path,
+  shared machine with a Blender render running): `BUILD_DIR=… E2E_PORT=4743 nice -n 19 npx playwright test`:
+  **276 passed, 24 skipped, 0 failed** (24.5 min; 300 tests, was 268). Every skip is a check that runs once, in the
+  other screen size. First run, nothing re-run.
+- Before/after: the new and changed browser tests were run against a build of the unchanged code
+  (`<scratchpad>/fix30/before`, and `before-launch` for the launch-build check): all failed there, each on its own
+  finding (for example: page 12 shown instead of 6 after rotating; Back still off 1 s after a swipe; one page too far
+  after Listen from the title page; the notice 284 px below the tick box).
+- Browser walk through every story, four languages, flat book (scratchpad script, not a suite test): normal text
+  size at 844 x 390 and 667 x 375, no page with hidden words. At the largest text size on 844 x 390 some pages still
+  cannot fit (as the zone rules allow); the "More" button shows there.
+
+### Looked at by eye (`qa/out/fix30/`)
+Reader page 6 sideways (844 x 390) and upright (390 x 844), en and ar; the "More" button sideways at the largest
+text, en and ar; the open book after rotating a tablet (Arabic page 6 on the right, as Arabic reads); checkout with no
+pass priced (en, ar; phone upright, phone sideways, desktop), with another pass priced (en, ar; phone and desktop),
+and the test checkout after the price was removed (en; 390 and 1440).
+
+### Not proven, and found along the way
+- Safari/WebKit and a real iPhone: rotation was simulated by resizing; the reader still ignores the side safe areas
+  of an iPhone held sideways (the page text keeps about 38 px from the edges; not checked against a notch).
+- A real finger swipe (the test uses mouse pointer events on the curl canvas; the flat-book tap uses touch on the
+  phone run).
+- Found, not changed (outside the findings): on an Arabic phone, pressing Listen changes the bottom bar's height by
+  about 4 px (the longer "Pause" word wraps the auto-flip switch), so the book is laid out again and a page turning at
+  that moment lands at once. Harmless now that Listen counts from the page being turned to; a fixed height for that
+  row would avoid the re-layout.
+- Suggestion, not done: while listening on a page that needs the "More" button, the marked word is not scrolled into
+  view.
+- The real-payment-company path when a price is removed during checkout is still unreachable in local test data.
+- No fresh reviewer has looked at these fixes yet.

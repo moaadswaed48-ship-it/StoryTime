@@ -19,9 +19,17 @@ export interface Stage {
   full: boolean
 }
 
+/**
+ * Below this stage height an open book (two pages side by side) is not offered. A phone held sideways leaves about
+ * 260 px between the reader's bars: two pages there are about 234 px square, and a page of a 4-5 story at the
+ * smallest allowed type needed up to twice that height, so half its words sat in a small scrolling box (review
+ * 30 Nov, finding 2). One page across the whole stage holds them.
+ */
+export const SPREAD_MIN_H = 420
+
 /** Where the book sits on a screen of `w × h` CSS px. */
 export function stageFor(w: number, h: number): Stage {
-  const spread = w >= 600 && w / h >= 1.15
+  const spread = w >= 600 && w / h >= 1.15 && h >= SPREAD_MIN_H
   if (spread) {
     const padX = Math.round(Math.min(88, Math.max(56, w * 0.05)))
     // Air above and below: a lifted corner has somewhere to go without leaving the window.
@@ -34,8 +42,9 @@ export function stageFor(w: number, h: number): Stage {
     pageW = Math.round(pageW)
     return { spread, pageW, pageH, left: Math.round(w / 2 - pageW), top: Math.round((h - pageH) / 2), full: false }
   }
-  // One page. On a phone it is the screen; on a wide, short window it keeps a page's proportions.
-  if (w <= h * 0.9) return { spread, pageW: w, pageH: h, left: 0, top: 0, full: true }
+  // One page. On a phone it is the screen, upright or sideways (a short stage); on a wide window of ordinary height it
+  // keeps a page's proportions.
+  if (w <= h * 0.9 || h < SPREAD_MIN_H) return { spread, pageW: w, pageH: h, left: 0, top: 0, full: true }
   const padY = Math.round(Math.min(26, Math.max(10, h * 0.025)))
   const pageH = h - 2 * padY
   const pageW = Math.round(Math.min(w - 24, pageH * 0.8))

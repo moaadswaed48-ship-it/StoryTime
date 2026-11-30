@@ -15,10 +15,14 @@ import { standInRealProvider } from './stand-in-provider.ts'
  *   - with the test checkout (the only one connected today) a pass with no price may still be tried, as create_order()
  *     allows for the test provider, and a short note says that a real company would refuse it
  * The server refusal (price_not_set) stays the backstop: tests/db/*. Amounts are test data in this browser only.
- * Screenshots: qa/out/site30/.
+ * Review 30 Nov (findings 5 and 6): the reason comes before the terms tick box, and when no pass has a price at all
+ * the page says that prices are not set yet and offers the way back to the library, not "the other passes".
+ * Screenshots: qa/out/site30/ and qa/out/fix30/.
  */
 const SHOTS = 'qa/out/site30'
+const FIX_SHOTS = 'qa/out/fix30'
 mkdirSync(SHOTS, { recursive: true })
+mkdirSync(FIX_SHOTS, { recursive: true })
 const DICT = { en, ar, he, da } as const
 type L = keyof typeof DICT
 test.describe.configure({ timeout: 240_000 })
@@ -60,6 +64,12 @@ async function openCheckout(page: Page, lang: L) {
   await expect(page.getByTestId('checkout-summary')).toBeVisible()
 }
 const orders = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storytime.local.v1')!).orders.length as number)
+/** The notice ends above the terms tick box: the reason is read before the family is asked to agree. */
+async function aboveTerms(page: Page, testId: string, termsLabel: string) {
+  const note = (await page.getByTestId(testId).boundingBox())!
+  const terms = (await page.getByLabel(termsLabel).boundingBox())!
+  expect(note.y + note.height, `${testId} comes before the terms tick box`).toBeLessThanOrEqual(terms.y)
+}
 
 for (const lang of ['en', 'ar', 'he', 'da'] as const) {
   test(`no price and a real payment company: "Continue" is off and the page says why (${lang})`, async ({ page }, info) => {
@@ -74,8 +84,13 @@ for (const lang of ['en', 'ar', 'he', 'da'] as const) {
 
     const note = page.getByTestId('checkout-no-price')
     await expect(note).toContainText(t.noPriceTitle)
-    await expect(note).toContainText(t.noPriceLead)
-    await expect(note.getByRole('link', { name: d.commerce.access.seePasses })).toHaveAttribute('href', new RegExp(`/${lang}/app/plans/?$`))
+    // No pass has a price at all: the page says that prices are not set yet and offers the way back to the library,
+    // not "the other passes" (they have no price either).
+    await expect(note).toContainText(t.noPriceNoneLead)
+    await expect(note).not.toContainText(t.noPriceLead)
+    await expect(note.getByRole('link', { name: d.commerce.access.seePasses })).toHaveCount(0)
+    await expect(note.getByRole('link', { name: t.toLibrary })).toHaveAttribute('href', new RegExp(`/${lang}/app/library/?$`))
+    await aboveTerms(page, 'checkout-no-price', t.termsCheck)
     const pay = page.getByRole('button', { name: t.pay })
     await expect(pay).toBeDisabled()
     // The button names the reason for a screen reader.
@@ -89,6 +104,14 @@ for (const lang of ['en', 'ar', 'he', 'da'] as const) {
     await expect(page.getByTestId('checkout-no-price-test')).toHaveCount(0)
     await noSideScroll(page)
     await page.screenshot({ path: `${SHOTS}/checkout-no-price-real-${lang}-${info.project.name}.png`, fullPage: true })
+    if (lang === 'en' || lang === 'ar') {
+      await page.screenshot({ path: `${FIX_SHOTS}/checkout-no-price-none-${lang}-${info.project.name}.png`, fullPage: true })
+      if (info.project.name === 'phone') {
+        await page.setViewportSize({ width: 844, height: 390 })
+        await page.screenshot({ path: `${FIX_SHOTS}/checkout-no-price-none-${lang}-sideways.png`, fullPage: true })
+        await page.setViewportSize({ width: 390, height: 844 })
+      }
+    }
 
     // The owner sets a price: the same page now lets the family continue.
     await page.evaluate(() => {
@@ -103,6 +126,26 @@ for (const lang of ['en', 'ar', 'he', 'da'] as const) {
     expect(errors).toEqual([])
   })
 
+  test(`no price for this pass, but another pass has one: the page offers the other passes (${lang})`, async ({ page }, info) => {
+    const errors = watchErrors(page)
+    const d = DICT[lang]
+    const t = d.commerce.checkout
+    const provider = await standInRealProvider(page)
+    await seed(page, lang, [{ ageGroup: '4-5', months: 1, priceAgorot: 1990 }]) // one month priced, three months not
+    await openCheckout(page, lang)
+    provider.check()
+    const note = page.getByTestId('checkout-no-price')
+    await expect(note).toContainText(t.noPriceTitle)
+    await expect(note).toContainText(t.noPriceLead)
+    await expect(note.getByRole('link', { name: d.commerce.access.seePasses })).toHaveAttribute('href', new RegExp(`/${lang}/app/plans/?$`))
+    await expect(note.getByRole('link', { name: t.toLibrary })).toHaveCount(0)
+    await aboveTerms(page, 'checkout-no-price', t.termsCheck)
+    await expect(page.getByRole('button', { name: t.pay })).toBeDisabled()
+    await noSideScroll(page)
+    if (lang === 'en' || lang === 'ar') await page.screenshot({ path: `${FIX_SHOTS}/checkout-no-price-other-priced-${lang}-${info.project.name}.png`, fullPage: true })
+    expect(errors).toEqual([])
+  })
+
   test(`no price with the test checkout: it may still be tried, and a note says a real company would refuse it (${lang})`, async ({ page }, info) => {
     const errors = watchErrors(page)
     const t = DICT[lang].commerce.checkout
@@ -111,6 +154,7 @@ for (const lang of ['en', 'ar', 'he', 'da'] as const) {
     await expect(page.getByText(t.testBadge)).toBeVisible()
     await expect(page.getByTestId('checkout-no-price-test')).toHaveText(t.noPriceTestNote)
     await expect(page.getByTestId('checkout-no-price')).toHaveCount(0)
+    await aboveTerms(page, 'checkout-no-price-test', t.termsCheck)
     await page.getByLabel(t.termsCheck).check()
     await noSideScroll(page)
     await page.screenshot({ path: `${SHOTS}/checkout-no-price-test-${lang}-${info.project.name}.png`, fullPage: true })

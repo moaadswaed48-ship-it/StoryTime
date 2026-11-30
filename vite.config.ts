@@ -60,6 +60,8 @@ export default defineConfig(({ mode }) => {
       __SITE_ORIGIN__: JSON.stringify(siteOrigin),
       __NOINDEX__: JSON.stringify(noIndex),
       __TEST_BACKEND__: JSON.stringify(!launch),
+      // Test-only hooks in the page (the reader's `window.__reader`, used by the browser tests): off in a launch build.
+      __TEST_HOOKS__: JSON.stringify(!launch),
     },
   }
 })

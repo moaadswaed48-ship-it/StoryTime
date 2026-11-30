@@ -48,6 +48,8 @@ export default {
     priceRemovedLead: "The price of this pass was removed while this page was open, so it cannot be bought right now. Nothing was charged.",
     noPriceTitle: "This pass cannot be bought yet",
     noPriceLead: "Its price has not been set, so it cannot be paid for at the moment. Please come back later or look at the other passes.",
+    noPriceNoneLead: "The prices of the passes have not been set yet, so no pass can be bought at the moment. Please come back later.",
+    priceRemovedTestLead: "The price of this pass was removed while this page was open. Nothing was charged. This is the test checkout, so it still lets you try the pass; a real payment company will refuse a pass without a price.",
     noPriceTestNote: "This pass has no price yet. The test checkout still lets you try it; once a payment company is connected, a pass without a price cannot be bought.",
     termsCheck: 'I agree to the Terms of use',
     rightsLink: 'Your right to cancel',

@@ -84,6 +84,7 @@ export default {
     accessEndedLead: 'This book is closed for now. Profiles and progress are kept.',
     devVoice: 'Browser voice (development only, not the real voice)',
     testRecording: 'Test recording',
+    moreText: 'More',
   },
   film: {
     label: 'Film: {title}',

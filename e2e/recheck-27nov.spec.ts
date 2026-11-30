@@ -220,13 +220,24 @@ for (const lang of ['en', 'he'] as const) {
     await page.getByLabel(t.termsCheck).check()
     await page.getByRole('button', { name: t.pay }).click()
     await expect(page.getByText(t.priceChangedTitle)).toBeVisible()
-    await expect(page.getByTestId('price-changed')).toHaveText(t.priceRemovedLead)
+    // This is the test checkout, which may still sell a pass with no price (as create_order() allows the test
+    // provider), so the page says that, not "cannot be bought" above a Continue that works (review 30 Nov, 4).
+    await expect(page.getByTestId('price-changed')).toHaveText(t.priceRemovedTestLead)
     await expect(page.getByTestId('price-changed')).not.toContainText(d.commerce.plans.priceNotSet)
+    await expect(page.getByTestId('price-changed')).not.toContainText(t.priceRemovedLead)
     await expect(page.getByTestId('test-pay')).toHaveCount(0)
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('storytime.local.v1')!).orders.length)).toBe(0)
     await noSideScroll(page)
     await page.getByTestId('price-changed').scrollIntoViewIfNeeded()
     await page.screenshot({ path: `${SHOTS}/checkout-price-removed-${page.viewportSize()!.width}-${lang}.png`, fullPage: true })
+    if (lang === 'en') {
+      mkdirSync('qa/out/fix30', { recursive: true })
+      await page.screenshot({ path: `qa/out/fix30/checkout-price-removed-test-${page.viewportSize()!.width}-${lang}.png`, fullPage: true })
+    }
+    // What the words say is true: Continue still works in the test checkout and opens the test payment page.
+    await expect(page.getByRole('button', { name: t.pay })).toBeEnabled()
+    await page.getByRole('button', { name: t.pay }).click()
+    await expect(page.getByTestId('test-pay')).toBeVisible()
     expect(errors).toEqual([])
   })
 }

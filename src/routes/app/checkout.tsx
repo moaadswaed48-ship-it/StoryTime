@@ -64,6 +64,8 @@ function Summary() {
   // No price, and the payment company would refuse the order (price_not_set): "Continue" is off and the page says why.
   // create_order() still refuses it on the server if this screen is ever out of date.
   const noPrice = priceBlocksOrder(price, activeProvider.id)
+  // With no pass priced at all, "look at the other passes" would lead back here (review 30 Nov, finding 6).
+  const otherPriced = prices.some((p) => p.priceAgorot !== null && !(p.ageGroup === group && p.months === months))
 
   const pay = async () => {
     if (noPrice) return
@@ -105,6 +107,18 @@ function Summary() {
           </div>
         ))}
       </dl>
+      {/* Why "Continue" is off comes right after the summary, before the family is asked to agree to anything
+          (review 30 Nov, finding 5). */}
+      {noPrice && (
+        <div id={noPriceId} data-testid="checkout-no-price">
+          <Notice tone="warning" title={t.noPriceTitle} action={otherPriced
+            ? <ButtonLink to={localPath(lang, 'app/plans')} variant="secondary">{dict.commerce.access.seePasses}</ButtonLink>
+            : <ButtonLink to={localPath(lang, 'app/library')} variant="secondary">{t.toLibrary}</ButtonLink>}>
+            <p>{otherPriced ? t.noPriceLead : t.noPriceNoneLead}</p>
+          </Notice>
+        </div>
+      )}
+      {price === null && !noPrice && !priceChanged && <Notice tone="info"><p data-testid="checkout-no-price-test">{t.noPriceTestNote}</p></Notice>}
       <p className="font-medium">{dict.commerce.plans.paidOnce}</p>
       {queued && <Notice tone="info">{t.queuedNote}</Notice>}
       <ul className="flex list-disc flex-col gap-1 ps-6 text-sm text-ink-muted">
@@ -118,21 +132,14 @@ function Summary() {
       </Checkbox>
       {priceChanged && (
         <Notice tone="warning" title={t.priceChangedTitle}>
-          {/* A removed price has no total to show: say that the pass cannot be bought now (recheck 27 Nov, N4). */}
+          {/* A removed price has no total to show: say that the pass cannot be bought now (recheck 27 Nov, N4). The test
+              checkout still lets it be tried (Continue stays on), so there it says that instead (review 30 Nov, 4). */}
           <p data-testid="price-changed">{total
             ? fmt(t.priceChangedLead, { /* first-strong isolate: an amount stays whole inside a right-to-left sentence */ price: `\u2068${total}\u2069` })
-            : t.priceRemovedLead}</p>
+            : activeProvider.isTest ? t.priceRemovedTestLead : t.priceRemovedLead}</p>
         </Notice>
       )}
       {error && <Notice tone="error">{errorText(dict, error)}</Notice>}
-      {noPrice && (
-        <div id={noPriceId} data-testid="checkout-no-price">
-          <Notice tone="warning" title={t.noPriceTitle} action={<ButtonLink to={localPath(lang, 'app/plans')} variant="secondary">{dict.commerce.access.seePasses}</ButtonLink>}>
-            <p>{t.noPriceLead}</p>
-          </Notice>
-        </div>
-      )}
-      {price === null && !noPrice && !priceChanged && <Notice tone="info"><p data-testid="checkout-no-price-test">{t.noPriceTestNote}</p></Notice>}
       <Button onClick={() => { setPriceChanged(false); void pay() }} busy={busy} disabled={noPrice} aria-describedby={noPrice ? noPriceId : undefined} wide>{t.pay}</Button>
     </div>
   )

@@ -30,10 +30,23 @@ describe('priceBlocksOrder: the checkout follows the server rule', () => {
   })
 })
 
+describe('review 30 Nov: the words say what the page does', () => {
+  for (const d of [en, ar, he, da]) {
+    const t = d.commerce.checkout
+    it(`with no pass priced, the page does not send the family to "the other passes" (${t.title})`, () => {
+      expect(t.noPriceNoneLead).not.toBe(t.noPriceLead)
+    })
+    it(`the test checkout's removed-price line is not the "cannot be bought" line (${t.title})`, () => {
+      expect(t.priceRemovedTestLead).not.toBe(t.priceRemovedLead)
+      expect(t.priceRemovedTestLead).not.toContain('{price}')
+    })
+  }
+})
+
 describe('the reason is written in all four languages', () => {
   it('has a title, a reason and the test-mode note, none empty and none left in English', () => {
     for (const d of [ar, da, he]) {
-      for (const k of ['noPriceTitle', 'noPriceLead', 'noPriceTestNote'] as const) {
+      for (const k of ['noPriceTitle', 'noPriceLead', 'noPriceNoneLead', 'noPriceTestNote', 'priceRemovedTestLead'] as const) {
         expect(d.commerce.checkout[k].trim()).not.toBe('')
         expect(d.commerce.checkout[k]).not.toBe(en.commerce.checkout[k])
       }

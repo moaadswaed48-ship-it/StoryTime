@@ -364,6 +364,10 @@ export type CommerceDict = {
      */
     noPriceTitle: string
     noPriceLead: string
+    /** The same, when no pass has a price at all: no "other passes" to look at (review 30 Nov, finding 6). */
+    noPriceNoneLead: string
+    /** Test checkout only, when the price was removed while the page was open: it may still be tried there. */
+    priceRemovedTestLead: string
     /** Test checkout only, when the pass has no price: it may still be tried; with a real payment company it could not. */
     noPriceTestNote: string
     termsCheck: string

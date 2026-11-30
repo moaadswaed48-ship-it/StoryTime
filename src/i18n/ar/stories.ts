@@ -84,6 +84,7 @@ export default {
     accessEndedLead: 'هذا الكتاب مغلق الآن. الملفات والتقدّم محفوظة.',
     devVoice: 'صوت المتصفح (للتطوير فقط، وليس الصوت الحقيقي)',
     testRecording: 'تسجيل تجريبي',
+    moreText: 'المزيد',
   },
   film: {
     label: 'فيلم: {title}',

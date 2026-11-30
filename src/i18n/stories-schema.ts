@@ -88,6 +88,8 @@ export type StoriesDict = {
     accessEndedLead: string
     devVoice: string
     testRecording: string
+    /** On the button of a page whose words do not all fit and scroll (largest text on a small screen). */
+    moreText: string
   }
   film: {
     label: string

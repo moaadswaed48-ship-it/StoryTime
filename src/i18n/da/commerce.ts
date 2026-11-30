@@ -48,6 +48,8 @@ export default {
     priceRemovedLead: "Prisen på denne pakke blev fjernet, mens siden var åben, så den kan ikke købes lige nu. Intet er trukket.",
     noPriceTitle: "Denne pakke kan ikke købes endnu",
     noPriceLead: "Prisen er ikke fastsat endnu, så der kan ikke betales for den lige nu. Kom tilbage senere, eller se de andre pakker.",
+    noPriceNoneLead: "Priserne på pakkerne er ikke fastsat endnu, så ingen pakke kan købes lige nu. Kom tilbage senere.",
+    priceRemovedTestLead: "Prisen på denne pakke blev fjernet, mens siden var åben. Intet er trukket. Dette er testbetalingen, så den lader dig stadig prøve pakken; et rigtigt betalingsfirma vil afvise en pakke uden pris.",
     noPriceTestNote: "Denne pakke har ingen pris endnu. Testbetalingen lader dig stadig prøve den; når et betalingsfirma er koblet på, kan en pakke uden pris ikke købes.",
     termsCheck: 'Jeg accepterer brugsvilkårene',
     rightsLink: 'Din fortrydelsesret',

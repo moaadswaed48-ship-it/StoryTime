@@ -187,9 +187,11 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
 
   const play = () => {
     if (playing) return dispatch({ type: 'pause' })
-    const here = readable(posRef.current)
+    // A turn still in the air counts as done: the voice reads the page coming, not the page leaving (review 30 Nov, 7).
+    const at = mode === 'curl' && engine.current ? engine.current.heading() : posRef.current
+    const here = readable(at)
     if (here.length) return dispatch({ type: 'play', pages: here })
-    if (posRef.current === 0) {
+    if (at === 0) {
       // On the title page: turn to the first page, then read (the machine's "landed" starts the voice).
       ls.current = { playing: true, current: null, queue: [], turning: true }
       setPlaying(true)
@@ -240,7 +242,10 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     clearTimeout(flatTimer.current)
     setPos(target)
     posRef.current = target
-    flatTimer.current = window.setTimeout(() => landedRef.current(target), reduced ? 0 : 220)
+    flatTimer.current = window.setTimeout(() => {
+      flatTimer.current = 0
+      landedRef.current(target)
+    }, reduced ? 0 : 220)
   }
   const turnRef = useRef(turn)
   turnRef.current = turn
@@ -285,23 +290,40 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     e.setPaper(PAPER_RGB)
     engine.current = e
     setMode('curl')
-    ;(window as unknown as { __reader?: unknown }).__reader = e
+    // The browser tests drive the engine through this hook (jump, hold, slow motion). Test builds only: a launch build
+    // has no `window.__reader` (review 30 Nov, 8; `__TEST_HOOKS__`, vite.config.ts).
+    if (__TEST_HOOKS__) (window as unknown as { __reader?: unknown }).__reader = e
     return () => {
       e.destroy()
       canvas.remove()
       engine.current = null
+      if (__TEST_HOOKS__ && (window as unknown as { __reader?: unknown }).__reader === e) delete (window as unknown as { __reader?: unknown }).__reader
     }
   }, [!!stage, reduced]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Layout and book for the engine whenever the stage, the pages or the text change.
   const opened = useRef(false)
+  // Whether the position in `posRef` counts open-book spreads (two pages each) or single pages: the layout the book
+  // was last laid out in. A rotation can change it, and the position must then be converted, not copied.
+  const laidOutSpread = useRef<boolean | null>(null)
   useEffect(() => {
     const e = engine.current
     if (!stage || !size) return
-    // A turn still in the air lands first, so the book is laid out again where it was heading, not where it began.
+    // A turn still in the air lands first, where it was heading. Its landing counts in the old layout's positions,
+    // so a voice waiting for it (auto-flip) is told only after the position is converted below.
+    const autoLanding = autoTurn.current
+    autoTurn.current = false
     if (e && mode === 'curl') e.finish()
+    if (flatTimer.current) {
+      clearTimeout(flatTimer.current)
+      flatTimer.current = 0
+    }
     const first = !opened.current
-    const at = first ? startPos : positionOfPage(pagesAt(posRef.current)[0] ?? 0)
+    // The first page that was showing, as a page of the book (the book's pages are the same in both layouts, apart
+    // from a blank page that may close an open book), then the position that shows that page in the new layout.
+    const was = laidOutSpread.current ?? spread
+    const shownPage = Math.min(pages.length - 1, was ? posRef.current * 2 : posRef.current)
+    const at = first ? startPos : Math.min(positions - 1, positionOfPage(shownPage))
     if (e && mode === 'curl') {
       const scale = Math.min(2, window.devicePixelRatio || 1)
       const spineX = stage.spread || rtl ? stage.left + stage.pageW : stage.left
@@ -314,11 +336,16 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     }
     if (mode) {
       opened.current = true
+      laidOutSpread.current = spread
       setPos(at)
       posRef.current = at
       setAim(null)
+      if (autoLanding && !first) {
+        autoTurn.current = true
+        landedRef.current(at)
+      }
       runPending() // a press made while the book was opening
-    }
+    } else autoTurn.current = autoLanding
   }, [stage, size, mode, pages.length, rtl]) // eslint-disable-line react-hooks/exhaustive-deps
   // Text size or language changed: repaint, same position.
   useEffect(() => engine.current?.invalidate(), [layouts])
@@ -339,6 +366,13 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     const move = (ev: PointerEvent) => void e.move(ev.clientX - frame.x, ev.clientY - frame.y, ev.timeStamp)
     const up = (ev: PointerEvent) => {
       const how = e.release(ev.timeStamp)
+      // A finger that let go of the leaf: it now falls to a page. Back and Forward answer for that page at once, as
+      // after a button turn (review 30 Nov, 3); a leaf falling back to where it was leaves them as they are.
+      if (how === 'drag') {
+        const to = e.heading()
+        setAim(e.turning() && to !== e.position() ? to : null)
+        return
+      }
       if (how !== 'tap') return
       const x = ev.clientX - frame.x
       const forwardSide = rtl ? x < host.clientWidth / 2 : x > host.clientWidth / 2
@@ -357,7 +391,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     }
   }, [mode, rtl])
 
-  // Flat book: a swipe turns the page.
+  // Flat book: a swipe turns the page, and so does a tap on either half of it, as in the curl book (review 30 Nov, 9):
+  // the reading side's far half goes forward (the right half, or the left half in Arabic and Hebrew).
   useEffect(() => {
     const host = stageRef.current
     if (!host || mode !== 'flat') return
@@ -368,6 +403,12 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
       const dx = ev.clientX - start.x
       const dy = ev.clientY - start.y
       start = null
+      if (Math.hypot(dx, dy) < 12) {
+        const x = ev.clientX - host.getBoundingClientRect().left
+        const forwardSide = rtl ? x < host.clientWidth / 2 : x > host.clientWidth / 2
+        turnRef.current(forwardSide ? 1 : -1)
+        return
+      }
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return
       const forward = rtl ? dx > 0 : dx < 0
       turnRef.current(forward ? 1 : -1)
@@ -509,7 +550,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
         <div key={mode === 'flat' ? pos : 'curl'} className={`pointer-events-none absolute inset-0 ${mode === 'flat' && !reduced ? 'reader-fade' : ''}`}>
           {mode && boxes.map((b) => (
             <PageView key={`${b.index}-${spread}`} page={models[b.index]!} box={b} lang={lang} activeWord={activeFor(b.index)} hidden={turning}
-              placeholderLabel={dict.stories.placeholder.picture}
+              placeholderLabel={dict.stories.placeholder.picture} moreLabel={t.moreText}
               onImageError={(u) => setFailedImages((s) => new Set(s).add(u))}
               end={models[b.index]?.kind === 'end' ? (
                 <>

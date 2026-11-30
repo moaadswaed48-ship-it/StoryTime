@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { LangJson, StoryJson } from '@/content/schema'
 import type { AgeGroup } from '@/data/types'
 import { LANGS, isRtl } from '@/i18n/config'
+import { stageFor } from '@/reader/layout'
 import { layoutZone, MIN_FONT, scriptOf, TEXT_SCALES, type MeasureAt } from '@/reader/zone'
 
 /**
@@ -88,6 +89,34 @@ describe('zone layout', () => {
             expect(l.lines.join(' '), where).toBe(text.split(/\s+/).join(' ')) // nothing added or lost
             expect(l.box.x).toBeGreaterThanOrEqual(0)
             expect(l.box.x + l.box.w).toBeLessThanOrEqual(w)
+          }
+        }
+      }
+    })
+  }
+
+  // A phone held sideways (review 30 Nov, finding 2). The book area between the reader's bars, as measured in the
+  // browser at 844 x 390 and 932 x 430, gets its page from the reader's own stage rule; every page of every story,
+  // in every language, then fits at the normal text size: no words hidden in a scrolling box. (The smaller 667 x 375
+  // phone was checked with the real fonts in the browser instead, every story and language once and b02 in
+  // e2e/review-30nov.spec.ts: this estimate is generous and reads one Arabic page of c01 as a line too long there.)
+  const SIDEWAYS = { 'phone sideways 844': [844, 258], 'phone sideways 932': [932, 298] } as const
+  for (const id of folders) {
+    it(`${id}: every language fits on a phone held sideways, at the minimum size or larger`, () => {
+      const story = read<StoryJson>(`${ROOT}${id}/story.json`)
+      const group = story.ageGroups[0]!
+      for (const lang of LANGS) {
+        const json = read<LangJson>(`${ROOT}${id}/${lang}.json`)
+        for (const page of story.pages) {
+          const text = json.pages[page.n - 1]!.text
+          for (const [name, [w, h]] of Object.entries(SIDEWAYS)) {
+            const stage = stageFor(w, h)
+            const l = layoutZone({ pageW: stage.pageW, pageH: stage.pageH, zone: page.zone, rtl: isRtl(lang), group, scale: 0, script: scriptOf(lang), text, measure: measureFor(lang) })
+            const where = `${id} p${page.n} ${lang} ${name} (page ${stage.pageW} x ${stage.pageH})`
+            expect(l.overflow, where).toBe(false)
+            expect(l.fontSize, where).toBeGreaterThanOrEqual(MIN_FONT[group] - 0.01)
+            expect(l.box.y, where).toBeGreaterThanOrEqual(0)
+            expect(l.box.y + l.box.h, where).toBeLessThanOrEqual(stage.pageH)
           }
         }
       }

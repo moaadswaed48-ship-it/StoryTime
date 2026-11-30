@@ -12,6 +12,15 @@ describe('reader layout (carried from the old build)', () => {
     expect(wide.left + wide.pageW).toBe(720) // the spine is at the middle of the screen
   })
 
+  it('a phone held sideways gets one page across the book area, not two small ones (review 30 Nov, finding 2)', () => {
+    // The book area between the reader's bars at 844 x 390 and 667 x 375 (measured in the browser).
+    expect(stageFor(844, 258)).toMatchObject({ spread: false, full: true, pageW: 844, pageH: 258, left: 0, top: 0 })
+    expect(stageFor(667, 243)).toMatchObject({ spread: false, full: true, pageW: 667, pageH: 243 })
+    // A tablet or laptop on its side still opens the book: two pages.
+    expect(stageFor(1024, 636).spread).toBe(true)
+    expect(stageFor(1280, 560).spread).toBe(true)
+  })
+
   it('wrapping never adds, drops or splits a word', () => {
     const text = 'كان ساري طفلاً مليئًا بالحيوية والنشاط. في كل صباح، بالكاد يستطيع الجلوس في مكانه داخل الصف'
     const lines = wrap(text, 120, measure)

@@ -84,6 +84,7 @@ export default {
     accessEndedLead: 'הספר הזה סגור כרגע. הפרופילים וההתקדמות נשמרים.',
     devVoice: 'קול הדפדפן (לפיתוח בלבד, לא הקול האמיתי)',
     testRecording: 'הקלטת בדיקה',
+    moreText: 'עוד',
   },
   film: {
     label: 'סרט: {title}',

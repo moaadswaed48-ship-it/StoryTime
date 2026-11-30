@@ -112,3 +112,20 @@ misleads), WEAK (small or cosmetic).
 - Read-aloud and auto-turn together with the queue (the built story has no recording).
 - The full e2e suite. The Hebrew and Danish a11y spec as written: only the checkout page was audited by hand.
 - The classroom film layout (`film.css`) and the classroom locked-story screens, beyond reading the diff.
+
+## Fixes (Builder, 30 Nov 2026)
+
+Each fix has a browser test that failed on a build of the unchanged code and passes on the fixed build (details and
+counts in `docs/HANDOFF.md`, "Fixes from the 30 Nov review"). Screenshots: `qa/out/fix30/`.
+
+| # | Finding | Fixed how | Test that proves it (failed before, passes after) |
+|---|---------|-----------|----------------------------------------------------|
+| 1 | Turning the device moves the child to another page | `Reader.tsx`: the position is converted between layouts (first page shown, then the position showing it in the new layout); a turn in the air lands first and its auto-flip landing is reported after the conversion; a pending flat-book landing is cancelled. Comment corrected. | `e2e/review-30nov.spec.ts` "1. turning the device…" (en, ar; curl and flat; one page to open book and back, open book at pages 10-11, phone sideways, mid-turn) |
+| 2 | Sideways phone: half a page hidden in a scrolling box | `layout.ts`: no open book below a 420 px book area; one page fills it. `zone.ts`: on a page wider than tall the top/bottom margin and the natural type size follow the short side (upright and square pages unchanged; the minimum sizes unchanged). Where a chosen larger text still cannot fit, `PageView.tsx` shows a fade and a visible "More" button (four languages) until the last line is in view. | `e2e/review-30nov.spec.ts` "2. a phone held sideways…" (every page of b02, en and ar, at 844 x 390, 667 x 375, 932 x 430, flat and curl) and "2. … a visible 'more' button"; `tests/zone.test.ts` (every story, every language, 844 and 932 sideways) and `tests/layout.test.ts` |
+| 3 | Back off right after a swipe | `Reader.tsx`: a released drag sets the turn's aim like a button turn | "3. Back works at once after a swipe…" (phone and desktop, en and ar) |
+| 4 | Test checkout says "cannot be bought" above a working Continue | `checkout.tsx`: in the test checkout a removed price shows the new `priceRemovedTestLead` (test checkout, a real company will refuse); the real-company line is kept for a real company | `e2e/recheck-27nov.spec.ts` N4 (now also presses Continue and reaches the test payment page) |
+| 5 | Reason after the terms tick box | `checkout.tsx`: the no-price notice (and the test-mode note) come right after the summary | `e2e/checkout-no-price.spec.ts`: notice ends above the tick box (all three no-price tests, four languages, both sizes) |
+| 6 | "Look at the other passes" when no pass has a price | `checkout.tsx` + new `noPriceNoneLead`: with no pass priced, "prices are not set yet, come back later" and a "Go to the library" button; with another pass priced, the old words and "See passes" | `e2e/checkout-no-price.spec.ts` (no prices at all; and a new test with another pass priced) |
+| 7 | Listen during a turn reads the page being left | `Reader.tsx` `play()`: counts from `engine.heading()` | "7. Listen pressed during a turn…" on the 4-5 sample's test recordings (before: one page too far on a phone; the wrong page on an open book) |
+| 8 | `window.__reader` in the launch build | New build flag `__TEST_HOOKS__` (vite.config.ts, false in a launch build, like `__TEST_BACKEND__`) | `e2e/stage4b1.spec.ts`: the launch build has no `__reader` in any file; the served test build does |
+| 9 | Flat book ignores a tap on the side | `Reader.tsx`: a tap (under 12 px of movement) on the forward or back half turns the page, mirrored in Arabic and Hebrew; taps on the words or buttons do not | "9. flat book: a tap…" (phone with touch, desktop with mouse, en and ar) |

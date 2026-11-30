@@ -84,6 +84,7 @@ export default {
     accessEndedLead: 'Denne bog er lukket for nu. Profiler og fremskridt gemmes.',
     devVoice: 'Browserens stemme (kun til udvikling, ikke den rigtige stemme)',
     testRecording: 'Testoptagelse',
+    moreText: 'Mere',
   },
   film: {
     label: 'Film: {title}',

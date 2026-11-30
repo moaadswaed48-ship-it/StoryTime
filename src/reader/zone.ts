@@ -90,13 +90,18 @@ export function layoutZone(i: ZoneInput): ZoneLayout {
   const min = MIN_FONT[i.group]
   const [share, cap] = NATURAL[i.group]
   const boost = i.classroom ? CLASSROOM_BOOST : { min: 1, natural: 1, cap: 1 }
-  const natural = Math.max(min * boost.min, Math.min(cap * boost.cap, i.pageW * share * boost.natural))
+  // The natural size follows the page's shorter side, so one page across a phone held sideways starts no bigger than
+  // an upright page and leaves its picture in view (upright and square pages: the width, as before).
+  const natural = Math.max(min * boost.min, Math.min(cap * boost.cap, Math.min(i.pageW, i.pageH) * share * boost.natural))
   const start = natural * scale
   const floor = min * scale
   const roomFloor = min * boost.min * scale
   const margin = round(Math.min(40, Math.max(12, i.pageW * 0.045)))
-  const top = margin + (i.insetTop ?? 0)
-  const bottom = margin + (i.insetBottom ?? 0)
+  // Above and below, the margin follows the shorter side: a page wider than it is tall (a phone held sideways shows
+  // one page across the screen) keeps its height for words, not for air. Upright and square pages are unchanged.
+  const marginY = round(Math.min(40, Math.max(12, Math.min(i.pageW, i.pageH) * 0.045)))
+  const top = marginY + (i.insetTop ?? 0)
+  const bottom = marginY + (i.insetBottom ?? 0)
   const hardMax = i.pageH - top - bottom
   const physLeft = zone.side === 'start' ? !i.rtl : zone.side === 'end' ? i.rtl : false
 

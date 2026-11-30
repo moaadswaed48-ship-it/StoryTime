@@ -362,6 +362,8 @@ test('a launch build publishes no story text and no test-mode backend, in any fi
     for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session']) {
       expect(files.filter((f) => f.text.includes(marker)).map((f) => f.path), marker).toEqual([])
     }
+    // The reader's test hook (window.__reader: jump, hold, slow motion) is not in a launch build (review 30 Nov, 8).
+    expect(files.filter((f) => f.text.includes('__reader')).map((f) => f.path), '__reader').toEqual([])
   } finally {
     if (made) rmSync(made, { recursive: true, force: true })
   }
@@ -372,6 +374,9 @@ test('the story-text scan is not blind: it finds the stories in the test-mode bu
   // The test-mode build carries the sample and pilot stories for the local backend (docs/HANDOFF.md, Preview).
   const root = join(process.env.BUILD_DIR || 'build', 'client')
   expect(existsSync(root)).toBe(true)
-  const found = hits(builtFiles(root).filter((f) => f.path.endsWith('.js')), storyLines())
+  const js = builtFiles(root).filter((f) => f.path.endsWith('.js'))
+  const found = hits(js, storyLines())
   expect(found.length).toBeGreaterThan(1000)
+  // The test build keeps the reader's test hook, which the browser tests use; the launch-build check above looks for it.
+  expect(js.some((f) => f.text.includes('__reader'))).toBe(true)
 })
