@@ -45,7 +45,8 @@ in Part B so he can see it.
 | The look | The approved Nano Banana test: "perfect… save this for any future reference", accepted for the website (30 Nov). Files: `docs/previews/ai/a04-{sheet,p1b,p5,p9}.jpg`; style source `docs/film/reference/owner-style-30nov.jpg` | the SpongeBob direction and the code storybook look |
 | Old AI art from the first build | **Bring all back** (30 Nov): his original hero picture, the old 3D Sari model, and the author's story paintings (restyled to the new look where needed) | rule 1 "stays behind" |
 | Landing 3D figures | **Keep the code-built figures** (30 Nov) | — |
-| Story characters | **A recurring family**: a small main cast across many stories, plus guests; stories rewritten where needed (30 Nov) | each story with its own cast (22 Nov build) |
+| Story characters | **A recurring cast** (30 Nov): the first build's heroes (Sari, his friend Amir, Teacher Layla) plus adults usable in many stories (parents, grandparents, a teacher, from `src/cast/cast.ts`: Mama Hala, Baba Karim, Teta Widad, Jiddo Nabil, Miss Salma), plus guests per story. "You should figure it out from the stories… do the right thing… include whatever makes sense." His own new stories are coming and will use the same cast | each story with its own cast (22 Nov build) |
+| Languages in use | Every story has the same features in all four languages and switches fully to the chosen language. **Never mix languages** on a screen, in a book, film, caption or email, except where truly necessary (30 Nov: "we are selling the site to different languages people") | — |
 | Game | **Parked until his notes** (30 Nov); characters are built so a game can reuse them | open world for ages 7–10 (12 Nov 11:43 and 13:00); patch.gg remix, "Wigglewide for now" (12 Nov 13:14 to 16:29) |
 | Voice | ElevenLabs on a paid plan (free plan is not for commercial use); he chose "Alice", v4 model, warm storytelling tone (12 Nov) | Google voice (rejected) |
 | Fable use | Mastermind and advisor, plus landing and website 3D and animation (30 Nov) | Fable for all films (26 Nov) |
@@ -78,13 +79,35 @@ and a short report to him with something to open.
 - Copy the four approved pictures to `docs/film/reference/approved-look-30nov/` as the standing reference.
 - Check: a fresh reader confirms every row of Part B and every request in his message list appears somewhere.
 
-**Step 1. The recurring family (Fable decides with him; Opus writes; Sonnet reviews each language).**
-- Propose the main cast (for example, a family of 4–6 with a grandparent, plus 2–3 friends and a pet), each with a
-  Nano Banana character-bible sheet in the approved look. **He approves each face once.**
-- List which of the 45 stories change cast and which keep guest characters. The lessons and plots stay; names and
-  people change. Rewrite in four languages, then the same mechanical checks (`storytool.py check`,
-  `tests/content.test.ts`) and a review per language.
-- The author's story is untouched (rule 3).
+**Step 1. The recurring cast (Fable decides; Opus writes; Sonnet reviews each language; Haiku checks pictures).**
+- Start from the site's purpose: a calm, values-led library where children aged 2 to 8 meet the same friends again
+  and again, so they recognise them in the book, film and activity, in their own language.
+- **Duo heroes (owner, 30 Nov):** Sari, the boy hero, and a new girl hero beside him. The pair lead many stories, but
+  not every one ("a hero does not have to be in all the stories"). Writer's approach:
+  - The duo leads about half of the 45 stories.
+  - Supporting characters (friend, teacher, family) lead some others.
+  - Guests carry the rest.
+  - In the 2–3 stories, the duo appear with a toddler sibling or cousin who leads.
+- **The girl's name: Maya** (my pick, which he can change when approving):
+  - Arabic مايا, Hebrew מאיה, English Maya, Danish Maja/Maya.
+  - It is common in all four languages, short and easy for toddlers, and belongs to no single language.
+  - Alternative: Lina (لينا, לינה), but in Hebrew it also means "staying overnight".
+  - The existing "Maya" sheet in `src/cast/cast.ts` becomes this hero.
+- Cast:
+  - the first build's heroes: Sari, Amir and Teacher Layla (taken from `origin/laptop/landing-v2`; the old Sari model
+    and pictures are the face reference);
+  - recurring adults: the parents, the grandparents and a teacher. Their names and look are carried over from
+    `src/cast/cast.ts` and joined to Sari's family where that fits;
+  - a few children of each age: the toddlers, children and teens already on the sheets;
+  - one guest per story where the plot needs one;
+  - Sami and Grandpa stay in their story as guests. Their approved pictures remain the style reference.
+- Each core character gets a Nano Banana character-bible sheet in the approved look. **He approves each face once.**
+- Change the cast in every story where the cast fits naturally. Lessons and plots stay. Every story keeps the same
+  features in all four languages, and names are localised per language (`name: {ar, he, en, da}`). No mixed
+  languages anywhere.
+- After the rewrite: the mechanical checks (`storytool.py check`, `tests/content.test.ts`), then a review per
+  language.
+- The author's story text is untouched (rule 3).
 
 **Step 2. Picture pipeline (Opus builds; Haiku swarm checks).**
 - Build on `scripts/nanobanana.py`: prompt templates per story page from the story files' art notes, always sending
@@ -153,8 +176,9 @@ and a short report to him with something to open.
 - Replace the pasted Google key with one in Network secrets when he is at a computer.
 
 ## Part E. Questions still open (I ask, I do not decide)
-1. Should Sami and Grandpa, whom he approved, be the core of the recurring family?
-2. How many of the 45 stories may be rewritten for the family: all, or only where it fits?
+1. (Answered 30 Nov: build the cast from the first build plus adults; do what is right.)
+2. (Answered 30 Nov: Sari is the hero, with a new girl hero beside him. The owner deals with the author's agreement;
+   I never contact her.)
 3. Which file is his "original" hero picture? The old branch has `assets-src/reference-ui.jpg` (the reference) and
    `assets-src/hero.jpg` (modified). I show both and he picks.
 4. Is non-Google AI on a rented graphics card allowed (character training, cheaper video)? Only needed if Veo costs

@@ -57,3 +57,8 @@ Every session and helper reads this before building or drawing. His own words ar
   don't give from yourself an answer."
 - On the graphics card: he asked what renting one could do (game, landing page, Blender). Answer given 30 Nov; nothing
   rented; non-Google AI on a rented card is an open question.
+- Cast (30 Nov, his answers): Sari is the hero, with a new girl hero beside him (my pick of name: Maya, shared by
+  Arabic, Hebrew, English and Danish; he may change it). Heroes need not be in every story. Recurring adults (parents,
+  grandparents, a teacher) and friends. "Imagine you are a writer that published those 45 stories."
+- Languages (30 Nov): every story has the same features in all four languages and switches fully; never mix languages
+  except where truly necessary, because the site is sold to people of different languages.
