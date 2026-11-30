@@ -4,8 +4,11 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import { dirOf } from '../src/i18n/config.ts'
 import ar from '../src/i18n/ar/index.ts'
+import da from '../src/i18n/da/index.ts'
 import en from '../src/i18n/en/index.ts'
+import he from '../src/i18n/he/index.ts'
 import { PUBLIC_PAGES } from '../src/seo/paths.ts'
+import { standInRealProvider } from './stand-in-provider.ts'
 
 /**
  * Accessibility audit (launch readiness, 26 Nov 2026). axe-core 4.14.0 with the WCAG 2.0, 2.1 and 2.2 A and AA rules
@@ -13,12 +16,19 @@ import { PUBLIC_PAGES } from '../src/seo/paths.ts'
  * English and Arabic, at 390 px (phone) and 1440 px (desktop). Each screen must have no violations; the raw results
  * are kept in qa/out/a11y/. Keyboard walks: skip link, visible focus on everything Tab reaches, no positive tabindex,
  * sign-up and the reader by keyboard alone. Added at the integration of 26 Nov 2026: the classroom-mode screens
- * (storybook, library, book, film, activity) and the owner's messages, refunds and prices screens.
+ * (storybook, library, book, film, activity) and the owner's messages, refunds and prices screens. Added at the site
+ * finishing of 30 Nov 2026: Hebrew and Danish for every audited screen and both keyboard walks, Payment history with a
+ * refund, checkout with no price through a real payment company (a stand-in), and no sideways scrolling on any
+ * audited screen.
+ * A11Y_SHOTS=<folder> also saves a full-page screenshot of every audited screen there, to look at by eye.
  */
-const DICTS = { en, ar } as const
+const DICTS = { en, ar, he, da } as const
 type L = keyof typeof DICTS
+const LANGS = ['en', 'ar', 'he', 'da'] as const
 const OUT = 'qa/out/a11y'
 mkdirSync(OUT, { recursive: true })
+const SHOTS = process.env.A11Y_SHOTS
+if (SHOTS) mkdirSync(SHOTS, { recursive: true })
 test.describe.configure({ timeout: 300_000 })
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 
@@ -33,9 +43,12 @@ async function audit(page: Page, info: TestInfo, name: string) {
   const r = await new AxeBuilder({ page }).withTags(TAGS).analyze()
   const found: Found[] = r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, targets: v.nodes.slice(0, 6).map((n) => n.target.join(' ')), html: v.nodes.slice(0, 3).map((n) => n.html.slice(0, 240)), why: v.nodes.slice(0, 3).map((n) => n.failureSummary ?? '') }))
   const small = await smallTargets(page)
-  writeFileSync(`${OUT}/${name}-${info.project.name}.json`, JSON.stringify({ url: page.url(), violations: found, smallTargets: small, incomplete: r.incomplete.map((v) => v.id) }, null, 2))
+  const sideways = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  writeFileSync(`${OUT}/${name}-${info.project.name}.json`, JSON.stringify({ url: page.url(), violations: found, smallTargets: small, sideways, incomplete: r.incomplete.map((v) => v.id) }, null, 2))
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-${info.project.name}.png`, fullPage: true })
   expect.soft(found, `${name} (${info.project.name})`).toEqual([])
   expect.soft(small, `touch targets under 44 px: ${name} (${info.project.name})`).toEqual([])
+  expect.soft(sideways, `sideways scrolling (px): ${name} (${info.project.name})`).toBeLessThanOrEqual(1)
 }
 
 /**
@@ -127,7 +140,7 @@ async function grantPass(page: Page, email: string) {
   }, email)
 }
 
-for (const lang of ['en', 'ar'] as const) {
+for (const lang of LANGS) {
   test(`axe (${lang}): every public page type and the not-found page`, async ({ page }, info) => {
     for (const p of [...PUBLIC_PAGES, 'no-such-page']) {
       const res = await page.goto(`${lang}/${p ? `${p}/` : ''}`)
@@ -256,7 +269,7 @@ async function seedOwner(page: Page, lang: L) {
   }, [hash, lang] as const)
 }
 
-for (const lang of ['en', 'ar'] as const) {
+for (const lang of LANGS) {
   test(`axe (${lang}): classroom mode screens`, async ({ page }, info) => {
     const email = `a11y-class-${lang}-${info.project.name}@example.test`
     await newTeacher(page, lang, email)
@@ -297,6 +310,49 @@ for (const lang of ['en', 'ar'] as const) {
       await langDir(page, lang)
       await audit(page, info, `${lang}-owner-${p}`)
     }
+    // The refund marked as returned, with its fee and a note that mixes right-to-left and left-to-right words.
+    await page.evaluate(() => {
+      const db = JSON.parse(localStorage.getItem('storytime.local.v1')!)
+      const now = new Date().toISOString()
+      db.orders[0].status = 'refunded'
+      db.passes[0].status = 'refunded'
+      Object.assign(db.refunds[0], { amountAgorot: 4741, feeAgorot: 249, status: 'issued', issuedAt: now, note: 'Bank transfer 7781 (העברה בנקאית, تحويل مصرفي)' })
+      localStorage.setItem('storytime.local.v1', JSON.stringify(db))
+    })
+    await page.goto(`${lang}/app/owner/refunds/`)
+    await expect(page.getByTestId('owner-refunds')).toBeVisible()
+    await expect(page.getByTestId('refund-done').first()).toBeVisible()
+    await audit(page, info, `${lang}-owner-refunds-done`)
+  })
+
+  test(`axe (${lang}): Settings with a refund in Payment history`, async ({ page }, info) => {
+    await seedOwner(page, lang)
+    await page.evaluate(() => {
+      const db = JSON.parse(localStorage.getItem('storytime.local.v1')!)
+      const now = new Date().toISOString()
+      db.orders[0].status = 'refunded'
+      db.passes[0].status = 'refunded'
+      Object.assign(db.refunds[0], { amountAgorot: 4741, feeAgorot: 249, status: 'issued', issuedAt: now, note: 'Bank transfer 7781 (העברה בנקאית, تحويل مصرفي)' })
+      localStorage.setItem('storytime.local.v1', JSON.stringify(db))
+      localStorage.setItem('storytime.local.session', JSON.stringify({ userId: 'family-a11y', email: 'family@example.test' }))
+    })
+    await page.goto(`${lang}/app/settings/`)
+    await passGate(page)
+    await expect(page.getByTestId('refund-lines').first()).toBeVisible()
+    await langDir(page, lang)
+    await page.getByTestId('refund-lines').first().scrollIntoViewIfNeeded()
+    await audit(page, info, `${lang}-settings-payments-refund`)
+  })
+
+  test(`axe (${lang}): checkout with no price through a real payment company (stand-in)`, async ({ page }, info) => {
+    const provider = await standInRealProvider(page)
+    await seedOwner(page, lang)
+    await page.evaluate(() => localStorage.setItem('storytime.local.session', JSON.stringify({ userId: 'family-a11y', email: 'family@example.test' })))
+    await page.goto(`${lang}/app/checkout/?group=4-5&months=3`)
+    await passGate(page)
+    await expect(page.getByTestId('checkout-no-price')).toBeVisible()
+    provider.check()
+    await audit(page, info, `${lang}-checkout-no-price`)
   })
 }
 
@@ -329,7 +385,7 @@ async function tabWalk(page: Page, max = 80) {
   return seen
 }
 
-for (const lang of ['en', 'ar'] as const) {
+for (const lang of LANGS) {
   test(`keyboard (${lang}): skip link first, visible focus on every stop of the public pages`, async ({ page }) => {
     for (const p of ['', 'plans', 'sign-up', 'contact', 'legal/privacy', 'no-such-page']) {
       await page.goto(`${lang}/${p ? `${p}/` : ''}`)

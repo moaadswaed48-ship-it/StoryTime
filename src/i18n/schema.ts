@@ -358,6 +358,14 @@ export type CommerceDict = {
     priceChangedLead: string
     /** The same refusal when the price was removed (no price now): the pass cannot be bought at the moment. */
     priceRemovedLead: string
+    /**
+     * The pass has no price and the payment company would refuse it (price_not_set): "Continue" is switched off and
+     * this says why, before anything is pressed (site finishing 30 Nov).
+     */
+    noPriceTitle: string
+    noPriceLead: string
+    /** Test checkout only, when the pass has no price: it may still be tried; with a real payment company it could not. */
+    noPriceTestNote: string
     termsCheck: string
     rightsLink: string
     pay: string

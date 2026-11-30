@@ -1,9 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { getApi } from '@/data'
 import { codeOf, type ErrorCode } from '@/data/errors'
 import { activeProvider } from '@/data/payments/test-provider'
-import { passDates } from '@/data/rules'
+import { passDates, priceBlocksOrder } from '@/data/rules'
 import { TERMS_VERSION } from '@/data/terms'
 import { isAgeGroup, isPassMonths } from '@/data/types'
 import { useAccess } from '@/features/access/useAccess'
@@ -47,6 +47,7 @@ function Summary() {
   const [busy, setBusy] = useState(false)
   // The order was refused because the price changed while this summary was open (review 26 Nov, finding 7).
   const [priceChanged, setPriceChanged] = useState(false)
+  const noPriceId = useId()
 
   if (!isAgeGroup(group) || !isPassMonths(months)) {
     return <Notice tone="error" action={<ButtonLink to={localPath(lang, 'app/plans')}>{dict.commerce.access.seePasses}</ButtonLink>}>{dict.account.errors.notFound}</Notice>
@@ -60,8 +61,12 @@ function Summary() {
   // The price create_order charges (review finding R8), not the static list of the public page.
   const price = prices.find((p) => p.ageGroup === group && p.months === months)?.priceAgorot ?? null
   const total = formatShekels(price, lang)
+  // No price, and the payment company would refuse the order (price_not_set): "Continue" is off and the page says why.
+  // create_order() still refuses it on the server if this screen is ever out of date.
+  const noPrice = priceBlocksOrder(price, activeProvider.id)
 
   const pay = async () => {
+    if (noPrice) return
     if (!terms) return setTermsError(dict.account.errors.mustAccept)
     setTermsError(null)
     setError(null)
@@ -120,7 +125,15 @@ function Summary() {
         </Notice>
       )}
       {error && <Notice tone="error">{errorText(dict, error)}</Notice>}
-      <Button onClick={() => { setPriceChanged(false); void pay() }} busy={busy} wide>{t.pay}</Button>
+      {noPrice && (
+        <div id={noPriceId} data-testid="checkout-no-price">
+          <Notice tone="warning" title={t.noPriceTitle} action={<ButtonLink to={localPath(lang, 'app/plans')} variant="secondary">{dict.commerce.access.seePasses}</ButtonLink>}>
+            <p>{t.noPriceLead}</p>
+          </Notice>
+        </div>
+      )}
+      {price === null && !noPrice && !priceChanged && <Notice tone="info"><p data-testid="checkout-no-price-test">{t.noPriceTestNote}</p></Notice>}
+      <Button onClick={() => { setPriceChanged(false); void pay() }} busy={busy} disabled={noPrice} aria-describedby={noPrice ? noPriceId : undefined} wide>{t.pay}</Button>
     </div>
   )
 }

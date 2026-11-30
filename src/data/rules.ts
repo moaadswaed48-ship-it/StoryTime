@@ -107,3 +107,10 @@ export function orderRefMatches(ref: string, orderId: string): boolean {
   }
   return false
 }
+
+/**
+ * Whether create_order() would refuse this order for want of a price (price_not_set): a pass with no price cannot be
+ * bought through a real payment company; the test checkout may still try it (as in SQL: `v_price is null and
+ * p_provider <> 'test'`). Checkout switches "Continue" off on this, so the server refusal is only the backstop.
+ */
+export const priceBlocksOrder = (priceAgorot: number | null, providerId: string) => priceAgorot === null && providerId !== 'test'
