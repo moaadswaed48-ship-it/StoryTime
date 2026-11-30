@@ -2,6 +2,8 @@ import type { Lang } from '@/i18n/config'
 import type { DataApi, LinkKind, ProviderEvent, SignUpInput } from '../api'
 import { DataError } from '../errors'
 import type { Session } from '../types'
+import { DEMO_EMAIL } from '../demo-login'
+import { DEMO_USER_ID } from './demo'
 import { browserKv, LocalServer, type KeyValue } from './server'
 
 export const SESSION_KEY = 'storytime.local.session'
@@ -21,8 +23,9 @@ export class LocalApi implements DataApi {
     private readonly kv: KeyValue = browserKv(),
     private readonly linkBase = defaultLinkBase(),
     private readonly latencyMs = 120,
+    private readonly demoAccount: boolean = __DEMO_ACCOUNT__,
   ) {
-    this.server = new LocalServer(kv)
+    this.server = new LocalServer(kv, demoAccount)
     if (typeof window !== 'undefined') {
       window.addEventListener('storage', (e) => {
         if (e.key === SESSION_KEY) this.emit()
@@ -32,7 +35,8 @@ export class LocalApi implements DataApi {
 
   private session(): Session | null {
     const raw = this.kv.get(SESSION_KEY)
-    if (!raw) return null
+    // The hidden preview opens signed in as its shared demo account (./demo.ts): no sign-in, no sign-up.
+    if (!raw) return this.demoAccount && this.server.userExists(DEMO_USER_ID) ? { userId: DEMO_USER_ID, email: DEMO_EMAIL } : null
     try {
       const s = JSON.parse(raw) as Session
       // A session whose account was deleted (here or in another tab) is dead.

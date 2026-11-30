@@ -5,7 +5,8 @@
 //
 // What it does:
 //  1. Builds with BASE_PATH=/StoryTime/next/, SITE_ORIGIN=https://moaadswaed48-ship-it.github.io, NOINDEX=1 and the
-//     local test-mode data layer (the VITE_SUPABASE_* variables are removed, so the test-mode banner shows).
+//     local test-mode data layer (the VITE_SUPABASE_* variables are removed, so the test-mode banner shows), and
+//     DEMO_ACCOUNT=1: the shared preview login (src/data/demo-login.ts) is seeded and shown on the sign-in page.
 //  2. Adds next/robots.txt (disallow all; advisory, the root robots.txt belongs to the old site) and makes app URLs
 //     open directly: GitHub Pages serves only the site-root 404.html (the old site's), so the SPA fallback is written
 //     as index.html into every client-only route folder, for all four languages and every known story id.
@@ -26,7 +27,7 @@ const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: repo, stdio
 const git = (args, cwd = worktree) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim()
 
 // 1. Build.
-const env = { ...process.env, BASE_PATH: BASE, SITE_ORIGIN: ORIGIN, NOINDEX: '1', NODE_ENV: 'production' }
+const env = { ...process.env, BASE_PATH: BASE, SITE_ORIGIN: ORIGIN, NOINDEX: '1', NODE_ENV: 'production', DEMO_ACCOUNT: '1' }
 for (const k of Object.keys(env)) if (k.startsWith('VITE_SUPABASE')) delete env[k]
 delete env.LAB
 run('npm', ['run', 'build'], { env })

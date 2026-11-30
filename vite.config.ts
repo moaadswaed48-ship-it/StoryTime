@@ -62,6 +62,9 @@ export default defineConfig(({ mode }) => {
       __TEST_BACKEND__: JSON.stringify(!launch),
       // Test-only hooks in the page (the reader's `window.__reader`, used by the browser tests): off in a launch build.
       __TEST_HOOKS__: JSON.stringify(!launch),
+      // The preview's shared demo login (src/data/demo-login.ts): only when scripts/deploy/preview.mjs asks
+      // (DEMO_ACCOUNT=1), never in a launch build, and off in the tests' builds.
+      __DEMO_ACCOUNT__: JSON.stringify(!launch && process.env.DEMO_ACCOUNT === '1'),
     },
   }
 })

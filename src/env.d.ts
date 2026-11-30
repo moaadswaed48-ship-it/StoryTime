@@ -5,3 +5,5 @@ declare const __NOINDEX__: boolean
 declare const __TEST_BACKEND__: boolean
 /** False in a launch build: test-only hooks in the page (the reader's `window.__reader`) are left out (vite.config.ts). */
 declare const __TEST_HOOKS__: boolean
+/** The preview's shared demo login (src/data/demo-login.ts): on only for scripts/deploy/preview.mjs. */
+declare const __DEMO_ACCOUNT__: boolean

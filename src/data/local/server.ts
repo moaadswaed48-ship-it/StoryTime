@@ -14,6 +14,7 @@ import { isEmail, MIN_PASSWORD } from '../validate'
 import { CONTENT_STORIES, loadContent, summaryFacts, type ContentStory } from './content'
 import { TRIAL_PICKS } from './trial-picks'
 import { SEED_STORIES, seedPages, seedTeaser, seedTitle } from './seed'
+import { seedDemoAccount } from './demo'
 
 /**
  * The local backend's "server": the only code that reads and writes the local database, and the place every rule
@@ -208,7 +209,11 @@ async function hashPassword(password: string, salt: string): Promise<string> {
 }
 
 export class LocalServer {
-  constructor(private readonly kv: KeyValue) {}
+  /**
+   * `demoAccount`: add the preview's shared account (./demo.ts) to a database that has none. On only in the preview
+   * build (`__DEMO_ACCOUNT__`, vite.config.ts); tests turn it on here.
+   */
+  constructor(private readonly kv: KeyValue, private readonly demoAccount: boolean = __DEMO_ACCOUNT__) {}
 
   // ---- storage and clock -------------------------------------------------------------------------------------
 
@@ -218,6 +223,12 @@ export class LocalServer {
   }
 
   private read(): LocalDb {
+    const db = this.readStored()
+    if (this.demoAccount) seedDemoAccount(db, this.now())
+    return db
+  }
+
+  private readStored(): LocalDb {
     const raw = this.kv.get(DB_KEY)
     if (!raw) return emptyDb()
     try {

@@ -381,7 +381,8 @@ test('a launch build publishes no story text and no test-mode backend, in any fi
     execFileSync('npm', ['run', 'build'], {
       stdio: 'pipe',
       timeout: 540_000,
-      env: { ...process.env, VITE_SUPABASE_URL: 'https://example.invalid', VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_stand_in', NOINDEX: '1', BUILD_DIR: root },
+      // DEMO_ACCOUNT=1 as the preview sets it: a launch build must still leave the demo account out.
+      env: { ...process.env, VITE_SUPABASE_URL: 'https://example.invalid', VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_stand_in', NOINDEX: '1', BUILD_DIR: root, DEMO_ACCOUNT: '1' },
     })
   }
   try {
@@ -395,7 +396,8 @@ test('a launch build publishes no story text and no test-mode backend, in any fi
     expect(media.size).toBeGreaterThan(10)
     expect(mediaHits(root, media)).toEqual([])
     // The test-mode backend's own keys (its accounts store and its test clock) are nowhere in the output.
-    for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session']) {
+    // Nor the hidden preview's shared demo account (src/data/demo-login.ts): its address and its password.
+    for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session', 'demo@storytime.test', 'storytime2026']) {
       expect(files.filter((f) => f.text.includes(marker)).map((f) => f.path), marker).toEqual([])
     }
     // The reader's test hook (window.__reader: jump, hold, slow motion) is not in a launch build (review 30 Nov, 8).

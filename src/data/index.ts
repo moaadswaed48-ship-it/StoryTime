@@ -52,6 +52,8 @@ export function whenApiLoaded(fn: (a: DataApi) => void): () => void {
 export function mayHaveSession(): boolean {
   try {
     if (typeof localStorage === 'undefined') return true
+    // The hidden preview is always signed in as its demo account (src/data/local/demo.ts).
+    if (__DEMO_ACCOUNT__ && backendKind === 'local') return true
     if (backendKind === 'local') return localStorage.getItem(LOCAL_DB_KEY) !== null
     for (let i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token/.test(localStorage.key(i) ?? '')) return true
     return false

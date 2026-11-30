@@ -13,6 +13,7 @@ export default defineConfig({
     __NOINDEX__: 'false',
     __TEST_BACKEND__: 'true',
     __TEST_HOOKS__: 'true',
+    __DEMO_ACCOUNT__: 'false',
   },
   test: {
     include: ['tests/**/*.test.ts'],
