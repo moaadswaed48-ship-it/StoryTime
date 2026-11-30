@@ -1,1 +1,0 @@
-var e=`/StoryTime/next/assets/02-Dn_BASaO.webp`;export{e as default};
