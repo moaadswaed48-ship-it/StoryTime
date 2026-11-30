@@ -96,6 +96,12 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(sw).toContainText(c.mode)
     await shot(page, info, `storybook-switch-${lang}`, true)
     await sw.click()
+    // The account keeps the choice: the save runs in the background (120 ms in test mode), and the full page loads
+    // below would cut it off if it had not landed yet (site finishing 30 Nov: this raced on a fast phone run).
+    await expect.poll(() => page.evaluate(() => {
+      const db = JSON.parse(localStorage.getItem('storytime.local.v1')!)
+      return db.profiles[JSON.parse(localStorage.getItem('storytime.local.session')!).userId].prefs?.classroom ?? null
+    })).toBe(true)
 
     // The classroom frame: no menu, no footer, nothing about the account; full screen where the browser allows.
     await expect(page.getByTestId('classroom-bar')).toBeVisible()
