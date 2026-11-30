@@ -203,3 +203,34 @@ The earlier work is on the branch "laptop/landing-v2" and the live preview. Its 
 - The Israeli payment company, when chosen.
 - Your requirements file R1 to R32 from the laptop, if you want it honored line by line.
 - Your own stories, whenever you want them to replace or join the 45.
+
+## Earlier requests (15 Oct and 12 Nov) that were missing from this list (added 30 Nov 2026)
+Found by reading his older sessions. Where a later decision replaced one, `docs/MASTER-PLAN.md` Part B says so.
+- U1. The landing page and the app must look like two different things; the shelf belongs inside the app, not on
+  the landing page (12 Nov). Premium, never cheap; shorter landing (it was about 15 phone screens).
+- U2. His original hero picture (a stack of books or boxes on a mountain top); use the original, not the modified
+  one (12 Nov). On 30 Nov: bring it back.
+- U3. Use the UI libraries and references he named: the gluestack receipt-printing element for the payment page,
+  Lightswind, bencho, motionsites.io; three.js and GSAP for scrolling and motion (9 and 12 Nov).
+- U4. The impeccable and Emil Kowalski skills for type and motion, with the option to go back if he dislikes it
+  (12 Nov).
+- U5. Offer him several Arabic font styles to choose from; he disliked the bold one. Western digits (123) in every
+  language, Arabic included (12 Nov).
+- U6. On the book page, a faded edge or words in empty spaces, never a hard line between picture and text (12 Nov).
+- U7. Works on phone, tablet and laptop, iPhone first (the author may only have a phone) (12 Nov).
+- U8. A test checkout that accepts anything and prints a receipt, so the flow can be felt before real payment
+  (12 Nov).
+- U9. Voice: ElevenLabs, narrator "Alice" on the v4 model, warm storytelling tone with emotion (12 Nov); a paid plan
+  before selling.
+- U10. Films must be real cartoon films with emotion, story and character voices, not a moving photo (12 Nov).
+- U11. New stories in very different worlds; on 30 Nov he chose a recurring family of characters plus guests.
+- U12. Sub-sessions each with its own job, model and effort, and tell him what each is for (12 Nov); the model split
+  of 30 Nov is in `CLAUDE.md`.
+- U13. "Judge the whole thing and attack it in every way" (12 Nov): a whole-site attack review before launch.
+- U14. Install screenshot-to-code (abi/screenshot-to-code) and explain what it gives us (15 Oct): not done; to be
+  read and checked first (rule 10).
+- U15. Re-ask him later whether the "3D characters in an immersive 3D site" direction is really what he wants
+  (15 Oct).
+- U16. Game: open world with missions for ages 7 to 10, then a remix from patch.gg (12 Nov). On 30 Nov: parked until
+  his notes.
+- U17. Every reply ends with one suggestion starting with an emoji (30 Nov).

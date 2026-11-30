@@ -1,7 +1,7 @@
 # StoryTime: project rules (rebuild started 22 Nov 2026)
 
 A four-language (Arabic, Hebrew, English, Danish) story library for children aged 2 to 8, sold in Israel by
-age-group pass. Each story has a book, read-along audio, a code-made film and an activity.
+age-group pass. Each story has a book, read-along audio, a film and an activity.
 **Read first:** `docs/OWNER-PREFERENCES.md` (what the owner likes and rejects), `docs/MASTER-PLAN.md` (the approved plan), then `docs/HANDOFF.md` (where the work stands).
 `docs/REQUESTS-ORGANIZED.md` is the owner's request list, points A1 to T5.
 
@@ -9,8 +9,10 @@ age-group pass. Each story has a book, read-along audio, a code-made film and an
 1. **Pictures and films: AI tools allowed with the owner's Google key (owner, 30 Nov 2026: "AI pictures and films
    are allowed with my Google key.").** Google AI Studio (Nano Banana for pictures, Veo for films). Characters stay the
    same across every picture (reference sheets); commercial-use terms are checked before launch. The key is never
-   written into project files. No AI-made assets from the old build (the old Sari model, paintings, film clips and
-   hero picture stay behind).
+   written into project files. The approved look is `docs/film/reference/approved-look-30nov/` ("perfect… save this
+   for any future reference", 30 Nov). The old build's AI art comes back (owner, 30 Nov): his original hero picture,
+   the old 3D Sari model and the author's story paintings, restyled to the approved look where needed. The landing
+   page keeps the code-built 3D figures.
 2. **The site is a home for many stories.** No single story's season, look or character becomes the brand.
    Nothing from the old autumn look (maple, brown, leaves) is reused.
 3. **The author's Arabic story text is hers.** Never edit, shorten, translate or add vowel marks to it without her
@@ -35,8 +37,12 @@ age-group pass. Each story has a book, read-along audio, a code-made film and an
 ## Working method
 - Branch: `claude/friendly-hamilton-dsakt5`. Old build: `origin/laptop/landing-v2` (copy files from it with
   `git show`, never merge it).
-- Models: research reading on Sonnet 5.5; site building, writing and reviews on Opus 5.5 (high for building and
-  writing); art engine, style and pilot films on Fable 5.2 high. Never `max` effort.
+- Models (owner, 30 Nov): Fable 5.2 is the mastermind (decisions and advice via `/advisor fable` or a Fable
+  reviewer) and builds website 3D and animation such as the landing page; Opus 5.5 codes and writes; Sonnet 5.5
+  researches and reviews text; a swarm of Haiku 5.5 does tiny tasks (picture checks, screenshots, file checks).
+  Never `max` effort.
+- Every reply to the owner ends with one suggestion that starts with an emoji (owner, 30 Nov).
+- If his instructions are unclear or contradict each other, ask him; never decide alone (owner, 30 Nov).
 - Every stage ends with its check from the master plan and an update to `docs/HANDOFF.md`.
 - Evidence before "done": screenshots at 390, 768 and 1440 px, tests, rendered frames. A fresh reviewer looks before
   any report to the owner.

@@ -1238,3 +1238,16 @@ and the test checkout after the price was removed (en; 390 and 1440).
   view.
 - The real-payment-company path when a price is removed during checkout is still unreachable in local test data.
 - No fresh reviewer has looked at these fixes yet.
+
+## 30 Nov 2026 (evening): switch to AI pictures, approved look, backbone plan
+- The owner rejected the code drawings ("terrible") and changed rule 1: "AI pictures and films are allowed with my
+  Google key." Route: Google AI Studio, Nano Banana Pro (`gemini-3-pro-image`) through `scripts/nanobanana.py`
+  (reads the key from `GEMINI_API_KEY` or `GEMINI_KEY_FILE`; the key is never in git). Veo is not on the key yet
+  (probably needs billing; needs his yes and a limit).
+- The first test (Sami and Grandpa sheet, A04 pages 1, 5, 9) was approved as THE look:
+  `docs/film/reference/approved-look-30nov/`. Free allowance only; about 2 minutes for 4 pictures.
+- The code-drawn A04 film was stopped unfinished; its plan files stay in `docs/film/a04/`.
+- The 30 Nov site-review fixes (9 findings) are committed and on the preview (511 unit tests, 276 browser tests
+  passed). Not yet looked at by a fresh reviewer; no Safari or real iPhone check.
+- New backbone plan: `docs/MASTER-PLAN.md` (the 22 Nov plan is in `docs/archive/`). Next is Step 1 (the recurring
+  family), after his answers to Part E questions 1 and 2.

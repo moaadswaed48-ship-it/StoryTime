@@ -36,6 +36,24 @@ Every session and helper reads this before building or drawing. His own words ar
   catchlights; rosy cheeks; skin and hide that look soft and warm, not plastic; warm golden late-afternoon sun with
   soft shadows; a saturated but natural palette (pink, green, sky blue, terracotta); lush foliage and flowers with
   shallow focus (foreground flowers blurred); a cheerful, wide-open expression. No outlines.
-- This picture is a style reference only. It is never used in the product (it looks AI-made). Everything we ship is
-  still drawn in code.
+- This picture is a style reference only (the girl and the elephant are never used).
 - It replaces the "SpongeBob" direction where they differ: no bold outlines, softer and more natural light.
+
+## APPROVED look (30 Nov 2026): `docs/film/reference/approved-look-30nov/`
+- The Nano Banana Pro test (Sami and Grandpa sheet, pages 1, 5 and 9 of A04): "perfect perfect perfectly perfect, i
+  liked the screenshot save this for any future reference and i accept those to be used on the website we are
+  building." Every picture and film follows this look.
+
+## Decisions of 30 Nov (his answers)
+- Game: parked until his notes.
+- Old AI art from the first build (hero picture, 3D Sari model, the author's story paintings): bring all back.
+- Landing page 3D figures: keep the code-built ones.
+- Characters: a recurring family across many stories, plus guests.
+- Models: Fable 5.2 is the mastermind and advisor, and builds website 3D and animation (landing page); Opus 5.5 codes;
+  Sonnet 5.5 researches; a swarm of Haiku 5.5 does tiny tasks.
+- "Every time or once in a while you reply to me about anything, please remember to recommend to me something…
+  This must be with every reply you send, and make it start with an emoji."
+- "If you are unconcerned about something or confused or something contradict the other, please ask it to me and
+  don't give from yourself an answer."
+- On the graphics card: he asked what renting one could do (game, landing page, Blender). Answer given 30 Nov; nothing
+  rented; non-Google AI on a rented card is an open question.
