@@ -1263,3 +1263,16 @@ and the test checkout after the price was removed (en; 390 and 1440).
   Maya sheet redone to the approved Maya; Lulu, Hala, Karim, Widad and Nabil colours moved toward their sheets. Amir has
   no `cast.ts` sheet yet. Typecheck clean; 511 unit tests passed.
 - Next: part B of the batch plan (`docs/story-room/CAST-MAP.md`, who plays in which story).
+
+## 30 Nov 2026 (night): the cast is in all 45 stories
+- `docs/story-room/CAST-MAP.md` (owner approved, with the family facts and the age rule) decides who plays in each
+  story. All 45 stories were recast in four languages (commits 9a17775, ea62f3f, 59a767a).
+- Reviews per language (Arabic, Hebrew, English+Danish+series consistency) found 32 issues; all fixed in b36f65d.
+  New guard: `tests/old-names.test.ts` fails if any replaced name returns in any language. 556 tests pass;
+  `storytool.py check` clean.
+- Recurring guests with sheets: Maya's mother (builder), Amir's father (baker) in `docs/film/cast/`.
+- Homes rule (CAST-MAP): Sari and Maya in the same block of flats; Amir in the old-town lane with the red door; the
+  village house is Teta and Jiddo's.
+- Arabic style guide §1.5 now allows the cast names تيتا وداد and جدو نبيل (native editor to confirm).
+- Open: no native reader has seen the new Arabic and Hebrew wording; a09's bakery is drawn as a village bakery.
+- Next: the first fully illustrated book (master plan Step 2 pilot).
