@@ -127,15 +127,19 @@ SHOTS = [
         screen={"grandpa": "L>R", "sami": "L>R"},
         why="From now on the camera moves only as fast as they walk: the film itself slows down.")),
     ("S11", "A butterfly", 8, dict(
-        framing="medium", angle="child-eye", lens_mm=40, move="locked", focus="Sami's face",
+        framing="two-shot", angle="child-eye", lens_mm=40, move="locked", focus="Sami's face",
         characters=["grandpa", "sami"],
-        action="They walk in and stop. A yellow butterfly lifts out of the grass and flutters in front of Sami's "
-               "nose. Sami stops completely, mouth a small 'o'; Grandpa stops with him. Only the butterfly moves.",
+        action="Hand in hand they walk toward us up the path and stop. A yellow butterfly lifts out of the grass "
+               "and flutters in front of Sami's nose. Sami stops completely, mouth a small 'o'; Grandpa stops with "
+               "him. Only the butterfly moves.",
         emotion="Discovery: going slowly, the world opens up.",
-        eyeline="Sami follows the butterfly up to his nose, frame right; Grandpa looks down at the butterfly.",
+        eyeline="Sami follows the butterfly up to his nose (toward us, a little frame right); Grandpa looks down "
+                "at it.",
         screen={"grandpa": "L>R", "sami": "L>R"},
-        why="Locked so the small flutter is the only motion; both faces in the picture, Sami's whole figure "
-            "about 40 percent of its height, the butterfly at his nose in the upper third.")),
+        crossing="Head-on: they walk toward the camera up the path (a neutral shot).",
+        why="From up the path, so Sami (left) and Grandpa (right) stand apart in the picture with their joined "
+            "hands between them, and the butterfly flutters between them and us. Locked, so the small flutter is "
+            "the only motion.")),
     ("S12", "A ladybird on a leaf", 8, dict(
         framing="insert", angle="ground", lens_mm=35, move="locked", focus="the ladybird; the two faces soft "
                                                                            "behind",
@@ -175,17 +179,18 @@ SHOTS = [
         eyeline="Grandpa: eyes closed, face up to the sun; Sami looks up at Grandpa, then closes his eyes too.",
         why="Faces front and the red field behind: the reward of the climb. The camera stays still so the breath "
             "is the only motion.")),
-    ("S16", "Two hands and a ladybird", 9, dict(
-        framing="insert", angle="high", lens_mm=50, move="locked", focus="the hands and the ladybird",
+    ("S16", "The ladybird crosses", 9, dict(
+        framing="medium-close", angle="high", lens_mm=40, move="locked", focus="the hands and both faces",
         characters=["grandpa", "sami"],
-        action="Close on the two hands resting side by side on the rock. The red ladybird walks off Grandpa's big "
-               "hand and onto Sami's small one, where the fingers touch.",
+        action="Closer and from a little above: the two rest on the rock, eyes closed, smiling, their hands side "
+               "by side on the warm stone. The red ladybird walks off Grandpa's big hand and onto Sami's small "
+               "one, where they touch.",
         emotion="Still and warm.",
-        eyeline="Hands only.",
+        eyeline="Both rest with eyes closed, faces turned a little up to the sun.",
         screen={"sami": "R>L"}, crossing="Only the ladybird travels (from Grandpa's hand, frame right, to Sami's, "
                                           "frame left); the people do not move.",
-        why="The book's last picture: an elder's pace and a child's, joined, with the small creature walking from "
-            "one to the other.")),
+        why="The book's last picture, kept readable: both sleeves, both faces and the two hands in one calm "
+            "picture, so a small child sees whose hands they are while the ladybird walks from one to the other.")),
     ("S17", "Closing picture", 8, dict(
         framing="wide", angle="low", lens_mm=30, move="locked", focus="deep; a near flower soft",
         characters=["grandpa", "sami"],

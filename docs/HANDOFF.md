@@ -1143,7 +1143,15 @@ the last page. Against a build without the fix: every curl and classroom run fai
 each curl step failed on its own when run separately; with the fix all pass.
 
 ### Checks
-CHECKS_PLACEHOLDER
+- `nice -n 19 npm run typecheck`: 0 errors. `nice -n 19 npm test`: 454 passed in 41 files.
+- Private build `BUILD_DIR=<scratchpad>/reader30/build`, port 4732. Reader and classroom specs 5 times in a row,
+  3 workers, on the shared machine with Blender renders running (load average 10 to 14):
+  `BUILD_DIR=… E2E_PORT=4732 nice -n 19 npx playwright test e2e/reader.spec.ts e2e/classroom.spec.ts --workers=3`:
+  **17 passed, 3 skipped, 0 failed in each of the 5 runs** (the skips are the one-size-only checks).
+- Whole Playwright suite once on the same build: **250 passed, 18 skipped, 0 failed** (23 min; 268 tests, was 258:
+  the new spec's 10). "big screen (ar)" passed with its 5 s wait unchanged.
+- Turn time under load (classroom Arabic, 1920 px, 3 browsers plus 4 busy CPU loops): before 6.9 to 11.2 s
+  (15 frames each), after 1.2 to 2.2 s (2 to 4 frames).
 
 ### Not proven
 - Safari/WebKit and a real iPhone or tablet (not installed here); a real finger drag (the test uses the engine's

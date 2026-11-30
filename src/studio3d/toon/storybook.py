@@ -559,7 +559,7 @@ def eye_material(name, ex, ez, iris="#7a4a22", glow="#c98a3c", side=1):
     shine = t.math("MINIMUM", t.math("ADD", c1, t.math("MULTIPLY", c2, 0.8)), 1.0)
     C = t.mixcol(shine, C, (1, 1, 1, 1))
     em = t.brighten((1.0, 1.0, 1.0, 1.0), t.math("MULTIPLY", shine, 1.3))
-    k = dict(rough=0.12, spec=0.5, coat=0.0, crease=(0.0, 0.05), amb=1.1)
+    k = dict(rough=0.2, spec=0.35, coat=0.0, crease=(0.0, 0.05), amb=1.1)
     _shade(t, C, k, emit=em, haze=False)
     return m
 
@@ -568,7 +568,7 @@ IRIS = 0.77        # iris radius as a share of the eye's half-width
 PUPIL = 0.52       # pupil radius as a share of the iris
 GAZE_K = 0.42      # how far the iris slides for a look, as a share of the eye's half-width per 45 degrees
 EYE_SCALE = 1.22   # eyes are this much bigger than in the paint-box looks
-EYE_DEPTH = 0.40   # how far the dome stands out, as a share of its half-width
+EYE_DEPTH = 0.46   # how far the dome stands out, as a share of its half-width (deep enough to read in profile)
 
 
 # ------------------------------------------------------------------ light, sky, grade

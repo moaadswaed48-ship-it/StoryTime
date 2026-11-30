@@ -539,7 +539,7 @@ def S11(ctx):
     mg, ms = move("S11", "grandpa"), move("S11", "sami")
     tg, ts = travel(mg), travel(ms)
     ex = ms["_ends_at"]
-    S = Shot(ctx, (32, 44), keepout=[(40.1, -3.4, 0.6)])
+    S = Shot(ctx, (32, 44), keepout=[(41.9, -0.05, 0.8), (40.4, -0.2, 1.1)])
     stop, up, nose = ACT["stop_look"], ACT["butterfly_up"], ACT["butterfly_nose"]
     gz = G(ex[0], ex[1])
     bf = props.butterfly((38.8, -1.1, G(38.8, -1.1) + 0.03), size=0.05, turn=-20, flap=10, tilt=0)
@@ -548,7 +548,7 @@ def S11(ctx):
         if o.name.startswith("bf_hinge"):
             dots = [c for c in o.children if c.name.startswith("bf_dot")]
             hinges.append((o, 1 if dots and dots[0].location.x > 0 else -1))
-    nose_pt = (ex[0] + 0.24, ex[1] - 0.1, gz + 0.69)
+    nose_pt = (ex[0] + 0.22, ex[1] - 0.24, gz + 0.7)
 
     def bf_pos(f):
         if f < up:
@@ -581,8 +581,8 @@ def S11(ctx):
             S.sami.face(f, mouth="smile", brows=0.3)
             S.gp.face(f, mouth="smile")
 
-    S.camera("medium", 40, (40.1, -3.4, gz + 0.62), (38.0, -0.3, gz + 0.82), focus=(38.1, -0.5, gz + 0.8),
-             depth=0.9)
+    S.camera("medium", 40, (41.9, -0.05, G(41.9, -0.05) + 0.16), (38.0, -0.28, gz + 0.93),
+             focus=(38.2, -0.4, gz + 0.8), depth=0.9)
     S.finish(draw, 1.0)
 
 
@@ -784,10 +784,11 @@ def S15(ctx):
 
 def S16(ctx):
     field = (land.FIELD[0], land.FIELD[1], -13.0, 16.0)
-    S = Shot(ctx, (56, 72), keepout=[(RX, RY, 1.35), (RX, RY - 1.1, 0.5)], field=field, density=0.6, rocks=False)
+    S = Shot(ctx, (56, 72), keepout=[(RX, RY, 1.35), (RX + 0.5, RY - 1.9, 0.6)], field=field, density=0.8,
+             rocks=False)
     seat = rock_seat(S)
     cross = ACT["ladybird_cross"]
-    lb = props.ladybird((0, 0, 0), size=0.017)
+    lb = props.ladybird((0, 0, 0), size=0.03)
     gh, shd = S.gp.c.limbs["r"]["hand"], S.sami.c.limbs["l"]["hand"]
     rg, rs = S.gp.c.s["hand_r"], S.sami.c.s["hand_r"]
 
@@ -810,13 +811,13 @@ def S16(ctx):
         t = K(f, [(ctx.render_first, 0.0), (ctx.first + 12, 0.0), (cross, 0.5), (ctx.first + 180, 1.0)],
               lambda u: u)
         p = cg.lerp(cs, t)
-        p.y -= 0.012
-        lb.location = (p.x, p.y, surface(p.x, p.y, balls) + 0.001 + (0.0008 if (f // 2) % 2 else 0))
+        p.y -= 0.01
+        lb.location = (p.x, p.y, surface(p.x, p.y, balls) + 0.002 + (0.0012 if (f // 2) % 2 else 0))
         lb.rotation_euler = (0, 0, math.radians(-90 + 7 * math.sin(f / 6.0)))
 
     gz = H(RX, RY)
-    S.camera("close", 50, (RX - 0.04, SEATY - 1.3, seat + 0.7), (RX + 0.01, SEATY - 0.36, seat + 0.06), fstop=4.0,
-             focus=(RX + 0.01, SEATY - 0.36, seat + 0.05))
+    S.camera("medium", 40, (RX + 0.68, SEATY - 2.35, seat + 1.05), (RX - 0.04, SEATY - 0.2, seat + 0.36),
+             focus=(RX, SEATY - 0.3, seat + 0.25), depth=0.8)
     S.finish(draw, 1.3)
 
 
