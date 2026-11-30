@@ -16,6 +16,9 @@ Every session and helper reads this before building or drawing. His own words ar
 - Rejected (27 Nov): waiting about 5 hours for 30 seconds of film; spending his Fable allowance on every film.
   Films must be fast and cheap to make in bulk; "lower quality, it will work".
 - Hard rule (his, 22 Nov): pictures and films are drawn in code; no AI image or video tools. "No, keep code only."
+- CHANGED (30 Nov): "the drawing you are doing are terrible!", then "AI pictures and films are allowed with my Google
+  key." Route: Google AI Studio (Nano Banana Pro for pictures, Veo for films), `scripts/nanobanana.py`; first test in
+  `docs/previews/ai/`. The code-drawn A04 film was stopped unfinished.
 
 ## Working with him
 - From his other projects (inferred from MedQ `OWNER-PREFERENCES.md` and ToranCCS): "I cannot direct you, you are the

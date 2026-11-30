@@ -6,8 +6,11 @@ age-group pass. Each story has a book, read-along audio, a code-made film and an
 `docs/REQUESTS-ORGANIZED.md` is the owner's request list, points A1 to T5.
 
 ## Hard rules
-1. **All pictures, films and 3D figures are drawn and animated in code.** No AI image or video tools, and no
-   AI-made assets from the old build (the old Sari model, paintings, film clips and hero picture stay behind).
+1. **Pictures and films: AI tools allowed with the owner's Google key (owner, 30 Nov 2026: "AI pictures and films
+   are allowed with my Google key.").** Google AI Studio (Nano Banana for pictures, Veo for films). Characters stay the
+   same across every picture (reference sheets); commercial-use terms are checked before launch. The key is never
+   written into project files. No AI-made assets from the old build (the old Sari model, paintings, film clips and
+   hero picture stay behind).
 2. **The site is a home for many stories.** No single story's season, look or character becomes the brand.
    Nothing from the old autumn look (maple, brown, leaves) is reused.
 3. **The author's Arabic story text is hers.** Never edit, shorten, translate or add vowel marks to it without her
