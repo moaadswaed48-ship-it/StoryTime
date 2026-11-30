@@ -3,6 +3,8 @@
     nice -n 5 blender -b --factory-startup -P src/studio3d/toon/model_sheet.py -- --out /folder [--variant cel]
 
 Then `python3 src/studio3d/toon/sheets.py model /folder docs/previews/toon/model-sheet.jpg` lays them out.
+With --variant storybook it also draws a row of eye close-ups (the storybook eyes can look left, right, up, down):
+`python3 src/studio3d/toon/sheets.py model /folder docs/previews/toon/model-sheet-storybook.jpg storybook`.
 """
 import math
 import os
@@ -25,7 +27,7 @@ def shot(sc, cam, name, out, w, h, centre, width_m, from_dir=(0, -1, 0.0), sampl
     cam.location = (centre[0] + from_dir[0] * d, centre[1] + from_dir[1] * d, centre[2] + from_dir[2] * d)
     camera.aim(cam, centre)
     outline.fit(sc, cam, scale=line)
-    sc.cycles.samples = samples
+    sc.cycles.samples = samples * (2 if materials.STATE["variant"] == "storybook" else 1)   # stills: cleaner
     t = core.render_still(sc, os.path.join(out, name + ".png"))
     print("SHEET_TIME %s %dx%d %.2f s" % (name, w, h, t), flush=True)
 
@@ -43,7 +45,7 @@ def main():
     sc = core.reset_scene()
     materials.set_variant(variant)
     stage = presets.studio(sc, BACK, variant)
-    floor = shapes.sheet("floor", [[(x, y, 0) for x in (-40, 40)] for y in (-40, 40)])
+    floor = shapes.sheet("floor", [[(x, y, 0) for x in (-40, 110)] for y in (-40, 40)])
     materials.paint(floor, materials.make("floor", BACK, rim=0, gloss=-1))
     core.setup_render(sc, variant, res=(300, 600))
     cam = camera.make_ortho(sc)
@@ -79,6 +81,12 @@ def main():
     for nm, f in faces_g:
         gp.set_face(**f)
         shot(sc, cam, "face_grandpa_" + nm, out, 300, 300, (20.0, 0, 1.6), 0.56, (0, -1, 0.05), line=0.8)
+    if variant == "storybook":      # the storybook eyes turn without the head
+        sami.set_face(eyes="open", mouth="smile", brows=0.3)
+        for nm, (yw, pt) in (("ahead", (0, 0)), ("left", (-30, 0)), ("right", (30, 0)), ("up", (0, 24)), ("down", (0, -22))):
+            sami.look(yw, pt)
+            shot(sc, cam, "eyes_sami_" + nm, out, 440, 220, (0.0, 0, 0.705), 0.3, (0, -1, 0.05))
+        sami.look(0, 0)
     # 3. key poses
     sami.set_face(eyes="open", mouth="grin", brows=0.6)
     sami.root.rotation_euler = (0, 0, math.radians(-32))
@@ -120,6 +128,17 @@ def main():
                            ("path", T["ground"]["path"]), ("anemone", "#f23a3a"), ("butterfly", "#ffd92e"),
                            ("fence wood", "#ffb24d"), ("tree leaf", "#22b05c")],
     }
+    if variant == "storybook":
+        from toon import storybook, storybook_world
+        A, GR = storybook.TIMES["afternoon"], storybook.GROUND
+        pal["Sami"].insert(3, ("iris", S.get("iris", "#7a4a22")))
+        pal["Grandpa"].insert(3, ("iris", G.get("iris", "#7a4a22")))
+        del pal["World, morning"]
+        pal["Light, afternoon"] = [("sun", A["sun"]), ("sky fill", A["amb_sky"][0]), ("ground bounce", A["amb_ground"][0]),
+                                   ("sky top", A["sky"][0]), ("sky low", A["sky"][2]), ("haze", A["haze"])]
+        pal["Garden"] = [("grass", GR["grass"]), ("path", GR["path"]), ("leaf", "#4f9a2f"), ("leaf, light", "#86bf3c"),
+                         ("bark", "#8b6244"), ("fence", "#b98a58"), ("roof tile", "#c9623a"), ("wall", "#f0d28a"),
+                         ("door", "#4f7f86")] + [("flower %d" % (i + 1), c) for i, c in enumerate(storybook_world.PETALS[:6])]
     json.dump(pal, open(os.path.join(out, "palette.json"), "w"), indent=1)
     # 4. small creatures and the flower
     lf = props.leaf((40, 0, 0.5), length=0.16, turn=65, tilt=8)

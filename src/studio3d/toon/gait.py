@@ -149,9 +149,9 @@ class Gait:
     head_bob: float = 0.0     # degrees of nod per step
 
 
-ELDER_STICK = Gait(cycle_len=0.82, stance=0.64, lift=0.05, width=0.085, bob=0.012, roll=1.2, lean=7.0,
+ELDER_STICK = Gait(cycle_len=0.82, stance=0.64, lift=0.075, width=0.085, bob=0.012, roll=1.2, lean=7.0,
                    arm_swing=0.06, stick=True, head_bob=1.5)
-TODDLER_WALK = Gait(cycle_len=0.40, stance=0.6, lift=0.045, width=0.082, bob=0.012, roll=5.0, lean=3.0,
+TODDLER_WALK = Gait(cycle_len=0.40, stance=0.6, lift=0.055, width=0.082, bob=0.012, roll=5.0, lean=3.0,
                     arm_swing=0.05, arms_out=0.25, toe=10.0, head_bob=2.5)
 TODDLER_RUN = Gait(cycle_len=0.95, stance=0.36, lift=0.09, width=0.07, bob=0.02, roll=7.0, lean=15.0,
                    arm_swing=0.0, arms_out=1.0, flight=0.045, toe=4.0, head_bob=3.0)

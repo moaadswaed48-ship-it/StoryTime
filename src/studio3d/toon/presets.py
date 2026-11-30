@@ -146,6 +146,9 @@ def _world(scene, p, variant, sun_dir):
 def apply(scene, time="morning", variant=None):
     """Sky + sun + shared colours for one time of day. Returns {'sun': object, 'preset': dict, ...}."""
     variant = variant or materials.STATE["variant"]
+    if variant == "storybook":      # its own rigs: "afternoon" (default), "morning", "golden", "night"
+        from . import storybook
+        return storybook.light(scene, time)
     p = TIMES[time]
     for o in [o for o in scene.objects if o.get("toon_light")]:
         bpy.data.objects.remove(o)
@@ -199,6 +202,9 @@ def apply(scene, time="morning", variant=None):
 
 
 def ground_colours(time="morning"):
+    if materials.STATE["variant"] == "storybook":
+        from . import storybook
+        return storybook.ground_colours(time)
     return TIMES[time]["ground"]
 
 
@@ -206,6 +212,9 @@ def studio(scene, backdrop="#f7ecd9", variant=None, sun_elev=38, sun_turn=-28, s
     """A plain paper-coloured stage for model sheets: flat backdrop, one soft key from front left.
     Add a big floor painted with the same colour and it disappears except for the contact shadows."""
     variant = variant or materials.STATE["variant"]
+    if variant == "storybook":
+        from . import storybook
+        return storybook.studio(scene, backdrop)
     res = apply(scene, "morning", variant)
     w = scene.world
     nt = w.node_tree

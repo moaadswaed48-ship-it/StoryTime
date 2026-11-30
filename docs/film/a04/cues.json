@@ -265,47 +265,47 @@
    "who": "grandpa",
    "gait": "ELDER_STICK",
    "at": [
-    -6.0,
+    -6.9,
     0.0
    ],
    "heading": 90,
    "start": 61,
    "stop": 169,
-   "speed": 0.62,
+   "speed": 0.84,
    "ease_in": 0.3,
    "ease_out": 0.9,
    "_ends_at": [
-    -3.582,
+    -3.624,
     -0.0
    ],
-   "_distance_m": 2.418
+   "_distance_m": 3.276
   },
   {
    "shot": "S1",
    "who": "sami",
    "gait": "TODDLER_WALK",
    "at": [
-    -5.85,
+    -6.75,
     -0.52
    ],
    "heading": 90,
    "start": 61,
    "stop": 169,
-   "speed": 0.62,
+   "speed": 0.84,
    "ease_in": 0.3,
    "ease_out": 0.9,
    "_ends_at": [
-    -3.432,
+    -3.474,
     -0.52
    ],
-   "_distance_m": 2.418
+   "_distance_m": 3.276
   },
   {
    "shot": "S3",
    "who": "sami",
    "gait": "TODDLER_RUN",
    "at": [
-    -3.432,
+    -3.474,
     -0.52
    ],
    "heading": 90,
@@ -315,7 +315,7 @@
    "ease_in": 0.45,
    "ease_out": 0.5,
    "_ends_at": [
-    9.456,
+    9.414,
     -0.52
    ],
    "_distance_m": 12.888
@@ -485,7 +485,7 @@
    "who": "grandpa",
    "gait": "ELDER_STICK",
    "at": [
-    52.0,
+    56.0,
     0.0
    ],
    "heading": 90,
@@ -495,7 +495,7 @@
    "ease_in": 0.3,
    "ease_out": 0.9,
    "_ends_at": [
-    53.323,
+    57.323,
     -0.0
    ],
    "_distance_m": 1.323
@@ -505,7 +505,7 @@
    "who": "sami",
    "gait": "TODDLER_WALK",
    "at": [
-    52.0,
+    56.0,
     -0.5
    ],
    "heading": 90,
@@ -515,7 +515,7 @@
    "ease_in": 0.3,
    "ease_out": 0.9,
    "_ends_at": [
-    53.323,
+    57.323,
     -0.5
    ],
    "_distance_m": 1.323
@@ -940,53 +940,65 @@
    "for": "fly_off"
   },
   {
-   "id": "S1-grandpa-tap-79",
+   "id": "S1-grandpa-tap-75",
    "layer": "foley",
-   "frame": 79,
+   "frame": 75,
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
   {
-   "id": "S1-grandpa-step-r-81",
+   "id": "S1-grandpa-step-r-77",
    "layer": "foley",
-   "frame": 81,
+   "frame": 77,
    "what": "slow footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
-   "id": "S1-grandpa-step-l-97",
+   "id": "S1-grandpa-step-l-89",
    "layer": "foley",
-   "frame": 97,
+   "frame": 89,
    "what": "slow footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
-   "id": "S1-grandpa-tap-111",
+   "id": "S1-grandpa-tap-99",
    "layer": "foley",
-   "frame": 111,
+   "frame": 99,
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
   {
-   "id": "S1-grandpa-step-r-113",
+   "id": "S1-grandpa-step-r-101",
+   "layer": "foley",
+   "frame": 101,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.42
+   }
+  },
+  {
+   "id": "S1-grandpa-step-l-113",
    "layer": "foley",
    "frame": 113,
    "what": "slow footstep on grass",
@@ -994,70 +1006,105 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
-   "id": "S1-grandpa-step-l-129",
+   "id": "S1-grandpa-tap-123",
    "layer": "foley",
-   "frame": 129,
-   "what": "slow footstep on grass",
-   "sfx": {
-    "name": "step",
-    "ground": "grass",
-    "weight": 0.8,
-    "gain": 0.55
-   }
-  },
-  {
-   "id": "S1-grandpa-tap-143",
-   "layer": "foley",
-   "frame": 143,
+   "frame": 123,
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
   {
-   "id": "S1-grandpa-step-r-145",
+   "id": "S1-grandpa-step-r-125",
    "layer": "foley",
-   "frame": 145,
+   "frame": 125,
    "what": "slow footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
-   "id": "S1-sami-step-r-73",
+   "id": "S1-grandpa-step-l-135",
    "layer": "foley",
-   "frame": 73,
+   "frame": 135,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.42
+   }
+  },
+  {
+   "id": "S1-grandpa-step-r-147",
+   "layer": "foley",
+   "frame": 147,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.42
+   }
+  },
+  {
+   "id": "S1-grandpa-tap-147",
+   "layer": "foley",
+   "frame": 147,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.3,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S1-sami-step-r-71",
+   "layer": "foley",
+   "frame": 71,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-l-81",
+   "id": "S1-sami-step-l-77",
    "layer": "foley",
-   "frame": 81,
+   "frame": 77,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-r-89",
+   "id": "S1-sami-step-r-83",
+   "layer": "foley",
+   "frame": 83,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.26
+   }
+  },
+  {
+   "id": "S1-sami-step-l-89",
    "layer": "foley",
    "frame": 89,
    "what": "small footstep on grass",
@@ -1065,19 +1112,31 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-l-97",
+   "id": "S1-sami-step-r-95",
    "layer": "foley",
-   "frame": 97,
+   "frame": 95,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
+   }
+  },
+  {
+   "id": "S1-sami-step-l-99",
+   "layer": "foley",
+   "frame": 99,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.26
    }
   },
   {
@@ -1089,47 +1148,59 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-l-113",
+   "id": "S1-sami-step-l-111",
    "layer": "foley",
-   "frame": 113,
+   "frame": 111,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-r-119",
+   "id": "S1-sami-step-r-117",
    "layer": "foley",
-   "frame": 119,
+   "frame": 117,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-l-127",
+   "id": "S1-sami-step-l-123",
    "layer": "foley",
-   "frame": 127,
+   "frame": 123,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-r-135",
+   "id": "S1-sami-step-r-129",
+   "layer": "foley",
+   "frame": 129,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.26
+   }
+  },
+  {
+   "id": "S1-sami-step-l-135",
    "layer": "foley",
    "frame": 135,
    "what": "small footstep on grass",
@@ -1137,19 +1208,31 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-l-143",
+   "id": "S1-sami-step-r-139",
    "layer": "foley",
-   "frame": 143,
+   "frame": 139,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
+   }
+  },
+  {
+   "id": "S1-sami-step-l-145",
+   "layer": "foley",
+   "frame": 145,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.26
    }
   },
   {
@@ -1161,19 +1244,19 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
-   "id": "S1-sami-step-l-163",
+   "id": "S1-sami-step-l-159",
    "layer": "foley",
-   "frame": 163,
+   "frame": 159,
    "what": "small footstep on grass",
    "sfx": {
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -1185,7 +1268,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1197,7 +1280,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1209,7 +1292,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1221,7 +1304,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1233,7 +1316,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1245,7 +1328,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1257,7 +1340,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1269,7 +1352,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1281,7 +1364,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1293,7 +1376,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1305,7 +1388,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1317,7 +1400,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1329,7 +1412,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1341,7 +1424,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1353,7 +1436,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1365,7 +1448,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1377,7 +1460,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1389,7 +1472,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1401,7 +1484,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1413,7 +1496,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1425,7 +1508,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1437,7 +1520,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1449,7 +1532,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1461,7 +1544,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1473,7 +1556,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1485,7 +1568,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1497,7 +1580,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1509,7 +1592,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1519,7 +1602,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1532,7 +1615,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1544,7 +1627,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1554,7 +1637,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1567,7 +1650,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1579,7 +1662,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1589,7 +1672,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1602,7 +1685,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1614,7 +1697,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1624,7 +1707,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1637,7 +1720,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1649,7 +1732,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1659,7 +1742,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1672,7 +1755,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1684,7 +1767,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1694,7 +1777,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1707,7 +1790,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1719,7 +1802,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1731,7 +1814,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1743,7 +1826,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1755,7 +1838,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1767,7 +1850,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1779,7 +1862,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1791,7 +1874,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1803,7 +1886,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1815,7 +1898,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1827,7 +1910,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1839,7 +1922,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.5
+    "gain": 0.34
    }
   },
   {
@@ -1849,7 +1932,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1862,7 +1945,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1874,7 +1957,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1884,7 +1967,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1897,7 +1980,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1909,7 +1992,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1919,7 +2002,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1932,7 +2015,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1944,7 +2027,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -1954,7 +2037,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -1967,7 +2050,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -1979,7 +2062,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -1991,7 +2074,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2003,7 +2086,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2015,7 +2098,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2027,7 +2110,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2039,7 +2122,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2051,7 +2134,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2063,7 +2146,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2075,7 +2158,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2087,7 +2170,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2099,7 +2182,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2111,7 +2194,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2123,7 +2206,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2135,7 +2218,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -2147,7 +2230,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2159,7 +2242,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2171,7 +2254,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2183,7 +2266,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -2193,7 +2276,7 @@
    "what": "stick tip on the path",
    "sfx": {
     "name": "cane",
-    "gain": 0.55,
+    "gain": 0.3,
     "pitch": 1.0
    }
   },
@@ -2206,7 +2289,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.8,
-    "gain": 0.55
+    "gain": 0.42
    }
   },
   {
@@ -2218,7 +2301,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2230,7 +2313,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2242,7 +2325,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   },
   {
@@ -2254,7 +2337,7 @@
     "name": "step",
     "ground": "grass",
     "weight": 0.25,
-    "gain": 0.36
+    "gain": 0.26
    }
   }
  ],

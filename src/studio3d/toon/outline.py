@@ -18,7 +18,7 @@ WEIGHT = {"body": 4.6, "prop": 3.8, "detail": 2.8, "set": 3.4, "far": 2.2}
 
 def add(obj, width=0.008, role="body"):
     """Outline one mesh object. width is in metres until fit() is called."""
-    if obj.type != "MESH":
+    if obj.type != "MESH" or materials.STATE["variant"] == "storybook":    # the storybook look has no outlines
         return obj
     if MOD in obj.modifiers:
         obj.modifiers.remove(obj.modifiers[MOD])

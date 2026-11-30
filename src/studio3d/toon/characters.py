@@ -48,6 +48,10 @@ class Character:
     """Build with Character(spec). Then set_pose(...), set_face(...), and render."""
 
     def __init__(self, spec, loc=(0, 0, 0), facing=0.0):
+        self.storybook = materials.STATE["variant"] == "storybook"
+        if self.storybook:           # bigger, rounder eyes with an iris; see storybook.py
+            from . import storybook
+            spec = storybook.adapt_spec(spec)
         self.s = s = spec
         self.name = s["name"]
         self.parts = []
@@ -57,6 +61,8 @@ class Character:
         self._build_body()
         self._build_head()
         self._build_face()
+        if self.storybook:
+            storybook.finish_character(self)
         self.pose = {}
         self.set_pose()
         self.set_face()
@@ -186,6 +192,7 @@ class Character:
         for (yaw, pitch, rr) in s.get("hair_extra", []):
             p, nn = shapes.on_ellipsoid(R, yaw, pitch, lift=rr * 0.5)
             balls.append((p.x, p.y, p.z, rr))
+        self.hair_balls = balls
         self.hair = self._part(shapes.cluster(n + "_hair", balls, parent=h), "hair")
         self.hair.visible_shadow = False       # hair never throws a shadow across the eyes
         if s.get("curl"):          # the one curl on the forehead
@@ -421,6 +428,15 @@ class Character:
             shapes.retube(self.stick, pts, 0.017)
             self.stick_tip.location = tip + ax * 0.012
         return self
+
+    def look(self, yaw=0.0, pitch=0.0, target=None):
+        """Storybook look only: turn the eyes without turning the head. yaw + = toward the character's own left,
+        pitch + = up (degrees from straight ahead), or target=(x, y, z) in the scene. Does nothing in the
+        other looks, whose eyes have no iris."""
+        if self.storybook:
+            from . import storybook
+            return storybook.look(self, yaw, pitch, target)
+        return (0.0, 0.0)
 
     def all_objects(self):
         return list(self.parts)

@@ -8,7 +8,7 @@ import time
 
 import bpy
 
-VARIANTS = ("cel", "clay", "plastic")
+VARIANTS = ("cel", "clay", "plastic", "storybook")
 FPS = 24
 
 
@@ -56,6 +56,8 @@ RENDER_PRESETS = {
     "cel": dict(samples=3, bounces=0, diffuse=0, glossy=0, denoise=True),
     "clay": dict(samples=6, bounces=1, diffuse=1, glossy=0, denoise=True),
     "plastic": dict(samples=6, bounces=2, diffuse=1, glossy=1, denoise=True),
+    # storybook: one sun, no bounced light traced (fill light is painted by the materials): see storybook.py
+    "storybook": dict(samples=5, bounces=0, diffuse=0, glossy=0, denoise=True),
 }
 
 
@@ -106,6 +108,9 @@ def setup_render(scene, variant="cel", res=(1280, 720), samples=None, denoise=No
     scene.view_settings.exposure = 0.0
     scene.view_settings.gamma = 1.0
     r.dither_intensity = 0.5
+    if variant == "storybook":      # AgX, a warm grade and a soft glow instead of exact paint-box colours
+        from . import storybook
+        storybook.grade(scene)
     return p
 
 

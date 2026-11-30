@@ -56,16 +56,15 @@ class Actor:
         return self.ground(wx, wy) - self.root_z - self.lift
 
     # -------------------------------------------------------------- pose
-    def pose(self, roll=0.0, nod=0.0, **kw):
-        """Character.set_pose with feet on the ground, world-space hands, a side roll and a nod."""
+    def pose(self, roll=0.0, nod=0.0, raw_feet=False, **kw):
+        """Character.set_pose with feet on the ground, world-space hands, a side roll and a nod.
+        raw_feet=True: feet are plain character-space points (dangling legs, a sitting child)."""
         kw.pop("_nod", None)
         kw.setdefault("squash", self.squash)
         for k in ("l_foot", "r_foot", "stick"):
             v = kw.get(k)
-            if v is not None:
+            if v is not None and not (raw_feet and k != "stick"):
                 kw[k] = (v[0], v[1], v[2] + self._ground_dz(v[0], v[1]))
-        if kw.get("l_foot") is None and "l_foot" in kw:
-            pass
         world_hands = {}
         for side in ("l", "r"):
             w = kw.pop(side + "_hand_w", None)

@@ -301,7 +301,7 @@ def _rim_mask(t, env, width=0.62):
     return t.math("MULTIPLY", edge, side)
 
 
-def make(name, color, pattern=None, gloss=0.0, rim=1.0, variant=None, bump=1.0, haze=True):
+def make(name, color, pattern=None, gloss=0.0, rim=1.0, variant=None, bump=1.0, haze=True, kind=None, **extra):
     """A toon material. color and pattern colours are '#hex' as seen on screen in full light.
     gloss: 0 = plain, up to 1 = shiny highlight (shoes, beetles, glasses); -1 = always matte (ground, clouds).
 
@@ -315,11 +315,18 @@ def make(name, color, pattern=None, gloss=0.0, rim=1.0, variant=None, bump=1.0, 
       split    color, at (height in metres), axis, below=True|False, wobble
       band     color, at, width, axis            (hems, collars, belts)
     All patterns live in the object's own space, so they stretch and squash with it.
+
+    kind and any further keywords are used only by the storybook look (see storybook.make); the others ignore them.
     """
     variant = variant or STATE["variant"]
     key = (name, variant)
     if key in _CACHE:
         return _CACHE[key]
+    if variant == "storybook":
+        from . import storybook
+        m = storybook.make(name, color, pattern=pattern, gloss=gloss, bump=bump, haze=haze, kind=kind, **extra)
+        _CACHE[key] = m
+        return m
     m = bpy.data.materials.new(name + "_" + variant)
     m.use_nodes = True
     t = _NT(m)
@@ -401,6 +408,11 @@ def flat(name, color, haze=True, strength=1.0, follow=0.0):
     key = (name, "flat")
     if key in _CACHE:
         return _CACHE[key]
+    if STATE["variant"] == "storybook":     # lit softly instead of glowing: see storybook.flat
+        from . import storybook
+        m = storybook.flat(name, color, haze=haze, strength=strength, follow=follow)
+        _CACHE[key] = m
+        return m
     m = bpy.data.materials.new(name + "_flat")
     m.use_nodes = True
     t = _NT(m)

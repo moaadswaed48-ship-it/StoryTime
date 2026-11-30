@@ -1102,3 +1102,51 @@ not changed (both are typography choices, not faults):
 - The switched-off "Continue" is proven with the stand-in only; no real payment company exists to try.
 - Safari/WebKit and a real iPhone; screen readers; native Hebrew, Arabic and Danish readers of the new words.
 - No fresh reviewer has looked at this work.
+
+## Reader: no lost taps (30 Nov)
+
+Status: fixed and checked; not committed. Only `src/reader/curl/engine.ts`, `src/features/reader/Reader.tsx` and a
+new browser test `e2e/reader.spec.ts` changed. No test timeout was changed.
+
+### The real cause of the "big screen (ar)" failure
+Measured, not guessed. The tap was **not** ignored: `engine.turn()` returned true and the page lifted at once. The
+turn itself ran in slow motion. The engine moved a turn forward by at most 50 ms per drawn frame, so a 0.7 s turn
+always needed about 14 frames. In the test browser the book is drawn by software WebGL on the CPU; at 1920 px on a
+busy machine frames came 450 to 730 ms apart, so one turn took 7 to 11 s and the test's 5 s wait ran out (same
+classroom Arabic flow, 3 browsers at once plus CPU load: 6 of 6 turns took 6.9 to 11.2 s before; 1.2 to 2.2 s after).
+On a slow tablet the same thing made a child's next press seem to do nothing.
+
+While looking, four real ways to lose a press were found and fixed:
+1. A press while the book was still opening was undone by the opening (curl book) or left the page and the curl
+   picture out of step.
+2. A second press during a turn was checked against the page the turn was leaving, so Back pressed right after
+   Forward on the title page (or Forward right after Back on the last page) was dropped.
+3. A press while a hand held the page (a finger drag) was dropped.
+4. Back/Forward stayed greyed out for the page being left until the turn ended. Also, found by reading the code
+   (not shown by a test): a window resize or phone rotation during a turn laid the book out again at the page the
+   turn had left, undoing it; the running turn now lands first.
+
+### The fix
+- Engine: a turn in the air follows the wall clock (the 50 ms step stays only for the finger's catch-up and film
+  windows), so on a slow device it lands in about its own time with fewer frames. New `heading()` (where the paper
+  will rest) and `busy()` (no layout yet, or a hand holds the leaf).
+- Reader: a press that cannot run yet (opening, or page held) waits as **one** pending turn in the direction of the
+  latest press and runs as soon as the paper is at rest or the book is open. A press during a turn counts from where
+  that turn is heading (the running turn lands at once and the next starts, as before). The buttons are enabled for
+  the page coming. Same rules for buttons, edge buttons (classroom), keys and taps on the page, curl and flat book,
+  left-to-right and right-to-left.
+
+### New test `e2e/reader.spec.ts` (9 runs: phone and desktop, en and ar; classroom on the 1920 px desktop only)
+Press while opening; Forward then Back at once on the title page (both turns seen); two quick Forwards; Forward while
+the page is held, run when let go; a turn with frames 400 ms apart lands in under 3.5 s; Back then Forward at once on
+the last page. Against a build without the fix: every curl and classroom run failed (and the phone flat runs), and
+each curl step failed on its own when run separately; with the fix all pass.
+
+### Checks
+CHECKS_PLACEHOLDER
+
+### Not proven
+- Safari/WebKit and a real iPhone or tablet (not installed here); a real finger drag (the test uses the engine's
+  hold hook in place of a finger).
+- A tap on the page area before the book is shown is not handled (there is no page to tap yet; the buttons are).
+- No fresh reviewer has looked at this change.

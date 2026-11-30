@@ -3,6 +3,7 @@
     python3 src/studio3d/toon/sheets.py variants <folder with a04_*.png> <out.jpg> [timings.txt]
     python3 src/studio3d/toon/sheets.py model <folder with cells + palette.json> <out.jpg> ["look name"]
     python3 src/studio3d/toon/sheets.py strip <out.jpg> <label=file.png> ...
+    python3 src/studio3d/toon/sheets.py compare <reference.jpg> <hero.png> <wide.png> <medium.png> <close.png> <out.jpg>
 """
 import json
 import os
@@ -61,12 +62,61 @@ def variants(folder, out, timings=None):
     print("wrote", out, im.size)
 
 
+def compare(ref, hero, wide, medium, close, out):
+    """The owner's reference picture next to our own frames, labelled. The reference is a style target only."""
+    m, pw = 36, 800
+    W = m * 3 + pw * 2
+    r = Image.open(ref).convert("RGB")
+    ph = round(pw * r.height / r.width)
+    hw = W - 2 * m
+    fh = round(hw * 9 / 16)
+    sw = (hw - m) // 2
+    sh = round(sw * 9 / 16)
+    H = 190 + ph + 70 + fh + 60 + sh + 110
+    im = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(im)
+    d.text((m, 26), "StoryTime storybook look, next to the reference", font=font(46, True), fill=INK)
+    d.text((m, 88), "Left: the owner's picture (a style target only; it is never used in the product).", font=font(22), fill=INK)
+    d.text((m, 118), "Right and below: StoryTime's own world, story A04, drawn in code with Blender. No AI pictures.",
+           font=font(22), fill=INK)
+    y = 160
+    d.text((m, y), "The reference", font=font(26, True), fill=INK)
+    d.text((m * 2 + pw, y), "Ours: Sami and Grandpa on the garden path", font=font(26, True), fill=INK)
+    y += 40
+
+    def fit(path, w, h):
+        a = Image.open(path).convert("RGB")
+        s = max(w / a.width, h / a.height)
+        a = a.resize((round(a.width * s), round(a.height * s)), Image.LANCZOS)
+        x0, y0 = (a.width - w) // 2, (a.height - h) // 2
+        return a.crop((x0, y0, x0 + w, y0 + h))
+
+    im.paste(r.resize((pw, ph), Image.LANCZOS), (m, y))
+    im.paste(fit(hero, pw, ph), (m * 2 + pw, y))
+    y += ph + 26
+    d.text((m, y), "Ours: the wide picture", font=font(26, True), fill=INK)
+    y += 40
+    im.paste(fit(wide, hw, fh), (m, y))
+    y += fh + 22
+    d.text((m, y), "Ours: medium", font=font(26, True), fill=INK)
+    d.text((m * 2 + sw, y), "Ours: close-up", font=font(26, True), fill=INK)
+    y += 40
+    im.paste(fit(medium, sw, sh), (m, y))
+    im.paste(fit(close, sw, sh), (m * 2 + sw, y))
+    y += sh + 20
+    d.text((m, y), "What still separates them is written in docs/previews/toon/README.md (the honest gap).",
+           font=font(20), fill=INK)
+    im = im.crop((0, 0, W, y + 44))
+    im.save(out, quality=90)
+    print("wrote", out, im.size)
+
+
 def model(folder, out, look="flat cel"):
     W, m = 2400, 0
     cells = lambda n: Image.open(os.path.join(folder, n + ".png")).convert("RGB")
     views = ["front", "threeq", "side", "back"]
     vlabel = ["front", "three-quarter", "side", "back"]
-    H = 2600
+    H = 3600
     paper = cells("turn_grandpa_front").getpixel((4, 4))     # the stage colour exactly as drawn
     im = Image.new("RGB", (W, H), paper)
     d = ImageDraw.Draw(im)
@@ -96,6 +146,9 @@ def model(folder, out, look="flat cel"):
     y += 650
     title(y, "Faces: whole parts are swapped, like a toy with spare faces")
     y += 50
+    if "storybook" in look:
+        d.rectangle((40, y - 50, W - 40, y - 14), fill=paper)
+        title(y - 50, "Faces: eyes, brows and mouth are swapped as whole parts; the iris moves on its own")
     fs = [("face_sami_happy", "happy"), ("face_sami_wonder", "wonder"), ("face_sami_giggle", "giggle"),
           ("face_sami_worried", "a small worry"), ("face_sami_sleepy", "resting"),
           ("face_grandpa_warm", "warm"), ("face_grandpa_laugh", "soft laugh"), ("face_grandpa_nod", "slow nod"),
@@ -108,6 +161,16 @@ def model(folder, out, look="flat cel"):
         d.text((x + 10, y + cw + 6), lb, font=font(18), fill=INK)
         x += cw + 2
     y += cw + 50
+    if os.path.exists(os.path.join(folder, "eyes_sami_ahead.png")):
+        title(y, "Eyes: white, an iris with a gradient, a dark pupil, two catchlights, a soft lash line. They can look.")
+        y += 50
+        x = 40
+        for n, lb in [("ahead", "straight ahead"), ("left", "to his right"), ("right", "to his left"), ("up", "up"),
+                      ("down", "down")]:
+            im.paste(cells("eyes_sami_" + n), (x, y))
+            d.text((x + 10, y + 224), lb, font=font(18), fill=INK)
+            x += 462
+        y += 270
     title(y, "Key poses and the small cast")
     y += 50
     x = 40
@@ -125,7 +188,8 @@ def model(folder, out, look="flat cel"):
         im.paste(c, (cx, cy))
         d.text((cx + 10, cy + 292), lb, font=font(18), fill=INK)
     y += 680
-    title(y, "Palette (colours in full light; shadow = colour x the shadow tint)")
+    title(y, "Palette (the paint colours; the picture is warmer in the sun and cooler in shade)" if "storybook" in look
+          else "Palette (colours in full light; shadow = colour x the shadow tint)")
     y += 54
     pal = json.load(open(os.path.join(folder, "palette.json")))
     sw, sh = 142, 62
@@ -169,6 +233,8 @@ if __name__ == "__main__":
         variants(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif cmd == "model":
         model(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "flat cel")
+    elif cmd == "compare":
+        compare(*sys.argv[2:8])
     elif cmd == "strip":
         args = sys.argv[3:]
         title = None

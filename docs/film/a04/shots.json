@@ -285,13 +285,13 @@
    "light": "morning",
    "action": "Sami runs back down from the right to Grandpa, stops, turns and puts his small hand into Grandpa's big hand. The camera pushes in slowly on the joined hands and holds there.",
    "emotion": "The turn of the story: tenderness.",
-   "eyeline": "Sami looks up at Grandpa's face; Grandpa looks down at Sami.",
+   "eyeline": "Sami looks up at Grandpa's face (frame right, up); Grandpa looks down at Sami (frame left, down).",
    "screen": {
     "sami": "R>L",
     "grandpa": "L>R"
    },
-   "crossing": "Sami really runs the other way here: back down to Grandpa. He arrives, turns round on screen and from then on faces up the hill (L>R) again.",
-   "why": "Locked while he arrives, so the arrival reads; then the only slow push-in of the film moves to the hands, the heart of the story."
+   "crossing": "Seen from up the path in front of them: Sami runs back down past the camera into depth (from the right), turns round to face us and up the hill; from S10 on, side views are L>R again.",
+   "why": "From up the path, so both faces turn toward us when Sami takes the hand; locked while he arrives, then the only slow push-in of the film moves to the hands, the heart of the story."
   },
   {
    "id": "S10",
@@ -311,7 +311,7 @@
     "sami"
    ],
    "light": "morning",
-   "action": "Side-on, the two walk up the hill hand in hand: Grandpa's long slow steps with the stick, Sami's little quick ones. The camera trucks exactly at their pace.",
+   "action": "From the side and a little ahead, the two walk up the hill hand in hand: Grandpa's long slow steps with the stick, Sami's little quick ones. The camera trucks exactly at their pace.",
    "emotion": "Content, rhythmic.",
    "eyeline": "Both look ahead up the path; once, Sami glances up at Grandpa.",
    "screen": {
@@ -334,7 +334,7 @@
    },
    "framing": "medium",
    "angle": "child-eye",
-   "lens_mm": 50,
+   "lens_mm": 40,
    "move": "locked",
    "focus": "Sami's face",
    "characters": [
@@ -349,7 +349,7 @@
     "grandpa": "L>R",
     "sami": "L>R"
    },
-   "why": "Locked so the small flutter is the only motion; framed so Sami's face is a third of the picture height."
+   "why": "Locked so the small flutter is the only motion; both faces in the picture, Sami's whole figure about 40 percent of its height, the butterfly at his nose in the upper third."
   },
   {
    "id": "S12",
@@ -362,10 +362,10 @@
     "ladybird_walk": 2005,
     "lean_in": 2029
    },
-   "framing": "macro",
+   "framing": "insert",
    "angle": "ground",
-   "lens_mm": 100,
-   "move": "locked + focus",
+   "lens_mm": 35,
+   "move": "locked",
    "focus": "the ladybird; the two faces soft behind",
    "characters": [
     "grandpa",
@@ -378,7 +378,7 @@
    "screen": {
     "sami": "L>R"
    },
-   "why": "Macro at the ladybird's height makes the small thing big; the faces soft behind show who is looking without taking the eye away from it."
+   "why": "Low, at the leaf's height and close to it, so the small thing is big; a 35 mm lens keeps the two faces in the picture, soft behind, showing who is looking without taking the eye away from it."
   },
   {
    "id": "S13",
@@ -393,7 +393,7 @@
    },
    "framing": "medium",
    "angle": "child-eye",
-   "lens_mm": 50,
+   "lens_mm": 40,
    "move": "locked",
    "focus": "Sami and the flower",
    "characters": [
@@ -480,8 +480,8 @@
     "ladybird_cross": 2857
    },
    "framing": "insert",
-   "angle": "eye-level",
-   "lens_mm": 85,
+   "angle": "high",
+   "lens_mm": 50,
    "move": "locked",
    "focus": "the hands and the ladybird",
    "characters": [

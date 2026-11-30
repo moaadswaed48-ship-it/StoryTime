@@ -111,44 +111,44 @@ SHOTS = [
         action="Sami runs back down from the right to Grandpa, stops, turns and puts his small hand into "
                "Grandpa's big hand. The camera pushes in slowly on the joined hands and holds there.",
         emotion="The turn of the story: tenderness.",
-        eyeline="Sami looks up at Grandpa's face; Grandpa looks down at Sami.",
+        eyeline="Sami looks up at Grandpa's face (frame right, up); Grandpa looks down at Sami (frame left, down).",
         screen={"sami": "R>L", "grandpa": "L>R"},
-        crossing="Sami really runs the other way here: back down to Grandpa. He arrives, turns round on screen and "
-                 "from then on faces up the hill (L>R) again.",
-        why="Locked while he arrives, so the arrival reads; then the only slow push-in of the film moves to the "
-            "hands, the heart of the story.")),
+        crossing="Seen from up the path in front of them: Sami runs back down past the camera into depth (from "
+                 "the right), turns round to face us and up the hill; from S10 on, side views are L>R again.",
+        why="From up the path, so both faces turn toward us when Sami takes the hand; locked while he arrives, "
+            "then the only slow push-in of the film moves to the hands, the heart of the story.")),
     ("S10", "Slow, slow, together", 7, dict(
         framing="wide", angle="child-eye", lens_mm=35, move="truck", focus="both",
         characters=["grandpa", "sami"],
-        action="Side-on, the two walk up the hill hand in hand: Grandpa's long slow steps with the stick, Sami's "
-               "little quick ones. The camera trucks exactly at their pace.",
+        action="From the side and a little ahead, the two walk up the hill hand in hand: Grandpa's long slow "
+               "steps with the stick, Sami's little quick ones. The camera trucks exactly at their pace.",
         emotion="Content, rhythmic.",
         eyeline="Both look ahead up the path; once, Sami glances up at Grandpa.",
         screen={"grandpa": "L>R", "sami": "L>R"},
         why="From now on the camera moves only as fast as they walk: the film itself slows down.")),
     ("S11", "A butterfly", 8, dict(
-        framing="medium", angle="child-eye", lens_mm=50, move="locked", focus="Sami's face",
+        framing="medium", angle="child-eye", lens_mm=40, move="locked", focus="Sami's face",
         characters=["grandpa", "sami"],
         action="They walk in and stop. A yellow butterfly lifts out of the grass and flutters in front of Sami's "
                "nose. Sami stops completely, mouth a small 'o'; Grandpa stops with him. Only the butterfly moves.",
         emotion="Discovery: going slowly, the world opens up.",
         eyeline="Sami follows the butterfly up to his nose, frame right; Grandpa looks down at the butterfly.",
         screen={"grandpa": "L>R", "sami": "L>R"},
-        why="Locked so the small flutter is the only motion; framed so Sami's face is a third of the picture "
-            "height.")),
+        why="Locked so the small flutter is the only motion; both faces in the picture, Sami's whole figure "
+            "about 40 percent of its height, the butterfly at his nose in the upper third.")),
     ("S12", "A ladybird on a leaf", 8, dict(
-        framing="macro", angle="ground", lens_mm=100, move="locked + focus", focus="the ladybird; the two faces "
-                                                                                  "soft behind",
+        framing="insert", angle="ground", lens_mm=35, move="locked", focus="the ladybird; the two faces soft "
+                                                                           "behind",
         characters=["grandpa", "sami"],
         action="Ground level, a big leaf; a red ladybird walks slowly across it. Behind, soft and large, the two "
                "faces lean in to look. Nobody touches it.",
         emotion="Hush, wonder.",
         eyeline="Both look down at the ladybird (toward the camera, slightly down).",
         screen={"sami": "L>R"},
-        why="Macro at the ladybird's height makes the small thing big; the faces soft behind show who is looking "
-            "without taking the eye away from it.")),
+        why="Low, at the leaf's height and close to it, so the small thing is big; a 35 mm lens keeps the two "
+            "faces in the picture, soft behind, showing who is looking without taking the eye away from it.")),
     ("S13", "Buzz! A bee in a flower", 7, dict(
-        framing="medium", angle="child-eye", lens_mm=50, move="locked", focus="Sami and the flower",
+        framing="medium", angle="child-eye", lens_mm=40, move="locked", focus="Sami and the flower",
         characters=["grandpa", "sami"],
         action="A round bee bumbles into a red anemone and wiggles in it. Sami, crouched at a careful distance with "
                "his hands on his knees, giggles; Grandpa stands just behind, leaning on his stick, smiling down.",
@@ -176,7 +176,7 @@ SHOTS = [
         why="Faces front and the red field behind: the reward of the climb. The camera stays still so the breath "
             "is the only motion.")),
     ("S16", "Two hands and a ladybird", 9, dict(
-        framing="insert", angle="eye-level", lens_mm=85, move="locked", focus="the hands and the ladybird",
+        framing="insert", angle="high", lens_mm=50, move="locked", focus="the hands and the ladybird",
         characters=["grandpa", "sami"],
         action="Close on the two hands resting side by side on the rock. The red ladybird walks off Grandpa's big "
                "hand and onto Sami's small one, where the fingers touch.",
@@ -229,9 +229,9 @@ ACTIONS = [
 # walks: one straight line each. who, gait, start point (x, y) on the land, heading (90 = up the hill, +X),
 # start / stop frames relative to the shot, speed m/s. Contact sounds are computed from these.
 MOVES = [
-    dict(shot="S1", who="grandpa", gait="ELDER_STICK", at=[-6.0, 0.0], heading=90, start=60, stop=168, speed=0.62,
+    dict(shot="S1", who="grandpa", gait="ELDER_STICK", at=[-6.9, 0.0], heading=90, start=60, stop=168, speed=0.84,
          ease_in=0.3, ease_out=0.9),
-    dict(shot="S1", who="sami", gait="TODDLER_WALK", at=[-5.85, -0.52], heading=90, start=60, stop=168, speed=0.62,
+    dict(shot="S1", who="sami", gait="TODDLER_WALK", at=[-6.75, -0.52], heading=90, start=60, stop=168, speed=0.84,
          ease_in=0.3, ease_out=0.9),
     dict(shot="S3", who="sami", gait="TODDLER_RUN", at=None, heading=90, start=48, stop=200, speed=2.2,
          ease_in=0.45, ease_out=0.5),
@@ -251,9 +251,9 @@ MOVES = [
          ease_in=0.3, ease_out=0.9),
     dict(shot="S11", who="sami", gait="TODDLER_WALK", at=[37.0, -0.5], heading=90, start=-30, stop=48, speed=0.4,
          ease_in=0.3, ease_out=0.9),
-    dict(shot="S14", who="grandpa", gait="ELDER_STICK", at=[52.0, 0.0], heading=90, start=-30, stop=60, speed=0.42,
+    dict(shot="S14", who="grandpa", gait="ELDER_STICK", at=[56.0, 0.0], heading=90, start=-30, stop=60, speed=0.42,
          ease_in=0.3, ease_out=0.9),
-    dict(shot="S14", who="sami", gait="TODDLER_WALK", at=[52.0, -0.5], heading=90, start=-30, stop=60, speed=0.42,
+    dict(shot="S14", who="sami", gait="TODDLER_WALK", at=[56.0, -0.5], heading=90, start=-30, stop=60, speed=0.42,
          ease_in=0.3, ease_out=0.9),
 ]
 
@@ -337,7 +337,7 @@ def build():
             x = mv["at"][0] + math.sin(h) * tr.dist(fr)
             if foot == "stick":
                 foley.append(dict(id="%s-%s-tap-%d" % (sh["id"], m["who"], fr), layer="foley", frame=fr,
-                                  what="stick tip on the path", sfx=dict(name="cane", gain=0.55, pitch=1.0)))
+                                  what="stick tip on the path", sfx=dict(name="cane", gain=0.3, pitch=1.0)))
             else:
                 light = m["who"] == "sami"
                 run = mv["gait"] == "TODDLER_RUN"
@@ -345,7 +345,7 @@ def build():
                                   what=("little running footstep" if run else "small footstep" if light
                                         else "slow footstep") + " on grass",
                                   sfx=dict(name="step", ground="grass", weight=0.25 if light else 0.8,
-                                           gain=(0.5 if run else 0.36) if light else 0.55)))
+                                           gain=(0.34 if run else 0.26) if light else 0.42)))
     return shots, total, by, actions, moves, foley
 
 

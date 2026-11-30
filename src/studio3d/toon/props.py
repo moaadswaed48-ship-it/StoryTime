@@ -11,6 +11,14 @@ from . import core, materials, outline, shapes
 from .characters import plate, _ellipse
 
 
+def _sb():
+    """The storybook look builds its own, leafier versions of the garden pieces (storybook_world.py)."""
+    if materials.STATE["variant"] == "storybook":
+        from . import storybook_world
+        return storybook_world
+    return None
+
+
 def _p(obj, mat, role="set", line=True):
     materials.paint(obj, mat)
     if line:
@@ -21,6 +29,8 @@ def _p(obj, mat, role="set", line=True):
 def land(height_fn, colours, bands=None, extent=(-70, 70, -14, 130), step=1.4, name="land"):
     """One surface for meadow and hill. height_fn(x, y) -> z. bands: [(height, '#hex'), ...] painted above
     each height with a wobbly edge (the layered greens of a storybook hill)."""
+    if _sb():
+        return _sb().land(height_fn, colours, bands, extent, step, name)
     x0, x1, y0, y1 = extent
     xs = np.arange(x0, x1 + step, step)
     ys = np.arange(y0, y1 + step, step)
@@ -36,6 +46,8 @@ def land(height_fn, colours, bands=None, extent=(-70, 70, -14, 130), step=1.4, n
 
 def path(points, width, height_fn, colours, name="path"):
     """A ribbon of beaten earth laid on the land. points: [(x, y), ...]; it is smoothed."""
+    if _sb():
+        return _sb().path(points, width, height_fn, colours, name)
     pts = shapes._catmull(points, max(24, len(points) * 10))
     rows = []
     for i, p in enumerate(pts):
@@ -55,6 +67,8 @@ def path(points, width, height_fn, colours, name="path"):
 
 
 def tree(loc, height=3.2, crown=1.5, seed=1, trunk="#b0683c", grain="#8a4a28", leaf="#22b05c", leaf_mark="#7fe05e"):
+    if _sb():
+        return _sb().tree(loc, height, crown, seed, trunk, grain, leaf, leaf_mark)
     rnd = random.Random(seed)
     root = core.empty("tree", loc)
     th = height * 0.55
@@ -73,6 +87,8 @@ def tree(loc, height=3.2, crown=1.5, seed=1, trunk="#b0683c", grain="#8a4a28", l
 
 
 def bush(loc, size=0.6, seed=2, leaf="#2fbf5f", mark="#8be870"):
+    if _sb():
+        return _sb().bush(loc, size, seed, leaf, mark)
     rnd = random.Random(seed)
     balls = [(rnd.uniform(-1, 1) * size * 0.7, rnd.uniform(-0.4, 0.4) * size, size * rnd.uniform(0.3, 0.6),
               size * rnd.uniform(0.45, 0.7)) for _ in range(5)]
@@ -130,6 +146,8 @@ def cloud(loc, size=4.0, seed=3):
 
 def anemone(loc, height=0.3, size=0.07, petal="#f23a3a", centre="#2a1a2a", stem="#2fa34f", lean=(0.02, 0.0), seed=0):
     """The red anemone: six broad petals round a dark centre on a thin stem."""
+    if _sb():
+        return _sb().anemone(loc, height, size, petal, centre, stem, lean, seed)
     root = core.empty("anemone", loc)
     top = Vector((lean[0], lean[1], height))
     st = shapes.tube("stem", [(0, 0, 0), (lean[0] * 0.3, lean[1] * 0.3, height * 0.55), top], [0.009, 0.007, 0.006],
@@ -153,6 +171,8 @@ def anemone(loc, height=0.3, size=0.07, petal="#f23a3a", centre="#2a1a2a", stem=
 
 def tuft(loc, size=0.22, seed=0, colour="#2fb552"):
     """A chunky tuft: a few fat curved spikes, not blades."""
+    if _sb():
+        return _sb().tuft(loc, size, seed, colour)
     rnd = random.Random(seed)
     root = core.empty("tuft", loc)
     mat = materials.make("tuft", colour)

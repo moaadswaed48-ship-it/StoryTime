@@ -84,6 +84,9 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   const [pos, setPos] = useState(0)
   const posRef = useRef(0)
   posRef.current = pos
+  // Where a curl turn in the air is heading (null at rest), so Back and Forward answer for the page coming, not the
+  // page leaving: a child who presses Forward on the title page can press Back at once.
+  const [aim, setAim] = useState<number | null>(null)
 
   const layouts = useMemo(() => {
     if (!stage) return []
@@ -197,6 +200,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   // ---- turning ----------------------------------------------------------------------------------------------
   const landed = (p: number) => {
     setPos(p)
+    setAim(null)
     if (autoTurn.current) {
       autoTurn.current = false
       dispatchRef.current({ type: 'landed', pages: readable(p) })
@@ -205,16 +209,32 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   const landedRef = useRef(landed)
   landedRef.current = landed
 
+  // No press is lost. A turn asked for while the book is still opening, or while a hand holds the leaf, waits here
+  // and runs once the paper is at rest: at most one, in the direction of the latest press. A press while a turn is
+  // in the air counts from where that turn is heading; the engine lands the running turn at once and starts the next.
+  const pending = useRef<{ dir: 1 | -1; auto: boolean } | null>(null)
+  const runPending = () => {
+    const p = pending.current
+    if (!p) return
+    pending.current = null
+    turnRef.current(p.dir, p.auto)
+  }
   const flatTimer = useRef(0)
   function turn(dir: 1 | -1, auto = false) {
     if (ended) return
-    const target = posRef.current + dir
+    const e = engine.current
+    if (!mode || !opened.current || (mode === 'curl' && (!e || e.busy()))) {
+      pending.current = { dir, auto }
+      return
+    }
+    const curl = mode === 'curl' ? e : null
+    const target = (curl ? curl.heading() : posRef.current) + dir
     if (target < 0 || target >= positions) return
     if (!auto && (ls.current.playing || ls.current.turning)) dispatchRef.current({ type: 'manualTurn' })
     autoTurn.current = auto
-    const e = engine.current
-    if (mode === 'curl' && e) {
-      if (!e.turn(dir)) autoTurn.current = false
+    if (curl) {
+      if (curl.turn(dir)) setAim(target)
+      else autoTurn.current = false
       return
     }
     clearTimeout(flatTimer.current)
@@ -224,6 +244,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   }
   const turnRef = useRef(turn)
   turnRef.current = turn
+  const runPendingRef = useRef(runPending)
+  runPendingRef.current = runPending
 
   // ---- the curl engine (a fresh canvas for every mount) -----------------------------------------------------
   const startPos = useMemo(() => positionOfPage(Math.min(Math.max(0, startPage), content.pages.length)), [positionOfPage, startPage, content.pages.length])
@@ -251,6 +273,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
         onRest: (p) => {
           setTurning(false)
           landedRef.current(p)
+          // A press that waited for the paper (see `pending`); after this call returns, so the engine is free.
+          queueMicrotask(() => runPendingRef.current())
         },
       })
     } catch {
@@ -274,6 +298,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   useEffect(() => {
     const e = engine.current
     if (!stage || !size) return
+    // A turn still in the air lands first, so the book is laid out again where it was heading, not where it began.
+    if (e && mode === 'curl') e.finish()
     const first = !opened.current
     const at = first ? startPos : positionOfPage(pagesAt(posRef.current)[0] ?? 0)
     if (e && mode === 'curl') {
@@ -290,6 +316,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
       opened.current = true
       setPos(at)
       posRef.current = at
+      setAim(null)
+      runPending() // a press made while the book was opening
     }
   }, [stage, size, mode, pages.length, rtl]) // eslint-disable-line react-hooks/exhaustive-deps
   // Text size or language changed: repaint, same position.
@@ -434,8 +462,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   const recordingIsTest = content.isSample && hasAudio
   const voiceSoon = !hasAudio && !import.meta.env.DEV
   const activeFor = (index: number) => (voice.active && voice.active.page === index ? voice.active.word : -1)
-  const canBack = pos > 0
-  const canForward = pos < positions - 1
+  const canBack = (aim ?? pos) > 0
+  const canForward = (aim ?? pos) < positions - 1
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[oklch(0.93_0.005_80)] text-ink" data-testid="reader" data-mode={mode ?? 'loading'} data-position={pos} data-positions={positions}

@@ -76,7 +76,7 @@ class Ctx:
         self.samples_scale = samples_scale    # the harness multiplies the Cycles sample count by this after the build
         self.device = device                  # 'CPU' or 'GPU'
         self.fps = FPS
-        self.copy_twos = False                # set True in build_shot for a locked camera on twos
+        self.copy_twos = False                # True (whole shot) or [(first, last), ...]: locked camera, on twos
 
     def seconds(self, frame):
         """Seconds since the shot's first frame (negative for S7's dissolve frames 619-624)."""
@@ -234,9 +234,15 @@ def main(build_shot, reset_between_shots=True, sequential=False):
         rf = sh.get('render_first', sh['first'])
         if ctx.copy_twos and not sequential:
             import shutil
+            ranges = ctx.copy_twos if isinstance(ctx.copy_twos, (list, tuple)) else [(rf, sh.get('render_last', sh['last']))]
+
+            def copying(n):
+                return any(lo <= n <= hi for lo, hi in ranges)
             drawn = 0
             for n in todo:
                 d = rf + ((n - rf) // 2) * 2          # the held drawing this frame shows
+                if not copying(n) or not copying(d):
+                    d = n                             # the camera moves here: every frame is drawn
                 src = os.path.join(outdir, f'f{d:04d}.png')
                 if d != n and valid_png(src) and not a.force:
                     tmp = os.path.join(outdir, f'.tmp-f{n:04d}.png')

@@ -301,6 +301,19 @@ export class CurlEngine {
   turning() {
     return !!this.turnState
   }
+  /**
+   * Where the paper will lie once it is at rest: the end of a turn already let go (arrow, tap, jump or a released
+   * finger), otherwise the position now. A second press during a turn counts from here, so it is never lost.
+   */
+  heading() {
+    const t = this.turnState
+    if (!t || t.mode !== 'auto' || t.resist) return this.pos
+    return t.toHi !== t.mirror ? t.hi : t.lo
+  }
+  /** True while `turn` cannot start: no layout yet, or a hand (or `hold`) has the leaf. The host waits for `onRest`. */
+  busy() {
+    return !this.layout || (!!this.turnState && this.turnState.mode !== 'auto')
+  }
   /** 0…1 while a leaf is in the air (0 = lying on the earlier position). */
   progress() {
     const t = this.turnState
@@ -752,7 +765,12 @@ export class CurlEngine {
   private frame = (now: number) => {
     this.raf = 0
     if (this.dead || !this.layout) return
-    const dt = (this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60) * this.timeScale
+    const elapsed = this.last ? (now - this.last) / 1000 : 1 / 60
+    // The finger's catch-up and the film windows take small steps. A turn in the air keeps the clock on the wall:
+    // on a slow device (or software WebGL on a busy machine) frames come seldom, and a turn counted in capped
+    // steps of 50 ms took seconds to land, so the next press seemed to do nothing (docs/HANDOFF.md, 30 Nov).
+    const dt = Math.min(0.05, elapsed) * this.timeScale
+    const dtTurn = elapsed * this.timeScale
     // Only frames that follow one another count towards the smoothness figures.
     if (this.chained && this.last) {
       const gap = now - this.last
@@ -793,7 +811,7 @@ export class CurlEngine {
       }
       again = far
     } else if (t?.mode === 'auto') {
-      t.t += dt * this.hurry
+      t.t += dtTurn * this.hurry
       const s = Math.min(1, t.t / t.dur)
       // Cubic Hermite: leaves with the hand's velocity, arrives at rest.
       const s2 = s * s
