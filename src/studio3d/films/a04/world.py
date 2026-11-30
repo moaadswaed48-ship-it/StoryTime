@@ -207,8 +207,31 @@ def build(scene, focus, time="morning", variant="cel", keepout=(), flowers=True,
         rx, ry = land.ROCK
         props.rock((rx, ry, H(rx, ry) - 0.06), 1.0)
 
+    story = materials.STATE["variant"] == "storybook"
+    if flowers and story:
+        # the storybook garden pieces: planted beds of many small flowers and chunky grass, one mesh per kind
+        from toon import storybook_world as W
+        x0, x1 = focus
+        line = [(x, path_y(x)) for x in np.arange(x0 - 6, x1 + 6.01, 1.0)]
+
+        def keep(x, y):
+            return free(x, y, 0.08) and -9 < y < 10
+
+        near = W.along_path(line, PATH_W, int((x1 - x0 + 12) * 16 * density), spread=(0.15, 2.6), seed=seed + 3,
+                            keep=keep)
+        W.flower_bed(near, H, seed=seed + 3, name="bed_near")
+        far = W.along_path(line, PATH_W, int((x1 - x0 + 12) * 7 * density), spread=(2.6, 7.5), seed=seed + 4,
+                           keep=keep, power=1.0)
+        W.flower_bed(far, H, seed=seed + 4, name="bed_far", size=(0.07, 0.11), height=(0.28, 0.55), leaves=2)
+        red = W.along_path(line, PATH_W, int((x1 - x0 + 12) * 1.2 * density), spread=(0.2, 3.0), seed=seed + 6,
+                           keep=keep)
+        W.flower_bed(red, H, kinds=("poppy",), palette=["#e63a34", "#ee4a3c"], seed=seed + 6, name="bed_anemones",
+                     height=(0.22, 0.4))
+        spots = W.along_path(line, PATH_W, int((x1 - x0 + 12) * 45 * density), spread=(0.0, 8.0), seed=seed + 7,
+                             keep=keep, power=1.3)
+        W.grass(spots, H, seed=seed + 7, name="meadow_grass")
     # flowers and tufts near the shot's stretch of path: instanced, so hundreds cost little
-    if flowers:
+    if flowers and not story:
         tpl = {k: _template(k, f) for k, f in FLOWERS.items()}
         x0, x1 = focus
         # flowers grow in clumps (a bed of one kind with a few tufts), thicker along the path's edges

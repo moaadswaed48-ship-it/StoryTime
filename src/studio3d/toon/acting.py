@@ -120,8 +120,17 @@ class Actor:
         return info
 
     # -------------------------------------------------------------- face
-    def face(self, frame, eyes="open", mouth="smile", brows=0.0, brow_tilt=0.0, wide=1.0, blinks=True):
+    def face(self, frame, eyes="open", mouth="smile", brows=0.0, brow_tilt=0.0, wide=1.0, blinks=True, look=None):
+        """look: a world point (x, y, z) the eyes turn to, or (yaw, pitch) in degrees; only looks whose eyes have an
+        iris move them (Character.look), the others ignore it."""
         if blinks and eyes == "open" and gait.blink(frame, seed=self.seed):
             eyes = "rest"
         self.c.set_face(eyes=eyes, mouth=mouth, brows=brows, brow_tilt=brow_tilt, wide=wide)
+        if hasattr(self.c, "look"):
+            if look is None:
+                self.c.look(0.0, 0.0)
+            elif len(look) == 3:
+                self.c.look(target=tuple(look))
+            else:
+                self.c.look(look[0], look[1])
         return self

@@ -30,8 +30,15 @@ REPO = harness.REPO
 with open(os.path.join(REPO, "docs", "film", "a04", "cues.json")) as _f:
     CUES = json.load(_f)
 ACT = {a["id"]: a["frame"] for a in CUES["actions"]}
-LOOK = os.environ.get("A04_LOOK", "cel")
-TIME = os.environ.get("A04_TIME", "morning")
+LOOK = os.environ.get("A04_LOOK", "storybook")
+TIME = os.environ.get("A04_TIME", "afternoon" if LOOK == "storybook" else "morning")
+# The film's one light key: the storybook "afternoon" sun (colour, height, softness, fill), turned ONCE for the whole
+# film so it comes from up the hill (+X) and a little toward the camera side (-Y). Walkers climb toward it, so their
+# faces are lit in every side view; it never moves between cuts.
+SUN_TURN = 60.0
+if LOOK == "storybook":
+    from toon import storybook as _sb
+    _sb.TIMES[TIME] = dict(_sb.TIMES[TIME], sun_turn=SUN_TURN)
 G = world.G
 H = land.H
 K = gait.keyed
@@ -113,6 +120,17 @@ class Shot:
             for fc in _fcurves(cam) + _fcurves(cam.data):
                 for k in fc.keyframe_points:
                     k.interpolation = "CONSTANT"
+
+    def soft_front(self, spots):
+        """Big soft flowers by the lens (storybook look only): [(x, y, metres, '#hex', size)], x and y from -1 to 1."""
+        if LOOK != "storybook":
+            return
+        from toon import storybook_world as W
+        bpy.context.view_layer.update()
+        cam = self.cam
+        fwd = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))
+        p = cam.matrix_world.translation + fwd * 0.8
+        W.foreground(self.sc, cam, spots, seed=3, ground_z=G(p.x, p.y) - 0.02)
 
     def finish(self, draw, line_scale=1.0, copy_twos=True):
         ctx, sc = self.ctx, self.sc
@@ -218,9 +236,10 @@ def S1(ctx):
             gp.pose(**stand(gp, lean=7, head=(gait.lerp(0, -18, t), gait.lerp(-4, -10, t), 0)))
             sami.pose(**stand(sami, head=head_toward(sami, head_pos(gp)) if t > 0.4 else (0, 0, 0)))
         gp.face(f, mouth="smile")
-        sami.face(f, mouth="smile", brows=0.2)
+        sami.face(f, mouth="smile", brows=0.2, look=head_pos(gp) if f > arrive + 8 else None)
 
-    S.camera("wide", 30, (-8.3, -6.0, 0.72), (-0.42, 0.16, 1.45), fstop=5.6, focus=(-3.5, -0.3, 0.9))
+    S.camera("wide", 30, (-8.3, -6.0, 0.72), (-0.42, 0.16, 1.45), fstop=2.8, focus=(-3.5, -0.3, 0.9))
+    S.soft_front([(-0.9, -0.8, 0.6, "#f0609c", 0.05), (-0.66, -0.96, 0.48, "#f8c62e", 0.045), (-1.03, -0.5, 0.8, "#8e6fe0", 0.055), (0.93, -0.86, 0.55, "#f6862c", 0.05), (1.04, -0.58, 0.8, "#fbf4ea", 0.055)])
     S.finish(draw, 0.9)
 
 
@@ -249,17 +268,18 @@ def S2(ctx):
         hd = gait.lerp((-18, -10, 0), hd, R(f, f0 + 16, pt + 6))
         gp.pose(**stand(gp, lean=6, hip=(0, 0, breath), head=hd, r_hand_w=tuple(hand), r_bend=(-0.4, 0.2, -1.0),
                         r_point=t > 0.6))
-        gp.face(f, mouth="smile", brows=0.3 if t > 0.5 else 0.1)
+        gp.face(f, mouth="smile", brows=0.3 if t > 0.5 else 0.1, look=top if t > 0.3 else None)
         # Sami: looks up at Grandpa, then (after the line) slowly turns to look where he points
         u = R(f, look - 34, look, gait.smoother)
         hd_s = gait.lerp(head_toward(sami, head_pos(gp)), head_toward(sami, top), u)
         sami.pose(**stand(sami, lean=gait.lerp(0, -5, u), head=hd_s, hip=(0, 0, 0.004 * gait.breathe(f, 2.6))))
         if f >= look - 10:
-            sami.face(f, mouth="o", brows=0.9, wide=1.07)
+            sami.face(f, mouth="o", brows=0.9, wide=1.07, look=top)
         else:
-            sami.face(f, mouth="smile", brows=0.3)
+            sami.face(f, mouth="smile", brows=0.3, look=head_pos(gp) if u < 0.4 else top)
 
     S.camera("medium", 50, (-0.75, -3.35, 0.8), (-3.5, -0.3, 1.05), focus=(-3.5, -0.3, 1.1), depth=0.9)
+    S.soft_front([(-0.93, -0.86, 1.0, "#f0609c", 0.065), (-0.74, -0.99, 0.8, "#f6862c", 0.055), (0.95, -0.88, 0.9, "#8e6fe0", 0.065)])
     S.finish(draw, 1.0)
 
 
@@ -278,7 +298,7 @@ def S3(ctx):
         hd_g = head_toward(gp, (x, y, G(x, y) + 0.7))
         gp.pose(**stand(gp, lean=6, head=gait.lerp((-18, -10, 0), hd_g, R(f, burst - 4, burst + 10)),
                         hip=(0, 0, 0.005 * gait.breathe(f))))
-        gp.face(f, mouth="smile", brows=0.2)
+        gp.face(f, mouth="smile", brows=0.2, look=(x, y, G(x, y) + 0.7))
         if f < burst:
             # excited bounces on his toes, then the crouch before the burst, turning to face up the hill
             hop = abs(math.sin(math.pi * (f - f0) / 10.0)) * 0.012 * (1 - R(f, burst - 18, burst - 10))
@@ -344,7 +364,7 @@ def S4(ctx):
         elif f < turn + 6:
             sami.face(f, mouth="calm", brows=0.5)
         else:
-            sami.face(f, mouth="worried", brows=0.25, brow_tilt=0.5)
+            sami.face(f, mouth="worried", brows=0.25, brow_tilt=0.5, look=(18, -10))
 
     gz = G(26.0, -0.55)
     S.camera("medium", 40, (27.6, -3.3, gz + 0.45), (25.75, -0.5, gz + 0.48), focus=(26.0, -0.55, gz + 0.5), depth=0.7)
@@ -393,9 +413,9 @@ def S6(ctx):
                           l_hand=gait.lerp(rest_l, mouth_l, u), r_hand=gait.lerp(rest_r, mouth_r, u),
                           l_bend=(1, 0.1, -0.4), r_bend=(-1, 0.1, -0.4)))
         if call <= f < call + 56:
-            sami.face(f, mouth="grin", brows=0.8, blinks=False)
+            sami.face(f, mouth="grin", brows=0.8, blinks=False, look=(0, -12))
         else:
-            sami.face(f, mouth="smile", brows=0.6)
+            sami.face(f, mouth="smile", brows=0.6, look=(0, -12))
 
     S.camera("medium", 50, cpos, (sx, sy, gz + 0.56), focus=(sx - 0.1, sy - 0.05, gz + 0.62), depth=0.45)
     S.finish(draw, 1.15)
@@ -419,15 +439,16 @@ def S7(ctx):
         u = up * (1 - low)
         w = math.sin(2 * math.pi * (f - wave) / 16.0) if wave <= f <= wave + 56 else 0.0
         rest = (-0.245, -0.02, 0.82)
-        high = (-0.36 + 0.07 * w, -0.16, 1.72)
+        high = (-0.38 + 0.07 * w, -0.2, 1.6)
         gp.pose(**stand(gp, lean=gait.lerp(7, 3, look), head=hd, hip=(0, 0, 0.005 * gait.breathe(f)),
                         r_hand=gait.lerp(rest, high, u), r_bend=(-1, 0.3, -0.2)))
         if f0 + 36 <= f < f0 + 110:
             gp.face(f, eyes="happy", mouth="grin" if f > wave - 6 else "smile", brows=0.3, blinks=False)
         else:
-            gp.face(f, mouth="smile", brows=0.2)
+            gp.face(f, mouth="smile", brows=0.2, look=sami_at if look > 0.5 else (0, -14))
 
     S.camera("medium", 50, cpos, (gx, gy, gz + 1.28), focus=(gx + 0.1, gy - 0.1, gz + 1.5), depth=0.6)
+    S.soft_front([(0.93, -0.88, 0.9, "#8e6fe0", 0.065), (0.74, -0.99, 0.8, "#f8c62e", 0.055)])
     S.finish(draw, 1.1)
 
 
@@ -485,7 +506,8 @@ def S9(ctx):
                             r_hand_w=tuple(hand), r_bend=(-1, 0.3, 0.2)))
         else:
             gp.pose(**stand(gp, lean=6, head=hd_g, hip=(0, 0, 0.005 * gait.breathe(f))))
-        gp.face(f, eyes="happy" if take - 20 <= f < take + 40 else "open", mouth="smile", brows=0.3)
+        gp.face(f, eyes="happy" if take - 20 <= f < take + 40 else "open", mouth="smile", brows=0.3,
+                look=(sx, sy, G(sx, sy) + 0.62))
         if f > stop:
             sreach = R(f, t0 + 10, take, gait.smoother)
             rest_l = sami.world((0.19, 0.0, 0.29))
@@ -493,7 +515,8 @@ def S9(ctx):
             hd = head_toward(sami, head_pos(gp)) if f > t0 + 12 else (0, 6, 0)
             sami.pose(**stand(sami, l_hand_w=tuple(hand), l_bend=(1, 0.2, -0.3), head=hd,
                               hip=(0, 0, 0.004 * gait.breathe(f, 2.2)), squash=sami.squash))
-            sami.face(f, mouth="grin" if f >= take else "smile", brows=0.5)
+            sami.face(f, mouth="grin" if f >= take else "smile", brows=0.5,
+                      look=head_pos(gp) if f > t0 + 12 else None)
 
     gz = G(14.35, -0.3)
     c0 = Vector((17.9, -1.9, gz + 1.2))
@@ -521,8 +544,9 @@ def S10(ctx):
         glance = R(f, f0 + 100, f0 + 112) * (1 - R(f, f0 + 136, f0 + 148))
         J = walk_pair(S, f, mg, ms, tg, ts, gp_over=dict(head=(0, -6, 0)),
                       s_over=dict(head=gait.lerp((0, 4, 0), (24, 26, 0), glance)))
-        S.gp.face(f, mouth="smile")
-        S.sami.face(f, mouth="smile" if glance < 0.5 else "grin", brows=0.3)
+        S.gp.face(f, mouth="smile", look=(-14, -6))
+        S.sami.face(f, mouth="smile" if glance < 0.5 else "grin", brows=0.3,
+                    look=head_pos(S.gp) if glance > 0.5 else (-16, 0))
 
     S.camera("wide", 35, (31, -5.2, 6), (31, 0, 5.5), focus=(31, -0.3, 5.5), depth=1.2)
 
@@ -575,8 +599,8 @@ def S11(ctx):
         for hg, sgn in hinges:
             hg.rotation_euler = (0, math.radians(-flap * sgn), 0)
         if f >= up + 4:
-            S.sami.face(f, mouth="o", brows=0.9, wide=1.08, blinks=f > nose + 30)
-            S.gp.face(f, mouth="smile", brows=0.3, eyes="happy" if f > nose + 20 else "open")
+            S.sami.face(f, mouth="o", brows=0.9, wide=1.08, blinks=f > nose + 30, look=tuple(p))
+            S.gp.face(f, mouth="smile", brows=0.3, eyes="happy" if f > nose + 20 else "open", look=tuple(p))
         else:
             S.sami.face(f, mouth="smile", brows=0.3)
             S.gp.face(f, mouth="smile")
@@ -621,12 +645,13 @@ def S12(ctx):
                           l_foot=(0.09, -0.05, 0.06), r_foot=(-0.09, -0.05, 0.06), l_knee=(0.3, -1, 0.3),
                           r_knee=(-0.3, -1, 0.3), l_hand=(0.12, -0.17, 0.23), r_hand=(-0.12, -0.17, 0.23),
                           head=(0, gait.lerp(-8, -22, li), 0)))
-        sami.face(f, mouth="o", brows=0.8, wide=1.06)
+        sami.face(f, mouth="o", brows=0.8, wide=1.06, look=tuple(lb.matrix_world.translation))
         gp.place(40.5, 0.75, -12)
         gp.pose(**stand(gp, hip=(0, 0.1, -0.12 * li), lean=gait.lerp(16, 34, li), stick=(0.3, -0.42, 0.0),
                         l_hand=(0.29, -0.3, gait.lerp(0.9, 0.82, li)), r_hand=(-0.16, -0.3, 0.6),
                         r_bend=(-1, 0.4, 0.2), head=(0, gait.lerp(-10, -26, li), 0)))
-        gp.face(f, eyes="happy" if f > lean + 30 else "open", mouth="smile", brows=0.3)
+        gp.face(f, eyes="happy" if f > lean + 30 else "open", mouth="smile", brows=0.3,
+                look=tuple(lb.matrix_world.translation))
 
     S.camera("close", 35, (lx, -2.25, gz + 0.5), (lx, -0.25, gz + 0.6), fstop=2.8, focus=(lx, ly, gz + 0.34))
     S.finish(draw, 1.3)
@@ -673,14 +698,15 @@ def S13(ctx):
         if g > 0.3:
             sami.face(f, eyes="happy", mouth="grin", brows=0.6, blinks=False)
         else:
-            sami.face(f, mouth="o" if f > lands - 20 else "smile", brows=0.7, wide=1.05)
+            sami.face(f, mouth="o" if f > lands - 20 else "smile", brows=0.7, wide=1.05, look=tuple(p))
         gp.place(43.72, -0.15, 70)
         gp.pose(**stand(gp, lean=13, head=head_toward(gp, head_pos(sami)), stick=(0.3, -0.3, 0.0),
                         hip=(0, 0, 0.005 * gait.breathe(f))))
-        gp.face(f, eyes="happy" if g > 0.3 else "open", mouth="smile", brows=0.3)
+        gp.face(f, eyes="happy" if g > 0.3 else "open", mouth="smile", brows=0.3, look=head_pos(sami))
 
     S.camera("medium", 40, (44.45, -3.9, gz + 0.55), (44.45, -0.7, gz + 0.8), focus=(44.6, -1.1, gz + 0.5),
              depth=1.0)
+    S.soft_front([(-0.93, -0.86, 1.0, "#f0609c", 0.065), (-0.74, -0.99, 0.8, "#fbf4ea", 0.055)])
     S.finish(draw, 1.0)
 
 
@@ -735,7 +761,7 @@ def rock_seat(S):
     return gz + 0.48
 
 
-GPX, SMX, SEATY = RX + 0.28, RX - 0.28, RY - 0.2
+GPX, SMX, SEATY = RX + 0.28, RX - 0.28, RY - 0.47
 
 
 def seated(S, f, seat, sigh=0.0, rest=0.0, lean=0.0, still=False, sami_breath=0.0):
@@ -745,18 +771,18 @@ def seated(S, f, seat, sigh=0.0, rest=0.0, lean=0.0, still=False, sami_breath=0.
     br = 0.0 if still else gait.breathe(f, 3.8)
     gp.place(GPX, SEATY, 0, lift=seat + 0.02 - gp.c.s["hip_z"] - H(GPX, SEATY))
     gp.pose(**stand(gp, lean=gait.lerp(2, -3, sigh), hip=(0, 0, 0.012 * sigh + 0.003 * br),
-                    l_foot=(0.11, -0.72, 0.075), r_foot=(-0.11, -0.7, 0.075), l_knee=(0.1, -1, 0.6),
-                    r_knee=(-0.1, -1, 0.6), stick=(0.56, -0.86, 0.0), l_hand=(0.36, -0.32, 0.95), l_bend=(1, 0, -0.3),
-                    r_hand_w=(RX + 0.07, SEATY - 0.36, seat + 0.045), r_bend=(-1, 0.3, 0.0),
+                    l_foot=(0.11, -0.47, 0.075), r_foot=(-0.11, -0.45, 0.075), l_knee=(0.1, -1, 0.6),
+                    r_knee=(-0.1, -1, 0.6), stick=(0.52, -0.62, 0.0), l_hand=(0.36, -0.16, 0.95), l_bend=(1, 0, -0.3),
+                    r_hand_w=(RX + 0.07, SEATY - 0.07, seat + 0.045), r_bend=(-1, 0.3, 0.0),
                     head=(-6, gait.lerp(-2, 10, max(sigh, rest)), gait.lerp(0, -4, rest))))
     sl = lean
     sami.place(SMX + 0.05 * sl, SEATY, 0, lift=seat + 0.02 - sami.c.s["hip_z"] - H(SMX, SEATY))
     sami.pose(raw_feet=True, roll=12 * sl, **stand(
         sami, lean=gait.lerp(0, -3, sl), hip=(0, 0, 0.004 * br + 0.01 * sami_breath),
-        l_foot=(0.075, -0.27, 0.06 + 0.015 * math.sin(f / 9.0) * (1 - sl) * (0 if still else 1)),
-        r_foot=(-0.075, -0.27, 0.06 + 0.015 * math.sin(f / 9.0 + 2) * (1 - sl) * (0 if still else 1)),
-        l_knee=(0.1, -0.4, 1.0), r_knee=(-0.1, -0.4, 1.0),
-        l_hand_w=(RX - 0.045, SEATY - 0.36, seat + 0.035), l_bend=(1, 0.3, 0.0),
+        l_foot=(0.075, -0.2, -0.02 + 0.03 * math.sin(f / 9.0) * (1 - sl) * (0 if still else 1)),
+        r_foot=(-0.075, -0.2, -0.02 + 0.03 * math.sin(f / 9.0 + 2) * (1 - sl) * (0 if still else 1)),
+        l_knee=(0.1, -1, 0.4), r_knee=(-0.1, -1, 0.4),
+        l_hand_w=(RX - 0.045, SEATY - 0.07, seat + 0.035), l_bend=(1, 0.3, 0.0),
         r_hand=(-0.19, -0.08, 0.26), head=(gait.lerp(18, 8, sl), gait.lerp(18, 4, sl), gait.lerp(0, 14, sl))))
 
 
@@ -775,7 +801,7 @@ def S15(ctx):
         seated(S, f, seat, sigh=inhale, rest=rest, lean=lean, sami_breath=s_in)
         S.gp.face(f, eyes="rest" if f >= sigh else "open", mouth="smile" if f < sigh or f > sigh + 34 else "calm",
                   brows=0.2)
-        S.sami.face(f, eyes="rest" if f >= copy + 4 else "open", mouth="smile", brows=0.4)
+        S.sami.face(f, eyes="rest" if f >= copy + 4 else "open", mouth="smile", brows=0.4, look=head_pos(S.gp))
 
     gz = H(RX, RY)
     S.camera("medium", 45, (RX, RY - 3.75, gz + 0.9), (RX, RY, gz + 0.78), focus=(RX, SEATY, seat + 0.45), depth=0.8)
@@ -816,7 +842,7 @@ def S16(ctx):
         lb.rotation_euler = (0, 0, math.radians(-90 + 7 * math.sin(f / 6.0)))
 
     gz = H(RX, RY)
-    S.camera("medium", 40, (RX + 0.68, SEATY - 2.35, seat + 1.05), (RX - 0.04, SEATY - 0.2, seat + 0.36),
+    S.camera("medium", 40, (RX + 0.68, SEATY - 2.1, seat + 1.0), (RX - 0.04, SEATY + 0.05, seat + 0.36),
              focus=(RX, SEATY - 0.3, seat + 0.25), depth=0.8)
     S.finish(draw, 1.3)
 
@@ -836,8 +862,8 @@ def S17(ctx):
 
     def draw(f):
         seated(S, f, seat, rest=0.0, lean=0.6, still=f >= still)
-        S.gp.face(f, mouth="smile", blinks=f < still - 10)
-        S.sami.face(f, mouth="smile", blinks=f < still - 10)
+        S.gp.face(f, mouth="smile", blinks=f < still - 10, look=tuple(S.cam.location))
+        S.sami.face(f, mouth="smile", blinks=f < still - 10, look=tuple(S.cam.location))
         t = R(f, fly, still - 2, lambda u: u)
         p = perch + Vector((-0.6 * t * t, 0.25 * t, 1.4 * t * t + 0.06 * math.sin(t * 9)))
         lb.location = p
@@ -846,7 +872,8 @@ def S17(ctx):
         for o in lb.children_recursive:
             o.hide_render = t >= 0.999
 
-    S.camera("wide", 30, cpos, (RX, RY, seat + 0.62), fstop=5.6, focus=(RX, SEATY, seat + 0.4))
+    S.camera("wide", 30, cpos, (RX, RY, seat + 0.62), fstop=4.0, focus=(RX, SEATY, seat + 0.4))
+    S.soft_front([(0.93, -0.86, 0.6, "#f6862c", 0.05), (1.04, -0.58, 0.8, "#fbf4ea", 0.055)])
     S.finish(draw, 0.9)
 
 
