@@ -1,5 +1,7 @@
 # The cast map: who plays whom in the 45 stories (30 Nov 2026)
 
+**Approved by the owner, 30 Nov 2026 ("Approve all"), including the family facts and the age rule.**
+
 This is part B of the "next batch" plan. It decides, for each of the 45 stories, which of the owner-approved
 recurring characters play the roles. The writers of part C work from it.
 
