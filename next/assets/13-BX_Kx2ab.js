@@ -1,0 +1,1 @@
+var e=`/StoryTime/next/assets/13-BG8QUXcP.webp`;export{e as default};
