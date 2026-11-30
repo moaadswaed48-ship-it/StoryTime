@@ -64,3 +64,5 @@ Every session and helper reads this before building or drawing. His own words ar
   except where truly necessary, because the site is sold to people of different languages.
 - Cast APPROVED (30 Nov): "approved the drawings and characters": all nine sheets and the group picture in
   `docs/film/cast/` (CAST.md) are the master reference. Teacher Layla stays as drawn, without a headscarf.
+- All languages equal (30 Nov): "make something that be applicable for all languages versions, non get special
+  privileges, all the same." No language gets extra content, better pictures or earlier features.

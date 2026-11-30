@@ -138,3 +138,9 @@ about the adults' waist. Lulu is clearly the smallest.
   **Fixed to הלה**, which reads as Hala.
 - **Teta and Jiddo** stay as names in English, as in `cast.ts`. Danish uses Bedste and Bedstefar. A per-language review
   may prefer Grandma and Grandpa in English.
+
+## Recurring guests (drawn 30 Nov 2026)
+- **Maya's mother**, a builder, about 35 (B12, C13 and others per CAST-MAP.md): `guest-maya-mother-sheet.jpg`. Dark hair
+  in a low bun, sky-blue work shirt with rolled sleeves, tan cargo trousers, brown boots, light gloves, yellow helmet.
+- **Amir's father**, the town baker, about 38 (A09, B06, C01, C13): `guest-amir-father-sheet.jpg`. Short black hair,
+  short dark beard, soft blue baker's cap, white baker's jacket, flour-dusted tan apron, dark brown trousers.
