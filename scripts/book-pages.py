@@ -38,9 +38,25 @@ STORY = {
                  'of red geraniums and green herbs. In front of it a wide pavement of large light-grey square slabs, a '
                  'wooden bench, a dark-green lamp post, a low kerb, a narrow road. The building\'s green front door has a '
                  'doorstep of two pale stone steps. No cars, no shop signs, no house numbers.',
-        'props_from': 2,  # page 1 is before the sun is drawn
-        'props': 'The chalk sun on the pavement: a big flat yellow chalk circle with an orange middle, drawn on the grey '
-                 'slabs with a child\'s chalk strokes. The chalk box: an open small cardboard box of fat coloured chalk sticks.',
+        'props': 'The chalk box: an open small cardboard box of fat coloured chalk sticks.',
+        # The prop that changes through the story, page by page (said in every prompt, or the model guesses).
+        'stage': {
+            1: 'Nothing is drawn on the pavement yet: the slabs are clean.',
+            2: 'The chalk sun on the pavement: a big flat yellow chalk circle with an orange middle, child\'s chalk '
+               'strokes. It has NO beams, NO face and NO stripe.',
+            **{n: 'The chalk sun on the pavement: a big flat yellow chalk circle with an orange middle. It has NO beams '
+                  'and NO face yet. One clear grey scooter-tyre stripe runs straight across it through the middle and '
+                  'out beyond its edge.' for n in range(3, 9)},
+            9: 'The chalk sun on the pavement: the yellow circle with its orange middle, now with many new chalk beams '
+               'all round it (long, short, straight, wiggly, yellow and orange). The grey tyre stripe is clearly '
+               'visible and grey: it runs out from the middle like one long grey beam among the yellow ones. No face yet.',
+            10: 'The chalk sun: circle, orange middle, many yellow and orange beams, the long grey stripe as one beam. '
+                'Its face is being drawn: two round chalk eyes, a wide chalk smile, and big dark chalk sunglasses drawn '
+                'over the eyes on the pavement.',
+            **{n: 'The FINISHED chalk sun: circle with orange middle, many yellow and orange beams, a chalk face with '
+                  'big dark chalk sunglasses and a wide smile, and the long grey stripe as its longest beam.'
+               for n in range(11, 14)},
+        },
         'wear': {
             'core-maya': 'In this story Maya also wears a pale straw-yellow sun hat over her ponytail (the ponytail still '
                          'shows at the back).',
@@ -94,7 +110,7 @@ def prompt_for(story_id: str, page: dict, cast: list) -> tuple[str, list]:
             lines.append('- ' + look + (' ' + s['wear'][c['ref']] if c['ref'] in s['wear'] else ''))
             sheets.append(sheet)
     zone = ZONE[page['zone']['v']].format(calm=calm_of(page['art']))
-    props = s['props'] if page['n'] >= s.get('props_from', 1) else ''
+    props = ' '.join(x for x in (s.get('stage', {}).get(page['n'], ''), s.get('props', '')) if x)
     text = TEMPLATE.format(place=s['place'], props=props, cast='\n'.join(lines), art=art, zone=zone)
     return text, sheets
 

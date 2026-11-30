@@ -1279,7 +1279,7 @@ and the test checkout after the price was removed (en; 390 and 1440).
 
 ## 30 Nov 2026 (late): Book pictures, the first illustrated book (B03 "The Chalk Sun")
 - All 13 pages drawn with Nano Banana Pro and in the reader (test backend only):
-  `content/stories/b03/pages/01..13.webp` (896 x 1200, 3:4, webp quality 80, 736 KB in all); `story.json`
+  `content/stories/b03/pages/01..13.webp` (896 x 1200, 3:4, webp quality 80, about 0.8 MB in all); `story.json`
   `pages[].image` points at them. The local loader (`src/data/local/content.ts`) serves them as hashed build files only
   after the access check; a launch build carries none (the rule-6 scan in `e2e/stage4b1.spec.ts` now also compares
   every built file's bytes with every story picture, recording and film, and checks the test build is not blind).
@@ -1290,27 +1290,32 @@ and the test checkout after the price was removed (en; 390 and 1440).
   note without its "Calm area" sentence → the calm band (top or bottom HALF, from `zone.v`; faces and action in the
   middle two-thirds of the width, because a phone crops the sides) → no words or numbers. References sent: the
   label-free style sheet, `a04-p5.jpg`, the named characters' sheets, the story's approved page 1 (and for the
-  finished-sun pages, page 11). For a new story, add its `STORY[...]` entry (place, props, costume) and any new core
+  finished-sun pages, page 11; for the plain-sun pages 3-8, page 2). For a new story, add its `STORY[...]` entry (place, props, costume) and any new core
   character to `CORE`.
-- Cost and time: about 16 s per call, free allowance, no refusals. 23 calls for 13 pages (page 1 twice; pages
-  2, 3, 4, 5, 6, 8, 10, 12, 13 redrawn once; picked 1:t1 2:t2 3:t1 4:t2 5:t2 6:t2 7:t1 8:t1 9:t1 10:t2 11:t1 12:t2
-  13:t2). Looking, picking and redrawing took longer than drawing (about 1 hour for the book).
-- Weak points (all looked at in `qa/out/b03-book/` and `qa/out/b03-book/all/`, every page at 390 px in both languages):
-  - On a phone the words' band reaches about half the page. Page 1: Baba Karim's face is under the words (fine at 768
-    and 1440 px). Page 2: the lower half of the chalk sun is under the words. Page 5: Baba Karim is half covered.
-    These were drawn with a 40% calm band; the template now asks for half. Pages 1, 2 and 5 need a third try (the
-    two-try cap was kept).
-  - The story's "state" drifts: the sun already has beams on pages 3 and 6 (they come on page 9); on page 8 the grey
-    stripe is missing and the scooter stands instead of lying down; page 9's stripe is not grey. Say the sun's state
-    in every prompt (the template's `props` is one fixed line; a per-page state is the next improvement).
-  - Page 4's anger glow reads a little like flames. Page 1 shows a ground-floor-height balcony on a plain wall, not a
-    clear block of flats; later pages show more of the block.
-  - Pictures were checked by me only (faces, clothes, no extra people, hands, no text); no Haiku checker or fresh
-    reviewer yet. Nano Banana copied Baba Karim from the page-1 reference into page 8 once (rejected): keep "ONLY
-    these characters" and reject such tries.
+- Cost and time: about 16 s per call, free allowance, no refusals. 37 calls for 13 pages over two rounds. Round 1:
+  23 calls. Round 2 (coordinator's fixes): per-page sun stage added to the template (`STORY[id]['stage']`), calm band
+  raised to half the page, and 14 more calls (page 1 tries 3-4; pages 2 and 9 try 3; pages 3, 4, 5, 6, 8 tries 3-4).
+  Finals: 1:t4 2:t3 3:t4 4:t2 5:t2 6:t4 7:t1 8:t4 9:t3 10:t2 11:t1 12:t2 13:t2. Pages changed in round 2: 1, 2, 3,
+  6, 8, 9. A plain no-beam sun only came out when the clean page-2 sun was sent as an extra reference.
+- Looked at every page at 390 px (`qa/out/b03-book/all/`, English and Arabic) and the four stops at 768 and 1440 px:
+  - Pass at all sizes: pages 2, 3, 6, 7, 8, 9, 10, 11, 12, 13 (page 9: the lowest beams sit under the words on a
+    phone; the sun and children are clear).
+  - Page 1 FAILS: it now reads clearly as a block of flats (three storeys, balconies, green door), but Baba Karim's
+    face is under the words at 390 px and partly at 1440 px (fine at 768). Four tries could not get his balcony into
+    the lower half: Nano Banana keeps a first-floor balcony in the upper third.
+  - Page 5 FAILS at 390 px: Baba Karim is half under the words (same cause). Tries 3 and 4 were no better; try 2 kept.
+  - Page 4: the anger glow still reads like flames. Try 3 drew Maya twice and try 4 drew real flames; try 2 kept.
+  - Ideas for these three: draw page 1 and 5 with Baba Karim on a raised ground-floor balcony (as in page-1 try 1)
+    or move their words to the bottom band in a redraw; for page 4, ask for a plain warm-red background colour
+    (a mood wash over the whole wall) instead of a glow around her.
+  - Other drift: on page 8 the stripe is faint; on pages 3-8 the tyre stripe sometimes runs beside the sun more
+    than through it.
+  - Pictures were checked by me only (faces, clothes, extra or duplicated people, hands, no text); no Haiku checker
+    or fresh reviewer yet. Nano Banana once copied Baba Karim from the page-1 reference into page 8 and once drew
+    Maya twice (page 4): both rejected.
 - Checks: typecheck clean; 556 unit tests pass; reader e2e (reader, stage4b1 incl. the rule-6 scans, stage4c, recheck-27nov, b03-book) 40 passed, 6 skipped (desktop-only checks on the phone project) (`tests/stage4c-local.test.ts` now allows a whole illustrated book);
   `e2e/b03-book.spec.ts` (sign-up, test pass for 4-5, B03 at 390/768/1440 in English and Arabic, every story page
-  has its loaded webp, screenshots) passes.
+  has its loaded webp, screenshots) passes; after round 2 it passed again (2 of 2), unit tests and typecheck rerun.
 - To open it on the preview: sign up (any email, test mode), pick ages 4-5, start the trial, then buy a test pass for
   ages 4-5 (B03 is not one of the three trial stories), open "The Chalk Sun". Preview republished 30 Nov.
 - Screenshots (git-tracked, forced past the qa/out ignore): `qa/out/b03-book/` (cover, page 1, middle, last at 390,
