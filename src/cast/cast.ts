@@ -1,7 +1,9 @@
 /**
- * The first cast: thirteen character sheets across all five life stages. They are the fixed cast for activity
+ * The first cast: fourteen character sheets across all five life stages. They are the fixed cast for activity
  * instructions (a teacher, a mother, a father, two grandparents, four children) plus toddlers and teenagers, and
- * they are the test set for the character builder. Stories add their own sheets beside these; nothing here is
+ * they are the test set for the character builder. Eight of the nine recurring characters the owner approved on
+ * 30 Nov 2026 have a sheet here (sari, maya, salma = Teacher Layla, hala, karim, widad, nabil, lulu; Amir has none
+ * yet), coloured after their pictures in docs/film/cast/. CAST.md maps them to the core ids (core-sari and so on). Stories add their own sheets beside these; nothing here is
  * the brand. Sheets are plain data: the flat puppet and the 3D figure are both built from them.
  */
 import { BUILDS, type Sheet } from './sheet'
@@ -17,8 +19,8 @@ export const CAST: Sheet[] = [
   },
   {
     id: 'lulu', name: n('لولو', 'לולו', 'Lulu'), stage: 'toddler', build: { ...BUILDS.toddler, girth: 0.7 },
-    skin: '#8a5636', hair: { style: 'curls', color: '#2a1a16' }, eyes: { color: '#2e1c14', size: 1 },
-    top: { style: 'dress', color: '#e8705a', trim: '#ffe9c4', pattern: 'dots' }, bottom: { style: 'none', color: '#e8705a' }, shoes: { style: 'sandals', color: '#f6d98a' },
+    skin: '#d39a6e', hair: { style: 'curls', color: '#3a1f16' }, eyes: { color: '#2e1c14', size: 1 },
+    top: { style: 'dress', color: '#e8705a', trim: '#f6e6c6', pattern: 'dots' }, bottom: { style: 'none', color: '#e8705a' }, shoes: { style: 'sandals', color: '#efc65a' },
     manner: 'Round and cuddly; hugs first, asks later; claps for everything.',
   },
   {
@@ -35,11 +37,18 @@ export const CAST: Sheet[] = [
     manner: 'Careful and thoughtful; hands in pockets; looks twice before he tries.',
   },
   {
-    id: 'maya', name: n('مايا', 'מאיה', 'Maya'), stage: 'child', build: { ...BUILDS.child, height: 0.6, girth: 0.4 },
-    skin: '#b97a50', hair: { style: 'bob', color: '#1f1416' }, eyes: { color: '#2e1c14', size: 0.75 },
-    top: { style: 'tee', color: '#f2c94c', trim: '#ffffff' }, bottom: { style: 'skirt', color: '#7a4f9a' }, shoes: { style: 'shoes', color: '#ffffff' },
-    extras: ['glasses'], extraColors: { glasses: '#d8563e' },
-    manner: 'The one who knows; stands very straight; pushes her glasses up before she speaks.',
+    id: 'sari', name: n('ساري', 'סארי', 'Sari'), stage: 'child', build: { ...BUILDS.child },
+    skin: '#d9a074', hair: { style: 'curls', color: '#3a1f16' }, eyes: { color: '#3a2418', size: 0.85 }, brows: { color: '#2a1712', weight: 0.8 },
+    top: { style: 'jumper', color: '#d4a03a', trim: '#f3e6c8' }, bottom: { style: 'trousers', color: '#2f5f63' }, shoes: { style: 'shoes', color: '#b8453a' },
+    extras: ['freckles'],
+    manner: 'Full of energy and ideas; his feet never stay still, and he turns any game into a new one.',
+  },
+  {
+    id: 'maya', name: n('مايا', 'מאיה', 'Maya', 'Maja'), stage: 'child', build: { ...BUILDS.child, girth: 0.42 },
+    skin: '#c08a62', hair: { style: 'ponytail', color: '#241613' }, eyes: { color: '#2e1c14', size: 0.8 },
+    top: { style: 'dress', color: '#7b3a5e', trim: '#f4e6cf', pattern: 'plain' }, bottom: { style: 'trousers', color: '#2f5f63' }, shoes: { style: 'shoes', color: '#f4efe6' },
+    extras: ['glasses'], extraColors: { glasses: '#d9503f' },
+    manner: 'The one who knows; stands very straight; thinks before she speaks, and is kind about it.',
   },
   {
     id: 'yousef', name: n('يوسف', 'יוסף', 'Yousef'), stage: 'child', build: { ...BUILDS.child, height: 0.66, girth: 0.6 },
@@ -62,35 +71,36 @@ export const CAST: Sheet[] = [
     manner: 'All elbows and knees; shy until he forgets to be.',
   },
   {
-    id: 'salma', name: n('المعلمة سلمى', 'המורה סלמא', 'Miss Salma', 'Frøken Salma'), stage: 'adult', build: { ...BUILDS.adult, height: 0.97 },
-    skin: '#d79a6e', hair: { style: 'covered', color: '#3b2118', cover: '#e9c46a' }, eyes: { color: '#4a2f22', size: 0.6 },
-    top: { style: 'tunic', color: '#2f7f86', trim: '#f7e2b0' }, bottom: { style: 'trousers', color: '#f1e3c4' }, shoes: { style: 'shoes', color: '#8a4a3a' },
-    manner: 'The teacher: unhurried, bends down to a child\'s height, delighted by small things.',
+    // Teacher Layla (approved 30 Nov 2026). The id stays 'salma' because studio scenes refer to it.
+    id: 'salma', name: n('المعلمة ليلى', 'הגננת ליילה', 'Teacher Layla', 'Layla'), stage: 'adult', build: { ...BUILDS.adult, height: 0.97 },
+    skin: '#e0a77e', hair: { style: 'long', color: '#3a2418' }, eyes: { color: '#4a2f22', size: 0.6 },
+    top: { style: 'jumper', color: '#5f9a8c', trim: '#f3e8d2' }, bottom: { style: 'skirt', color: '#2f4470' }, shoes: { style: 'shoes', color: '#7a4a2c' },
+    manner: 'The teacher: unhurried and noticing; sees what a child needs and bends down to their height.',
   },
   {
-    id: 'hala', name: n('ماما هالة', 'אמא האלה', 'Mama Hala', 'Mor Hala'), stage: 'adult', build: { ...BUILDS.adult, height: 0.95, girth: 0.56 },
+    id: 'hala', name: n('ماما هالة', 'אמא הלה', 'Mama Hala', 'Mor Hala'), stage: 'adult', build: { ...BUILDS.adult, height: 0.95, girth: 0.56 },
     skin: '#bf8257', hair: { style: 'long', color: '#2a1714' }, eyes: { color: '#3a2418', size: 0.6 },
-    top: { style: 'shirt', color: '#f3e7cf', trim: '#f3e7cf' }, bottom: { style: 'skirt', color: '#d9603f' }, shoes: { style: 'sandals', color: '#8a4a3a' },
+    top: { style: 'shirt', color: '#f3e7cf', trim: '#f3e7cf' }, bottom: { style: 'skirt', color: '#c25a36' }, shoes: { style: 'sandals', color: '#8a4a3a' },
     manner: 'The mother: warm and a little tired; her hands are always doing two things.',
   },
   {
     id: 'karim', name: n('بابا كريم', 'אבא כרים', 'Baba Karim', 'Far Karim'), stage: 'adult', build: { ...BUILDS.adult, height: 1.03, girth: 0.62, shoulders: 1.7 },
     skin: '#c98e62', hair: { style: 'short', color: '#241715' }, eyes: { color: '#3a2418', size: 0.5 }, brows: { color: '#241715', weight: 0.9 },
-    top: { style: 'shirt', color: '#7fb0d8', trim: '#ffffff', pattern: 'stripes' }, bottom: { style: 'trousers', color: '#4a4a5e' }, shoes: { style: 'shoes', color: '#6b4030' },
+    top: { style: 'shirt', color: '#a8c6e4', trim: '#ffffff', pattern: 'stripes' }, bottom: { style: 'trousers', color: '#55585e' }, shoes: { style: 'shoes', color: '#6b4030' },
     extras: ['beard'],
     manner: 'The father: big and gentle; laughs with his whole chest; crouches to listen.',
   },
   {
     id: 'widad', name: n('تيتا وداد', 'סבתא וידאד', 'Teta Widad', 'Bedste Widad'), stage: 'elder', build: { ...BUILDS.elder, height: 0.88, girth: 0.72 },
     skin: '#d9a47c', hair: { style: 'bun', color: '#d9d4cf' }, eyes: { color: '#5a4636', size: 0.5 }, brows: { color: '#a9a29c', weight: 0.4 },
-    top: { style: 'apron', color: '#e2674a', trim: '#8fb7a8', pattern: 'dots' }, bottom: { style: 'skirt', color: '#5b6a9a' }, shoes: { style: 'shoes', color: '#6b4030' },
+    top: { style: 'apron', color: '#e2674a', trim: '#8fb7a8', pattern: 'dots' }, bottom: { style: 'skirt', color: '#7b93b3' }, shoes: { style: 'shoes', color: '#6b4030' },
     extras: ['glasses'], extraColors: { glasses: '#8a6a4a' },
     manner: 'The grandmother: small, round and quick; a hand on your cheek before you can say hello.',
   },
   {
     id: 'nabil', name: n('جدو نبيل', 'סבא נביל', 'Jiddo Nabil', 'Bedstefar Nabil'), stage: 'elder', build: { ...BUILDS.elder, girth: 0.5 },
     skin: '#b98058', hair: { style: 'none', color: '#e6e1da' }, eyes: { color: '#4a3a2c', size: 0.45 }, brows: { color: '#e6e1da', weight: 1 },
-    top: { style: 'coat', color: '#8a6fa8', trim: '#f4ecd8' }, bottom: { style: 'trousers', color: '#6b7a6a' }, shoes: { style: 'shoes', color: '#4a3028' },
+    top: { style: 'coat', color: '#a996c9', trim: '#f4ecd8' }, bottom: { style: 'trousers', color: '#8aa58a' }, shoes: { style: 'shoes', color: '#4a3028' },
     extras: ['moustache', 'hat', 'cane'], extraColors: { hat: '#e7c583', cane: '#8a5a3a' },
     manner: 'The grandfather: slow, upright, twinkling; tells a story with one raised finger.',
   },

@@ -1,24 +1,31 @@
 # The StoryTime cast: character bible (30 Nov 2026)
 
+**Approved by the owner, 30 Nov 2026** ("approved the drawings and characters"): all nine sheets and the group
+picture. Teacher Layla stays as drawn, without a headscarf. These sheets are now the master reference for every book
+page and film.
+
 One sheet per core character, drawn with Nano Banana Pro (`gemini-3-pro-image`) in the approved look
 (`docs/film/reference/approved-look-30nov/`). Every future book page and film sends these sheets as references so the
-faces stay the same. **Status: waiting for the owner to approve each face.**
+faces stay the same. **Status: approved (30 Nov 2026).** Style reference without name labels:
+`docs/film/reference/approved-look-30nov/a04-sheet-nolabels.jpg` (send this one, not the labelled original).
 
 Each sheet shows: front, three-quarter (walking) and side views, a smiling face close-up, and three expressions
 (happy, surprised, sad but gentle), on a plain cream background, 16:9, with no words in the picture.
 
-| File | Who |
-|---|---|
-| `sari-sheet.jpg` | Sari |
-| `maya-sheet.jpg` | Maya |
-| `amir-sheet.jpg` | Amir |
-| `layla-sheet.jpg` | Teacher Layla |
-| `mama-sheet.jpg` | Mama Hala |
-| `baba-sheet.jpg` | Baba Karim |
-| `teta-sheet.jpg` | Teta Widad |
-| `jiddo-sheet.jpg` | Jiddo Nabil |
-| `lulu-sheet.jpg` | Lulu |
-| `cast-group.jpg` | All nine together in a sunny garden (4:3), a check of heights and one shared world |
+| Core id | File | Who | Arabic | Hebrew | English | Danish | `cast.ts` id |
+|---|---|---|---|---|---|---|---|
+| `core-sari` | `sari-sheet.jpg` | Sari | ساري | סארי | Sari | Sari | `sari` |
+| `core-maya` | `maya-sheet.jpg` | Maya | مايا | מאיה | Maya | Maja | `maya` |
+| `core-amir` | `amir-sheet.jpg` | Amir | أمير | אמיר | Amir | Amir | none yet |
+| `core-layla` | `layla-sheet.jpg` | Teacher Layla | المعلمة ليلى | הגננת ליילה | Teacher Layla | Layla | `salma` (kept so older scenes still work) |
+| `core-mama` | `mama-sheet.jpg` | Mama Hala | ماما هالة | אמא הלה | Mama Hala | Mor Hala | `hala` |
+| `core-baba` | `baba-sheet.jpg` | Baba Karim | بابا كريم | אבא כרים | Baba Karim | Far Karim | `karim` |
+| `core-teta` | `teta-sheet.jpg` | Teta Widad | تيتا وداد | סבתא וידאד | Teta Widad | Bedste Widad | `widad` |
+| `core-jiddo` | `jiddo-sheet.jpg` | Jiddo Nabil | جدو نبيل | סבא נביל | Jiddo Nabil | Bedstefar Nabil | `nabil` |
+| `core-lulu` | `lulu-sheet.jpg` | Lulu | لولو | לולו | Lulu | Lulu | `lulu` |
+| | `cast-group.jpg` | All nine together in a sunny garden (4:3), a check of heights and one shared world | | | | | |
+
+The core ids are stable: stories point at them (for example in `cast.json`), and they never change when a name does.
 
 Sources: Sari, Amir and Layla come from the first build (`origin/laptop/landing-v2`); the adults' names and colours
 come from `src/cast/cast.ts`; Maya is a new design (the `maya` sheet in `cast.ts` gave her glasses, purple and white
@@ -37,7 +44,7 @@ shoes); Lulu is the toddler sheet in `cast.ts`, made Sari's little sister.
 - **Personality:** full of energy and ideas; his feet never stay still, and he turns any game into a new one.
 
 ### Maya, the girl hero (about 5)
-- **Names:** Arabic مايا · Hebrew מאיה · English Maya · Danish **Maja** (recommended; see the name notes below)
+- **Names:** Arabic مايا · Hebrew מאיה · English Maya · Danish Maja
 - **Hair:** very dark brown, thick, in one high bouncy ponytail with a teal hair tie and a soft side fringe.
 - **Skin and face:** warm medium-brown olive skin, rosy freckles on the cheeks, big dark-brown eyes; round red-coral
   glasses she always wears.
@@ -65,18 +72,18 @@ shoes); Lulu is the toddler sheet in `cast.ts`, made Sari's little sister.
 ## The adults
 
 ### Teacher Layla, the kindergarten teacher (early thirties)
-- **Names:** Arabic المعلمة ليلى · Hebrew הגננת ליילה · English Teacher Layla · Danish Layla (see the name notes)
+- **Names:** Arabic المعلمة ليلى · Hebrew הגננת ליילה · English Teacher Layla · Danish Layla
 - **Hair:** long, thick, wavy dark-brown hair worn loose past the shoulders.
 - **Skin and face:** warm light-olive skin, big gentle brown eyes, rosy cheeks, a calm kind smile.
 - **Clothes:** soft teal-green cardigan with wooden buttons over a cream blouse with a round collar; long navy A-line
   skirt; cream socks; brown mary-jane shoes.
 - **Personality:** unhurried and noticing; she sees what a child needs and bends down to their height.
-- **Change from the old sheet:** she replaces "Miss Salma" in `cast.ts`. Salma's headscarf is not used, under the rule
+- **Change from the old sheet:** she replaces "Miss Salma" in `cast.ts` (same id, `salma`). Salma's headscarf is not used, under the rule
   of no religious symbols; Layla's look follows the first build's picture of her instead (with the cardigan changed from
   rust to teal, because the old autumn colours are not reused).
 
 ### Mama Hala, the mother (mid-thirties)
-- **Names:** Arabic ماما هالة · Hebrew אמא הלה (recommended; see the name notes) · English Mama Hala · Danish Mor Hala
+- **Names:** Arabic ماما هالة · Hebrew אמא הלה · English Mama Hala · Danish Mor Hala
 - **Hair:** long, thick, softly wavy very dark brown hair in a loose low ponytail over one shoulder.
 - **Skin and face:** warm medium-brown skin, warm dark-brown eyes, full brows, a loving smile.
 - **Clothes:** loose cream-white cotton blouse with sleeves rolled to the elbow; long terracotta-orange skirt; brown
@@ -117,17 +124,17 @@ shoes); Lulu is the toddler sheet in `cast.ts`, made Sari's little sister.
 Baba is the tallest, then Jiddo, Mama and Layla. Teta is the shortest adult. Sari, Maya and Amir are the same height,
 about the adults' waist. Lulu is clearly the smallest.
 
-## Name notes (to be confirmed by a native-speaker review of each language)
+## Name notes (fixes applied 30 Nov 2026; a native-speaker review of each language is still welcome)
 - **Sari:** ساري is a real Arabic given name. In Hebrew, סארי (with alef) is the usual way to write an Arabic name with a
   long "a", like סאמי, and it cannot be misread. Keep both.
-- **Maya:** مايا and מאיה are the standard spellings. **Danish: recommend "Maja".** It is the usual Danish spelling of
+- **Maya:** مايا and מאיה are the standard spellings. **Danish: "Maja" (applied).** It is the usual Danish spelling of
   the name and has been one of the most common girls' names in Denmark, so Danish children read it at once; it sounds
   the same as Maya. "Maya" would also be understood, but would look foreign. (This comes from general knowledge and was
   not checked against Danish name statistics in this session.)
-- **Layla:** in Hebrew, ליילה is recommended over לילה, which is also the everyday word for "night". The role word for a
+- **Layla (applied):** in Hebrew, ליילה is used, not לילה, which is also the everyday word for "night". The role word for a
   kindergarten teacher in Hebrew is גננת. In Danish, children call kindergarten staff by first name, so plain "Layla" is
-  likely more natural than "Frøken Layla" (the old sheet used "Frøken Salma").
+  used, not "Frøken Layla" (the old sheet used "Frøken Salma").
 - **Hala:** `cast.ts` writes her Hebrew name as האלה, which a Hebrew reader takes as "the goddess" or "the terebinth".
-  **Recommend הלה**, which reads as Hala.
+  **Fixed to הלה**, which reads as Hala.
 - **Teta and Jiddo** stay as names in English, as in `cast.ts`. Danish uses Bedste and Bedstefar. A per-language review
   may prefer Grandma and Grandpa in English.

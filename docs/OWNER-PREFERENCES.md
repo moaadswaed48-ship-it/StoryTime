@@ -62,3 +62,5 @@ Every session and helper reads this before building or drawing. His own words ar
   grandparents, a teacher) and friends. "Imagine you are a writer that published those 45 stories."
 - Languages (30 Nov): every story has the same features in all four languages and switches fully; never mix languages
   except where truly necessary, because the site is sold to people of different languages.
+- Cast APPROVED (30 Nov): "approved the drawings and characters": all nine sheets and the group picture in
+  `docs/film/cast/` (CAST.md) are the master reference. Teacher Layla stays as drawn, without a headscarf.

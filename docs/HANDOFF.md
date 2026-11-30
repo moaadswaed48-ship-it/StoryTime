@@ -1251,3 +1251,15 @@ and the test checkout after the price was removed (en; 390 and 1440).
   passed). Not yet looked at by a fresh reviewer; no Safari or real iPhone check.
 - New backbone plan: `docs/MASTER-PLAN.md` (the 22 Nov plan is in `docs/archive/`). Next is Step 1 (the recurring
   family), after his answers to Part E questions 1 and 2.
+
+## 30 Nov: cast approved
+- The owner approved all nine character sheets and the group picture ("approved the drawings and characters").
+  `docs/film/cast/CAST.md` is marked approved and lists each core id (`core-sari` … `core-lulu`) with names in all four
+  languages. Teacher Layla stays as drawn, without a headscarf.
+- Name fixes: Hebrew הלה (not האלה), Hebrew ליילה (not לילה), Danish Maja, Danish "Layla" without "Frøken".
+- Label-free style reference: `docs/film/reference/approved-look-30nov/a04-sheet-nolabels.jpg` (the SAMI and GRANDPA
+  labels painted over in the cream background). Send this one with future pictures.
+- `src/cast/cast.ts`: Miss Salma is now Teacher Layla (id kept as `salma`, used by studio scenes); Sari added; the old
+  Maya sheet redone to the approved Maya; Lulu, Hala, Karim, Widad and Nabil colours moved toward their sheets. Amir has
+  no `cast.ts` sheet yet. Typecheck clean; 511 unit tests passed.
+- Next: part B of the batch plan (`docs/story-room/CAST-MAP.md`, who plays in which story).
