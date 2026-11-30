@@ -6,15 +6,15 @@
   "owner": "storytime",
   "lesson": "Invite a classmate who is left out into the game.",
   "cast": [
-    "c02-mira",
-    "c02-adrian",
-    "c02-fast-jumper",
+    "c02-sari",
+    "c02-maya",
+    "c02-amir",
     "c02-first-grader"
   ],
   "pages": [
     {
       "n": 1,
-      "art": "A school playground on a spring morning at break time: a corner by a low wall, an almond tree in pale blossom, a long rope swinging so fast it is a blur. Two children turn it, two more wait in a short line; one jumper is mid-air in the middle. Mira (ponytail, coral T-shirt) waits in the line, bouncing on her toes. Feeling: speed and noise, fun. Calm area: the plain sky across the top.",
+      "art": "A school playground on a spring morning at break time: a corner by a low wall, an almond tree in pale blossom, a long rope swinging so fast it is a blur. Two children turn it, two more wait in a short line; one jumper is mid-air in the middle. Sari (curly mop, mustard-yellow hoodie) waits in the line, bouncing on his toes. Feeling: speed and noise, fun. Calm area: the plain sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -24,7 +24,7 @@
     },
     {
       "n": 2,
-      "art": "Two moments side by side in one picture. On one side Mira is in the rope, both feet in the air, ponytail flying, laughing. On the other side Adrian (tall, long-legged, curly hair, blue striped T-shirt) has the rope caught round one ankle; the turners have stopped; two children in the line groan with their heads back. Adrian's ears are red. Feeling: Mira's joy, Adrian's embarrassment, nobody cruel. Calm area: the sky across the top.",
+      "art": "Two moments side by side in one picture. On one side Sari is in the rope, both feet in the air, curls flying, laughing. On the other side Maya (ponytail, round red glasses, plum pinafore) has the rope caught round one ankle; the turners have stopped; two children in the line groan with their heads back. Maya's ears are red. Feeling: Sari's joy, Maya's embarrassment, nobody cruel. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -34,7 +34,7 @@
     },
     {
       "n": 3,
-      "art": "A wooden bench by the wire fence at the edge of the playground, in the light shade of the almond tree. Adrian sits on it alone, hands under his legs, feet swinging, watching the rope game far off (small, at the other side of the picture). In the rope game, Mira is the only one turning her head towards the bench. Feeling: quiet, a little lonely; lots of empty ground between the bench and the game. Calm area: the empty playground surface across the bottom.",
+      "art": "A wooden bench by the wire fence at the edge of the playground, in the light shade of the almond tree. Maya sits on it alone, hands under her legs, feet swinging, watching the rope game far off (small, at the other side of the picture). In the rope game, Sari is the only one turning his head towards the bench. Feeling: quiet, a little lonely; lots of empty ground between the bench and the game. Calm area: the empty playground surface across the bottom.",
       "zone": {
         "side": "full",
         "v": "bottom",
@@ -44,7 +44,7 @@
     },
     {
       "n": 4,
-      "art": "A memory, drawn in softer, paler colours inside a rounded frame: a smaller Mira, new at the school, sitting alone on the same bench, holding the strap of a big new school bag, watching other children turn the rope. Around the frame, the real Mira today stands still in the line, looking towards the bench. Feeling: remembering, understanding. Calm area: the plain wall across the top.",
+      "art": "A memory, drawn in softer, paler colours inside a rounded frame: a smaller Sari, new at the school, sitting alone on the same bench, holding the strap of a big new school bag, watching other children turn the rope. Around the frame, the real Sari today stands still in the line, looking towards the bench. Feeling: remembering, understanding. Calm area: the plain wall across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -54,7 +54,7 @@
     },
     {
       "n": 5,
-      "art": "Mira stands by the bench, holding out one hand towards Adrian, smiling. Adrian, still sitting, shrugs, half hopeful. Behind Mira, a basket of play things by the wall with an old, faded rope coiled on top. Feeling: a small, brave invitation. Calm area: the sky and blossom across the top.",
+      "art": "Sari stands by the bench, holding out one hand towards Maya, smiling. Maya, still sitting, shrugs, half hopeful. Behind Sari, a basket of play things by the wall with an old, faded rope coiled on top. Feeling: a small, brave invitation. Calm area: the sky and blossom across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -64,7 +64,7 @@
     },
     {
       "n": 6,
-      "art": "In a quiet patch of playground, Mira and Adrian turn the old rope together. The rope is drawn as one big, slow, wide arc high above their heads (a clear visible loop, not a blur), with a soft dust puff where it touches the ground. Their arms move at the same height, like a mirror. Feeling: calm, together, in time. Calm area: the sky across the top, above the arc.",
+      "art": "In a quiet patch of playground, Sari and Maya turn the old rope together. The rope is drawn as one big, slow, wide arc high above their heads (a clear visible loop, not a blur), with a soft dust puff where it touches the ground. Their arms move at the same height, like a mirror. Feeling: calm, together, in time. Calm area: the sky across the top, above the arc.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -74,7 +74,7 @@
     },
     {
       "n": 7,
-      "art": "A small first-grader (much smaller than Mira and Adrian, short bob, green dress) jumps over the slow rope with both feet tucked up, arms out, mouth wide open in a delighted laugh. Adrian, turning, leans towards her, encouraging. Feeling: a first time, pure delight. Calm area: the sky across the top.",
+      "art": "A small first-grader (much smaller than Sari and Maya, short bob, green dress) jumps over the slow rope with both feet tucked up, arms out, mouth wide open in a delighted laugh. Maya, turning, leans towards her, encouraging. Feeling: a first time, pure delight. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -84,7 +84,7 @@
     },
     {
       "n": 8,
-      "art": "A short line of three little first-graders waiting their turn at the slow rope, one already jumping. One small child has just stumbled and sits laughing on the ground; Mira and Adrian have paused, rope resting on the ground, smiling and waiting. At most six figures. Feeling: patient, happy. Calm area: the playground surface across the bottom.",
+      "art": "A short line of three little first-graders waiting their turn at the slow rope, one already jumping. One small child has just stumbled and sits laughing on the ground; Sari and Maya have paused, rope resting on the ground, smiling and waiting. At most six figures. Feeling: patient, happy. Calm area: the playground surface across the bottom.",
       "zone": {
         "side": "full",
         "v": "bottom",
@@ -94,7 +94,7 @@
     },
     {
       "n": 9,
-      "art": "The fast jumpers have stopped their game and come over: the fastest jumper (tall, orange T-shirt) stands in front with his arms folded and one eyebrow up. The little first-graders look down at their shoes. Adrian's hands are frozen on the rope. Mira holds her breath, cheeks puffed. Feeling: a tense, uncertain moment. Calm area: the sky across the top.",
+      "art": "The fast jumpers have stopped their game and come over: Amir, Amir (olive-green jumper), stands in front with his arms folded and one eyebrow up. The little first-graders look down at their shoes. Maya's hands are frozen on the rope. Sari holds his breath, cheeks puffed. Feeling: a tense, uncertain moment. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -104,7 +104,7 @@
     },
     {
       "n": 10,
-      "art": "Comedy: the fastest jumper is in the air far too early, while the slow rope is still high above his head; he lands as the rope comes down on the backs of his legs. His face: surprised, then laughing. Mira and Adrian keep turning, calm. Feeling: a funny surprise, nobody unkind. Calm area: the sky across the top.",
+      "art": "Comedy: Amir is in the air far too early, while the slow rope is still high above his head; he lands as the rope comes down on the backs of his legs. His face: surprised, then laughing. Sari and Maya keep turning, calm. Feeling: a funny surprise, nobody unkind. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -114,7 +114,7 @@
     },
     {
       "n": 11,
-      "art": "Adrian explains with one hand: he points at the spot where the rope touches the ground. The fast jumpers watch him closely. One of them is crouched, waiting, knees bent, very serious; another has tripped and is laughing on the ground, and the little ones laugh too. Feeling: learning together, laughing together. Calm area: the playground surface across the bottom.",
+      "art": "Maya explains with one hand: she points at the spot where the rope touches the ground. The fast jumpers watch her closely. One of them is crouched, waiting, knees bent, very serious; another has tripped and is laughing on the ground, and the little ones laugh too. Feeling: learning together, laughing together. Calm area: the playground surface across the bottom.",
       "zone": {
         "side": "full",
         "v": "bottom",
@@ -124,7 +124,7 @@
     },
     {
       "n": 12,
-      "art": "A huddle by the wall: the fastest jumper, Mira, Adrian and two first-graders, heads close together, agreeing. The fastest jumper holds up two fingers and then one. Everyone nods. No writing or signs anywhere. Feeling: a plan everyone shares. Calm area: the sky across the top.",
+      "art": "A huddle by the wall: Amir, Sari, Maya and two first-graders, heads close together, agreeing. Amir holds up two fingers and then one. Everyone nods. No writing or signs anywhere. Feeling: a plan everyone shares. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -134,7 +134,7 @@
     },
     {
       "n": 13,
-      "art": "The next day: one long rope, turned slowly by the fastest jumper and Mira in a wide, visible arc. Adrian is in the middle of it, mid-jump, landing neatly, arms loose, smiling. Two first-graders at the side clap the beat. Feeling: lightness, belonging. Calm area: the sky across the top.",
+      "art": "The next day: one long rope, turned slowly by Amir and Sari in a wide, visible arc. Maya is in the middle of it, mid-jump, landing neatly, arms loose, smiling. Two first-graders at the side clap the beat. Feeling: lightness, belonging. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -182,7 +182,7 @@
       {
         "n": 3,
         "page": 1,
-        "action": "7 s. Close on the fastest jumper, cupping his hands to shout.",
+        "action": "7 s. Close on Amir, cupping his hands to shout.",
         "sound": [
           "the rope, very fast"
         ],
@@ -193,7 +193,7 @@
       {
         "n": 4,
         "page": 2,
-        "action": "8 s. Mira runs in, bounces many times without missing, runs out, laughing.",
+        "action": "8 s. Sari runs in, bounces many times without missing, runs out, laughing.",
         "sound": [
           "quick light hops",
           "the tune skipping along"
@@ -205,7 +205,7 @@
       {
         "n": 5,
         "page": 2,
-        "action": "8 s. Adrian runs in; the rope catches his ankle; everything stops. The others groan.",
+        "action": "8 s. Maya runs in; the rope catches her ankle; everything stops. The others groan.",
         "sound": [
           "the rope snags: a dull flop",
           "the music stops"
@@ -217,7 +217,7 @@
       {
         "n": 6,
         "page": 2,
-        "action": "6 s. Adrian, ears red, walks slowly to the back of the line. No words.",
+        "action": "6 s. Maya, ears red, walks slowly to the back of the line. No words.",
         "sound": [
           "a falling two-note sigh on marimba"
         ],
@@ -235,7 +235,7 @@
       {
         "n": 8,
         "page": 3,
-        "action": "12 s. Scene 2, the bench. Another break. Wide: the bench by the fence, far from the game; Adrian sits on it alone.",
+        "action": "12 s. Scene 2, the bench. Another break. Wide: the bench by the fence, far from the game; Maya sits on it alone.",
         "sound": [
           "the rope game far away",
           "a bird on the fence"
@@ -247,7 +247,7 @@
       {
         "n": 9,
         "page": 3,
-        "action": "8 s. Close on his feet swinging under the bench, out of time with the far-off rope. Breathing room, no words.",
+        "action": "8 s. Close on her feet swinging under the bench, out of time with the far-off rope. Breathing room, no words.",
         "sound": [
           "the far rope",
           "wind in the almond tree"
@@ -257,7 +257,7 @@
       {
         "n": 10,
         "page": 3,
-        "action": "8 s. In the game, Mira lands and turns her head towards the bench. She stops.",
+        "action": "8 s. In the game, Sari lands and turns his head towards the bench. He stops.",
         "sound": [
           "the rope",
           "one quiet note"
@@ -269,7 +269,7 @@
       {
         "n": 11,
         "page": 4,
-        "action": "14 s. Scene 3, the memory. The colours soften and pale: a smaller Mira, new, sits on the same bench with a big school bag, watching. The sun's shadow creeps slowly across the ground to show a long, long break. Then the colours come back.",
+        "action": "14 s. Scene 3, the memory. The colours soften and pale: a smaller Sari, new, sits on the same bench with a big school bag, watching. The sun's shadow creeps slowly across the ground to show a long, long break. Then the colours come back.",
         "sound": [
           "the tune slowed and quiet",
           "a ticking wood block, slow"
@@ -281,16 +281,16 @@
       {
         "n": 12,
         "page": 4,
-        "action": "6 s. Back to today. Mira steps out of the line. No words.",
+        "action": "6 s. Back to today. Sari steps out of the line. No words.",
         "sound": [
-          "her footsteps"
+          "his footsteps"
         ],
         "lines": []
       },
       {
         "n": 13,
         "page": 5,
-        "action": "9 s. Scene 4, the invitation. Mira at the bench, holding out her hand. Adrian shrugs.",
+        "action": "9 s. Scene 4, the invitation. Sari at the bench, holding out her hand. Maya shrugs.",
         "sound": [
           "a soft chord"
         ],
@@ -302,7 +302,7 @@
       {
         "n": 14,
         "page": 5,
-        "action": "8 s. Mira grins, as if slow is the best news she has heard all day.",
+        "action": "8 s. Sari grins, as if slow is the best news he has heard all day.",
         "sound": [
           "a bright little rising run"
         ],
@@ -313,7 +313,7 @@
       {
         "n": 15,
         "page": 5,
-        "action": "7 s. She pulls the old rope out of the play basket by the wall; it uncoils like a lazy snake. No words.",
+        "action": "7 s. He pulls the old rope out of the play basket by the wall; it uncoils like a lazy snake. No words.",
         "sound": [
           "rope sliding out of the basket"
         ],
@@ -365,7 +365,7 @@
       {
         "n": 20,
         "page": 7,
-        "action": "8 s. Adrian leans towards her as he turns.",
+        "action": "8 s. Maya leans towards her as he turns.",
         "sound": [
           "swish, thump"
         ],
@@ -418,7 +418,7 @@
       {
         "n": 25,
         "page": 9,
-        "action": "9 s. Scene 6, the challenge. The fast jumpers come over; the fastest folds his arms.",
+        "action": "9 s. Scene 6, the challenge. The fast jumpers come over; Amir folds his arms.",
         "sound": [
           "the music thins out"
         ],
@@ -429,7 +429,7 @@
       {
         "n": 26,
         "page": 9,
-        "action": "7 s. The little ones look down; Adrian's hands stop; Mira holds her breath. Silence. No words.",
+        "action": "7 s. The little ones look down; Maya's hands stop; Sari holds her breath. Silence. No words.",
         "sound": [
           "silence",
           "one bird"
@@ -439,7 +439,7 @@
       {
         "n": 27,
         "page": 10,
-        "action": "6 s. Mira starts turning again, calm.",
+        "action": "6 s. Sari starts turning again, calm.",
         "sound": [
           "swish, thump"
         ],
@@ -450,7 +450,7 @@
       {
         "n": 28,
         "page": 10,
-        "action": "9 s. The fastest jumper runs in and jumps far too early; the rope taps the backs of his legs. Comic. No words.",
+        "action": "9 s. Amir runs in and jumps far too early; the rope taps the backs of his legs. Comic. No words.",
         "sound": [
           "a hop too soon",
           "a comic plucked boing"
@@ -472,7 +472,7 @@
       {
         "n": 30,
         "page": 11,
-        "action": "8 s. Adrian points at the spot where the rope touches the ground.",
+        "action": "8 s. Maya points at the spot where the rope touches the ground.",
         "sound": [
           "swish, thump"
         ],
@@ -496,7 +496,7 @@
       {
         "n": 32,
         "page": 11,
-        "action": "8 s. The fastest jumper waits, waits… and lands it. He punches the air. No words.",
+        "action": "8 s. Amir waits, waits… and lands it. He punches the air. No words.",
         "sound": [
           "a clean hop",
           "a cheer"
@@ -506,7 +506,7 @@
       {
         "n": 33,
         "page": 12,
-        "action": "11 s. Scene 7, the new rule. A huddle by the wall; the fastest holds up two fingers, then one.",
+        "action": "11 s. Scene 7, the new rule. A huddle by the wall; Amir holds up two fingers, then one.",
         "sound": [
           "the tune returns, warm"
         ],
@@ -538,7 +538,7 @@
       {
         "n": 36,
         "page": 13,
-        "action": "16 s. Adrian runs in and jumps, landing on every beat; the first-graders clap the rhythm.",
+        "action": "16 s. Maya runs in and jumps, landing on every beat; the first-graders clap the rhythm.",
         "sound": [
           "swish, thump, hop, three times",
           "clapping on the beat"
@@ -550,7 +550,7 @@
       {
         "n": 37,
         "page": 13,
-        "action": "6 s. Close on Adrian's face mid-jump: a big, easy grin. No words.",
+        "action": "6 s. Close on Maya's face mid-jump: a big, easy grin. No words.",
         "sound": [
           "the tune at full warmth"
         ],
@@ -571,7 +571,7 @@
       {
         "n": 39,
         "page": 14,
-        "action": "8 s. Mira and Adrian turning the rope together, smiling at each other across it. No words.",
+        "action": "8 s. Sari and Maya turning the rope together, smiling at each other across it. No words.",
         "sound": [
           "swish, thump"
         ],

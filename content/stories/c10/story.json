@@ -3,7 +3,7 @@
   "ageGroups": ["6-8"],
   "owner": "storytime",
   "lesson": "Many birds fly far between their summer and winter homes, and why: white storks ride rising warm air over land, by day, to where there is food in winter.",
-  "cast": ["c10-girl", "c10-grandfather"],
+  "cast": ["c10-sari", "c10-nabil"],
   "pages": [
     {
       "n": 1,
@@ -67,13 +67,13 @@
     },
     {
       "n": 11,
-      "art": "On a dry grassy hill above the valley, in the shade of a small tree, a girl kneels with binoculars to her eyes; her grandfather sits beside her on a folding stool with a notebook open on his knee, drawing tally marks (four upright lines and one across, no digits). Below them, the valley of ponds and storks. Afternoon light. Feeling: excitement, sharing. Calm area: the sky across the top.",
+      "art": "On a dry grassy hill above the valley, in the shade of a small tree, a boy (Sari, unnamed) kneels with binoculars to his eyes; his grandfather (Jiddo Nabil, unnamed) sits beside him on a folding stool with a notebook open on his knee, drawing tally marks (four upright lines and one across, no digits). Below them, the valley of ponds and storks. Afternoon light. Feeling: excitement, sharing. Calm area: the sky across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 12,
-      "art": "Split picture: on the left, close on the notebook page filling up with rows of tally gates (four lines and one across), the girl's pencil moving. On the right, down by a pond, Long-Legs standing on one leg, looking up towards the hill; the girl, small on the hilltop, lowers her binoculars and waves. Feeling: a meeting without words. Calm area: the sky above the hill, across the top.",
+      "art": "Split picture: on the left, close on the notebook page filling up with rows of tally gates (four lines and one across), the boy's pencil moving. On the right, down by a pond, Long-Legs standing on one leg, looking up towards the hill; the boy, small on the hilltop, lowers his binoculars and waves. Feeling: a meeting without words. Calm area: the sky above the hill, across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -85,7 +85,7 @@
     },
     {
       "n": 14,
-      "art": "Last picture of the book: the girl and her grandfather on the hill, seen from behind, looking up at a slow white spiral of storks drifting away to the south in the morning sky. The girl holds her open notebook against her chest; on the open page is her own small drawing of a stork. Feeling: goodbye and hope. Calm area: the sky across the top.",
+      "art": "Last picture of the book: the boy and his grandfather on the hill, seen from behind, looking up at a slow white spiral of storks drifting away to the south in the morning sky. The boy holds his open notebook against his chest; on the open page is his own small drawing of a stork. Feeling: goodbye and hope. Calm area: the sky across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     }
@@ -121,17 +121,17 @@
       { "n": 26, "page": 10, "action": "12 s. A great white spiral of storks pours down into the valley, turning, landing at the edges of the ponds; the camera follows Long-Legs down to the water.", "sound": ["hundreds of wings", "splashes", "beaks clattering"], "lines": ["f16"] },
       { "n": 27, "page": 10, "action": "8 s. Storks walk in the shallow edges and eat. Long-Legs looks around at so many storks. No words.", "sound": ["water", "frogs"], "lines": [] },
       { "n": 28, "page": 10, "action": "8 s. Evening in the valley: the ponds turn pink, and storks stand in long rows along the banks. A breath. No words.", "sound": ["frogs", "crickets"], "lines": [] },
-      { "n": 29, "page": 11, "action": "9 s. Scene 7, the hill. Up on a dry hill, a girl lies on her tummy with binoculars; her grandfather sits on a folding stool with a notebook.", "sound": ["grasshoppers", "a new, warm theme on guitar"], "lines": ["f17"] },
-      { "n": 30, "page": 11, "action": "10 s. The grandfather draws four upright lines and one across them in the notebook, slowly, then hands her the pencil.", "sound": ["pencil scratches"], "lines": ["f18"] },
-      { "n": 31, "page": 12, "action": "11 s. The girl counts and draws, counts and draws; rows of little gates fill the page. She counts on the beat.", "sound": ["pencil strokes in a rhythm", "five beats and a chime, again"], "lines": ["f19"] },
+      { "n": 29, "page": 11, "action": "9 s. Scene 7, the hill. Up on a dry hill, a boy lies on his tummy with binoculars; his grandfather sits on a folding stool with a notebook.", "sound": ["grasshoppers", "a new, warm theme on guitar"], "lines": ["f17"] },
+      { "n": 30, "page": 11, "action": "10 s. The grandfather draws four upright lines and one across them in the notebook, slowly, then hands him the pencil.", "sound": ["pencil scratches"], "lines": ["f18"] },
+      { "n": 31, "page": 12, "action": "11 s. The boy counts and draws, counts and draws; rows of little gates fill the page. She counts on the beat.", "sound": ["pencil strokes in a rhythm", "five beats and a chime, again"], "lines": ["f19"] },
       { "n": 32, "page": 12, "action": "9 s. Through the binoculars (a circle view): one young stork by a pond, standing on one leg, looking straight up at the hill.", "sound": ["a single soft note"], "lines": ["f20"] },
       { "n": 33, "page": 12, "action": "8 s. She lowers the binoculars and waves. Far below, Long-Legs tilts his head. No words.", "sound": ["the warm theme, tender"], "lines": [] },
       { "n": 34, "page": 13, "action": "9 s. Scene 8, morning. Mist on the ponds; the storks wait. The sun warms the field and the faint stripes start to turn.", "sound": ["morning birds", "the shimmer"], "lines": ["f21"] },
       { "n": 35, "page": 13, "action": "8 s. Long-Legs opens his wings first and steps into the warm air.", "sound": ["one whoosh"], "lines": ["f22"] },
       { "n": 36, "page": 13, "action": "12 s. He circles up, and the others rise behind him into the same turning tower, round and round, up and up. The camera turns with them.", "sound": ["the waltz tune returns, full"], "lines": ["f23"] },
       { "n": 37, "page": 13, "action": "8 s. The turning tower of storks leans and drifts south; below, the ponds and the hill grow small. No words.", "sound": ["the waltz, drifting away"], "lines": [] },
-      { "n": 38, "page": 14, "action": "9 s. On the hill, the girl and her grandfather watch the slow white tower drift south.", "sound": ["the warm theme and the waltz together"], "lines": ["f24", "f25"] },
-      { "n": 39, "page": 14, "action": "8 s. The girl draws one more stork in her notebook, smiling.", "sound": ["pencil"], "lines": ["f26"] },
+      { "n": 38, "page": 14, "action": "9 s. On the hill, the boy and his grandfather watch the slow white tower drift south.", "sound": ["the warm theme and the waltz together"], "lines": ["f24", "f25"] },
+      { "n": 39, "page": 14, "action": "8 s. The boy draws one more stork in his notebook, smiling.", "sound": ["pencil"], "lines": ["f26"] },
       { "n": 40, "page": 14, "action": "14 s. Closing image: an empty, bright morning sky with one last faint spiral far to the south, and the valley of shining ponds below. Nothing moves but the light. Hold the still picture 6 s while the music ends, then stop. No autoplay.", "sound": ["the last notes of the flute", "wind"], "lines": [] }
     ]
   },

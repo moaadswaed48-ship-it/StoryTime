@@ -6,14 +6,15 @@
   "owner": "storytime",
   "lesson": "Cross the street safely: stop at the kerb, look both ways every time, even when you hear nothing, wait for the green light, walk.",
   "cast": [
-    "c07-noah",
+    "c07-amir",
     "c07-cousin",
-    "c07-rider"
+    "c07-rider",
+    "c07-aunt"
   ],
   "pages": [
     {
       "n": 1,
-      "art": "A city street on a warm early-autumn morning: low blocks of flats with balconies, a few street trees, shop awnings. Noah (six, short curly hair, a school bag almost as big as his back) walks beside his big cousin (ten, long ponytail, denim jacket). Noah's aunt (the cousin's mother, an adult in a long green cardigan and flat shoes, a shopping bag on one arm; no cast sheet, a silent background figure) walks with them and holds Noah's hand at every crossing. She bows to him playfully, one hand on her chest, like a knight. Feeling: a new school year, a game beginning. Calm area: the sky across the top.",
+      "art": "A city street on a warm early-autumn morning: low blocks of flats with balconies, a few street trees, shop awnings. Amir (six, straight black fringe, olive-green jumper, a school bag almost as big as his back) walks beside his big cousin (ten, long ponytail, denim jacket). Amir's aunt (Auntie from B01, the cousin's mother: her bun, green coat and a bag on one arm; a silent background figure) walks with them and holds Amir's hand at every crossing. She bows to him playfully, one hand on her chest, like a knight. Feeling: a new school year, a game beginning. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -23,7 +24,7 @@
     },
     {
       "n": 2,
-      "art": "A crossing with a pedestrian light (shown as a small glowing walking figure, no words or numbers) and white stripes. Noah stands at the kerb, his toes right at the edge, his head turned to look along the road; he holds his aunt's hand; his cousin stands one step behind him. A car waits at the stop line. Traffic drives on the right, as in Israel. Feeling: careful, proud. Calm area: the sky across the top.",
+      "art": "A crossing with a pedestrian light (shown as a small glowing walking figure, no words or numbers) and white stripes. Amir stands at the kerb, his toes right at the edge, his head turned to look along the road; he holds his aunt's hand; his cousin stands one step behind him. A car waits at the stop line. Traffic drives on the right, as in Israel. Feeling: careful, proud. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -33,7 +34,7 @@
     },
     {
       "n": 3,
-      "art": "A wider street: a simple bus passing, one car behind it. Noah waits at the kerb, holding his aunt's hand, with his chest puffed out and his chin up, feeling very tall; his cousin hides a smile behind her hand. Feeling: confidence, almost too much. Calm area: the sky across the top.",
+      "art": "A wider street: a simple bus passing, one car behind it. Amir waits at the kerb, holding his aunt's hand, with his chest puffed out and his chin up, feeling very tall; his cousin hides a smile behind her hand. Feeling: confidence, almost too much. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -43,7 +44,7 @@
     },
     {
       "n": 4,
-      "art": "Noah walks along the pavement with one hand cupped to his ear, eyes half closed, listening; small curved lines from a bus round the corner and a motorbike show the sounds reaching him before the vehicles appear. His cousin and his aunt, a step behind, watch him, eyebrows raised. Feeling: clever-feeling, a little too sure. Calm area: the sky across the top.",
+      "art": "Amir walks along the pavement with one hand cupped to his ear, eyes half closed, listening; small curved lines from a bus round the corner and a motorbike show the sounds reaching him before the vehicles appear. His cousin and his aunt, a step behind, watch him, eyebrows raised. Feeling: clever-feeling, a little too sure. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -53,7 +54,7 @@
     },
     {
       "n": 5,
-      "art": "A small, quiet side street: a little bakery with bread in the window and a curl of warm steam from a vent. White stripes cross the narrow road; there is no traffic light. Noah stands at the kerb with his eyes closed, listening, his hand in his aunt's. The street looks empty. Feeling: quiet, peaceful, a held breath. Calm area: the plain wall above the bakery across the top.",
+      "art": "A small, quiet side street: a little bakery with bread in the window and a curl of warm steam from a vent. White stripes cross the narrow road; there is no traffic light. Amir stands at the kerb with his eyes closed, listening, his hand in his aunt's. The street looks empty. Feeling: quiet, peaceful, a held breath. Calm area: the plain wall above the bakery across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -63,7 +64,7 @@
     },
     {
       "n": 6,
-      "art": "Noah has one foot lifted to step off the kerb, arms out, face happy and sure. His aunt's hand holds his firmly, keeping him on the kerb, and his cousin's hand has just landed on his shoulder. Far down the street, very small and easy to miss, there is a bicycle coming. Feeling: the moment before. Calm area: the wall above across the top.",
+      "art": "Amir has one foot lifted to step off the kerb, arms out, face happy and sure. His aunt's hand holds his firmly, keeping him on the kerb, and his cousin's hand has just landed on his shoulder. Far down the street, very small and easy to miss, there is a bicycle coming. Feeling: the moment before. Calm area: the wall above across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -73,7 +74,7 @@
     },
     {
       "n": 7,
-      "art": "The bicycle with a small electric motor box glides past right in front of the kerb, quick and smooth, its rider (a woman in a helmet and a yellow jacket) leaning forward; only two soft lines behind the tyres, no sound lines at all. Noah, back on the kerb, his aunt holding his hand and his cousin's hand on his shoulder, has his mouth open in surprise. Nobody is hurt; the bicycle is past. Feeling: a fright, safely over. Calm area: the wall across the top.",
+      "art": "The bicycle with a small electric motor box glides past right in front of the kerb, quick and smooth, its rider (a woman in a helmet and a yellow jacket) leaning forward; only two soft lines behind the tyres, no sound lines at all. Amir, back on the kerb, his aunt holding his hand and his cousin's hand on his shoulder, has his mouth open in surprise. Nobody is hurt; the bicycle is past. Feeling: a fright, safely over. Calm area: the wall across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -83,7 +84,7 @@
     },
     {
       "n": 8,
-      "art": "The rider, already further down the road, turns her head and lifts one hand in an apology. On the kerb, Noah stands very still, small, his aunt holding his hand, his cousin's hand still on his shoulder; all three look after the bicycle. Feeling: shaken, quiet. Calm area: the sky across the top.",
+      "art": "The rider, already further down the road, turns her head and lifts one hand in an apology. On the kerb, Amir stands very still, small, his aunt holding his hand, his cousin's hand still on his shoulder; all three look after the bicycle. Feeling: shaken, quiet. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -93,7 +94,7 @@
     },
     {
       "n": 9,
-      "art": "Noah looks up at his cousin, eyes wide; she crouches beside him so their faces are level, serious and kind. His aunt stands beside them, nodding, still holding Noah's hand. Behind them the empty, quiet street and the bakery. Feeling: understanding, comfort. Calm area: the plain wall across the top.",
+      "art": "Amir looks up at his cousin, eyes wide; she crouches beside him so their faces are level, serious and kind. His aunt stands beside them, nodding, still holding Amir's hand. Behind them the empty, quiet street and the bakery. Feeling: understanding, comfort. Calm area: the plain wall across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -103,7 +104,7 @@
     },
     {
       "n": 10,
-      "art": "Noah at the kerb, turning his head very carefully, his whole body following the look; his aunt holding his hand and his cousin beside him. Then, in the same picture, the three of them walking across the white stripes together, Noah holding his aunt's hand, past the bakery window. Feeling: careful, calm, trust. Calm area: the sky across the top.",
+      "art": "Amir at the kerb, turning his head very carefully, his whole body following the look; his aunt holding his hand and his cousin beside him. Then, in the same picture, the three of them walking across the white stripes together, Amir holding his aunt's hand, past the bakery window. Feeling: careful, calm, trust. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -113,7 +114,7 @@
     },
     {
       "n": 11,
-      "art": "The school gate with a few children going in; Noah's aunt stands a little behind, smiling. Noah's cousin grins down at him with her hands on her knees; Noah stands very straight, his chin up, a serious little smile. Feeling: pride, a promise. Calm area: the sky above the gate across the top.",
+      "art": "The school gate with a few children going in; Amir's aunt stands a little behind, smiling. Amir's cousin grins down at him with her hands on her knees; Amir stands very straight, his chin up, a serious little smile. Feeling: pride, a promise. Calm area: the sky above the gate across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -123,7 +124,7 @@
     },
     {
       "n": 12,
-      "art": "The next morning: Noah walks in front, his cousin one step behind, humming with her eyes on him. At a quiet corner with no cars in sight, Noah has stopped at the kerb anyway, holding his aunt's hand, and is looking carefully along the road. Feeling: a leader, calm and sure. Calm area: the sky across the top.",
+      "art": "The next morning: Amir walks in front, his cousin one step behind, humming with her eyes on him. At a quiet corner with no cars in sight, Amir has stopped at the kerb anyway, holding his aunt's hand, and is looking carefully along the road. Feeling: a leader, calm and sure. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -133,7 +134,7 @@
     },
     {
       "n": 13,
-      "art": "The bakery crossing again. Noah stands at the kerb holding his aunt's hand, looking, and this time he sees the electric bicycle in good time, still far up the street. The rider (the same woman in the yellow jacket) has stopped before the white stripes, one foot on the ground, and waves the three of them across with a smile. Feeling: everything working as it should, friendly. Calm area: the wall across the top.",
+      "art": "The bakery crossing again. Amir stands at the kerb holding his aunt's hand, looking, and this time he sees the electric bicycle in good time, still far up the street. The rider (the same woman in the yellow jacket) has stopped before the white stripes, one foot on the ground, and waves the three of them across with a smile. Feeling: everything working as it should, friendly. Calm area: the wall across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -143,7 +144,7 @@
     },
     {
       "n": 14,
-      "art": "At the school gate: the cousin makes a deep, comic knight's bow to Noah, one hand sweeping out; Noah laughs with his head back; his aunt smiles beside them. Behind them, far off, the little bakery crossing with its white stripes in the morning light. Last picture of the book: joy, safety, a promise kept. Calm area: the sky across the top.",
+      "art": "At the school gate: the cousin makes a deep, comic knight's bow to Amir, one hand sweeping out; Amir laughs with his head back; his aunt smiles beside them. Behind them, far off, the little bakery crossing with its white stripes in the morning light. Last picture of the book: joy, safety, a promise kept. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -168,7 +169,7 @@
       {
         "n": 2,
         "page": 1,
-        "action": "6 s. Close on Noah's new shoes and his big school bag bouncing as he walks. No words.",
+        "action": "6 s. Close on Amir's new shoes and his big school bag bouncing as he walks. No words.",
         "sound": [
           "small quick footsteps"
         ],
@@ -177,7 +178,7 @@
       {
         "n": 3,
         "page": 1,
-        "action": "9 s. Noah, his cousin and his aunt walk along the pavement (the aunt is a silent adult figure with no cast sheet; she holds Noah's hand at every crossing in every shot).",
+        "action": "9 s. Amir, his cousin and his aunt walk along the pavement (the aunt is a silent adult figure with no cast sheet; she holds Amir's hand at every crossing in every shot).",
         "sound": [
           "the tune"
         ],
@@ -188,7 +189,7 @@
       {
         "n": 4,
         "page": 1,
-        "action": "8 s. The cousin makes a playful knight's bow to Noah.",
+        "action": "8 s. The cousin makes a playful knight's bow to Amir.",
         "sound": [
           "a little fanfare on the guitar"
         ],
@@ -199,7 +200,7 @@
       {
         "n": 5,
         "page": 2,
-        "action": "12 s. Scene 2, the first crossing. Noah stops at the kerb, toes at the edge, takes his aunt's hand and turns his head one way, the other way, the first way again, on three soft beats. No words.",
+        "action": "12 s. Scene 2, the first crossing. Amir stops at the kerb, toes at the edge, takes his aunt's hand and turns his head one way, the other way, the first way again, on three soft beats. No words.",
         "sound": [
           "three soft woodblock beats"
         ],
@@ -208,7 +209,7 @@
       {
         "n": 6,
         "page": 2,
-        "action": "8 s. The pedestrian light shows the red figure; Noah waits. Then the green walking figure lights up and the crossing beeps. No words.",
+        "action": "8 s. The pedestrian light shows the red figure; Amir waits. Then the green walking figure lights up and the crossing beeps. No words.",
         "sound": [
           "a car idling",
           "the crossing's beeping signal"
@@ -230,7 +231,7 @@
       {
         "n": 8,
         "page": 3,
-        "action": "10 s. The second crossing: a bus rumbles past and a car hoots. Noah takes his aunt's hand and does it all again, quicker.",
+        "action": "10 s. The second crossing: a bus rumbles past and a car hoots. Amir takes his aunt's hand and does it all again, quicker.",
         "sound": [
           "a bus rumbling",
           "a short car hoot"
@@ -251,7 +252,7 @@
       {
         "n": 10,
         "page": 4,
-        "action": "14 s. Scene 3, listening. Noah walks with his eyes half closed and one hand cupped to his ear; each vehicle's sound arrives before the vehicle itself appears round the corner: a bus, a motorbike, a car.",
+        "action": "14 s. Scene 3, listening. Amir walks with his eyes half closed and one hand cupped to his ear; each vehicle's sound arrives before the vehicle itself appears round the corner: a bus, a motorbike, a car.",
         "sound": [
           "a bus approaching",
           "a motorbike buzzing",
@@ -272,7 +273,7 @@
       {
         "n": 12,
         "page": 4,
-        "action": "8 s. Noah boasts to his cousin.",
+        "action": "8 s. Amir boasts to his cousin.",
         "sound": [
           "the tune, a bit cocky"
         ],
@@ -304,7 +305,7 @@
       {
         "n": 15,
         "page": 5,
-        "action": "12 s. Noah stops at the kerb, takes his aunt's hand and closes his eyes to listen: the sound track drops to almost nothing.",
+        "action": "12 s. Amir stops at the kerb, takes his aunt's hand and closes his eyes to listen: the sound track drops to almost nothing.",
         "sound": [
           "near silence",
           "one bird"
@@ -338,7 +339,7 @@
       {
         "n": 18,
         "page": 6,
-        "action": "6 s. Noah sighs and turns his head to look. No words.",
+        "action": "6 s. Amir sighs and turns his head to look. No words.",
         "sound": [
           "a small sigh"
         ],
@@ -347,7 +348,7 @@
       {
         "n": 19,
         "page": 7,
-        "action": "14 s. In real time, not slowed down: the electric bicycle glides past right in front of the kerb, quick and silent; the picture shows it clearly, the sound track has only a soft hiss of tyres. Noah is safe on the kerb, his hand in his aunt's. No words.",
+        "action": "14 s. In real time, not slowed down: the electric bicycle glides past right in front of the kerb, quick and silent; the picture shows it clearly, the sound track has only a soft hiss of tyres. Amir is safe on the kerb, his hand in his aunt's. No words.",
         "sound": [
           "a soft tyre hiss, nothing else"
         ],
@@ -367,7 +368,7 @@
       {
         "n": 21,
         "page": 8,
-        "action": "14 s. Noah stands very still on the kerb, his aunt holding his hand, his cousin's hand on his shoulder. Breathing room. No words.",
+        "action": "14 s. Amir stands very still on the kerb, his aunt holding his hand, his cousin's hand on his shoulder. Breathing room. No words.",
         "sound": [
           "a heartbeat, slowing",
           "one bird"
@@ -377,7 +378,7 @@
       {
         "n": 22,
         "page": 9,
-        "action": "8 s. Noah looks up at his cousin.",
+        "action": "8 s. Amir looks up at his cousin.",
         "sound": [
           "quiet"
         ],
@@ -399,7 +400,7 @@
       {
         "n": 24,
         "page": 9,
-        "action": "8 s. Noah looks at the empty, quiet road. A pigeon walks across the stripes, silent too. No words.",
+        "action": "8 s. Amir looks at the empty, quiet road. A pigeon walks across the stripes, silent too. No words.",
         "sound": [
           "a pigeon's soft steps"
         ],
@@ -408,7 +409,7 @@
       {
         "n": 25,
         "page": 10,
-        "action": "16 s. Scene 5, again. Noah takes a deep breath and does it slowly: stop; look one way; the other way; the first way again.",
+        "action": "16 s. Scene 5, again. Amir takes a deep breath and does it slowly: stop; look one way; the other way; the first way again.",
         "sound": [
           "a breath",
           "three soft woodblock beats"
@@ -420,7 +421,7 @@
       {
         "n": 26,
         "page": 10,
-        "action": "8 s. Nothing is coming. The three of them walk across together, Noah holding his aunt's hand, past the smell of bread.",
+        "action": "8 s. Nothing is coming. The three of them walk across together, Amir holding his aunt's hand, past the smell of bread.",
         "sound": [
           "footsteps",
           "the tune, gentle"
@@ -444,7 +445,7 @@
       {
         "n": 28,
         "page": 11,
-        "action": "8 s. Noah stands up very straight.",
+        "action": "8 s. Amir stands up very straight.",
         "sound": [
           "the tune"
         ],
@@ -464,7 +465,7 @@
       {
         "n": 30,
         "page": 12,
-        "action": "18 s. Scene 7, the next morning. A montage of crossings with Noah in front: stop, take his aunt's hand, look, look, look, wait, walk; his cousin humming one step behind.",
+        "action": "18 s. Scene 7, the next morning. A montage of crossings with Amir in front: stop, take his aunt's hand, look, look, look, wait, walk; his cousin humming one step behind.",
         "sound": [
           "the tune, confident",
           "the cousin humming",
@@ -477,7 +478,7 @@
       {
         "n": 31,
         "page": 12,
-        "action": "8 s. A silent side street: Noah stops, takes his aunt's hand and looks anyway; his cousin nods. No words.",
+        "action": "8 s. A silent side street: Amir stops, takes his aunt's hand and looks anyway; his cousin nods. No words.",
         "sound": [
           "quiet",
           "one bird"
@@ -487,7 +488,7 @@
       {
         "n": 32,
         "page": 13,
-        "action": "12 s. The bakery crossing. Noah stops and looks, and this time sees the electric bicycle in good time, coming slowly up the street. No words.",
+        "action": "12 s. The bakery crossing. Amir stops and looks, and this time sees the electric bicycle in good time, coming slowly up the street. No words.",
         "sound": [
           "a soft tyre hiss, far away"
         ],
@@ -507,7 +508,7 @@
       {
         "n": 34,
         "page": 14,
-        "action": "8 s. Noah looks the other way too, then walks across hand in hand with his aunt, waving to the rider with his free hand.",
+        "action": "8 s. Amir looks the other way too, then walks across hand in hand with his aunt, waving to the rider with his free hand.",
         "sound": [
           "footsteps",
           "the tune"
@@ -519,7 +520,7 @@
       {
         "n": 35,
         "page": 14,
-        "action": "6 s. From the far kerb, Noah looks back at the white stripes for a moment. No words.",
+        "action": "6 s. From the far kerb, Amir looks back at the white stripes for a moment. No words.",
         "sound": [
           "the bakery radio, faint"
         ],
@@ -539,7 +540,7 @@
       {
         "n": 37,
         "page": 14,
-        "action": "8 s. Noah laughs, head back, and runs into school. No words.",
+        "action": "8 s. Amir laughs, head back, and runs into school. No words.",
         "sound": [
           "laughter",
           "the school bell"

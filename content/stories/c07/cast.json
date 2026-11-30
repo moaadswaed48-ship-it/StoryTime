@@ -1,19 +1,17 @@
 [
   {
-    "id": "c07-noah",
-    "name": { "ar": "نُوح", "he": "נֹחַ", "en": "Noah", "da": "Noah" },
+    "id": "c07-amir",
+    "ref": "core-amir",
+    "name": { "ar": "أَمير", "he": "אָמִיר", "en": "Amir", "da": "Amir" },
     "stage": "child",
-    "build": { "height": 0.57, "heads": 4.4, "girth": 0.48, "shoulders": 1.08 },
-    "skin": "#b97a50",
-    "hair": { "style": "curls", "color": "#241715" },
-    "eyes": { "color": "#3a2418", "size": 0.84 },
-    "brows": { "color": "#241715", "weight": 0.6 },
-    "top": { "style": "tee", "color": "#f2c94c", "trim": "#ffffff", "pattern": "plain" },
-    "bottom": { "style": "shorts", "color": "#36507e" },
-    "shoes": { "style": "shoes", "color": "#d8563e" },
-    "extras": ["bag"],
-    "extraColors": { "bag": "#3f9a8f" },
-    "manner": "Six, new at big school and very proud of it; puffs out his chest when he gets something right; cups his hand to his ear to listen; when he is serious, his whole body turns with his head as he looks."
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#efc6a4",
+    "hair": { "style": "short", "color": "#111111" },
+    "eyes": { "color": "#3a2418", "size": 0.85 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c0582e" },
+    "bottom": { "style": "trousers", "color": "#a99c86" },
+    "shoes": { "style": "shoes", "color": "#2a3550" },
+    "manner": "Six, in his first week at big school and very proud of it; excitable and impatient; puffs out his chest when he gets something right; cups his hand to his ear to listen."
   },
   {
     "id": "c07-cousin",
@@ -27,7 +25,7 @@
     "top": { "style": "coat", "color": "#5a79c4", "trim": "#f4ecd8", "pattern": "plain" },
     "bottom": { "style": "trousers", "color": "#3a3a44" },
     "shoes": { "style": "shoes", "color": "#f4f0e6" },
-    "manner": "Ten, calm and playful; makes deep comic knight's bows; walks one step behind so Noah can lead; a hand on his shoulder says more than words; crouches to his level when something matters."
+    "manner": "Ten, calm and playful; makes deep comic knight's bows; walks one step behind so Amir can lead; a hand on his shoulder says more than words; crouches to his level when something matters."
   },
   {
     "id": "c07-rider",
@@ -44,5 +42,21 @@
     "extras": ["hat"],
     "extraColors": { "hat": "#e2674a" },
     "manner": "Rides an electric bicycle, leaning forward, in a helmet (drawn as the hat) and a bright yellow jacket; quick to apologise over her shoulder; the next day slows down and waves the children across with a smile."
+  },
+  {
+    "id": "c07-aunt",
+    "name": { "ar": "خالَته", "he": "הַדּוֹדָה", "en": "his aunt", "da": "hans moster" },
+    "stage": "adult",
+    "build": { "height": 1, "heads": 6, "girth": 0.55, "shoulders": 1.5 },
+    "skin": "#b98058",
+    "hair": { "style": "bun", "color": "#3a2520" },
+    "eyes": { "color": "#3a2418", "size": 0.6 },
+    "brows": { "color": "#3a2520", "weight": 0.7 },
+    "top": { "style": "coat", "color": "#6f8a4a", "trim": "#e9d8b4" },
+    "bottom": { "style": "trousers", "color": "#5a4a3c" },
+    "shoes": { "style": "shoes", "color": "#4a3028" },
+    "extras": ["bag"],
+    "extraColors": { "bag": "#8a5a3a" },
+    "manner": "Amir's aunt, his mother's sister (the same woman as Auntie in B01, here in town clothes). Calm and unhurried; holds Amir's hand at every crossing and lets him lead; silent in this story."
   }
 ]

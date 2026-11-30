@@ -1,9 +1,9 @@
 {
   "title": "Sneglerunden",
   "names": {
-    "c02-mira": "Mira",
-    "c02-adrian": "Adrian",
-    "c02-fast-jumper": "den hurtigste hopper",
+    "c02-sari": "Sari",
+    "c02-maya": "Maja",
+    "c02-amir": "Amir",
     "c02-first-grader": "en pige fra første klasse"
   },
   "pages": [
@@ -14,63 +14,63 @@
     },
     {
       "n": 2,
-      "text": "Mira elskede det hurtige tov. Hun kunne springe ind, hoppe tolv gange og springe ud igen uden en eneste fejl. Men Adrian snublede altid. Tovet fangede hans ankel, og legen stoppede. »Åh, Adrian!« stønnede de andre. Adrian blev rød i hovedet og stillede sig bagerst i køen.",
-      "speech": "Mira elskede det hurtige tov. Hun kunne springe ind, hoppe tolv gange og springe ud igen uden en eneste fejl. Men Adrian snublede altid. Tovet fangede hans ankel, og legen stoppede. »Åh, Adrian!« stønnede de andre. Adrian blev rød i hovedet og stillede sig bagerst i køen."
+      "text": "Sari elskede det hurtige tov. Han kunne springe ind, hoppe tolv gange og springe ud igen uden en eneste fejl. Men Maja snublede altid. Tovet fangede hendes ankel, og legen stoppede. »Åh, Maja!« stønnede de andre. Maja blev rød i hovedet og stillede sig bagerst i køen.",
+      "speech": "Sari elskede det hurtige tov. Han kunne springe ind, hoppe tolv gange og springe ud igen uden en eneste fejl. Men Maja snublede altid. Tovet fangede hendes ankel, og legen stoppede. »Åh, Maja!« stønnede de andre. Maja blev rød i hovedet og stillede sig bagerst i køen."
     },
     {
       "n": 3,
-      "text": "En dag stillede Adrian sig ikke i køen. Han sad på bænken ved hegnet, dinglede med benene og så tovet gå rundt. Klask, klask, klask. Ingen opdagede at han var væk. Ingen undtagen Mira.",
-      "speech": "En dag stillede Adrian sig ikke i køen. Han sad på bænken ved hegnet, dinglede med benene og så tovet gå rundt. Klask, klask, klask. Ingen opdagede at han var væk. Ingen undtagen Mira."
+      "text": "En dag stillede Maja sig ikke i køen. Hun sad på bænken ved hegnet, dinglede med benene og så tovet gå rundt. Klask, klask, klask. Ingen opdagede at hun var væk. Ingen undtagen Sari.",
+      "speech": "En dag stillede Maja sig ikke i køen. Hun sad på bænken ved hegnet, dinglede med benene og så tovet gå rundt. Klask, klask, klask. Ingen opdagede at hun var væk. Ingen undtagen Sari."
     },
     {
       "n": 4,
-      "text": "Mira kendte den bænk. I sin første uge på skolen havde hun også siddet der. Dengang ville ingen lade hende svinge tovet. Hun huskede hvor langt et frikvarter kan være når man sidder helt alene på en bænk.",
-      "speech": "Mira kendte den bænk. I sin første uge på skolen havde hun også siddet der. Dengang ville ingen lade hende svinge tovet. Hun huskede hvor langt et frikvarter kan være når man sidder helt alene på en bænk."
+      "text": "Sari kendte den bænk. I sin første uge på skolen havde han også siddet der. Dengang ville ingen lade ham svinge tovet. Han huskede hvor langt et frikvarter kan være når man sidder helt alene på en bænk.",
+      "speech": "Sari kendte den bænk. I sin første uge på skolen havde han også siddet der. Dengang ville ingen lade ham svinge tovet. Han huskede hvor langt et frikvarter kan være når man sidder helt alene på en bænk."
     },
     {
       "n": 5,
-      "text": "Mira gik ud af køen og hen til ham. »Vil du svinge sammen med mig?« spurgte hun. Adrian trak på skuldrene. »Jeg er for langsom.« »Fint,« sagde Mira. »Så prøver vi langsomt.« Hun hentede et gammelt tov i legetøjskurven ved muren.",
-      "speech": "Mira gik ud af køen og hen til ham. »Vil du svinge sammen med mig?« spurgte hun. Adrian trak på skuldrene. »Jeg er for langsom.« »Fint,« sagde Mira. »Så prøver vi langsomt.« Hun hentede et gammelt tov i legetøjskurven ved muren."
+      "text": "Sari gik ud af køen og hen til hende. »Vil du svinge sammen med mig?« spurgte han. Maja trak på skuldrene. »Jeg er for langsom.« »Fint,« sagde Sari. »Så prøver vi langsomt.« Han hentede et gammelt tov i legetøjskurven ved muren.",
+      "speech": "Sari gik ud af køen og hen til hende. »Vil du svinge sammen med mig?« spurgte han. Maja trak på skuldrene. »Jeg er for langsom.« »Fint,« sagde Sari. »Så prøver vi langsomt.« Han hentede et gammelt tov i legetøjskurven ved muren."
     },
     {
       "n": 6,
-      "text": "De fandt et roligt sted i skolegården og svingede tovet sammen, langsomt. Det steg op i en bred, rund bue og kom ned med et blødt bump. Svup … bump. Svup … bump. Adrians ende og Miras ende bevægede sig præcis samtidig.",
-      "speech": "De fandt et roligt sted i skolegården og svingede tovet sammen, langsomt. Det steg op i en bred, rund bue og kom ned med et blødt bump. Svup … bump. Svup … bump. Adrians ende og Miras ende bevægede sig præcis samtidig."
+      "text": "De fandt et roligt sted i skolegården og svingede tovet sammen, langsomt. Det steg op i en bred, rund bue og kom ned med et blødt bump. Svup … bump. Svup … bump. Majas ende og Saris ende bevægede sig præcis samtidig.",
+      "speech": "De fandt et roligt sted i skolegården og svingede tovet sammen, langsomt. Det steg op i en bred, rund bue og kom ned med et blødt bump. Svup … bump. Svup … bump. Majas ende og Saris ende bevægede sig præcis samtidig."
     },
     {
       "n": 7,
-      "text": "En lille pige fra første klasse stod og kiggede. Hun havde aldrig hoppet i et langt tov før. »Må jeg?« hviskede hun. »Hop når det rører jorden,« sagde Adrian. Svup … bump … hop! Hun klarede det. Én gang, to gange, tre gange. Hun smilede over hele ansigtet.",
-      "speech": "En lille pige fra første klasse stod og kiggede. Hun havde aldrig hoppet i et langt tov før. »Må jeg?« hviskede hun. »Hop når det rører jorden,« sagde Adrian. Svup … bump … hop! Hun klarede det. Én gang, to gange, tre gange. Hun smilede over hele ansigtet."
+      "text": "En lille pige fra første klasse stod og kiggede. Hun havde aldrig hoppet i et langt tov før. »Må jeg?« hviskede hun. »Hop når det rører jorden,« sagde Maja. Svup … bump … hop! Hun klarede det. Én gang, to gange, tre gange. Hun smilede over hele ansigtet.",
+      "speech": "En lille pige fra første klasse stod og kiggede. Hun havde aldrig hoppet i et langt tov før. »Må jeg?« hviskede hun. »Hop når det rører jorden,« sagde Maja. Svup … bump … hop! Hun klarede det. Én gang, to gange, tre gange. Hun smilede over hele ansigtet."
     },
     {
       "n": 8,
-      "text": "Snart var der en hel kø af små fra første klasse. De hoppede ind én efter én, langsomt og forsigtigt, og næsten ingen snublede. Når nogen gjorde det, ventede Adrian og Mira bare og begyndte forfra. Svup … bump. Svup … bump. Det langsomme tov stod aldrig stille ret længe.",
-      "speech": "Snart var der en hel kø af små fra første klasse. De hoppede ind én efter én, langsomt og forsigtigt, og næsten ingen snublede. Når nogen gjorde det, ventede Adrian og Mira bare og begyndte forfra. Svup … bump. Svup … bump. Det langsomme tov stod aldrig stille ret længe."
+      "text": "Snart var der en hel kø af små fra første klasse. De hoppede ind én efter én, langsomt og forsigtigt, og næsten ingen snublede. Når nogen gjorde det, ventede Maja og Sari bare og begyndte forfra. Svup … bump. Svup … bump. Det langsomme tov stod aldrig stille ret længe.",
+      "speech": "Snart var der en hel kø af små fra første klasse. De hoppede ind én efter én, langsomt og forsigtigt, og næsten ingen snublede. Når nogen gjorde det, ventede Maja og Sari bare og begyndte forfra. Svup … bump. Svup … bump. Det langsomme tov stod aldrig stille ret længe."
     },
     {
       "n": 9,
-      "text": "De hurtige hoppere stoppede deres leg for at kigge. Den allerhurtigste lagde armene over kors. »Langsomt?« sagde han. »Det er da alt for nemt.« De små kiggede ned på deres sko. Adrian holdt tovet stille. Mira holdt vejret.",
-      "speech": "De hurtige hoppere stoppede deres leg for at kigge. Den allerhurtigste lagde armene over kors. »Langsomt?« sagde han. »Det er da alt for nemt.« De små kiggede ned på deres sko. Adrian holdt tovet stille. Mira holdt vejret."
+      "text": "De hurtige hoppere stoppede deres leg for at kigge. Amir, den allerhurtigste, lagde armene over kors. »Langsomt?« sagde han. »Det er da alt for nemt.« De små kiggede ned på deres sko. Maja holdt tovet stille. Sari holdt vejret.",
+      "speech": "De hurtige hoppere stoppede deres leg for at kigge. Amir, den allerhurtigste, lagde armene over kors. »Langsomt?« sagde han. »Det er da alt for nemt.« De små kiggede ned på deres sko. Maja holdt tovet stille. Sari holdt vejret."
     },
     {
       "n": 10,
-      "text": "»Så prøv selv,« sagde Mira og begyndte at svinge igen. Den hurtigste hopper løb ind og hoppede. For tidligt! Tovet ramte ham bag på benene. Han prøvede igen. For tidligt igen. Han grinede af sig selv. »Hvordan kan I vente så længe?« spurgte han.",
-      "speech": "»Så prøv selv,« sagde Mira og begyndte at svinge igen. Den hurtigste hopper løb ind og hoppede. For tidligt! Tovet ramte ham bag på benene. Han prøvede igen. For tidligt igen. Han grinede af sig selv. »Hvordan kan I vente så længe?« spurgte han."
+      "text": "»Så prøv selv,« sagde Sari og begyndte at svinge igen. Amir løb ind og hoppede. For tidligt! Tovet ramte ham bag på benene. Han prøvede igen. For tidligt igen. Han grinede af sig selv. »Hvordan kan I vente så længe?« spurgte han.",
+      "speech": "»Så prøv selv,« sagde Sari og begyndte at svinge igen. Amir løb ind og hoppede. For tidligt! Tovet ramte ham bag på benene. Han prøvede igen. For tidligt igen. Han grinede af sig selv. »Hvordan kan I vente så længe?« spurgte han."
     },
     {
       "n": 11,
-      "text": "»Kig på tovet,« sagde Adrian. »Hop når det rører jorden.« Én efter én prøvede de hurtige hoppere det langsomme tov. Nogle snublede, og alle grinede sammen. Det sværeste var faktisk at vente.",
-      "speech": "»Kig på tovet,« sagde Adrian. »Hop når det rører jorden.« Én efter én prøvede de hurtige hoppere det langsomme tov. Nogle snublede, og alle grinede sammen. Det sværeste var faktisk at vente."
+      "text": "»Kig på tovet,« sagde Maja. »Hop når det rører jorden.« Én efter én prøvede de hurtige hoppere det langsomme tov. Nogle snublede, og alle grinede sammen. Det sværeste var faktisk at vente.",
+      "speech": "»Kig på tovet,« sagde Maja. »Hop når det rører jorden.« Én efter én prøvede de hurtige hoppere det langsomme tov. Nogle snublede, og alle grinede sammen. Det sværeste var faktisk at vente."
     },
     {
       "n": 12,
-      "text": "Før klokken ringede, fik den hurtigste hopper en idé. »Lad os skiftes,« sagde han. »To hurtige runder, og så en langsom. For alle.« Alle var enige. De kaldte den Sneglerunden.",
-      "speech": "Før klokken ringede, fik den hurtigste hopper en idé. »Lad os skiftes,« sagde han. »To hurtige runder, og så en langsom. For alle.« Alle var enige. De kaldte den Sneglerunden."
+      "text": "Før klokken ringede, fik Amir, den hurtigste hopper, en idé. »Lad os skiftes,« sagde han. »To hurtige runder, og så en langsom. For alle.« Alle var enige. De kaldte den Sneglerunden.",
+      "speech": "Før klokken ringede, fik Amir, den hurtigste hopper, en idé. »Lad os skiftes,« sagde han. »To hurtige runder, og så en langsom. For alle.« Alle var enige. De kaldte den Sneglerunden."
     },
     {
       "n": 13,
-      "text": "Næste dag gik tovet hurtigt, så hurtigt og så langsomt. I Sneglerunden løb Adrian ind. Svup … bump … hop. Svup … bump … hop. Han landede på hvert eneste slag. De små klappede takten, og ingen stønnede overhovedet.",
-      "speech": "Næste dag gik tovet hurtigt, så hurtigt og så langsomt. I Sneglerunden løb Adrian ind. Svup … bump … hop. Svup … bump … hop. Han landede på hvert eneste slag. De små klappede takten, og ingen stønnede overhovedet."
+      "text": "Næste dag gik tovet hurtigt, så hurtigt og så langsomt. I Sneglerunden løb Maja ind. Svup … bump … hop. Svup … bump … hop. Hun landede på hvert eneste slag. De små klappede takten, og ingen stønnede overhovedet.",
+      "speech": "Næste dag gik tovet hurtigt, så hurtigt og så langsomt. I Sneglerunden løb Maja ind. Svup … bump … hop. Svup … bump … hop. Hun landede på hvert eneste slag. De små klappede takten, og ingen stønnede overhovedet."
     },
     {
       "n": 14,
@@ -88,7 +88,7 @@
     },
     {
       "id": "f02",
-      "speaker": "c02-fast-jumper",
+      "speaker": "c02-amir",
       "text": "Hurtigere! Hurtigere!",
       "speech": "Hurtigere! Hurtigere!",
       "emotion": "loud, excited, a game shout"
@@ -96,55 +96,55 @@
     {
       "id": "f03",
       "speaker": "narrator",
-      "text": "Mira elskede det hurtige tov.",
-      "speech": "Mira elskede det hurtige tov.",
+      "text": "Sari elskede det hurtige tov.",
+      "speech": "Sari elskede det hurtige tov.",
       "emotion": "light and happy"
     },
     {
       "id": "f04",
-      "speaker": "c02-fast-jumper",
-      "text": "Åh, Adrian!",
-      "speech": "Åh, Adrian!",
+      "speaker": "c02-amir",
+      "text": "Åh, Maja!",
+      "speech": "Åh, Maja!",
       "emotion": "a groan, impatient but not cruel"
     },
     {
       "id": "f05",
       "speaker": "narrator",
-      "text": "En dag stillede Adrian sig ikke i køen.",
-      "speech": "En dag stillede Adrian sig ikke i køen.",
+      "text": "En dag stillede Maja sig ikke i køen.",
+      "speech": "En dag stillede Maja sig ikke i køen.",
       "emotion": "quieter, a little sad"
     },
     {
       "id": "f06",
       "speaker": "narrator",
-      "text": "Ingen opdagede det. Ingen undtagen Mira.",
-      "speech": "Ingen opdagede det. Ingen undtagen Mira.",
+      "text": "Ingen opdagede det. Ingen undtagen Sari.",
+      "speech": "Ingen opdagede det. Ingen undtagen Sari.",
       "emotion": "soft, then a small lift on her name"
     },
     {
       "id": "f07",
       "speaker": "narrator",
-      "text": "Mira kendte den bænk. I sin første uge havde hun også siddet der.",
-      "speech": "Mira kendte den bænk. I sin første uge havde hun også siddet der.",
+      "text": "Sari kendte den bænk. I sin første uge havde han også siddet der.",
+      "speech": "Sari kendte den bænk. I sin første uge havde han også siddet der.",
       "emotion": "gentle, remembering"
     },
     {
       "id": "f08",
-      "speaker": "c02-mira",
+      "speaker": "c02-sari",
       "text": "Vil du svinge sammen med mig?",
       "speech": "Vil du svinge sammen med mig?",
       "emotion": "friendly, a little shy, hopeful"
     },
     {
       "id": "f09",
-      "speaker": "c02-adrian",
+      "speaker": "c02-maya",
       "text": "Jeg er for langsom.",
       "speech": "Jeg er for langsom.",
       "emotion": "flat, looking at his shoes"
     },
     {
       "id": "f10",
-      "speaker": "c02-mira",
+      "speaker": "c02-sari",
       "text": "Fint. Så prøver vi langsomt.",
       "speech": "Fint. Så prøver vi langsomt.",
       "emotion": "warm and bright, a happy surprise"
@@ -165,7 +165,7 @@
     },
     {
       "id": "f13",
-      "speaker": "c02-adrian",
+      "speaker": "c02-maya",
       "text": "Hop når det rører jorden.",
       "speech": "Hop når det rører jorden.",
       "emotion": "kind and clear, encouraging"
@@ -179,28 +179,28 @@
     },
     {
       "id": "f15",
-      "speaker": "c02-fast-jumper",
+      "speaker": "c02-amir",
       "text": "Langsomt? Det er da alt for nemt.",
       "speech": "Langsomt? Det er da alt for nemt.",
       "emotion": "cocky, arms folded"
     },
     {
       "id": "f16",
-      "speaker": "c02-mira",
+      "speaker": "c02-sari",
       "text": "Så prøv selv.",
       "speech": "Så prøv selv.",
       "emotion": "calm, friendly, not a dare"
     },
     {
       "id": "f17",
-      "speaker": "c02-fast-jumper",
+      "speaker": "c02-amir",
       "text": "Hvordan kan I vente så længe?",
       "speech": "Hvordan kan I vente så længe?",
       "emotion": "laughing at himself, honestly puzzled"
     },
     {
       "id": "f18",
-      "speaker": "c02-adrian",
+      "speaker": "c02-maya",
       "text": "Kig på tovet. Hop når det rører jorden.",
       "speech": "Kig på tovet. Hop når det rører jorden.",
       "emotion": "patient, simple"
@@ -214,7 +214,7 @@
     },
     {
       "id": "f20",
-      "speaker": "c02-fast-jumper",
+      "speaker": "c02-amir",
       "text": "To hurtige runder, og så en langsom. For alle!",
       "speech": "To hurtige runder, og så en langsom. For alle!",
       "emotion": "an idea, eager and fair"
@@ -229,8 +229,8 @@
     {
       "id": "f22",
       "speaker": "narrator",
-      "text": "Svup … bump … hop. Adrian landede på hvert eneste slag.",
-      "speech": "Svup … bump … hop. Adrian landede på hvert eneste slag.",
+      "text": "Svup … bump … hop. Maja landede på hvert eneste slag.",
+      "speech": "Svup … bump … hop. Maja landede på hvert eneste slag.",
       "emotion": "on the beat, then warm"
     },
     {
@@ -278,7 +278,7 @@
       }
     ],
     "safety": "Sving tovet lavt og langsomt, på flad grund og med sko på. Hold enderne i hænderne, og vikl aldrig tovet om en hånd, en arm eller en hals. Når ingen svinger, ligger tovet fladt på jorden. Kun én hopper ad gangen. Sker der et uheld, så ring til det lokale alarmnummer.",
-    "forAdult": "I historien opdager Mira en klassekammerat der sidder alene, og hun inviterer ham til at svinge tovet sammen med hende. Det viser sig at langsomt passer til mange børn, og til sidst er der plads til alle i legen. Denne aktivitet lader børnene mærke det samme: En gruppe der holder én fælles rytme, giver plads til alle slags hoppere. Begynd uden tov. Lær børnene en kort remse de kender, eller brug historiens egen takt: »Svup … bump … hop.« Klap den langsomt sammen, til alle klapper på samme tid. Så tager to børn tovets ender og svinger det langsomt og lavt, så det rører jorden på hvert klap. De andre klapper takten mens ét barn ad gangen hopper ind. Spørg før I prøver en hurtig runde: »Hvad tror I er sværest, hurtigt eller langsomt?« Lad hvert barn gætte, prøv så begge dele, og tal om hvad der skete. Mange børn bliver overraskede over at man skal vente og lytte mere når tovet går langsomt. Byt svingere hver runde, så alle svinger mindst én gang. At svinge er en rigtig færdighed, ikke bare ventetid. Ros børnene for indsatsen og for at lytte (»du ventede på tovet«), ikke for hvem der hopper flest gange. Tyve minutter passer fint. Gør det lettere ved at klappe og træde over et tov der ligger stille på jorden. Gør det sværere med en hurtig runde og så en langsom, og se om gruppen kan skifte fart sammen.",
+    "forAdult": "I historien opdager Sari en klassekammerat der sidder alene, og han inviterer hende til at svinge tovet sammen med ham. Det viser sig at langsomt passer til mange børn, og til sidst er der plads til alle i legen. Denne aktivitet lader børnene mærke det samme: En gruppe der holder én fælles rytme, giver plads til alle slags hoppere. Begynd uden tov. Lær børnene en kort remse de kender, eller brug historiens egen takt: »Svup … bump … hop.« Klap den langsomt sammen, til alle klapper på samme tid. Så tager to børn tovets ender og svinger det langsomt og lavt, så det rører jorden på hvert klap. De andre klapper takten mens ét barn ad gangen hopper ind. Spørg før I prøver en hurtig runde: »Hvad tror I er sværest, hurtigt eller langsomt?« Lad hvert barn gætte, prøv så begge dele, og tal om hvad der skete. Mange børn bliver overraskede over at man skal vente og lytte mere når tovet går langsomt. Byt svingere hver runde, så alle svinger mindst én gang. At svinge er en rigtig færdighed, ikke bare ventetid. Ros børnene for indsatsen og for at lytte (»du ventede på tovet«), ikke for hvem der hopper flest gange. Tyve minutter passer fint. Gør det lettere ved at klappe og træde over et tov der ligger stille på jorden. Gør det sværere med en hurtig runde og så en langsom, og se om gruppen kan skifte fart sammen.",
     "inClass": "Grupper på seks, hver med sit eget lange tov og sin egen plads. To svinger, én leder klappet, og tre hopper ind, én ad gangen. Så rykker alle én plads videre, så hvert barn svinger én gang. Læreren lytter fra gruppe til gruppe og spørger: »Klapper alle på samme tid?« Slut af med at hele klassen klapper takten sammen."
   }
 }

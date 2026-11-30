@@ -1,21 +1,21 @@
 [
   {
-    "id": "c09-max",
-    "name": { "ar": "ماكْس", "he": "מַקְס", "en": "Max", "da": "Max" },
+    "id": "c09-amir",
+    "ref": "core-amir",
+    "name": { "ar": "أَمير", "he": "אָמִיר", "en": "Amir", "da": "Amir" },
     "stage": "child",
-    "build": { "height": 0.66, "heads": 4.7, "girth": 0.44, "shoulders": 1.15 },
-    "skin": "#e9bf98",
-    "hair": { "style": "curls", "color": "#3a2418" },
-    "eyes": { "color": "#4a3a2a", "size": 0.8 },
-    "brows": { "color": "#3a2418", "weight": 0.6 },
-    "top": { "style": "tee", "color": "#4f8fc0", "trim": "#f4ecd8", "pattern": "stripes" },
-    "bottom": { "style": "shorts", "color": "#e2a93b" },
-    "shoes": { "style": "bare", "color": "#000000" },
-    "manner": "Loose and floppy when he is comfortable, sinking deeper into cushions; when an idea grabs him he jumps up all at once and moves with his whole body; thinks out loud and laughs at his own wobbles."
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#efc6a4",
+    "hair": { "style": "short", "color": "#111111" },
+    "eyes": { "color": "#3a2418", "size": 0.85 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c0582e" },
+    "bottom": { "style": "trousers", "color": "#a99c86" },
+    "shoes": { "style": "shoes", "color": "#2a3550" },
+    "manner": "Excitable and impatient, with a huge open grin; loose and floppy when he is comfortable, sinking deeper into cushions; when an idea grabs him he jumps up all at once and moves with his whole body."
   },
   {
     "id": "c09-mother",
-    "name": { "ar": "أُمّ ماكْس", "he": "אִמָּא שֶׁל מַקְס", "en": "Mum", "da": "mor" },
+    "name": { "ar": "أُمّ أَمير", "he": "אִמָּא שֶׁל אָמִיר", "en": "Mum", "da": "mor" },
     "stage": "adult",
     "build": { "height": 0.97, "heads": 6, "girth": 0.5, "shoulders": 1.5 },
     "skin": "#d6a07a",
