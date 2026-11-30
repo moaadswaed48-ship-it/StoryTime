@@ -2,7 +2,7 @@
 
 A four-language (Arabic, Hebrew, English, Danish) story library for children aged 2 to 8, sold in Israel by
 age-group pass. Each story has a book, read-along audio, a code-made film and an activity.
-**Read first:** `docs/MASTER-PLAN.md` (the approved plan), then `docs/HANDOFF.md` (where the work stands).
+**Read first:** `docs/OWNER-PREFERENCES.md` (what the owner likes and rejects), `docs/MASTER-PLAN.md` (the approved plan), then `docs/HANDOFF.md` (where the work stands).
 `docs/REQUESTS-ORGANIZED.md` is the owner's request list, points A1 to T5.
 
 ## Hard rules
