@@ -6,14 +6,14 @@
   "owner": "storytime",
   "lesson": "Take turns with a toy: my turn, then your turn.",
   "cast": [
-    "a15-maya",
-    "a15-amir",
-    "a15-mum"
+    "a15-lulu",
+    "a15-adam",
+    "a15-mama"
   ],
   "pages": [
     {
       "n": 1,
-      "art": "Autumn morning on a sandy beach: the sea as three flat layered bands of blue, soft low waves, a pale sky. Maya, holding her mum's hand, waves at Amir, who sits on the sand. Amir's father sits on a towel close behind him (a background figure, not part of the story). Feeling: a happy surprise, two friends. Calm area: the sky across the top.",
+      "art": "Autumn morning on a sandy beach: the sea as three flat layered bands of blue, soft low waves, a pale sky. Lulu, holding Mama's hand, waves at Adam, who sits on the sand. Adam's father sits on a towel close behind him (a background figure, not part of the story). Feeling: a happy surprise, two friends. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -23,7 +23,7 @@
     },
     {
       "n": 2,
-      "art": "Close: one bright red bucket on the sand, exactly between Maya and Amir, who both look at it. Calm area: the plain sand across the bottom.",
+      "art": "Close: one bright red bucket on the sand, exactly between Lulu and Adam, who both look at it. Calm area: the plain sand across the bottom.",
       "zone": {
         "side": "full",
         "v": "bottom",
@@ -33,7 +33,7 @@
     },
     {
       "n": 3,
-      "art": "Maya holds the red bucket to her chest; Amir reaches out for it with both hands, eyes on the bucket. Calm area: the sky across the top.",
+      "art": "Lulu holds the red bucket to her chest; Adam reaches out for it with both hands, eyes on the bucket. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -63,7 +63,7 @@
     },
     {
       "n": 6,
-      "art": "Maya's mum kneels between them and smooths a flat patch of sand with her open hand; she has set the bucket upright in the middle. Both children watch her, tears drying. Feeling: calm returning. Calm area: the sky across the top.",
+      "art": "Mama kneels between them and smooths a flat patch of sand with her open hand; she has set the bucket upright in the middle. Both children watch her, tears drying. Feeling: calm returning. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -73,7 +73,7 @@
     },
     {
       "n": 7,
-      "art": "Maya drops a handful of sand into the bucket while Amir waits, his own handful ready. Small arcs of sand show the movement. Calm area: the sky across the top.",
+      "art": "Lulu drops a handful of sand into the bucket while Adam waits, his own handful ready. Small arcs of sand show the movement. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -83,7 +83,7 @@
     },
     {
       "n": 8,
-      "art": "Rhythm picture: Maya and Amir kneel facing each other over the bucket, which is now full to the brim; their hands are a soft blur of turns. Both smile. Calm area: the sky across the top.",
+      "art": "Rhythm picture: Lulu and Adam kneel facing each other over the bucket, which is now full to the brim; their hands are a soft blur of turns. Both smile. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -93,7 +93,7 @@
     },
     {
       "n": 9,
-      "art": "The bucket has been flipped and lifted: a smooth round sandcastle stands on the sand. Maya and Amir pat its sides; Maya's mum holds the empty bucket up, smiling. Calm area: the sky across the top.",
+      "art": "The bucket has been flipped and lifted: a smooth round sandcastle stands on the sand. Lulu and Adam pat its sides; Mama holds the empty bucket up, smiling. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -103,7 +103,7 @@
     },
     {
       "n": 10,
-      "art": "The little snail has climbed to the very top of the sandcastle and stretches its eye stalks up high, a faint shiny trail behind it. Maya and Amir clap, laughing. Calm area: the sky across the top.",
+      "art": "The little snail has climbed to the very top of the sandcastle and stretches its eye stalks up high, a faint shiny trail behind it. Lulu and Adam clap, laughing. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -113,7 +113,7 @@
     },
     {
       "n": 11,
-      "art": "Last picture: Maya and Amir both hold the red bucket handle together, ready to fill it again; the sandcastle with the snail on top beside them, waves sliding in as flat bands. Warm and bright. Calm area: the sky across the top.",
+      "art": "Last picture: Lulu and Adam both hold the red bucket handle together, ready to fill it again; the sandcastle with the snail on top beside them, waves sliding in as flat bands. Warm and bright. Calm area: the sky across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -128,7 +128,7 @@
       {
         "n": 1,
         "page": 1,
-        "action": "10 s. Scene 1, the beach. Wide and still: the sea as flat bands, small waves sliding in and out. Hold 3 s, then Maya and her mum walk in. Keep the lower fifth calm for captions.",
+        "action": "10 s. Scene 1, the beach. Wide and still: the sea as flat bands, small waves sliding in and out. Hold 3 s, then Lulu and Mama walk in. Keep the lower fifth calm for captions.",
         "sound": [
           "soft waves",
           "a far seagull",
@@ -141,7 +141,7 @@
       {
         "n": 2,
         "page": 1,
-        "action": "9 s. Maya sees Amir and waves; Amir waves back from the sand.",
+        "action": "9 s. Lulu sees Adam and waves; Adam waves back from the sand.",
         "sound": [
           "the tune, a happy phrase"
         ],
@@ -164,7 +164,7 @@
       {
         "n": 4,
         "page": 3,
-        "action": "8 s. Maya picks up the bucket and hugs it; Amir reaches for it.",
+        "action": "8 s. Lulu picks up the bucket and hugs it; Adam reaches for it.",
         "sound": [
           "waves"
         ],
@@ -199,7 +199,7 @@
       {
         "n": 7,
         "page": 6,
-        "action": "10 s. Scene 3, turns. Maya's mum kneels, smooths a patch of sand with her open hand and sets the bucket upright between them. Her voice is calm and kind.",
+        "action": "10 s. Scene 3, turns. Mama kneels, smooths a patch of sand with her open hand and sets the bucket upright between them. Her voice is calm and kind.",
         "sound": [
           "a soft brush of sand",
           "the tune returns, slow"
@@ -211,7 +211,7 @@
       {
         "n": 8,
         "page": 7,
-        "action": "10 s. Maya drops a handful of sand into the bucket (one note), then Amir (another note).",
+        "action": "10 s. Lulu drops a handful of sand into the bucket (one note), then Adam (another note).",
         "sound": [
           "two soft pours of sand",
           "two notes"
@@ -224,7 +224,7 @@
       {
         "n": 9,
         "page": 8,
-        "action": "12 s. The turns become music: Maya, Amir, Maya, Amir, one note each, faster and happier, until the bucket is full to the top.",
+        "action": "12 s. The turns become music: Lulu, Adam, Lulu, Adam, one note each, faster and happier, until the bucket is full to the top.",
         "sound": [
           "a little four-note melody, repeated"
         ],
@@ -236,7 +236,7 @@
       {
         "n": 10,
         "page": 9,
-        "action": "10 s. Mum flips the bucket over; the children pat it twice; Mum lifts it slowly. A round sandcastle stands.",
+        "action": "10 s. Mama flips the bucket over; the children pat it twice; Mama lifts it slowly. A round sandcastle stands.",
         "sound": [
           "two pats",
           "a soft 'ta-da' chord"
@@ -261,7 +261,7 @@
       {
         "n": 12,
         "page": 10,
-        "action": "8 s. Maya and Amir clap and laugh. No words: a breathing moment.",
+        "action": "8 s. Lulu and Adam clap and laugh. No words: a breathing moment.",
         "sound": [
           "clapping",
           "laughter"

@@ -1,71 +1,69 @@
 [
   {
-    "id": "a14-rayan",
+    "id": "a14-lulu",
+    "ref": "core-lulu",
     "name": {
-      "ar": "رَيّان",
-      "he": "רַיָּאן",
-      "en": "Rayan",
-      "da": "Rayan"
+      "ar": "لولو",
+      "he": "לוּלוּ",
+      "en": "Lulu",
+      "da": "Lulu"
     },
     "stage": "toddler",
     "build": {
-      "height": 0.5,
+      "height": 0.48,
       "heads": 3.5,
-      "girth": 0.6,
+      "girth": 0.7,
       "shoulders": 1.05
     },
-    "skin": "#c48a5e",
+    "skin": "#d39a6e",
     "hair": {
-      "style": "tuft",
-      "color": "#2a1814"
+      "style": "curls",
+      "color": "#3a1f16"
     },
     "eyes": {
-      "color": "#3a2418",
-      "size": 0.95
-    },
-    "brows": {
-      "color": "#2a1814",
-      "weight": 0.5
+      "color": "#2e1c14",
+      "size": 1
     },
     "top": {
-      "style": "tee",
-      "color": "#f2c94c",
-      "trim": "#ffffff",
-      "pattern": "plain"
+      "style": "dress",
+      "color": "#e8705a",
+      "trim": "#f6e6c6",
+      "pattern": "dots"
     },
     "bottom": {
-      "style": "shorts",
-      "color": "#4f7a5a"
-    },
-    "shoes": {
-      "style": "shoes",
+      "style": "none",
       "color": "#e8705a"
     },
-    "manner": "A helper who loves a job with a sound in it; carries things with both arms out in front; when he has a funny idea his eyes go wide and he does it at once."
+    "shoes": {
+      "style": "sandals",
+      "color": "#efc65a"
+    },
+    "manner": "Round and cuddly; hugs first, asks later; claps for everything. In this story: drops things in one at a time, proud of each; rolls herself up in the picnic blanket so only her grinning face peeps out."
   },
   {
-    "id": "a14-dad",
+    "id": "a14-baba",
+    "ref": "core-baba",
     "name": {
       "ar": "بابا",
       "he": "אַבָּא",
-      "en": "Dad",
+      "en": "Baba",
       "da": "far"
     },
     "stage": "adult",
     "build": {
-      "height": 1.02,
+      "height": 1.03,
       "heads": 6,
-      "girth": 0.58,
-      "shoulders": 1.6
+      "girth": 0.62,
+      "shoulders": 1.7
     },
-    "skin": "#b97a50",
+    "skin": "#c98e62",
     "hair": {
       "style": "short",
       "color": "#241715"
     },
     "eyes": {
       "color": "#3a2418",
-      "size": 0.55
+      "size": 0.5
     },
     "brows": {
       "color": "#241715",
@@ -73,13 +71,13 @@
     },
     "top": {
       "style": "shirt",
-      "color": "#7fb0d8",
+      "color": "#a8c6e4",
       "trim": "#ffffff",
-      "pattern": "check"
+      "pattern": "stripes"
     },
     "bottom": {
       "style": "trousers",
-      "color": "#5a5a6a"
+      "color": "#55585e"
     },
     "shoes": {
       "style": "shoes",
@@ -88,50 +86,53 @@
     "extras": [
       "beard"
     ],
-    "manner": "Relaxed and cheerful; turns tidying into a song; holds the basket or bag low so Rayan can reach; laughs loudest."
+    "manner": "The father: big and gentle; laughs with his whole chest; crouches to listen. In this story: turns tidying up into a sing-song game; hands on hips, smiling at the mess."
   },
   {
-    "id": "a14-sister",
+    "id": "a14-sari",
+    "ref": "core-sari",
     "name": {
-      "ar": "أُخْتُه الكَبيرة",
-      "he": "הָאָחוֹת הַגְּדוֹלָה",
-      "en": "his big sister",
-      "da": "storesøster"
+      "ar": "ساري",
+      "he": "סָארִי",
+      "en": "Sari",
+      "da": "Sari"
     },
     "stage": "child",
     "build": {
-      "height": 0.6,
+      "height": 0.62,
       "heads": 4.5,
-      "girth": 0.42,
-      "shoulders": 1.1
+      "girth": 0.45,
+      "shoulders": 1.15
     },
-    "skin": "#c48a5e",
+    "skin": "#d9a074",
     "hair": {
-      "style": "braids",
-      "color": "#2a1814"
+      "style": "curls",
+      "color": "#3a1f16"
     },
     "eyes": {
       "color": "#3a2418",
-      "size": 0.8
+      "size": 0.85
     },
     "brows": {
-      "color": "#2a1814",
-      "weight": 0.4
+      "color": "#2a1712",
+      "weight": 0.8
     },
     "top": {
       "style": "jumper",
-      "color": "#e2674a",
-      "trim": "#f4e3bd",
-      "pattern": "plain"
+      "color": "#d4a03a",
+      "trim": "#f3e6c8"
     },
     "bottom": {
       "style": "trousers",
-      "color": "#34507e"
+      "color": "#2f5f63"
     },
     "shoes": {
       "style": "shoes",
-      "color": "#f2efe8"
+      "color": "#b8453a"
     },
-    "manner": "About seven; quick and capable; rolls the blanket neatly, then laughs so hard she has to sit down."
+    "extras": [
+      "freckles"
+    ],
+    "manner": "Full of energy and ideas; his feet never stay still, and he turns any game into a new one. In this story: Lulu's big brother; bounces the ball, rolls up the blanket and laughs loudest when Lulu rolls up inside it."
   }
 ]

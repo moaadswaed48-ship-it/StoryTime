@@ -14,18 +14,19 @@
   },
   {
     "id": "a02-knitter",
+    "ref": "core-jiddo",
     "name": { "ar": "العَجوز الطَيِّب", "he": "הָאִישׁ הַזָּקֵן", "en": "the old man", "da": "den gamle mand" },
     "stage": "elder",
-    "build": { "height": 0.92, "heads": 5.8, "girth": 0.62, "shoulders": 1.45 },
-    "skin": "#c4916a",
-    "hair": { "style": "short", "color": "#e8e4dc" },
-    "eyes": { "color": "#4a3526", "size": 0.5 },
-    "brows": { "color": "#e2ddd6", "weight": 0.8 },
-    "top": { "style": "coat", "color": "#6f7f5c", "trim": "#d9c9a8", "pattern": "plain" },
-    "bottom": { "style": "trousers", "color": "#5a4a40" },
-    "shoes": { "style": "boots", "color": "#4a3528" },
-    "extras": ["hat", "glasses", "moustache"],
-    "extraColors": { "hat": "#c8453a", "glasses": "#3a2a20" },
-    "manner": "Sits on a low stool behind his stall and knits without looking at his hands; hums while he works; trims the loose ends of his wool with small scissors and lets the bits fall; waves his needles instead of his hand."
+    "build": { "height": 0.94, "heads": 5.8, "girth": 0.5, "shoulders": 1.45 },
+    "skin": "#b98058",
+    "hair": { "style": "none", "color": "#e6e1da" },
+    "eyes": { "color": "#4a3a2c", "size": 0.45 },
+    "brows": { "color": "#e6e1da", "weight": 1 },
+    "top": { "style": "coat", "color": "#a996c9", "trim": "#f4ecd8" },
+    "bottom": { "style": "trousers", "color": "#8aa58a" },
+    "shoes": { "style": "shoes", "color": "#4a3028" },
+    "extras": ["moustache", "hat", "cane"],
+    "extraColors": { "hat": "#e7c583", "cane": "#8a5a3a" },
+    "manner": "The grandfather: slow, upright, twinkling; tells a story with one raised finger. In this story (pictures only; the text calls him \"the old man\"): sits on a low stool behind his wool stall and knits without looking at his hands; hums while he works; trims the loose ends of his wool with small scissors and lets the bits fall; waves his needles instead of his hand."
   }
 ]

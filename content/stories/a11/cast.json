@@ -1,99 +1,97 @@
 [
   {
-    "id": "a11-daniel",
+    "id": "a11-lulu",
+    "ref": "core-lulu",
     "name": {
-      "ar": "دانْيال",
-      "he": "דָּנִיֵּאל",
-      "en": "Daniel",
-      "da": "Daniel"
+      "ar": "لولو",
+      "he": "לוּלוּ",
+      "en": "Lulu",
+      "da": "Lulu"
     },
     "stage": "toddler",
     "build": {
-      "height": 0.5,
+      "height": 0.48,
       "heads": 3.5,
-      "girth": 0.58,
+      "girth": 0.7,
       "shoulders": 1.05
     },
-    "skin": "#a86a44",
+    "skin": "#d39a6e",
     "hair": {
       "style": "curls",
-      "color": "#1c1210"
+      "color": "#3a1f16"
     },
     "eyes": {
       "color": "#2e1c14",
-      "size": 0.95
-    },
-    "brows": {
-      "color": "#1c1210",
-      "weight": 0.5
+      "size": 1
     },
     "top": {
-      "style": "tee",
+      "style": "dress",
       "color": "#e8705a",
-      "trim": "#ffffff",
-      "pattern": "stripes"
+      "trim": "#f6e6c6",
+      "pattern": "dots"
     },
     "bottom": {
-      "style": "shorts",
-      "color": "#3f6f9a"
+      "style": "none",
+      "color": "#e8705a"
     },
     "shoes": {
       "style": "sandals",
-      "color": "#7a4a2c"
+      "color": "#efc65a"
     },
-    "manner": "Points at everything with one straight finger; draws circles in the air with his whole arm; when he finds something he spins round to share it with Uncle."
+    "manner": "Round and cuddly; hugs first, asks later; claps for everything. In this story: swings her legs while she waits; points at everything round; draws circles in the air with her whole arm."
   },
   {
-    "id": "a11-uncle",
+    "id": "a11-jiddo",
+    "ref": "core-jiddo",
     "name": {
-      "ar": "خالي",
-      "he": "הַדּוֹד",
-      "en": "Uncle",
-      "da": "onkel"
+      "ar": "جِدّو",
+      "he": "סַבָּא",
+      "en": "Jiddo",
+      "da": "Bedstefar"
     },
-    "stage": "adult",
+    "stage": "elder",
     "build": {
-      "height": 0.98,
-      "heads": 6,
+      "height": 0.94,
+      "heads": 5.8,
       "girth": 0.5,
-      "shoulders": 1.55
+      "shoulders": 1.45
     },
-    "skin": "#b77a50",
+    "skin": "#b98058",
     "hair": {
-      "style": "short",
-      "color": "#241715"
+      "style": "none",
+      "color": "#e6e1da"
     },
     "eyes": {
-      "color": "#3a2418",
-      "size": 0.55
+      "color": "#4a3a2c",
+      "size": 0.45
     },
     "brows": {
-      "color": "#241715",
-      "weight": 0.8
+      "color": "#e6e1da",
+      "weight": 1
     },
     "top": {
-      "style": "shirt",
-      "color": "#f1ead8",
-      "trim": "#c9b48e",
-      "pattern": "plain"
+      "style": "coat",
+      "color": "#a996c9",
+      "trim": "#f4ecd8"
     },
     "bottom": {
       "style": "trousers",
-      "color": "#4f6a5a"
+      "color": "#8aa58a"
     },
     "shoes": {
       "style": "shoes",
-      "color": "#6b4030"
+      "color": "#4a3028"
     },
     "extras": [
-      "glasses",
-      "bag"
+      "moustache",
+      "hat",
+      "cane"
     ],
     "extraColors": {
-      "glasses": "#3a2a20",
-      "bag": "#3f9a8f"
+      "hat": "#e7c583",
+      "cane": "#8a5a3a"
     },
-    "manner": "Easy-going and playful; laughs with his whole body; copies Daniel's game at once; always holds Daniel's hand near the platform edge."
+    "manner": "The grandfather: slow, upright, twinkling; tells a story with one raised finger. In this story: on a slow trip to the sea he lets her look as long as she likes; his cardigan hangs open so the round buttons of his shirt show."
   },
   {
     "id": "a11-driver",

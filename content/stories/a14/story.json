@@ -6,14 +6,14 @@
   "owner": "storytime",
   "lesson": "Help tidy up by putting each thing back in its place.",
   "cast": [
-    "a14-rayan",
-    "a14-dad",
-    "a14-sister"
+    "a14-lulu",
+    "a14-baba",
+    "a14-sari"
   ],
   "pages": [
     {
       "n": 1,
-      "art": "Spring day in the pine woods: tall pine trunks, soft slanted bands of sunlight, a carpet of brown needles. A picnic blanket with a few cups, a picnic basket, a cloth bag, a ball and some peeled oranges. Dad sits peeling an orange; Rayan eats an orange segment, sitting down; his big sister bounces the ball. Feeling: happy, relaxed. Calm area: the plain tree canopy across the top.",
+      "art": "Spring day in the pine woods: tall pine trunks, soft slanted bands of sunlight, a carpet of brown needles. A picnic blanket with a few cups, a picnic basket, a cloth bag, a ball and some peeled oranges. Baba sits peeling an orange; Lulu eats an orange segment, sitting down; her big brother Sari bounces the ball. Feeling: happy, relaxed. Calm area: the plain tree canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -23,7 +23,7 @@
     },
     {
       "n": 2,
-      "art": "Dad stands and looks round at the mess, hands on hips, smiling: cups lying here and there, the ball rolled to a tree root, orange peels on the needles, the blanket rumpled. Rayan looks up at him. Feeling: comic 'oh dear', not cross. Calm area: the canopy across the top.",
+      "art": "Baba stands and looks round at the mess, hands on hips, smiling: cups lying here and there, the ball rolled to a tree root, orange peels on the needles, the blanket rumpled. Lulu looks up at him. Feeling: comic 'oh dear', not cross. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -33,7 +33,7 @@
     },
     {
       "n": 3,
-      "art": "Dad holds the open picnic basket low; Rayan drops a cup into it, two more cups in his other hand. A small arc shows the cup's path into the basket. Calm area: the canopy across the top.",
+      "art": "Baba holds the open picnic basket low; Lulu drops a cup into it, two more cups in her other hand. A small arc shows the cup's path into the basket. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -43,7 +43,7 @@
     },
     {
       "n": 4,
-      "art": "Rayan pushes the ball with both hands into the open cloth bag that Dad holds; the ball is halfway in. Calm area: the canopy across the top.",
+      "art": "Lulu pushes the ball with both hands into the open cloth bag that Baba holds; the ball is halfway in. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -53,7 +53,7 @@
     },
     {
       "n": 5,
-      "art": "His big sister kneels and rolls up the picnic blanket from one end; Rayan watches, crouching, eyes full of an idea. Calm area: the canopy across the top.",
+      "art": "Her big brother Sari kneels and rolls up the picnic blanket from one end; Lulu watches, crouching, eyes full of an idea. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -63,7 +63,7 @@
     },
     {
       "n": 6,
-      "art": "The blanket is rolled up with Rayan inside it like a filling: only his round, grinning face peeps out of one end; his sister laughs, still holding the other end. Calm area: the canopy across the top.",
+      "art": "The blanket is rolled up with Lulu inside it like a filling: only her round, grinning face peeps out of one end; Sari laughs, still holding the other end. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -73,7 +73,7 @@
     },
     {
       "n": 7,
-      "art": "Dad, the sister and Rayan (still in the blanket roll, face out) all laugh together, heads thrown back. Feeling: the biggest laugh of the book. Calm area: the canopy across the top.",
+      "art": "Baba, Sari and Lulu (still in the blanket roll, face out) all laugh together, heads thrown back. Feeling: the biggest laugh of the book. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -83,7 +83,7 @@
     },
     {
       "n": 8,
-      "art": "Rayan walks along the path carrying a handful of orange peels to a simple bin by the path, Dad close behind him. Calm area: the canopy across the top.",
+      "art": "Lulu walks along the path carrying a handful of orange peels to a simple bin by the path, Baba close behind her. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -103,7 +103,7 @@
     },
     {
       "n": 10,
-      "art": "Last picture: the family walks home along the path through the pines: Dad with the basket, the sister with the rolled blanket, Rayan holding the bag with the ball, hand in hand with Dad. The jay flies overhead. Warm late light. Calm area: the canopy across the top.",
+      "art": "Last picture: the family walks home along the path through the pines: Baba with the basket, Sari with the rolled blanket, Lulu holding the bag with the ball, hand in hand with Baba. The jay flies overhead. Warm late light. Calm area: the canopy across the top.",
       "zone": {
         "side": "full",
         "v": "top",
@@ -131,7 +131,7 @@
       {
         "n": 2,
         "page": 1,
-        "action": "9 s. The sister rolls the ball gently to Rayan; he stops it with both hands and laughs.",
+        "action": "9 s. Sari rolls the ball gently to Lulu; she stops it with both hands and laughs.",
         "sound": [
           "a soft ball on needles",
           "laughter"
@@ -143,7 +143,7 @@
       {
         "n": 3,
         "page": 2,
-        "action": "9 s. Dad stands and stretches, then looks round at the mess. The camera pans slowly across cups, ball, peels and blanket.",
+        "action": "9 s. Baba stands and stretches, then looks round at the mess. The camera pans slowly across cups, ball, peels and blanket.",
         "sound": [
           "the tune pauses on a funny little note"
         ],
@@ -155,7 +155,7 @@
       {
         "n": 4,
         "page": 3,
-        "action": "10 s. Scene 2, tidy-up. Dad holds the basket low. Rayan drops in the cups, one, two, three, each with its own note.",
+        "action": "10 s. Scene 2, tidy-up. Baba holds the basket low. Lulu drops in the cups, one, two, three, each with its own note.",
         "sound": [
           "three plinks",
           "three rising notes"
@@ -168,7 +168,7 @@
       {
         "n": 5,
         "page": 4,
-        "action": "9 s. Rayan pushes the ball into the bag Dad holds open. It drops in with a soft bump.",
+        "action": "9 s. Lulu pushes the ball into the bag Baba holds open. It drops in with a soft bump.",
         "sound": [
           "a soft bump"
         ],
@@ -180,7 +180,7 @@
       {
         "n": 6,
         "page": 5,
-        "action": "9 s. The sister kneels and rolls up the blanket from one end, slowly.",
+        "action": "9 s. Sari kneels and rolls up the blanket from one end, slowly.",
         "sound": [
           "the soft swish of cloth"
         ],
@@ -192,7 +192,7 @@
       {
         "n": 7,
         "page": 6,
-        "action": "10 s. Rayan lies down at the end of the blanket and the roll gathers him in; only his grinning face peeps out. 2 s of comic stillness after his line.",
+        "action": "10 s. Lulu lies down at the end of the blanket and the roll gathers her in; only her grinning face peeps out. 2 s of comic stillness after her line.",
         "sound": [
           "a muffled giggle"
         ],
@@ -215,7 +215,7 @@
       {
         "n": 9,
         "page": 8,
-        "action": "10 s. Rayan carries the orange peels along the path and drops them into the bin by the path, Dad behind him.",
+        "action": "10 s. Lulu carries the orange peels along the path and drops them into the bin by the path, Baba behind her.",
         "sound": [
           "footsteps on needles",
           "a soft drop"

@@ -3,11 +3,11 @@
   "ageGroups": ["2-3"],
   "owner": "storytime",
   "lesson": "Let a cuddle and a favourite soft toy calm a scared feeling.",
-  "cast": ["a07-yara", "a07-grandma"],
+  "cast": ["a07-lulu", "a07-teta"],
   "pages": [
     {
       "n": 1,
-      "art": "Inside Grandma's village house on a winter night: a small bedroom with a wooden bed under a thick, patterned blanket, a window with a curtain half open, the room lit only by a faint blue night light from the window. Yara sleeps on her side with her toy lamb (soft cream wool, pale pink ears, a little worn) tucked under her chin. Feeling: safe, quiet, cosy. Calm area: the plain dark wall across the top.",
+      "art": "Inside Teta's village house on a winter night: a small bedroom with a wooden bed under a thick, patterned blanket, a window with a curtain half open, the room lit only by a faint blue night light from the window. Lulu sleeps on her side with her toy lamb (soft cream wool, pale pink ears, a little worn) tucked under her chin. Feeling: safe, quiet, cosy. Calm area: the plain dark wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -19,55 +19,55 @@
     },
     {
       "n": 3,
-      "art": "The same room, lit for a moment by a soft white glow from the window (the lightning seen only as light, never as a jagged bolt). The curtain moves a little. Yara is still asleep but her eyebrows have jumped. Feeling: a sudden big noise, shown softly. Calm area: the wall across the top.",
+      "art": "The same room, lit for a moment by a soft white glow from the window (the lightning seen only as light, never as a jagged bolt). The curtain moves a little. Lulu is still asleep but her eyebrows have jumped. Feeling: a sudden big noise, shown softly. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 4,
-      "art": "Yara sitting up in bed, eyes wide and round, holding her lamb tight against her chest with both arms. The blanket is pushed down. Her face is worried but not crying. Feeling: startled, a little scared. Calm area: the plain wall across the top.",
+      "art": "Lulu sitting up in bed, eyes wide and round, holding her lamb tight against her chest with both arms. The blanket is pushed down. Her face is worried but not crying. Feeling: startled, a little scared. Calm area: the plain wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 5,
-      "art": "Grandma in the doorway in a long dressing gown, carrying a small lamp with a warm yellow glow; the warm light spreads into the blue room. In a second, smaller moment beside it, she sits on the bed and holds Yara close, her cheek on Yara's hair. Feeling: warmth arriving, safety. Calm area: the wall above the door, across the top.",
+      "art": "Teta in the doorway in a long dressing gown, carrying a small lamp with a warm yellow glow; the warm light spreads into the blue room. In a second, smaller moment beside it, she sits on the bed and holds Lulu close, her cheek on Lulu's hair. Feeling: warmth arriving, safety. Calm area: the wall above the door, across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 6,
-      "art": "Another soft glow at the window. Yara squeezes her lamb, eyes shut tight; Grandma's arm is round her, Grandma's face calm and smiling. The lamp glows on the bedside table. Feeling: the scared moment, held safely. Calm area: the wall across the top.",
+      "art": "Another soft glow at the window. Lulu squeezes her lamb, eyes shut tight; Teta's arm is round her, Teta's face calm and smiling. The lamp glows on the bedside table. Feeling: the scared moment, held safely. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 7,
-      "art": "Grandma and Yara breathing together: two small curls of breath drawn above them going in, then out. The lamb lies on Yara's chest and rises with her breath (two soft outlines show it up and down). Feeling: slowing down, calm coming. Calm area: the wall across the top.",
+      "art": "Teta and Lulu breathing together: two small curls of breath drawn above them going in, then out. The lamb lies on Lulu's chest and rises with her breath (two soft outlines show it up and down). Feeling: slowing down, calm coming. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 8,
-      "art": "The window again: a much fainter glow, far away behind the hills. Yara, in Grandma's arms, only looks towards it; her shoulders are down now. Feeling: the storm moving away. Calm area: the dark sky across the top.",
+      "art": "The window again: a much fainter glow, far away behind the hills. Lulu, in Teta's arms, only looks towards it; her shoulders are down now. Feeling: the storm moving away. Calm area: the dark sky across the top.",
       "zone": { "side": "full", "v": "top", "size": "s" },
       "image": null
     },
     {
       "n": 9,
-      "art": "Only rain: the window with gentle streaks, the warm lamp glow inside reflected on the glass. Yara lies back down on the pillow with her lamb; Grandma sits beside her on the bed. Feeling: quiet returning. Calm area: the wall across the top.",
+      "art": "Only rain: the window with gentle streaks, the warm lamp glow inside reflected on the glass. Lulu lies back down on the pillow with her lamb; Teta sits beside her on the bed. Feeling: quiet returning. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 10,
-      "art": "Close on the blanket: Grandma's wrinkled fingers tap on it in time with the rain, and Yara's small fingers tap beside them. The lamb is tucked under Yara's arm. Feeling: playful, rhythmic, together. Calm area: the plain pillow and wall across the top.",
+      "art": "Close on the blanket: Teta's wrinkled fingers tap on it in time with the rain, and Lulu's small fingers tap beside them. The lamb is tucked under Lulu's arm. Feeling: playful, rhythmic, together. Calm area: the plain pillow and wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 11,
-      "art": "Yara asleep, the lamb under her chin as on the first page; Grandma's hand rests on the blanket; the lamp turned down to a small warm glow; the rain on the window is just a few drops. Last picture of the book: still, warm and safe. Calm area: the dark wall across the top.",
+      "art": "Lulu asleep, the lamb under her chin as on the first page; Teta's hand rests on the blanket; the lamp turned down to a small warm glow; the rain on the window is just a few drops. Last picture of the book: still, warm and safe. Calm area: the dark wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     }
@@ -85,7 +85,7 @@
       {
         "n": 2,
         "page": 1,
-        "action": "9 s. Inside: Yara asleep with her lamb under her chin. Only her breathing moves.",
+        "action": "9 s. Inside: Lulu asleep with her lamb under her chin. Only her breathing moves.",
         "sound": ["rain, a little quieter inside", "the lullaby"],
         "lines": ["f02"]
       },
@@ -99,49 +99,49 @@
       {
         "n": 4,
         "page": 3,
-        "action": "10 s. Scene 2, the boom. First a soft white glow fills the window (the warning), then 1 s later a low, rounded rumble. The boom is compressed and gentle, never sharp or loud, and the music simply pauses. Yara's eyebrows jump.",
+        "action": "10 s. Scene 2, the boom. First a soft white glow fills the window (the warning), then 1 s later a low, rounded rumble. The boom is compressed and gentle, never sharp or loud, and the music simply pauses. Lulu's eyebrows jump.",
         "sound": ["a soft glow sound (a light shimmer)", "a low rounded rumble, kept quiet"],
         "lines": ["f04"]
       },
       {
         "n": 5,
         "page": 4,
-        "action": "9 s. Yara sits up, eyes wide, and hugs her lamb. Hold on her face.",
+        "action": "9 s. Lulu sits up, eyes wide, and hugs her lamb. Hold on her face.",
         "sound": ["a rustle of blanket"],
         "lines": ["f05"]
       },
       {
         "n": 6,
         "page": 5,
-        "action": "10 s. The door opens and warm lamp light spreads across the blue room as Grandma comes in, slowly.",
+        "action": "10 s. The door opens and warm lamp light spreads across the blue room as Teta comes in, slowly.",
         "sound": ["a soft door creak", "slippers on the floor", "the lullaby returns"],
         "lines": ["f06"]
       },
       {
         "n": 7,
         "page": 5,
-        "action": "9 s. A breathing moment with no words: Grandma sits on the bed and holds Yara close; the lamp glows beside them.",
+        "action": "9 s. A breathing moment with no words: Teta sits on the bed and holds Lulu close; the lamp glows beside them.",
         "sound": ["rain", "the lullaby, soft"],
         "lines": []
       },
       {
         "n": 8,
         "page": 6,
-        "action": "9 s. Another soft glow, then a smaller rumble. Yara squeezes her lamb; Grandma's arm stays round her. The narrator names it calmly.",
+        "action": "9 s. Another soft glow, then a smaller rumble. Lulu squeezes her lamb; Teta's arm stays round her. The narrator names it calmly.",
         "sound": ["a light shimmer", "a smaller rumble"],
         "lines": ["f07"]
       },
       {
         "n": 9,
         "page": 7,
-        "action": "12 s. Grandma breathes slowly; the lamb on Yara's chest rises and falls with Yara's breath. Two slow breaths for Grandma's line, two for Yara's, each about 3 s.",
+        "action": "12 s. Teta breathes slowly; the lamb on Lulu's chest rises and falls with Lulu's breath. Two slow breaths for Teta's line, two for Lulu's, each about 3 s.",
         "sound": ["two long soft breaths", "the lullaby slows down"],
         "lines": ["f08", "f09"]
       },
       {
         "n": 10,
         "page": 8,
-        "action": "9 s. A faint glow far behind the hills; a tiny rumble, almost nothing. Yara only looks towards the window.",
+        "action": "9 s. A faint glow far behind the hills; a tiny rumble, almost nothing. Lulu only looks towards the window.",
         "sound": ["a very far, very soft rumble"],
         "lines": ["f10"]
       },
@@ -155,28 +155,28 @@
       {
         "n": 12,
         "page": 10,
-        "action": "10 s. Close on the blanket: Grandma's fingers tap in time with the rain.",
+        "action": "10 s. Close on the blanket: Teta's fingers tap in time with the rain.",
         "sound": ["finger taps in time with the rain taps"],
         "lines": ["f12"]
       },
       {
         "n": 13,
         "page": 10,
-        "action": "9 s. Yara's small fingers join, tapping beside Grandma's.",
+        "action": "9 s. Lulu's small fingers join, tapping beside Teta's.",
         "sound": ["two sets of soft taps"],
         "lines": ["f13"]
       },
       {
         "n": 14,
         "page": 11,
-        "action": "10 s. The taps slow down and get softer; Yara's eyes close.",
+        "action": "10 s. The taps slow down and get softer; Lulu's eyes close.",
         "sound": ["taps fading", "the lullaby, very soft"],
         "lines": ["f14"]
       },
       {
         "n": 15,
         "page": 11,
-        "action": "9 s. A breathing moment with no words: Grandma turns the lamp down to a small glow and stays sitting by the bed.",
+        "action": "9 s. A breathing moment with no words: Teta turns the lamp down to a small glow and stays sitting by the bed.",
         "sound": ["a tiny click of the lamp", "rain, softer"],
         "lines": []
       },

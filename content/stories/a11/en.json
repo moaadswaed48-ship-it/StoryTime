@@ -1,35 +1,35 @@
 {
   "title": "Round and Round",
   "names": {
-    "a11-daniel": "Daniel",
-    "a11-uncle": "Uncle",
+    "a11-lulu": "Lulu",
+    "a11-jiddo": "Jiddo",
     "a11-driver": "the driver"
   },
   "pages": [
     {
       "n": 1,
-      "text": "Daniel and Uncle wait at the station. They are going to the sea!",
-      "speech": "Daniel and Uncle wait at the station. They are going to the sea!"
+      "text": "Lulu and Jiddo wait at the station. They are going to the sea!",
+      "speech": "Lulu and Jiddo wait at the station. They are going to the sea!"
     },
     {
       "n": 2,
-      "text": "Daniel looks up. A clock! Round, round, round.",
-      "speech": "Daniel looks up. A clock! Round, round, round."
+      "text": "Lulu looks up. A clock! Round, round, round.",
+      "speech": "Lulu looks up. A clock! Round, round, round."
     },
     {
       "n": 3,
-      "text": "Daniel looks out. A light! It turns green. Round, round, round.",
-      "speech": "Daniel looks out. A light! It turns green. Round, round, round."
+      "text": "Lulu looks out. A light! It turns green. Round, round, round.",
+      "speech": "Lulu looks out. A light! It turns green. Round, round, round."
     },
     {
       "n": 4,
-      "text": "Daniel looks at Uncle. Buttons on his shirt! Round, round, round.",
-      "speech": "Daniel looks at Uncle. Buttons on his shirt! Round, round, round."
+      "text": "Lulu looks at Jiddo. Buttons on his shirt! Round, round, round.",
+      "speech": "Lulu looks at Jiddo. Buttons on his shirt! Round, round, round."
     },
     {
       "n": 5,
-      "text": "“Round!” says Daniel. He draws a circle in the air. Round, round, round.",
-      "speech": "“Round!” says Daniel. He draws a circle in the air. Round, round, round."
+      "text": "“Round!” says Lulu. She draws a circle in the air. Round, round, round.",
+      "speech": "“Round!” says Lulu. She draws a circle in the air. Round, round, round."
     },
     {
       "n": 6,
@@ -43,18 +43,18 @@
     },
     {
       "n": 8,
-      "text": "Daniel and Uncle climb on. The driver waves. Hello!",
-      "speech": "Daniel and Uncle climb on. The driver waves. Hello!"
+      "text": "Lulu and Jiddo climb on. The driver waves. Hello!",
+      "speech": "Lulu and Jiddo climb on. The driver waves. Hello!"
     },
     {
       "n": 9,
-      "text": "Daniel looks through the round window. The city slides away.",
-      "speech": "Daniel looks through the round window. The city slides away."
+      "text": "Lulu looks through the round window. The city slides away.",
+      "speech": "Lulu looks through the round window. The city slides away."
     },
     {
       "n": 10,
-      "text": "Daniel looks out. The sea! The sun is going down.",
-      "speech": "Daniel looks out. The sea! The sun is going down."
+      "text": "Lulu looks out. The sea! The sun is going down.",
+      "speech": "Lulu looks out. The sea! The sun is going down."
     },
     {
       "n": 11,
@@ -72,14 +72,14 @@
     },
     {
       "id": "f02",
-      "speaker": "a11-uncle",
+      "speaker": "a11-jiddo",
       "text": "The train is coming soon. Then the sea!",
       "speech": "The train is coming soon. Then the sea!",
       "emotion": "cheerful, promising"
     },
     {
       "id": "f03",
-      "speaker": "a11-daniel",
+      "speaker": "a11-lulu",
       "text": "A clock! It’s round!",
       "speech": "A clock! It’s round!",
       "emotion": "excited discovery"
@@ -93,21 +93,21 @@
     },
     {
       "id": "f05",
-      "speaker": "a11-daniel",
+      "speaker": "a11-lulu",
       "text": "A light! It’s green now.",
       "speech": "A light! It’s green now.",
       "emotion": "pleased, pointing"
     },
     {
       "id": "f06",
-      "speaker": "a11-daniel",
+      "speaker": "a11-lulu",
       "text": "Buttons! Round, round!",
       "speech": "Buttons! Round, round!",
       "emotion": "giggly, close"
     },
     {
       "id": "f07",
-      "speaker": "a11-uncle",
+      "speaker": "a11-jiddo",
       "text": "So many round things!",
       "speech": "So many round things!",
       "emotion": "laughing, impressed"
@@ -115,8 +115,8 @@
     {
       "id": "f08",
       "speaker": "narrator",
-      "text": "Daniel draws a circle in the air.",
-      "speech": "Daniel draws a circle in the air.",
+      "text": "Lulu draws a circle in the air.",
+      "speech": "Lulu draws a circle in the air.",
       "emotion": "light, following the finger"
     },
     {
@@ -142,7 +142,7 @@
     },
     {
       "id": "f12",
-      "speaker": "a11-daniel",
+      "speaker": "a11-lulu",
       "text": "Hello!",
       "speech": "Hello!",
       "emotion": "small and shy, then a big smile"
@@ -156,21 +156,21 @@
     },
     {
       "id": "f14",
-      "speaker": "a11-daniel",
+      "speaker": "a11-lulu",
       "text": "The sea!",
       "speech": "The sea!",
       "emotion": "a gasp of wonder"
     },
     {
       "id": "f15",
-      "speaker": "a11-daniel",
+      "speaker": "a11-lulu",
       "text": "The sun! It’s round too!",
       "speech": "The sun! It’s round too!",
       "emotion": "amazed, almost whispering"
     },
     {
       "id": "f16",
-      "speaker": "a11-uncle",
+      "speaker": "a11-jiddo",
       "text": "The biggest round thing of all.",
       "speech": "The biggest round thing of all.",
       "emotion": "warm and slow, the last words"
@@ -206,7 +206,7 @@
       }
     ],
     "safety": "Touch the wall or pavement with the back of your hand first: warm, not hot. On hot days choose shade and wear a sun hat. Only a little water, in a cup, and stay within arm’s reach. If there is an accident, call your local emergency number.",
-    "forAdult": "In the story, Daniel finds circles everywhere and draws one in the air. At about three, many children can copy a circle when they see a grown-up draw one, and it is often the first shape they draw. Painting with water is a free, clean way to practise it big, and the circles disappear by themselves, so no “mistake” stays on the wall. Choose a wall or pavement that is warm, not hot, and touch it with the back of your hand first. Paint one big circle slowly while you say “round and round”, then hand over the brush. Any line that comes back to where it started is a success, and wobbly is fine. Watch together as the circle dries and fades, then paint again. To make it easier, hold the brush together with the child’s hand and go round once. To make it harder, paint a big circle and a little one, or a circle inside a circle. Five to ten minutes is plenty. Empty the cup when you finish.",
+    "forAdult": "In the story, Lulu finds circles everywhere and draws one in the air. At about three, many children can copy a circle when they see a grown-up draw one, and it is often the first shape they draw. Painting with water is a free, clean way to practise it big, and the circles disappear by themselves, so no “mistake” stays on the wall. Choose a wall or pavement that is warm, not hot, and touch it with the back of your hand first. Paint one big circle slowly while you say “round and round”, then hand over the brush. Any line that comes back to where it started is a success, and wobbly is fine. Watch together as the circle dries and fades, then paint again. To make it easier, hold the brush together with the child’s hand and go round once. To make it harder, paint a big circle and a little one, or a circle inside a circle. Five to ten minutes is plenty. Empty the cup when you finish.",
     "inClass": "One adult with up to four children, each with a brush and a patch of wall. The adult paints one circle at a time, slowly, and the children copy it. Everyone watches the circles dry, then paints again. Empty the water cups at the end."
   }
 }

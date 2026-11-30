@@ -1,24 +1,24 @@
 {
   "title": "Thank You, Mama",
   "names": {
-    "a03-lina": "Lina",
+    "a03-lulu": "Lulu",
     "a03-mama": "Mama"
   },
   "pages": [
     {
       "n": 1,
-      "text": "Mama comes to fetch Lina from kindergarten. “Mama!” Lina runs to her.",
-      "speech": "Mama comes to fetch Lina from kindergarten. “Mama!” Lina runs to her."
+      "text": "Mama comes to fetch Lulu from kindergarten. “Mama!” Lulu runs to her.",
+      "speech": "Mama comes to fetch Lulu from kindergarten. “Mama!” Lulu runs to her."
     },
     {
       "n": 2,
-      "text": "Mama finds Lina’s hat. “Thank you, Mama,” says Lina.",
-      "speech": "Mama finds Lina’s hat. “Thank you, Mama,” says Lina."
+      "text": "Mama finds Lulu’s hat. “Thank you, Mama,” says Lulu.",
+      "speech": "Mama finds Lulu’s hat. “Thank you, Mama,” says Lulu."
     },
     {
       "n": 3,
-      "text": "Mama ties Lina’s shoe. “Thank you, Mama.”",
-      "speech": "Mama ties Lina’s shoe. “Thank you, Mama.”"
+      "text": "Mama ties Lulu’s shoe. “Thank you, Mama.”",
+      "speech": "Mama ties Lulu’s shoe. “Thank you, Mama.”"
     },
     {
       "n": 4,
@@ -37,23 +37,23 @@
     },
     {
       "n": 7,
-      "text": "Lina picks them up. “Here you are, Mama!”",
-      "speech": "Lina picks them up. “Here you are, Mama!”"
+      "text": "Lulu picks them up. “Here you are, Mama!”",
+      "speech": "Lulu picks them up. “Here you are, Mama!”"
     },
     {
       "n": 8,
-      "text": "At home, Lina gives Mama the big painting. “Here you are, Mama!”",
-      "speech": "At home, Lina gives Mama the big painting. “Here you are, Mama!”"
+      "text": "At home, Lulu gives Mama the big painting. “Here you are, Mama!”",
+      "speech": "At home, Lulu gives Mama the big painting. “Here you are, Mama!”"
     },
     {
       "n": 9,
-      "text": "Mama sits down. Lina brings her slippers. “Here you are, Mama!”",
-      "speech": "Mama sits down. Lina brings her slippers. “Here you are, Mama!”"
+      "text": "Mama sits down. Lulu brings her slippers. “Here you are, Mama!”",
+      "speech": "Mama sits down. Lulu brings her slippers. “Here you are, Mama!”"
     },
     {
       "n": 10,
-      "text": "Mama opens her arms wide. “Thank you, Lina.” One big, big hug.",
-      "speech": "Mama opens her arms wide. “Thank you, Lina.” One big, big hug."
+      "text": "Mama opens her arms wide. “Thank you, Lulu.” One big, big hug.",
+      "speech": "Mama opens her arms wide. “Thank you, Lulu.” One big, big hug."
     }
   ],
   "film": [
@@ -66,7 +66,7 @@
     },
     {
       "id": "f02",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Mama!",
       "speech": "Mama!",
       "emotion": "pure delight, running"
@@ -80,21 +80,21 @@
     },
     {
       "id": "f04",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Thank you, Mama.",
       "speech": "Thank you, Mama.",
       "emotion": "sweet and simple, the first time of the refrain"
     },
     {
       "id": "f05",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Thank you, Mama.",
       "speech": "Thank you, Mama.",
       "emotion": "the same little tune, a bit more sure"
     },
     {
       "id": "f06",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Thank you, Mama.",
       "speech": "Thank you, Mama.",
       "emotion": "the same tune, after a big drink, a little out of breath"
@@ -115,21 +115,21 @@
     },
     {
       "id": "f09",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Here you are, Mama!",
       "speech": "Here you are, Mama!",
       "emotion": "proud and helpful, holding the keys up high"
     },
     {
       "id": "f10",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Here you are, Mama! A sun for you!",
       "speech": "Here you are, Mama! A sun for you!",
       "emotion": "excited, giving a present"
     },
     {
       "id": "f11",
-      "speaker": "a03-lina",
+      "speaker": "a03-lulu",
       "text": "Here you are, Mama!",
       "speech": "Here you are, Mama!",
       "emotion": "careful and serious, carrying the slippers with both hands"
@@ -137,9 +137,9 @@
     {
       "id": "f12",
       "speaker": "a03-mama",
-      "text": "Thank you, Lina.",
-      "speech": "Thank you, Lina.",
-      "emotion": "moved and warm, slow, the same tune as Lina's thank you"
+      "text": "Thank you, Lulu.",
+      "speech": "Thank you, Lulu.",
+      "emotion": "moved and warm, slow, the same tune as Lulu's thank you"
     },
     {
       "id": "f13",
@@ -175,7 +175,7 @@
       }
     ],
     "safety": "Soft, light things only: a cushion or an empty plastic cup. Walk, don’t run, with full hands. If there is an accident, call your local emergency number.",
-    "forAdult": "In the story, Lina says “thank you” when she is given something, and “here you are” when she gives. In this game the child practises both, with hands and words together. The child carries a cushion to someone in the family, holds it out with both hands and says “here you are”. The other person takes it and says “thank you”. Then you swap roles and carry something else: an empty cup, a book, a soft toy. Go first yourself, so the child can see how it is done. To make it easier, keep the distance very short, just two steps. To make it harder, name the person the child should carry it to. Five to ten minutes is plenty.",
+    "forAdult": "In the story, Lulu says “thank you” when she is given something, and “here you are” when she gives. In this game the child practises both, with hands and words together. The child carries a cushion to someone in the family, holds it out with both hands and says “here you are”. The other person takes it and says “thank you”. Then you swap roles and carry something else: an empty cup, a book, a soft toy. Go first yourself, so the child can see how it is done. To make it easier, keep the distance very short, just two steps. To make it harder, name the person the child should carry it to. Five to ten minutes is plenty.",
     "inClass": "Children sit in small circles, each with one adult and up to four children. One cushion goes round from hand to hand: whoever gives says “here you are”, and whoever takes says “thank you”. The adult starts, and the cushion travels until it comes back to the start."
   }
 }

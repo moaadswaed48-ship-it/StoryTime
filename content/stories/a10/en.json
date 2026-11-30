@@ -1,8 +1,8 @@
 {
   "title": "Soft Hand, Slow Hand",
   "names": {
-    "a10-ella": "Ella",
-    "a10-brother": "her big brother",
+    "a10-lulu": "Lulu",
+    "a10-maya": "Maya",
     "a10-cloud": "Cloud"
   },
   "pages": [
@@ -23,28 +23,28 @@
     },
     {
       "n": 4,
-      "text": "Ella opens her arms wide. She wants to squeeze Cloud tight!",
-      "speech": "Ella opens her arms wide. She wants to squeeze Cloud tight!"
+      "text": "Lulu opens her arms wide. She wants to squeeze Cloud tight!",
+      "speech": "Lulu opens her arms wide. She wants to squeeze Cloud tight!"
     },
     {
       "n": 5,
-      "text": "“Wait,” whispers her big brother. He holds out one finger, low and still.",
-      "speech": "“Wait,” whispers her big brother. He holds out one finger, low and still."
+      "text": "“Wait,” whispers Maya. She holds out one finger, low and still.",
+      "speech": "“Wait,” whispers Maya. She holds out one finger, low and still."
     },
     {
       "n": 6,
-      "text": "Cloud sniffs his finger. Sniff, sniff. “Soft hand, slow hand,” he whispers.",
-      "speech": "Cloud sniffs his finger. Sniff, sniff. “Soft hand, slow hand,” he whispers."
+      "text": "Cloud sniffs Maya’s finger. Sniff, sniff. “Soft hand, slow hand,” Maya whispers.",
+      "speech": "Cloud sniffs Maya’s finger. Sniff, sniff. “Soft hand, slow hand,” Maya whispers."
     },
     {
       "n": 7,
-      "text": "Ella holds out one finger too. Sniff, sniff. Tickly whiskers!",
-      "speech": "Ella holds out one finger too. Sniff, sniff. Tickly whiskers!"
+      "text": "Lulu holds out one finger too. Sniff, sniff. Tickly whiskers!",
+      "speech": "Lulu holds out one finger too. Sniff, sniff. Tickly whiskers!"
     },
     {
       "n": 8,
-      "text": "Ella strokes Cloud’s back, head to tail. Soft hand, slow hand.",
-      "speech": "Ella strokes Cloud’s back, head to tail. Soft hand, slow hand."
+      "text": "Lulu strokes Cloud’s back, head to tail. Soft hand, slow hand.",
+      "speech": "Lulu strokes Cloud’s back, head to tail. Soft hand, slow hand."
     },
     {
       "n": 9,
@@ -53,13 +53,13 @@
     },
     {
       "n": 10,
-      "text": "Then Cloud stands up. Step, step, step… to the sunny corner. “Bye, Cloud,” says Ella.",
-      "speech": "Then Cloud stands up. Step, step, step… to the sunny corner. “Bye, Cloud,” says Ella."
+      "text": "Then Cloud stands up. Step, step, step… to the sunny corner. “Bye, Cloud,” says Lulu.",
+      "speech": "Then Cloud stands up. Step, step, step… to the sunny corner. “Bye, Cloud,” says Lulu."
     },
     {
       "n": 11,
-      "text": "Ella and her brother wash their hands. Splash! Cloud washes her face in the sun.",
-      "speech": "Ella and her brother wash their hands. Splash! Cloud washes her face in the sun."
+      "text": "Lulu and Maya wash their hands. Splash! Cloud washes her face in the sun.",
+      "speech": "Lulu and Maya wash their hands. Splash! Cloud washes her face in the sun."
     }
   ],
   "film": [
@@ -79,7 +79,7 @@
     },
     {
       "id": "f03",
-      "speaker": "a10-ella",
+      "speaker": "a10-lulu",
       "text": "Cloud!",
       "speech": "Cloud!",
       "emotion": "a delighted gasp"
@@ -93,14 +93,14 @@
     },
     {
       "id": "f05",
-      "speaker": "a10-ella",
+      "speaker": "a10-lulu",
       "text": "I want to squeeze her!",
       "speech": "I want to squeeze her!",
       "emotion": "bursting with love, too excited"
     },
     {
       "id": "f06",
-      "speaker": "a10-brother",
+      "speaker": "a10-maya",
       "text": "Wait. Watch me.",
       "speech": "Wait. Watch me.",
       "emotion": "a gentle whisper, never cross"
@@ -114,14 +114,14 @@
     },
     {
       "id": "f08",
-      "speaker": "a10-brother",
+      "speaker": "a10-maya",
       "text": "Soft hand, slow hand.",
       "speech": "Soft hand, slow hand.",
       "emotion": "a slow, soft whisper"
     },
     {
       "id": "f09",
-      "speaker": "a10-ella",
+      "speaker": "a10-lulu",
       "text": "Tickly!",
       "speech": "Tickly!",
       "emotion": "giggling, scrunched up"
@@ -142,7 +142,7 @@
     },
     {
       "id": "f12",
-      "speaker": "a10-ella",
+      "speaker": "a10-lulu",
       "text": "Soft hand, slow hand.",
       "speech": "Soft hand, slow hand.",
       "emotion": "whispering to herself, very serious"
@@ -156,14 +156,14 @@
     },
     {
       "id": "f14",
-      "speaker": "a10-ella",
+      "speaker": "a10-lulu",
       "text": "Bye, Cloud!",
       "speech": "Bye, Cloud!",
       "emotion": "a happy little wave in the voice"
     },
     {
       "id": "f15",
-      "speaker": "a10-ella",
+      "speaker": "a10-lulu",
       "text": "Splash, splash!",
       "speech": "Splash, splash!",
       "emotion": "bright and splashy"
@@ -209,7 +209,7 @@
       }
     ],
     "safety": "Check for allergies first (the pinecone is plant material). Everything is bigger than the child’s fist and nothing goes in the mouth. Take the sponge or pinecone away if it is chewed or breaks into bits. No drawstring on the bag. If there is an accident, call your local emergency number.",
-    "forAdult": "In the story, Ella learns a soft, slow hand for Cloud the cat. Being gentle starts with noticing how things feel, and this game gives the child the words for it. Put the four things in the bag. The child reaches in, holds one thing and feels it. Ask “How does it feel?” and wait a moment before you help with the word: soft, rough, smooth or squishy. Then the child pulls it out to check, and you say the word together. Stroke the woolly hat slowly and say “Soft hand, slow hand”, just like Ella. Then swap: you feel, and the child asks. To make it easier, use only two things that feel very different, such as the hat and the stone. To make it harder, ask the child to guess the thing before pulling it out (“Is it the stone?”). Five to ten minutes is plenty. Wash hands afterwards if you used things from outside.",
+    "forAdult": "In the story, Lulu learns a soft, slow hand for Cloud the cat. Being gentle starts with noticing how things feel, and this game gives the child the words for it. Put the four things in the bag. The child reaches in, holds one thing and feels it. Ask “How does it feel?” and wait a moment before you help with the word: soft, rough, smooth or squishy. Then the child pulls it out to check, and you say the word together. Stroke the woolly hat slowly and say “Soft hand, slow hand”, just like Lulu. Then swap: you feel, and the child asks. To make it easier, use only two things that feel very different, such as the hat and the stone. To make it harder, ask the child to guess the thing before pulling it out (“Is it the stone?”). Five to ten minutes is plenty. Wash hands afterwards if you used things from outside.",
     "inClass": "Sit in a small circle: one adult with up to four children. The bag goes round the circle. Each child feels one thing, says a word for it, and pulls it out to check while everyone says the word together. The thing goes back in the bag for the next child."
   }
 }

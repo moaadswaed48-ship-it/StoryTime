@@ -1,14 +1,14 @@
 {
   "title": "Boom, Says the Sky",
   "names": {
-    "a07-yara": "Yara",
-    "a07-grandma": "Grandma"
+    "a07-lulu": "Lulu",
+    "a07-teta": "Teta"
   },
   "pages": [
     {
       "n": 1,
-      "text": "Yara is sleeping at Grandma’s house. Her lamb is sleeping too.",
-      "speech": "Yara is sleeping at Grandma’s house. Her lamb is sleeping too."
+      "text": "Lulu is sleeping at Teta’s house. Her lamb is sleeping too.",
+      "speech": "Lulu is sleeping at Teta’s house. Her lamb is sleeping too."
     },
     {
       "n": 2,
@@ -22,23 +22,23 @@
     },
     {
       "n": 4,
-      "text": "Yara sits up. Her eyes are wide. She holds her lamb tight.",
-      "speech": "Yara sits up. Her eyes are wide. She holds her lamb tight."
+      "text": "Lulu sits up. Her eyes are wide. She holds her lamb tight.",
+      "speech": "Lulu sits up. Her eyes are wide. She holds her lamb tight."
     },
     {
       "n": 5,
-      "text": "Grandma comes with a little lamp. “Big noise,” says Grandma. She holds Yara close.",
-      "speech": "Grandma comes with a little lamp. “Big noise,” says Grandma. She holds Yara close."
+      "text": "Teta comes with a little lamp. “Big noise,” says Teta. She holds Lulu close.",
+      "speech": "Teta comes with a little lamp. “Big noise,” says Teta. She holds Lulu close."
     },
     {
       "n": 6,
-      "text": "Flash… BOOM! Yara squeezes her lamb.",
-      "speech": "Flash… BOOM! Yara squeezes her lamb."
+      "text": "Flash… BOOM! Lulu squeezes her lamb.",
+      "speech": "Flash… BOOM! Lulu squeezes her lamb."
     },
     {
       "n": 7,
-      "text": "Grandma breathes slowly. In… out… Yara breathes too. In… out…",
-      "speech": "Grandma breathes slowly. In… out… Yara breathes too. In… out…"
+      "text": "Teta breathes slowly. In… out… Lulu breathes too. In… out…",
+      "speech": "Teta breathes slowly. In… out… Lulu breathes too. In… out…"
     },
     {
       "n": 8,
@@ -52,13 +52,13 @@
     },
     {
       "n": 10,
-      "text": "Grandma taps on the blanket. Tap, tap, tap. Yara taps too.",
-      "speech": "Grandma taps on the blanket. Tap, tap, tap. Yara taps too."
+      "text": "Teta taps on the blanket. Tap, tap, tap. Lulu taps too.",
+      "speech": "Teta taps on the blanket. Tap, tap, tap. Lulu taps too."
     },
     {
       "n": 11,
-      "text": "Tap… tap… softer and softer. Yara’s eyes close.",
-      "speech": "Tap… tap… softer and softer. Yara’s eyes close."
+      "text": "Tap… tap… softer and softer. Lulu’s eyes close.",
+      "speech": "Tap… tap… softer and softer. Lulu’s eyes close."
     }
   ],
   "film": [
@@ -72,8 +72,8 @@
     {
       "id": "f02",
       "speaker": "narrator",
-      "text": "Yara is sleeping at Grandma’s house.",
-      "speech": "Yara is sleeping at Grandma’s house.",
+      "text": "Lulu is sleeping at Teta’s house.",
+      "speech": "Lulu is sleeping at Teta’s house.",
       "emotion": "soft, cosy"
     },
     {
@@ -92,14 +92,14 @@
     },
     {
       "id": "f05",
-      "speaker": "a07-yara",
-      "text": "Grandma?",
-      "speech": "Grandma?",
+      "speaker": "a07-lulu",
+      "text": "Teta?",
+      "speech": "Teta?",
       "emotion": "small and scared, a little shaky"
     },
     {
       "id": "f06",
-      "speaker": "a07-grandma",
+      "speaker": "a07-teta",
       "text": "Big noise. I’m here.",
       "speech": "Big noise. I’m here.",
       "emotion": "calm, slow and very sure, a smile in the voice"
@@ -113,17 +113,17 @@
     },
     {
       "id": "f08",
-      "speaker": "a07-grandma",
+      "speaker": "a07-teta",
       "text": "Breathe with me. In… out…",
       "speech": "Breathe with me. In… out…",
       "emotion": "slow, each breath long, soothing"
     },
     {
       "id": "f09",
-      "speaker": "a07-yara",
+      "speaker": "a07-lulu",
       "text": "In… out…",
       "speech": "In… out…",
-      "emotion": "copying Grandma, a little calmer each time"
+      "emotion": "copying Teta, a little calmer each time"
     },
     {
       "id": "f10",
@@ -141,21 +141,21 @@
     },
     {
       "id": "f12",
-      "speaker": "a07-grandma",
+      "speaker": "a07-teta",
       "text": "Tap, tap, tap.",
       "speech": "Tap, tap, tap.",
       "emotion": "playful and soft, tapping along"
     },
     {
       "id": "f13",
-      "speaker": "a07-yara",
+      "speaker": "a07-lulu",
       "text": "Tap, tap, tap.",
       "speech": "Tap, tap, tap.",
       "emotion": "sleepy, joining in"
     },
     {
       "id": "f14",
-      "speaker": "a07-grandma",
+      "speaker": "a07-teta",
       "text": "Softer… and softer…",
       "speech": "Softer… and softer…",
       "emotion": "a whisper fading away"
@@ -190,7 +190,7 @@
       }
     ],
     "safety": "One whole sheet crumpled into one big ball: no small torn pieces, and nothing in the mouth. A few slow breaths, then a rest. Stop if the child feels dizzy. Wash hands afterwards (newspaper ink). If there is an accident, call your local emergency number.",
-    "forAdult": "In the story, Grandma helps Yara calm down by breathing slowly with her: in… out… This game practises the same long, slow breath out, through play. Grown-ups use slow breaths to calm down, and a rolling ball turns a breath into something a toddler can see. Crumple a whole sheet of newspaper into one big ball together. The child can help squeeze it. Lie on your tummies, face to face, about an arm’s length apart. Breathe in, then blow out slowly and for a long time, “whoooo”, so the ball rolls to the child. Then the child blows it back. Praise the long, slow breath, not the speed. To make it easier, lie closer together. To make it harder, stand two books up as a gate and blow the ball through it. A few breaths at a time, with rests in between. Five to ten minutes in all is plenty. Wash hands afterwards, because newspaper ink comes off on fingers. The game also works at bedtime, or on a stormy night.",
+    "forAdult": "In the story, Teta helps Lulu calm down by breathing slowly with her: in… out… This game practises the same long, slow breath out, through play. Grown-ups use slow breaths to calm down, and a rolling ball turns a breath into something a toddler can see. Crumple a whole sheet of newspaper into one big ball together. The child can help squeeze it. Lie on your tummies, face to face, about an arm’s length apart. Breathe in, then blow out slowly and for a long time, “whoooo”, so the ball rolls to the child. Then the child blows it back. Praise the long, slow breath, not the speed. To make it easier, lie closer together. To make it harder, stand two books up as a gate and blow the ball through it. A few breaths at a time, with rests in between. Five to ten minutes in all is plenty. Wash hands afterwards, because newspaper ink comes off on fingers. The game also works at bedtime, or on a stormy night.",
     "inClass": "Pairs lie face to face on a mat, one paper ball per pair, with one adult for every four children. The adult leads one slow “whoooo” for everyone, and all the balls roll at once. Then the other child in each pair blows. Everyone washes hands afterwards."
   }
 }

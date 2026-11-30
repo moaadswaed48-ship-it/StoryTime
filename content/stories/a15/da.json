@@ -1,15 +1,15 @@
 {
   "title": "Min tur, din tur",
   "names": {
-    "a15-maya": "Maja",
-    "a15-amir": "Amir",
-    "a15-mum": "Majas mor"
+    "a15-lulu": "Lulu",
+    "a15-adam": "Adam",
+    "a15-mama": "mor"
   },
   "pages": [
     {
       "n": 1,
-      "text": "Maja og Amir går i samme børnehave. I dag mødes de på stranden.",
-      "speech": "Maja og Amir går i samme børnehave. I dag mødes de på stranden."
+      "text": "Lulu og Adam går i samme børnehave. I dag mødes de på stranden.",
+      "speech": "Lulu og Adam går i samme børnehave. I dag mødes de på stranden."
     },
     {
       "n": 2,
@@ -18,8 +18,8 @@
     },
     {
       "n": 3,
-      "text": "Maja har spanden. Amir vil have spanden.",
-      "speech": "Maja har spanden. Amir vil have spanden."
+      "text": "Lulu har spanden. Adam vil have spanden.",
+      "speech": "Lulu har spanden. Adam vil have spanden."
     },
     {
       "n": 4,
@@ -28,23 +28,23 @@
     },
     {
       "n": 5,
-      "text": "Maja græder. Amir græder. En lille snegl kigger ud af sit hus.",
-      "speech": "Maja græder. Amir græder. En lille snegl kigger ud af sit hus."
+      "text": "Lulu græder. Adam græder. En lille snegl kigger ud af sit hus.",
+      "speech": "Lulu græder. Adam græder. En lille snegl kigger ud af sit hus."
     },
     {
       "n": 6,
-      "text": "Majas mor glatter sandet ud. »Først Maja. Så Amir.«",
-      "speech": "Majas mor glatter sandet ud. »Først Maja. Så Amir.«"
+      "text": "Mor glatter sandet ud. »Først Lulu. Så Adam.«",
+      "speech": "Mor glatter sandet ud. »Først Lulu. Så Adam.«"
     },
     {
       "n": 7,
-      "text": "Maja øser. Amir øser. Min tur, din tur.",
-      "speech": "Maja øser. Amir øser. Min tur, din tur."
+      "text": "Lulu øser. Adam øser. Min tur, din tur.",
+      "speech": "Lulu øser. Adam øser. Min tur, din tur."
     },
     {
       "n": 8,
-      "text": "Maja, Amir, Maja, Amir. Min tur, din tur. Spanden er fuld!",
-      "speech": "Maja, Amir, Maja, Amir. Min tur, din tur. Spanden er fuld!"
+      "text": "Lulu, Adam, Lulu, Adam. Min tur, din tur. Spanden er fuld!",
+      "speech": "Lulu, Adam, Lulu, Adam. Min tur, din tur. Spanden er fuld!"
     },
     {
       "n": 9,
@@ -53,13 +53,13 @@
     },
     {
       "n": 10,
-      "text": "Sneglen kravler helt op på toppen. Maja klapper. Amir klapper.",
-      "speech": "Sneglen kravler helt op på toppen. Maja klapper. Amir klapper."
+      "text": "Sneglen kravler helt op på toppen. Lulu klapper. Adam klapper.",
+      "speech": "Sneglen kravler helt op på toppen. Lulu klapper. Adam klapper."
     },
     {
       "n": 11,
-      "text": "»Igen!« siger Maja og Amir. »Min tur, din tur!«",
-      "speech": "»Igen!« siger Maja og Amir. »Min tur, din tur!«"
+      "text": "»Igen!« siger Lulu og Adam. »Min tur, din tur!«",
+      "speech": "»Igen!« siger Lulu og Adam. »Min tur, din tur!«"
     }
   ],
   "film": [
@@ -72,16 +72,16 @@
     },
     {
       "id": "f02",
-      "speaker": "a15-maya",
-      "text": "Amir! Hej!",
-      "speech": "Amir! Hej!",
+      "speaker": "a15-lulu",
+      "text": "Adam! Hej!",
+      "speech": "Adam! Hej!",
       "emotion": "happy surprise, waving"
     },
     {
       "id": "f03",
-      "speaker": "a15-amir",
-      "text": "Maja!",
-      "speech": "Maja!",
+      "speaker": "a15-adam",
+      "text": "Lulu!",
+      "speech": "Lulu!",
       "emotion": "happy, calling back"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "id": "f05",
-      "speaker": "a15-amir",
+      "speaker": "a15-adam",
       "text": "Jeg vil have spanden!",
       "speech": "Jeg vil have spanden!",
       "emotion": "wanting, insistent"
@@ -108,27 +108,27 @@
     {
       "id": "f07",
       "speaker": "narrator",
-      "text": "Maja græder. Amir græder.",
-      "speech": "Maja græder. Amir græder.",
+      "text": "Lulu græder. Adam græder.",
+      "speech": "Lulu græder. Adam græder.",
       "emotion": "soft and sympathetic, no blame"
     },
     {
       "id": "f08",
-      "speaker": "a15-mum",
-      "text": "Først Maja. Så Amir.",
-      "speech": "Først Maja. Så Amir.",
+      "speaker": "a15-mama",
+      "text": "Først Lulu. Så Adam.",
+      "speech": "Først Lulu. Så Adam.",
       "emotion": "calm, kind, unhurried"
     },
     {
       "id": "f09",
       "speaker": "narrator",
-      "text": "Maja øser. Amir øser.",
-      "speech": "Maja øser. Amir øser.",
+      "text": "Lulu øser. Adam øser.",
+      "speech": "Lulu øser. Adam øser.",
       "emotion": "even and rhythmic, one name per scoop"
     },
     {
       "id": "f10",
-      "speaker": "a15-maya",
+      "speaker": "a15-lulu",
       "text": "Min tur, din tur!",
       "speech": "Min tur, din tur!",
       "emotion": "bright, getting it"
@@ -136,13 +136,13 @@
     {
       "id": "f11",
       "speaker": "narrator",
-      "text": "Maja, Amir, Maja, Amir.",
-      "speech": "Maja, Amir, Maja, Amir.",
+      "text": "Lulu, Adam, Lulu, Adam.",
+      "speech": "Lulu, Adam, Lulu, Adam.",
       "emotion": "sing-song, building up"
     },
     {
       "id": "f12",
-      "speaker": "a15-amir",
+      "speaker": "a15-adam",
       "text": "Den er fuld!",
       "speech": "Den er fuld!",
       "emotion": "amazed and proud"
@@ -156,7 +156,7 @@
     },
     {
       "id": "f14",
-      "speaker": "a15-maya",
+      "speaker": "a15-lulu",
       "text": "Et sandslot!",
       "speech": "Et sandslot!",
       "emotion": "delighted"
@@ -170,14 +170,14 @@
     },
     {
       "id": "f16",
-      "speaker": "a15-maya",
+      "speaker": "a15-lulu",
       "text": "Igen!",
       "speech": "Igen!",
       "emotion": "eager, bouncing"
     },
     {
       "id": "f17",
-      "speaker": "a15-amir",
+      "speaker": "a15-adam",
       "text": "Din tur, min tur!",
       "speech": "Din tur, min tur!",
       "emotion": "generous and happy, the last words"
@@ -213,7 +213,7 @@
       }
     ],
     "safety": "Ryd gulvet først, og gå, løb ikke. Bær håndklædet lavt. Kun en bamse på håndklædet, ikke noget tungt. Sker der et uheld, så ring til det lokale alarmnummer.",
-    "forAdult": "I historien finder Maja og Amir ud af at det går bedre at skiftes end at hive. At bære noget sammen er det næste skridt: To skal holde øje med hinanden og bevæge sig på samme tid. Læg en bamse midt på et håndklæde. Du holder to hjørner, og barnet holder de to andre. Sig »Løft … sammen!«, og gå langsomt gennem rummet hen til et »hjem«, for eksempel en måtte eller en pude, mens I kigger på hinanden. Hvis bamsen falder af, så grin, læg den tilbage og prøv igen: Det hører med til legen. Byt så om på hvem der går forrest. Gør det lettere ved kun at bære den et par skridt. Gør det sværere ved at gå uden om en stol på vejen eller lade to børn bære mens du kigger på. Fem til ti minutter er rigeligt.",
+    "forAdult": "I historien finder Lulu og Adam ud af at det går bedre at skiftes end at hive. At bære noget sammen er det næste skridt: To skal holde øje med hinanden og bevæge sig på samme tid. Læg en bamse midt på et håndklæde. Du holder to hjørner, og barnet holder de to andre. Sig »Løft … sammen!«, og gå langsomt gennem rummet hen til et »hjem«, for eksempel en måtte eller en pude, mens I kigger på hinanden. Hvis bamsen falder af, så grin, læg den tilbage og prøv igen: Det hører med til legen. Byt så om på hvem der går forrest. Gør det lettere ved kun at bære den et par skridt. Gør det sværere ved at gå uden om en stol på vejen eller lade to børn bære mens du kigger på. Fem til ti minutter er rigeligt.",
     "inClass": "Børnene arbejder to og to, med ét håndklæde og én bamse til hvert par: én voksen med højst fire børn. Hvert par bærer sin bamse hen til »hjem«-måtten og tilbage, og så bytter parret om på hvem der går forrest. Det andet par hepper: »Sammen!«"
   }
 }
