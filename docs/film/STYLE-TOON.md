@@ -3,16 +3,276 @@
 Draft for the owner's approval, 30 Nov 2026. Made with the kit in `src/studio3d/toon/` (Blender 5.2.5, Cycles on
 the CPU, no AI picture or video tools, no downloaded models or textures). Pictures: `docs/previews/toon/`.
 
-**The pick: the flat cel look.** It is the boldest and cleanest of the three looks tested, and the fastest: about
-2 to 3 seconds of work for one 1280x720 picture, against about 30 seconds for the fur in the hedgehog film.
-The other two looks (soft clay, glossy plastic toy) stay in the kit as one-word switches; they cost two to three
-times as much (section 11).
+**The default look is now "storybook" (section 0).** The owner chose it on 30 Nov 2026 with his reference
+picture: a feature-film style 3D cartoon, soft and warm, with no outlines. It costs about 4 to 7 seconds of work
+for one 1280x720 picture, against 2 to 3 seconds for the flat cel look and about 30 seconds for the fur in the
+hedgehog film.
+
+The three earlier looks (flat cel, soft clay, glossy plastic toy) stay in the kit as one-word switches. Sections
+1 to 12 were written for them. Their rules for proportions, motion, staging and what never to do still hold for
+storybook, except where section 0.1 says otherwise.
 
 Words used here: a **drawing** is one pose of a character; a **picture** (frame) is one of the 24 images in a second.
 
 ---
 
-## 1. The look in one paragraph
+## 0. The storybook look (the default since 30 Nov 2026)
+
+The owner's target: `docs/film/reference/owner-style-30nov.jpg` ("I want this style of cartoon"). That picture is
+a style target only and is never used in the product. Ours next to it: `docs/previews/toon/storybook-vs-reference.jpg`.
+Code: `src/studio3d/toon/storybook.py` (materials, light, grade, faces) and `storybook_world.py` (the garden).
+
+### 0.1 The look in one paragraph
+
+A feature-film style 3D cartoon. Soft rounded forms and **no outlines**. Big glossy eyes with a white, a coloured
+iris, a dark pupil and two catchlights. Rosy cheeks. Skin that is soft and warm, cloth with a faint weave, hair in
+soft sculpted clumps. One warm golden sun with soft-edged shadows, a cool fill from the sky and a warm glow from
+the ground. A lush garden: real little leaves, dense flower beds in many colours, tiled-roof houses, a dirt path
+with pebbles. Shallow focus: flowers close to the lens melt into soft colour. A gentle warm grade.
+
+**Where it overrides sections 1 to 9** (everything not listed here still holds: proportions, hose limbs, mitten
+hands, drawing on twos, squash and stretch, the camera rules, the never-do list):
+
+| Paint-box looks (cel, clay, plastic) | Storybook |
+|---|---|
+| Bold plum outline on everything | No outline at all (`outline.add` does nothing in this look) |
+| Eyes are dark ovals, no white, no iris | Eyes have a white, an iris, a pupil; they can look sideways (0.3) |
+| Blush is a flat disc | Blush is a soft gradient painted into the skin |
+| Mouth never shows teeth | An open smile shows ONE soft band of upper teeth, no gaps, plus the tongue |
+| Shadows are flat violet | Shadows are soft; shade is cool from the sky and warm from the ground |
+| Loud paint-box world colours | Natural garden colours (the kit swaps them: `storybook.NATURAL`) |
+| Flat colour exactly as the hex | The hex is the paint; the picture is warmer in sun and cooler in shade |
+| No grass blades, no leaves | Chunky grass tufts and real leaves, packed into one mesh per kind |
+| Exact colours ("Standard" view) | AgX view, "Punchy" look, slightly warm white balance, soft glow on highlights |
+
+Still forbidden: fur and hair strands, cloth and water simulation, photo textures, downloaded models, AI
+pictures, realistic skin detail (pores, wrinkles), half-open lids, a shadow across a face.
+
+### 0.2 Faces and the eye spec
+
+Faces are still built from whole parts that are swapped on a drawing change (`set_face`), and the same cast
+files are used. The storybook look changes these parts (all numbers are in `storybook.py`):
+
+- **Eye:** a soft dome, 22 percent bigger than the cast file's eye, 8 percent taller than wide, standing out
+  0.46 of its half-width, so it still reads as an open eye in pure profile (white, iris, lash line). Sami's eye is 8.3 cm wide on a 37.6 cm head (22 percent of the head's width).
+- **White:** warm white `#FFF6EC`, shading to a lavender grey under the upper lid. Never pure paper white.
+- **Iris:** 77 percent of the eye's half-width. A gradient: the glow colour at the bottom (`#C98A3C`), the iris
+  colour at the top (`#7A4A22`), darker again under the lid, and a dark ring at its edge. A cast file may set
+  `iris` and `iris_glow`.
+- **Pupil:** 52 percent of the iris, near black, soft edge.
+- **Catchlights:** exactly two, pure light. The big one upper left (0.30 of the iris), the small one lower right
+  (0.13), on the same side in both eyes. They travel with the iris.
+- **Lash line:** a soft dark-brown arc along the upper edge, thicker toward the outer corner. Two or three short
+  lashes at the outer corner only where the cast file asks (`"lashes": 2`). No lower lash line.
+- **Rest position:** the iris sits a little high and touches the lash line, so white shows at the sides and
+  below. White all the way round reads as fright: keep it for a real surprise.
+- **Looking:** `character.look(yaw, pitch)` in degrees (up to 38 sideways, 28 up or down), or
+  `character.look(target=(x, y, z))`. The head does not turn. In the other looks this call does nothing.
+  In a profile shot, let the eyes look 15 to 25 degrees toward the camera side: more iris shows.
+- **Closed eyes:** the same arcs as before (`eyes="happy"` or `"rest"`), swapped as a whole part. A blink is
+  one drawing. No half-open lids.
+- **Brows:** soft bars in the hair colour. **Nose:** one small ball in the skin colour.
+- **Mouth:** 22 percent wider than the cast file. `grin` shows the band of upper teeth and the tongue.
+- **Cheeks:** a soft rosy gradient (`#F2606A`, 55 percent at its centre for children, 30 percent for adults),
+  2.4 times the radius of the old blush disc. The lower half of the head is 4 percent wider (chubby cheeks).
+- **Hair:** the same balls as the other looks, melted into one soft mass with gentle strand grooves. White hair
+  becomes soft and matte ("wool"). The forehead curl and other recognition marks stay.
+- **Clothes:** a soft hem ring where the top ends over the shorts or trousers, so it reads as a garment.
+
+### 0.3 Materials
+
+Call `materials.make(name, "#hex", ...)` as before. In this look it also takes `kind=`; when you leave it out the
+kind is guessed from the name (`sami_skin` is skin, `fence_wood` is wood, `trunk3` is bark).
+
+| Kind | What it is | Used for |
+|---|---|---|
+| `skin` | Light passes a little way through it (2 cm), a warm soft sheen at the edges, no shine | faces, arms, legs, hands |
+| `cloth` | Matte, soft fuzzy edge light, a 3 mm weave that shows only in close-ups | shirts, trousers, trims |
+| `hair`, `wool` | Soft sheen, strand grooves, lighter and darker streaks; wool is matte and white | hair, beards, bees |
+| `leaf`, `petal` | Thin: the sun glows through from behind | leaves, grass, stems, petals, wings |
+| `ground`, `dirt`, `rock`, `wall` | Fully matte with gentle light and dark patches | lawn, path, stones, plaster |
+| `wood`, `bark` | Matte, with grain relief | fences, sticks, trunks, window frames |
+| `roof` | Clay tiles painted in overlapping rows, every tile a slightly different red | roofs |
+| `leather`, `glossy` | Shoes and sandals; glasses, door knobs, beetles | |
+| `face` | Softly lit flat colour | brows, mouth inside, tongue, teeth, lash line |
+| `cloud` | Glows toward the sun, edges melt into the sky | clouds |
+
+Rules:
+- Skin is never shiny and never has bump detail. Shine belongs to eyes, shoes, glasses and beetles only.
+- Fine detail (weave, strands, bark) fades out with distance so it cannot shimmer: weave is gone beyond 3.4 m,
+  hair strands beyond 7 m, bark beyond 28 m. The lawn, the path and plaster carry no fine relief at all.
+- Things that repeat (leaves, petals, blades, pebbles) go into ONE mesh per kind with a colour for each piece
+  (`storybook_world.scatter`, `vcol=True`). A flower bed then costs the same as one object.
+- Painted patterns still work (the split between shirt and shorts, sandal straps, knit lines). Painted dots and
+  dashes on ground and leaves are dropped: real grass and leaves replace them.
+
+### 0.4 Light rigs per time of day
+
+`presets.apply(scene, time, "storybook")` builds the sky, the one sun and the fill colours.
+There is **one real lamp, the sun.** No bounced light is traced. The fill is painted by every material: cool
+from above (the sky), warm from below (the ground), and darker where surfaces meet (a short-range test). That is
+why the look is fast and why smooth surfaces do not boil from picture to picture.
+
+| | `afternoon` (default) | `morning` | `golden` | `night` |
+|---|---|---|---|---|
+| Use | the house look: warm late afternoon | fresh, clear | the last hour before sunset | moonlight |
+| Sun height | 36 degrees | 26 | 13 | moon 48 |
+| Sun direction | from the left, a little in front (turn -72) | front left (-34) | left side (-64) | front right (+35) |
+| Sun colour, strength | `#FFCF8E`, 4.2 | `#FFF0D2`, 3.0 | `#FFB46A`, 3.0 | `#A9C8FF`, 1.3 |
+| Shadow edge (sun width) | 5 degrees | 4 | 6 | 6 |
+| Sky fill (from above) | `#A9C6F5`, 0.74 | `#B4D0FA`, 0.95 | `#A99FE0`, 0.85 | `#5F7CE0`, 0.85 |
+| Ground glow (from below) | `#F3CF8E`, 0.62 | `#EEDFAE`, 0.70 | `#F0B47A`, 0.70 | `#5566B8`, 0.60 |
+| Sky top / middle / horizon | `#1663D8` / `#3D8EEE` / `#8FC4F4` | `#1F78E6` / `#55A6F2` / `#B5DCF8` | `#2F5FC4` / `#E89A62` / `#FFCF88` | `#0A1448` / `#1B3690` / `#3F63C4`, stars |
+| Haze starts at | 16 m | 14 m | 10 m | 10 m |
+| Exposure | +0.78 | +0.55 | +0.6 | +1.25 |
+
+- The key comes from the side and a little in front, never from behind the camera: a side sun gives the warm
+  edge on arms and cheeks and puts shadows where they can be seen. Faces are staged toward it.
+- Hair, brows, glasses, eyes and small flying things still throw no shadows (nothing shadows a face).
+- A tree just outside the picture on the sunny side lays a soft pool of shade over the near ground: light
+  subject, shaded foreground. Never let that shade reach a face.
+- **Grade** (`storybook.GRADE`, set by `core.setup_render`): AgX view with the "Punchy" look; white balance
+  6900 K (slightly warm; neutral at night); a soft glow on highlights brighter than 1.6. The model-sheet stage
+  uses the same view without glow. `night` was checked in one picture only.
+
+### 0.5 Camera and focus
+
+The lenses and the eye-height rule of section 7 stay. Added for this look:
+
+- **Something soft by the lens in almost every shot.** `storybook_world.foreground(scene, camera, spots)` puts
+  big flowers close to the lens by screen position: `(x, y, metres from the lens, colour, size)` with x and y
+  from -1 to +1. Keep them in the bottom corners, 0.45 to 1.0 m from the lens, never over a face or a hand that acts.
+- **Wide shots open to f/1.7** (the other looks use f/2.8) so those flowers melt; the subject, 5 m away or
+  more, stays crisp. Medium and close shots keep using `camera.focus_on(cam, point, depth)`.
+- **Depth recipe:** soft flowers by the lens; a shaded strip of ground; the subject in the sun; the flower beds;
+  houses and trees; the hill in haze; sky.
+- **Upright pictures** (720x1280, for phones) work: `foreground` and the lens rules follow the long side.
+- The head never sits in front of a busy flower bed: keep path, sky, lawn or a plain wall behind faces.
+
+### 0.6 The garden kit (`storybook_world.py`)
+
+`props.tree`, `bush`, `anemone`, `tuft`, `land` and `path` build their storybook versions on their own when this
+look is on, so a scene written for the other looks is dressed without changes. Extra pieces to call:
+
+| Call | What you get |
+|---|---|
+| `flower_bed(points, height_fn, ...)` | many flowers (cosmos, daisy, zinnia, poppy) in planted colour patches |
+| `along_path(points, width, n, spread, ...)` | spots in a band beside a path, for beds and grass |
+| `grass(points, height_fn, ...)` | chunky tufts of rounded blades |
+| `tree(loc, height, crown, leaves=2600)` | bark trunk, three boughs, a dark heart, real leaves |
+| `bush(loc, size, flowers=[colours])` | a leafy bush, with blossoms if asked |
+| `house(loc, turn, size, wall, roof)` | plastered house, clay-tile roof, door, windows, chimney |
+| `path(...)` | beaten earth with a soft crown, pebbles, grass creeping over the edges |
+| `foreground(scene, cam, spots)` | the soft flowers by the lens (0.5) |
+
+The A04 test garden holds about 840 flowers, 1,500 grass tufts, 26,000 leaves, 2 houses, 11 trees and 11 bushes
+(`scene_a04.dress_storybook`). Flower heads are 9 to 15 cm across: big enough to read in a wide shot.
+Red is still saved for the story's anemones and the hilltop.
+
+### 0.7 Measured cost (30 Nov 2026)
+
+4 CPU cores, no graphics card, 1280x720, `nice -n 5`, the dressed A04 garden (about 840 flowers, 1,500 grass
+tufts, 26,000 leaves, 2 houses, 11 trees). The machine was shared with two other helpers the whole time (load 5
+to 15; 4 means all cores busy), so a quiet-machine time on the clock was **not measured**. Raw log:
+`docs/previews/toon/timings-storybook.txt`.
+
+| Samples | Pure work per picture (processor time / 4) | On the clock |
+|---|---|---|
+| 4 (draft, bulk) | wide 3.5 to 3.9 s, medium 4.8 to 4.9 s, close 5.2 to 5.7 s | 7.5 to 12.3 s at load 8 to 9 (one at 19.7 s) |
+| **5 (the film setting)** | **wide 4.1 to 5.1 s, medium 5.5 to 5.9 s, close 6.4 to 6.6 s, upright hero 5.0 to 6.0 s** | 8.1 to 9.5 s at load 5 to 6.5 (wide, medium, upright hero), close-up 11.1 s; 12.6 to 17.2 s at load 7 to 10; up to 24.5 s at load 12 |
+| 8 (a hero still) | wide 6.5 to 6.9 s, medium 8.9 to 9.1 s, close 9.6 to 9.9 s | 13.6 to 22.7 s at load 7 to 9 |
+
+- **Against the target of under 10 seconds on the clock:** met by the wide, medium and upright pictures when the
+  load was 5 to 6.5 (8.1 to 9.5 s); the close-up took 11.1 s even then. Missed whenever the other helpers were
+  busier: 12 to 25 s. In pure work every picture is under 7 s at the film setting, so a machine left to itself
+  should meet it; that was not measured.
+- Cost grows in a straight line: about 0.6 to 1 s fixed (noise cleaning, glow, sending the scene) plus about
+  1 s per sample. A close-up costs the most (skin and eyes fill the picture).
+- It is about twice the flat cel look (2.0 to 3.0 s) and about a fifth of the fur in the hedgehog film (30 s).
+- 4, 6 and 8 samples look almost the same in stills (the noise cleaner does the work); edges are a little
+  rougher at 4.
+- **Flicker test** (two neighbouring pictures of a slow push-in, against the same pair at 48 samples): nothing
+  boils on smooth surfaces (sky 0.03, wall 0.3, hill 0.5, path 0.7 levels out of 255). What changes sits on edges
+  and fine detail: the flower beds shimmer a little (7.6 levels on average inside the bed), and so do the edges of
+  the eyes. More samples help only slightly (flicker 1.7, 1.6, 1.5 levels at 4, 6, 8 samples). The same grain
+  pattern is used on every picture, which is what stops the boiling. Tested in one shot only, at 4, 6 and 8
+  samples, not at 5, and before the last small tweaks.
+- **Not measured, estimate only:** a 160-second film is 3,840 pictures; at about 5.5 s each that is close to 6
+  hours of machine time alone if every picture is drawn, about 3 hours if locked-camera shots are drawn once
+  per held drawing (characters are on twos).
+- Cheaper dials, in order of how little they hurt: 4 samples; fewer flowers and leaves in `dress_storybook`;
+  `storybook.AO_SAMPLES = 0` (no crease darkening: measured as almost no saving, so leave it on);
+  `storybook.GRADE["bloom"] = False` (measured: under 0.1 s).
+
+### 0.8 How to call it
+
+```python
+import sys; sys.path.insert(0, "/home/user/StoryTime/src/studio3d")
+from toon import core, materials, presets, props, characters, camera
+from toon import storybook_world as W
+
+sc = core.reset_scene()
+materials.set_variant("storybook")                    # the one switch
+presets.apply(sc, "afternoon", "storybook")           # or "morning", "golden", "night"
+g = presets.ground_colours("afternoon")
+ground = lambda x, y: 0.0
+props.land(ground, g)
+road = [(0, -8), (0.5, 0), (-1, 8)]
+props.path(road, 1.4, ground, g)                      # with pebbles and grassy edges
+W.flower_bed(W.along_path(road, 1.4, 300), ground)    # flowers on both sides
+props.tree((4, 6, 0), height=3.6, crown=1.7)          # leafy
+W.house((6, 14, 0), turn=-20)
+sami = characters.Character(characters.SAMI, loc=(0.3, 0, 0), facing=-20)
+sami.set_face(eyes="open", mouth="grin", brows=0.6)
+sami.look(target=(1.0, -3.0, 1.2))                    # the eyes turn, the head stays
+cam = camera.make(sc, "cam", "medium", pos=(0.8, -4.5, 0.9), look_at=(0.3, 0, 0.7))
+camera.focus_on(cam, (0.3, 0, 0.7), depth=0.6)
+W.foreground(sc, cam, [(-0.9, -0.85, 0.9, "#f0609c", 0.06), (0.95, -0.9, 0.8, "#8e6fe0", 0.06)])
+core.setup_render(sc, "storybook")                    # 1280x720, 5 samples, AgX, warm grade, glow
+core.render_still(sc, "/some/folder/picture.png")
+```
+
+The test scene: `nice -n 5 blender -b --factory-startup -P src/studio3d/toon/scene_a04.py -- --variant storybook
+--shots wide,medium,close --out OUT` (add `--shots hero --res 720x1280` for the upright picture, `--time golden`
+for another time of day, `--samples 4` for a draft).
+
+Dials, all in `storybook.py`: `TIMES` (light), `GRADE` (look, warmth, glow), `KINDS` (materials), `IRIS`,
+`PUPIL`, `EYE_SCALE` (eyes), `AO_SAMPLES` (0 switches the crease darkening off). A cast file may add
+`iris`, `iris_glow`, `lashes`, `sb_eye`, `sb_mouth`, `sb_blush`, `sb_cheeks`.
+
+### 0.9 The honest gap to the reference
+
+Look at `docs/previews/toon/storybook-vs-reference.jpg` with this list beside it. The light, the colour, the eyes,
+the garden and the depth are close in feeling. The figures themselves are not yet at the reference's level.
+
+1. **Bodies are still simple toys.** Arms and legs are soft hoses without elbows or knees, hands are mittens
+   without fingers, feet are beans. The reference has modelled hands, knees, a tummy, shoes with soles. This is
+   the biggest gap, and Grandpa (a tall thin adult) shows it most.
+2. **Heads are near-perfect balls with parts stuck on.** No sculpted cheeks that lift in a smile, no lips, no
+   chin, no eye sockets, no eyelids (closed eyes are swapped arcs). The reference has all of these.
+3. **Clothes are painted on the body** with a hem, collar and cuffs added. No folds, no dress that hangs, no
+   stitching or embroidery.
+4. **Hair is one soft mass with grooves,** not locks with loose strands at the edge.
+5. **Light is one sun plus painted fill.** No true bounced light (no warm glow from the path under a chin), no
+   leaf-dappled sun patches (our tree shadows are soft pools), no glow inside leaves beyond a simple one.
+6. **Surfaces are plainer.** The reference has rich hide, cloth and wood detail; ours has a faint weave, simple
+   grain, painted roof tiles, plain plaster.
+7. **Plants are simpler.** Leaves are folded shapes without veins, flowers come in four types, grass is tufts
+   on a plain lawn.
+8. **Colour:** the reference is a little richer and more golden. Pushing ours further washes out skin.
+9. **Sharpness:** 1280x720 at 5 samples; fine flower detail shimmers slightly when the camera moves.
+10. **No storybook animal exists yet** (the reference's elephant), and no girl character with lashes and a dress.
+11. **Stills only.** Nothing has been animated in this look: no walk, no blink, no eye movement in motion.
+12. **Night, morning and golden hour** were checked in one or two small pictures each
+    (`docs/previews/toon/storybook-times-of-day.jpg`), not tuned shot by shot.
+13. **Only the art director has looked at these pictures.** No fresh reviewer yet.
+
+What would close the most distance next, in order: (a) a new body kit with elbows, knees, real hands and a
+separate garment layer; (b) a sculpted head with cheeks, lids and lips; (c) leaf-dappled light.
+
+---
+
+## 1. The paint-box looks (cel, clay, plastic) in one paragraph
 
 A sunny storybook world of rounded toys. Every surface is one saturated flat colour with, at most, one simple
 painted pattern (spots, stripes, speckle, wood grain, patches). Light falls in three flat steps: light, half-tone,
@@ -276,7 +536,7 @@ import sys; sys.path.insert(0, "/home/user/StoryTime/src/studio3d")
 from toon import core, materials, outline, presets, shapes, props, characters, camera, rig
 
 sc = core.reset_scene()
-materials.set_variant("cel")                      # or "clay", "plastic"
+materials.set_variant("cel")                      # or "clay", "plastic"; "storybook" is the default look: section 0.8
 presets.apply(sc, "morning", "cel")               # or "golden", "night"
 props.land(lambda x, y: 0.0, presets.ground_colours("morning"))
 sami = characters.Character(characters.SAMI, loc=(0, 0, 0), facing=-30)
@@ -305,6 +565,9 @@ Run: `nice -n 5 /home/user/tools/blender-5.2.5-linux-x64/blender -b --factory-st
 | `scene_a04.py` | the test scene and its three shots, with timing output |
 | `model_sheet.py`, `sheets.py` | draws and lays out the model sheet and the comparison sheets |
 | `motion_test.py` | the hop on twos with a camera push and focus pull |
+| `storybook.py` | the storybook look: materials by kind, eyes, cheeks, hair, light rigs, grade (section 0) |
+| `storybook_world.py` | the storybook garden: flower beds, leafy trees and bushes, grass, path with pebbles, houses, foreground flowers |
+| `gait.py` | walks and runs (added by the A04 film helper) |
 
 A new character is one spec dict like `SAMI` (sizes in metres, colours as hex) passed to `Character`.
 
@@ -350,8 +613,8 @@ a motion test first); or draw locked-camera shots once per held drawing.
    Six samples fixes it at twice the cost.
 3. **Very soft blur is grainy** at 3 samples (the first pictures of the motion test). Use 6 for shots that begin
    on a heavily blurred subject.
-4. **Eyes cannot look sideways.** The dark-oval design has no pupil to move; a look is acted with the head.
-   This is the price of never having a stare.
+4. **Eyes cannot look sideways** in the paint-box looks. The dark-oval design has no pupil to move; a look is
+   acted with the head. (The storybook eyes can look: section 0.2.)
 5. **Sami's side view** reads darker than his other views; a profile shot needs the key light swung toward the face.
 6. **Hands are mittens.** Holding small things or counting on fingers will need a hand variant.
 7. **Grandpa's mouth sits on his beard,** not above it as the character sheet says; an open mouth there is small.

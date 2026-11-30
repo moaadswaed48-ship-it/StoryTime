@@ -1,0 +1,95 @@
+StoryTime toon kit, storybook look: measured drawing times, 30 Nov 2026
+Machine: 4 CPU cores, no graphics card, Blender 5.2.5 Cycles, started with `nice -n 5`.
+The machine was shared the whole time with a film helper and a site-test helper (headless browsers at a higher
+priority), so the load never fell below about 6 (4.0 = all four cores busy). Two numbers are given:
+  seconds       = time on the clock for one picture
+  cpu_per_core  = processor seconds used / 4 = what the picture costs in pure work on this machine
+  load          = 1-minute machine load when the picture finished
+run=1 includes sending the whole scene to the renderer; run=2 and 3 are repeats of the same picture.
+The scene is the dressed A04 garden: about 840 flowers, 1,500 grass tufts, 26,000 leaves, 2 houses, 11 trees.
+A quiet machine was never available, so the time on the clock without other helpers was NOT measured.
+
+--- Run D, 15:59-16:01: the pictures in docs/previews/toon (final code, first drawing of each, lowest load of the day) ---
+TOON_TIME variant=storybook shot=wide run=1 seconds=8.79 cpu=19.14 cpu_per_core=4.78 samples=5 res=1280x720 load=5.00
+TOON_TIME variant=storybook shot=medium run=1 seconds=9.45 cpu=22.08 cpu_per_core=5.52 samples=5 res=1280x720 load=5.54
+TOON_TIME variant=storybook shot=close run=1 seconds=11.06 cpu=26.10 cpu_per_core=6.52 samples=5 res=1280x720 load=5.69
+TOON_TIME variant=storybook shot=hero run=1 seconds=9.46 cpu=22.47 cpu_per_core=5.62 samples=5 res=720x1280 load=5.54
+
+--- Run C, 15:50-15:57: the film setting (5 samples), then 4 and 8 samples (raw log) ---
+# uptime before:  15:50:25 up  1:59,  0 user,  load average: 9.35, 9.73, 9.56
+TOON_TIME variant=storybook shot=wide run=1 seconds=14.65 cpu=19.18 cpu_per_core=4.80 samples=5 res=1280x720 load=11.36
+TOON_TIME variant=storybook shot=wide run=2 seconds=10.47 cpu=16.40 cpu_per_core=4.10 samples=5 res=1280x720 load=11.33
+TOON_TIME variant=storybook shot=wide run=3 seconds=10.00 cpu=17.33 cpu_per_core=4.33 samples=5 res=1280x720 load=10.82
+TOON_TIME variant=storybook shot=medium run=1 seconds=16.69 cpu=21.94 cpu_per_core=5.49 samples=5 res=1280x720 load=11.40
+TOON_TIME variant=storybook shot=medium run=2 seconds=19.61 cpu=22.01 cpu_per_core=5.50 samples=5 res=1280x720 load=12.41
+TOON_TIME variant=storybook shot=medium run=3 seconds=22.45 cpu=22.58 cpu_per_core=5.64 samples=5 res=1280x720 load=12.28
+TOON_TIME variant=storybook shot=close run=1 seconds=18.22 cpu=26.38 cpu_per_core=6.60 samples=5 res=1280x720 load=11.41
+TOON_TIME variant=storybook shot=close run=2 seconds=22.93 cpu=25.94 cpu_per_core=6.49 samples=5 res=1280x720 load=12.37
+TOON_TIME variant=storybook shot=close run=3 seconds=24.53 cpu=25.80 cpu_per_core=6.45 samples=5 res=1280x720 load=12.25
+# uptime between:  15:53:12 up  2:02,  0 user,  load average: 12.25, 10.99, 10.08
+TOON_TIME variant=storybook shot=hero run=1 seconds=16.32 cpu=21.30 cpu_per_core=5.32 samples=5 res=720x1280 load=11.72
+TOON_TIME variant=storybook shot=hero run=2 seconds=14.75 cpu=19.85 cpu_per_core=4.96 samples=5 res=720x1280 load=11.12
+TOON_TIME variant=storybook shot=hero run=3 seconds=16.08 cpu=19.95 cpu_per_core=4.99 samples=5 res=720x1280 load=10.57
+# uptime after:  15:54:07 up  2:03,  0 user,  load average: 9.88, 10.60, 10.00
+# samples 4
+TOON_TIME variant=storybook shot=wide run=1 seconds=7.67 cpu=15.55 cpu_per_core=3.89 samples=4 res=1280x720 load=8.91
+TOON_TIME variant=storybook shot=wide run=2 seconds=7.52 cpu=13.78 cpu_per_core=3.45 samples=4 res=1280x720 load=8.39
+TOON_TIME variant=storybook shot=medium run=1 seconds=10.15 cpu=19.74 cpu_per_core=4.94 samples=4 res=1280x720 load=8.10
+TOON_TIME variant=storybook shot=medium run=2 seconds=12.08 cpu=19.06 cpu_per_core=4.76 samples=4 res=1280x720 load=8.33
+TOON_TIME variant=storybook shot=close run=1 seconds=19.74 cpu=22.73 cpu_per_core=5.68 samples=4 res=1280x720 load=8.44
+TOON_TIME variant=storybook shot=close run=2 seconds=12.26 cpu=20.68 cpu_per_core=5.17 samples=4 res=1280x720 load=8.23
+# samples 8
+TOON_TIME variant=storybook shot=wide run=1 seconds=22.56 cpu=27.66 cpu_per_core=6.92 samples=8 res=1280x720 load=9.26
+TOON_TIME variant=storybook shot=wide run=2 seconds=17.10 cpu=25.83 cpu_per_core=6.46 samples=8 res=1280x720 load=9.21
+TOON_TIME variant=storybook shot=medium run=1 seconds=22.19 cpu=36.33 cpu_per_core=9.08 samples=8 res=1280x720 load=8.67
+TOON_TIME variant=storybook shot=medium run=2 seconds=22.68 cpu=35.72 cpu_per_core=8.93 samples=8 res=1280x720 load=8.56
+TOON_TIME variant=storybook shot=close run=1 seconds=13.82 cpu=39.58 cpu_per_core=9.89 samples=8 res=1280x720 load=8.01
+TOON_TIME variant=storybook shot=close run=2 seconds=13.63 cpu=38.31 cpu_per_core=9.58 samples=8 res=1280x720 load=7.34
+# uptime end timing:  15:57:23 up  2:06,  0 user,  load average: 7.34, 9.24, 9.58
+TOON_TIME variant=storybook shot=wide run=1 seconds=5.53 cpu=9.36 cpu_per_core=2.34 samples=5 res=800x450 load=6.26
+TOON_TIME variant=storybook shot=wide run=1 seconds=4.09 cpu=10.05 cpu_per_core=2.51 samples=5 res=800x450 load=6.14
+TOON_TIME variant=storybook shot=wide run=1 seconds=4.02 cpu=9.61 cpu_per_core=2.40 samples=5 res=800x450 load=5.74
+TOON_TIME variant=storybook shot=wide run=1 seconds=7.09 cpu=12.65 cpu_per_core=3.16 samples=5 res=800x450 load=6.04
+TOON_TIME variant=cel shot=wide run=1 seconds=1.62 cpu=4.02 cpu_per_core=1.00 samples=3 res=640x360 load=6.04
+TOON_TIME variant=cel shot=close run=1 seconds=1.16 cpu=3.17 cpu_per_core=0.79 samples=3 res=640x360 load=5.95
+TOON_TIME variant=clay shot=medium run=1 seconds=3.64 cpu=9.15 cpu_per_core=2.29 samples=6 res=640x360 load=6.04
+
+--- Run B, 15:46-15:49: the film setting (5 samples) at a lower load (copied from the run's output) ---
+# uptime before: 15:46:06 load average: 5.74, 9.32, 9.40
+TOON_TIME variant=storybook shot=wide run=1 seconds=8.96 cpu=20.28 cpu_per_core=5.07 samples=5 res=1280x720 load=6.48
+TOON_TIME variant=storybook shot=wide run=2 seconds=8.62 cpu=18.20 cpu_per_core=4.55 samples=5 res=1280x720 load=6.52
+TOON_TIME variant=storybook shot=wide run=3 seconds=8.11 cpu=16.91 cpu_per_core=4.23 samples=5 res=1280x720 load=6.31
+TOON_TIME variant=storybook shot=medium run=1 seconds=13.31 cpu=23.57 cpu_per_core=5.89 samples=5 res=1280x720 load=6.85
+TOON_TIME variant=storybook shot=medium run=2 seconds=16.78 cpu=22.89 cpu_per_core=5.72 samples=5 res=1280x720 load=7.89
+TOON_TIME variant=storybook shot=medium run=3 seconds=12.70 cpu=22.63 cpu_per_core=5.66 samples=5 res=1280x720 load=8.26
+TOON_TIME variant=storybook shot=close run=1 seconds=12.56 cpu=26.15 cpu_per_core=6.54 samples=5 res=1280x720 load=8.54
+TOON_TIME variant=storybook shot=close run=2 seconds=16.82 cpu=25.61 cpu_per_core=6.40 samples=5 res=1280x720 load=9.28
+TOON_TIME variant=storybook shot=close run=3 seconds=17.18 cpu=26.20 cpu_per_core=6.55 samples=5 res=1280x720 load=9.57
+# uptime between: 15:48:09 load average: 9.57, 9.41, 9.41
+TOON_TIME variant=storybook shot=hero run=1 seconds=19.55 cpu=23.79 cpu_per_core=5.95 samples=5 res=720x1280 load=10.44
+TOON_TIME variant=storybook shot=hero run=2 seconds=16.01 cpu=20.91 cpu_per_core=5.23 samples=5 res=720x1280 load=11.14
+TOON_TIME variant=storybook shot=hero run=3 seconds=19.33 cpu=20.98 cpu_per_core=5.25 samples=5 res=720x1280 load=12.50
+# uptime after: 15:49:14 load average: 12.50, 10.24, 9.70
+
+--- Flicker test, 15:32-15:39, load 11.5-15 (medium shot, two neighbouring pictures of a slow push-in) ---
+The camera moves 1.2 cm forward and 0.4 cm sideways between the two pictures (about 0.3 m a second).
+Each pair is compared with the same pair drawn clean at 48 samples. Numbers are levels out of 255.
+"Flicker" = the change between the two pictures that the camera move does not explain.
+The same grain pattern is used on every picture (fixed seed).
+FLICK shot=medium samples=4 frame=0 seconds=21.16 cpu_per_core=5.28 load=12.76
+FLICK shot=medium samples=4 frame=1 seconds=22.99 cpu_per_core=4.64 load=14.34
+FLICK shot=medium samples=6 frame=0 seconds=18.15 cpu_per_core=6.70 load=14.00
+FLICK shot=medium samples=6 frame=1 seconds=23.97 cpu_per_core=6.69 load=14.60
+FLICK shot=medium samples=8 frame=0 seconds=36.89 cpu_per_core=8.81 load=15.03
+FLICK shot=medium samples=8 frame=1 seconds=25.86 cpu_per_core=8.53 load=13.74
+FLICK shot=medium samples=48 frame=0 seconds=152.55 cpu_per_core=50.84 load=13.23
+FLICK shot=medium samples=48 frame=1 seconds=136.41 cpu_per_core=50.23 load=11.53
+true change between the two pictures at 48 samples: mean 2.66 levels
+samples  4: error against clean 1.83 | flicker mean 1.69, 99th percentile 24, pixels over 8 levels 7.8 %
+samples  6: error against clean 1.67 | flicker mean 1.56, 99th percentile 22, pixels over 8 levels 7.1 %
+samples  8: error against clean 1.52 | flicker mean 1.47, 99th percentile 20, pixels over 8 levels 6.4 %
+Where the flicker is, at 6 samples (mean levels): sky 0.03, house wall 0.34, hill 0.50, path 0.66,
+tree leaves 1.7, Grandpa's jumper 2.7, Sami's face 2.8 (edges of the eyes and the outline of the head only),
+flower bed 7.6. The map of it shows thin lines on edges and fine flower detail and nothing on smooth areas.
+5 samples (the film setting) was not put through this test; it lies between the 4 and 6 sample rows.
+This test ran before the last tweaks (warm white balance, sky gradient, eye depth, one shade tree moved).

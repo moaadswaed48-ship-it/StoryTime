@@ -138,7 +138,7 @@ def main():
                                    ("sky top", A["sky"][0]), ("sky low", A["sky"][2]), ("haze", A["haze"])]
         pal["Garden"] = [("grass", GR["grass"]), ("path", GR["path"]), ("leaf", "#4f9a2f"), ("leaf, light", "#86bf3c"),
                          ("bark", "#8b6244"), ("fence", "#b98a58"), ("roof tile", "#c9623a"), ("wall", "#f0d28a"),
-                         ("door", "#4f7f86")] + [("flower %d" % (i + 1), c) for i, c in enumerate(storybook_world.PETALS[:6])]
+                         ("door", "#4f7f86")] + [("flower %d" % (i + 1), c) for i, c in enumerate(storybook_world.PETALS[:5])]
     json.dump(pal, open(os.path.join(out, "palette.json"), "w"), indent=1)
     # 4. small creatures and the flower
     lf = props.leaf((40, 0, 0.5), length=0.16, turn=65, tilt=8)
