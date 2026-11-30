@@ -68,14 +68,14 @@ class Character:
         m = {
             "skin": mk(n + "_skin", s["skin"]),
             "nose": mk(n + "_nose", s["nose"], rim=0),
-            "blush": mk(n + "_blush", s["blush"], rim=0),
+            "blush": materials.flat(n + "_blush", s["blush"], follow=0.35),   # painted on: never goes muddy in shadow
             "hair": mk(n + "_hair", s["hair"], gloss=s.get("hair_gloss", 0.0)),
             "brow": materials.flat(n + "_brow", s["brow"]),
             "eye": materials.flat(n + "_eye", s["eye_col"]),
             "white": materials.flat(n + "_catch", "#ffffff"),
             "line": materials.flat(n + "_line", s.get("line", "#4a2130")),
-            "mouth": materials.flat(n + "_mouth", s.get("mouth", "#7a2338")),
-            "tongue": materials.flat(n + "_tongue", s.get("tongue", "#ff8f9c")),
+            "mouth": materials.flat(n + "_mouth", s.get("mouth", "#7a2338"), follow=0.3),
+            "tongue": materials.flat(n + "_tongue", s.get("tongue", "#ff8f9c"), follow=0.3),
             "top": mk(n + "_top", s["top"], pattern=s.get("top_pattern")),
             "trim": mk(n + "_trim", s["trim"]),
             "bottom": mk(n + "_bottom", s["bottom"]),
@@ -122,6 +122,11 @@ class Character:
                                    (0, -s["hand_r"] * 0.75, s["hand_r"] * 0.25, s["hand_r"] * 0.45)],
                                   parent=self.hips, segs=18, rings=12)
             self._part(hand, "skin")
+            hr = s["hand_r"]                      # a pointing finger, hidden unless the pose asks for it
+            finger = shapes.tube(n + "_finger_" + side, [(0, 0, -hr * 0.4), (0, 0, -hr * 1.3), (0, 0, -hr * 2.0)],
+                                 [hr * 0.36, hr * 0.33, hr * 0.3], parent=hand, segs=10, steps=8)
+            self._part(finger, "skin", "detail")
+            finger.hide_render = True
             leg = shapes.tube(n + "_leg_" + side, [(0, 0, 0), (0, 0, -0.1), (0, 0, -0.2)], s["leg_r"],
                               parent=self.root)
             self._part(leg, "skin" if s["shorts"] else "bottom")
@@ -136,7 +141,8 @@ class Character:
             sole = shapes.ball(n + "_sole_" + side, 1.0, (fx * 1.08, fy * 1.06, fz * 0.38), parent=foot,
                                loc=(0, 0, -fz * 0.78))
             self._part(sole, "sole", "detail")
-            self.limbs[side] = dict(arm=arm, sleeve=slv, cuff=cuff, hand=hand, leg=leg, short=cuffl, foot=foot, sx=sx)
+            self.limbs[side] = dict(arm=arm, sleeve=slv, cuff=cuff, hand=hand, finger=finger, leg=leg, short=cuffl, foot=foot,
+                                    sx=sx)
         self.stick = None
         if s.get("stick"):
             self.stick = shapes.tube(n + "_stick", [(0, 0, 0), (0, 0, 0.5), (0, 0, 1.0)], 0.017, parent=self.root,
@@ -181,6 +187,7 @@ class Character:
             p, nn = shapes.on_ellipsoid(R, yaw, pitch, lift=rr * 0.5)
             balls.append((p.x, p.y, p.z, rr))
         self.hair = self._part(shapes.cluster(n + "_hair", balls, parent=h), "hair")
+        self.hair.visible_shadow = False       # hair never throws a shadow across the eyes
         if s.get("curl"):          # the one curl on the forehead
             yaw, pitch, rad = s["curl"]
             pts = [(rad * (1 - 0.35 * t) * math.cos(math.radians(95 - 250 * t)), 0.0,
@@ -189,6 +196,7 @@ class Character:
             c = shapes.tube(n + "_curl", pts, [0.012, 0.011, 0.009], parent=h, segs=10, steps=22)
             shapes.stick_on(c, R, yaw, pitch, lift=0.012)
             self._part(c, "hair", "detail")
+            c.visible_shadow = False
         if s.get("beard"):
             bx, by, bz, off = s["beard"]
             b = shapes.ball(n + "_beard", 1.0, (bx, by, bz), parent=h, loc=off, segs=32, rings=18)
@@ -204,9 +212,10 @@ class Character:
         shapes.stick_on(nose, R, 0, s["nose_pitch"], lift=s["nose_r"] * 0.25)
         self._part(nose, "nose", "detail")
         for sx in (1, -1):
-            bl = shapes.ball(n + "_blush", 1.0, (s["blush_r"], 0.004, s["blush_r"] * 0.72), parent=h)
-            shapes.stick_on(bl, R, s["blush_at"][0] * sx, s["blush_at"][1], lift=0.0015)
+            bl = shapes.ball(n + "_blush", 1.0, (s["blush_r"], 0.0025, s["blush_r"] * 0.72), parent=h)
+            shapes.stick_on(bl, R, s["blush_at"][0] * sx, s["blush_at"][1], lift=0.001)
             self._part(bl, "blush", line=False)
+            bl.visible_shadow = False
 
     # -------------------------------------------------------------- face (swappable parts)
     def _build_face(self):
@@ -242,6 +251,7 @@ class Character:
             b = shapes.tube(n + "_brow", [(-bw, 0, -bw * 0.36), (-bw * 0.2, 0, 0), (bw, 0, -bw * 0.3)], s["brow_t"],
                             parent=bh, segs=8, steps=10)
             materials.paint(b, self.mats["brow"])
+            b.visible_shadow = False
             self.parts.append(b)
             self.brows.append((bh, b, sx))
             if s.get("glasses"):
@@ -249,6 +259,7 @@ class Character:
                 g = shapes.ring(n + "_glass", gr, gt, parent=h, plane="XZ", segs=32)
                 shapes.stick_on(g, R, yaw * sx, pitch, lift=0.016)
                 materials.paint(g, materials.make(n + "_glasses", gcol, gloss=0.6))
+                g.visible_shadow = False
                 self.parts.append(g)
                 p_out, _ = shapes.on_ellipsoid(R, (yaw + 17) * sx, pitch, lift=0.016)
                 p_ear, _ = shapes.on_ellipsoid(R, 88 * sx, pitch + 2, lift=0.006)
@@ -329,12 +340,13 @@ class Character:
         """All points are in the character's own space (metres, facing -Y, own left = +X).
         hip=(dx,dy,dz) shift, lean=deg forward, twist=deg, head=(yaw,pitch,tilt) deg,
         l_hand/r_hand=(x,y,z), l_bend/r_bend=(x,y,z) direction the elbow pokes,
-        l_foot/r_foot=(x,y,z) ankle positions, l_toe/r_toe=deg turn-out, squash=1.0"""
+        l_foot/r_foot=(x,y,z) ankle positions, l_toe/r_toe=deg turn-out, squash=1.0,
+        l_point/r_point=True shows a pointing finger, stick=(x,y,z) where the stick's tip stands."""
         s = self.s
         p = dict(hip=(0, 0, 0), lean=s.get("lean", 0.0), twist=0.0, head=(0, 0, 0),
-                 l_hand=None, r_hand=None, l_bend=(0.5, 0.4, -0.6), r_bend=(-0.5, 0.4, -0.6),
+                 l_hand=None, r_hand=None, l_bend=(0.15, 1.0, 0.0), r_bend=(-0.15, 1.0, 0.0),
                  l_foot=None, r_foot=None, l_toe=8.0, r_toe=8.0, l_knee=(0.1, -1, 0.1), r_knee=(-0.1, -1, 0.1),
-                 squash=1.0, stick=None, hand_roll=0.0)
+                 squash=1.0, stick=None, l_point=False, r_point=False)
         p.update(self.pose)
         p.update(kw)
         self.pose = p
@@ -343,7 +355,7 @@ class Character:
         self.hips.location = (hx, hy, hz)
         # lean about the hip line
         T = Matrix.Translation((0, 0, hip_z))
-        Rm = Matrix.Rotation(math.radians(-p["lean"]), 4, "X") @ Matrix.Rotation(math.radians(p["twist"]), 4, "Z")
+        Rm = Matrix.Rotation(math.radians(p["lean"]), 4, "X") @ Matrix.Rotation(math.radians(p["twist"]), 4, "Z")
         M = Matrix.Translation((hx, hy, hz)) @ T @ Rm @ T.inverted()
         self.hips.matrix_basis = M
         Mi = M.inverted()
@@ -354,7 +366,7 @@ class Character:
             sx = L["sx"]
             sh = Vector((s["shoulder"][0] * sx, s["shoulder"][1], s["shoulder"][2]))      # in hips space
             tgt = p[side + "_hand"]
-            hand = Mi @ Vector(tgt) if tgt is not None else sh + Vector((0.05 * sx, -0.01, -s["arm_len"] * 0.98))
+            hand = Mi @ Vector(tgt) if tgt is not None else sh + Vector((0.035 * sx, -0.02, -s["arm_len"] * 0.985))
             d = hand - sh
             dist = d.length
             half = s["arm_len"] / 2
@@ -377,6 +389,8 @@ class Character:
             L["hand"].location = hand
             L["hand"].rotation_mode = "QUATERNION"
             L["hand"].rotation_quaternion = (hand - elbow).to_track_quat("-Z", "Y")
+            L["finger"].hide_render = not p[side + "_point"]
+            L["finger"].hide_viewport = not p[side + "_point"]
             # legs (root space)
             hipj = M @ Vector((s["hip_w"] * sx, 0, hip_z))
             ft = p[side + "_foot"]
@@ -431,7 +445,7 @@ def _hairline_elder(ayaw):
 
 SAMI = dict(
     name="sami", height=0.90,
-    skin="#c98b5f", nose="#bd7d52", blush="#e08a72", hair="#2b1a14", brow="#2b1a14", eye_col="#3b2618",
+    skin="#c98b5f", nose="#bd7d52", blush="#ef9580", hair="#2b1a14", brow="#2b1a14", eye_col="#3b2618",
     top="#5aa7d6", trim="#ffffff", bottom="#e8b84a", shoe="#c98b5f", sole="#8a5a3a",
     shoe_pattern=dict(kind="stripes", color="#8a5a3a", scale=11.0, axis="Y", ratio=0.42),
     head=(0.188, 0.172, 0.172), head_up=0.135, neck_z=0.585, ear=0.036,
@@ -448,7 +462,7 @@ SAMI = dict(
 
 GRANDPA = dict(
     name="grandpa", height=1.80,
-    skin="#b47a52", nose="#a56c46", blush="#c98263", hair="#eeeae4", brow="#e2ddd6", eye_col="#4a3526",
+    skin="#b47a52", nose="#a56c46", blush="#d98a6c", hair="#eeeae4", brow="#e2ddd6", eye_col="#4a3526",
     line="#5a2f2a", top="#b8643c", trim="#f2e6cf", bottom="#d9cdb4", shoe="#5a3a2a", sole="#3f2a20",
     top_pattern=dict(kind="stripes", color="#a85832", scale=42.0, axis="X", ratio=0.42),
     head=(0.172, 0.168, 0.19), head_up=0.17, neck_z=1.44, ear=0.045,
@@ -462,7 +476,7 @@ GRANDPA = dict(
     torso_xy=(1.22, 0.82), waist=0.905, collar=(1.435, 0.082),
     shoulder=(0.185, 0.0, 1.345), arm_len=0.56, arm_r=[0.052, 0.047, 0.043], hand_r=0.056,
     sleeve=1.0, sleeve_r=[0.05], cuff_r=0.048,
-    hip_z=0.88, hip_w=0.072, leg_len=0.86, leg_r=[0.078, 0.066, 0.056], stance=0.1, ankle_z=0.075,
+    hip_z=0.88, hip_w=0.072, leg_len=0.82, leg_r=[0.078, 0.066, 0.056], stance=0.1, ankle_z=0.075,
     shorts=False, foot=(0.062, 0.125, 0.052),
     stick="#7a5236", stick_grain="#5f3d27", lean=5.0,
 )

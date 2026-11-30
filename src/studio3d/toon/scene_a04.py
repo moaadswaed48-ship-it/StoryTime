@@ -33,7 +33,7 @@ def build(variant="cel", time="morning"):
     env = presets.apply(sc, time, variant)
     g = presets.ground_colours(time)
     props.land(height, g, bands=[(1.3, g["hill"][0]), (4.2, g["hill"][1]), (6.4, g["hill"][2]), (7.9, "#f2453d")])
-    props.path([(1.6, -12), (1.2, -5), (0.9, 0.2), (-0.6, 6), (-4.5, 13), (-9.5, 19), (-7.5, 25), (-12.5, 29), (-12.5, 35)],
+    props.path([(2.9, -12), (2.0, -5), (0.9, 0.2), (-0.6, 6), (-4.5, 13), (-9.5, 19), (-7.5, 25), (-12.5, 29), (-12.5, 35)],
                lambda t: 1.5 - 0.9 * t, height, g)
     props.fence((-7.2, 4.4, 0), (-2.2, 5.6, 0), posts=8, height=0.85)
     props.tree((4.6, 7.5, 0), height=3.6, crown=1.7, seed=1)
@@ -53,16 +53,21 @@ def build(variant="cel", time="morning"):
                                 (-0.6, -4.3), (1.9, -4.7), (-5.5, 0.8)]):
         props.tuft((x, y, height(x, y)), size=rnd.uniform(0.2, 0.3), seed=i)
 
+    # two tall flowers close to the wide camera: they blur and give the picture depth
+    props.anemone((0.84, -5.55, 0), height=0.5, size=0.085, seed=3, lean=(0.03, 0.0))
+    props.anemone((0.62, -5.0, 0), height=0.4, size=0.075, seed=5, lean=(-0.03, 0.0))
+    props.tuft((0.45, -5.2, 0), size=0.3, seed=21)
+
     gp = characters.Character(characters.GRANDPA, loc=(1.15, 0.25, 0), facing=-48)
     sami = characters.Character(characters.SAMI, loc=(0.33, -0.12, 0), facing=-32)
     # Grandpa: stick planted in his left hand, right arm raised, pointing up the hill
-    gp.set_pose(lean=6, head=(8, 14, 0), r_hand=(-0.3, -0.52, 1.66), r_bend=(-0.4, 0.2, -1.0),
-                l_hand=(0.3, -0.16, 0.98), stick=(0.36, -0.3, 0.0), l_foot=(0.09, -0.08, 0.075), r_foot=(-0.09, 0.06, 0.075))
+    gp.set_pose(lean=5, head=(8, 16, 0), r_hand=(-0.3, -0.52, 1.66), r_bend=(-0.4, 0.2, -1.0), r_point=True,
+                l_hand=(0.3, -0.16, 0.98), l_bend=(0.5, 0.4, -0.6), stick=(0.36, -0.3, 0.0), l_foot=(0.09, -0.08, 0.075), r_foot=(-0.09, 0.06, 0.075))
     gp.set_face(eyes="open", mouth="smile", brows=0.3)
     # Sami: looking up where he points, mouth a small "o"
-    sami.set_pose(head=(-12, 24, -4), l_hand=(0.2, -0.03, 0.33), r_hand=(-0.2, -0.06, 0.36), lean=-4)
+    sami.set_pose(head=(-12, 24, -4), l_hand=(0.2, -0.03, 0.33), r_hand=(-0.2, -0.06, 0.36), l_bend=(0.5, 0.4, -0.6), r_bend=(-0.5, 0.4, -0.6), lean=-5)
     sami.set_face(eyes="open", mouth="o", brows=0.9, wide=1.06)
-    bf = props.butterfly((0.02, -0.42, 0.87), size=0.06, turn=125, flap=38, tilt=50)
+    bf = props.butterfly((0.02, -0.42, 0.88), size=0.055, turn=-22, flap=28, tilt=72)
     return sc, env, dict(grandpa=gp, sami=sami, butterfly=bf)
 
 
@@ -73,12 +78,13 @@ def set_shot(sc, cast, shot):
         bpy.data.objects.remove(o)
     sami, gp = cast["sami"], cast["grandpa"]
     if shot == "wide":
-        cam = camera.make(sc, "wide", "wide", pos=(1.6, -6.6, 0.95), look_at=(-0.2, 0, 1.62))
-        camera.focus_on(cam, (0.8, 0.0, 1.0), depth=2.2, blur_px=1.2)
+        cam = camera.make(sc, "wide", "wide", pos=(1.6, -6.6, 0.6), look_at=(-0.2, 0, 1.5))
+        camera.set_focus(cam, (0.8, 0.0, 1.0))
+        cam.data.dof.aperture_fstop = 2.8          # at 32 mm this keeps 5 m to the horizon crisp and blurs the near flowers
         outline.fit(sc, cam, scale=0.9)
     elif shot == "medium":
         sami.set_face(eyes="open", mouth="o", brows=0.9, wide=1.06)
-        cam = camera.make(sc, "medium", "medium", pos=(1.0, -4.6, 1.02), look_at=(0.72, 0, 1.12))
+        cam = camera.make(sc, "medium", "medium", pos=(1.0, -5.0, 1.0), look_at=(0.72, 0, 1.03))
         camera.focus_on(cam, (0.8, 0.0, 1.0), depth=1.0, blur_px=1.4)
         outline.fit(sc, cam, scale=1.0)
     else:  # close: Sami sees the butterfly
@@ -86,7 +92,7 @@ def set_shot(sc, cast, shot):
         sami.set_face(eyes="open", mouth="grin", brows=0.8, wide=1.05)
         cam = camera.make(sc, "close", "close", pos=(-0.25, -2.3, 0.8), look_at=(0.2, -0.25, 0.77))
         camera.focus_on(cam, (0.3, -0.22, 0.73), depth=0.42, blur_px=1.5)
-        outline.fit(sc, cam, scale=1.15)
+        outline.fit(sc, cam, scale=1.3)
     return cam
 
 

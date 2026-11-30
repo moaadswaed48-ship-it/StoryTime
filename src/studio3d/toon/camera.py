@@ -10,7 +10,7 @@ from . import core
 
 # lens rules (see STYLE-TOON.md): name -> (focal length mm, f-stop)
 SHOTS = {
-    "wide": (32.0, 6.3),      # the place and the whole figures; nearly everything sharp
+    "wide": (32.0, 2.8),      # the place and whole figures: sharp from 5 m to the horizon, soft close to the lens
     "medium": (50.0, 3.2),    # two figures or one figure knee-up; background soft
     "close": (85.0, 2.2),     # a face or a small thing; background melts to colour
     "macro": (100.0, 2.8),    # a ladybird on a leaf
@@ -31,6 +31,21 @@ def make(scene, name="cam", kind="medium", pos=(0, -4, 1), look_at=(0, 0, 1), fo
     co.location = pos
     aim(co, look_at, roll)
     set_focus(co, focus if focus is not None else look_at)
+    scene.camera = co
+    return co
+
+
+def make_ortho(scene, name="sheet_cam", pos=(0, -10, 1), look_at=(0, 0, 1), width=2.0):
+    """A flat, no-perspective camera for model sheets. width: metres across the picture."""
+    cd = bpy.data.cameras.new(name)
+    co = bpy.data.objects.new(name, cd)
+    scene.collection.objects.link(co)
+    cd.type = "ORTHO"
+    cd.ortho_scale = width
+    cd.clip_start, cd.clip_end = 0.05, 600.0
+    cd.dof.use_dof = False
+    co.location = pos
+    aim(co, look_at)
     scene.camera = co
     return co
 
@@ -84,7 +99,9 @@ def focus_on(cam, target, depth=0.35, blur_px=1.6, res_x=1280, min_fstop=1.8, fr
 def focus_pull(cam, keys, ease="SINE"):
     """keys: [(frame, point or object), ...]. The focus eases from one to the next, on every frame.
     A pull should take 12 to 36 frames; faster reads as a mistake, slower is not noticed."""
+    scene = bpy.context.scene
     for frame, target in keys:
+        scene.frame_set(frame)          # measure from where the camera is on that frame
         set_focus(cam, target, frame)
     for fc in _fcurves(cam.data):
         if fc.data_path == "dof.focus_distance":

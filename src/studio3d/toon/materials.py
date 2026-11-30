@@ -3,7 +3,7 @@
 A surface is one flat local colour plus optional painted patterns (spots, stripes, speckle, wood grain,
 patches, bricks, a two-colour split). The look decides how light falls on it:
 
-  cel      two flat bands from the sun (lit colour, shadow colour) and a thin light rim. No noise, fastest.
+  cel      three flat steps from the sun (light, half-tone, shadow colour) and a thin light rim. Fastest.
   clay     matte, slightly lumpy, soft sheen.
   plastic  smooth, glossy coat, sharp highlight.
 
@@ -19,9 +19,10 @@ from .core import lin
 STATE = {"variant": "cel"}
 _CACHE = {}
 
-TOON_SIZE = 0.80      # how far the lit band wraps round a form (0.5 = a quarter turn, 1 = half)
+TOON_SIZE = 0.78      # how far the lit band wraps round a form (0.5 = a quarter turn, 1 = half)
 TOON_SMOOTH = 0.035   # softness of the band edge
 SPEC_SIZE = 0.22
+BAND_MAIN = 0.62      # share of the sunlight in the main band; the rest is a half-tone that wraps to the edge
 
 
 def set_variant(v):
@@ -329,11 +330,19 @@ def make(name, color, pattern=None, gloss=0.0, rim=1.0, variant=None, bump=1.0, 
     if variant == "cel":
         em = t.node("ShaderNodeEmission")
         t.link(t.mul(C, env.outputs["Shade"]), em.inputs["Color"])
+        lift = t.mul(C, env.outputs["Lift"])
         toon = t.node("ShaderNodeBsdfToon", component="DIFFUSE")
         toon.inputs["Size"].default_value = TOON_SIZE
         toon.inputs["Smooth"].default_value = TOON_SMOOTH
-        t.link(t.mul(C, env.outputs["Lift"]), toon.inputs["Color"])
-        sh = _add(t, em.outputs[0], toon.outputs[0])
+        t.link(t.mul(lift, (BAND_MAIN,) * 3 + (1,)), toon.inputs["Color"])
+        # the half-tone: a second, wider band, so forms turn in three steps (light, half-tone, shadow)
+        wrap = t.node("ShaderNodeBsdfToon", component="DIFFUSE")
+        wrap.inputs["Size"].default_value = 1.0
+        wrap.inputs["Smooth"].default_value = 0.0
+        a1 = min((TOON_SIZE + TOON_SMOOTH) * math.pi / 2, math.pi / 2)
+        k = (1 - BAND_MAIN) / (1 - math.cos(a1))
+        t.link(t.mul(lift, (k, k, k, 1)), wrap.inputs["Color"])
+        sh = _add(t, _add(t, em.outputs[0], toon.outputs[0]), wrap.outputs[0])
         if gloss > 0:
             sp = t.node("ShaderNodeBsdfToon", component="GLOSSY")
             sp.inputs["Size"].default_value = SPEC_SIZE
@@ -366,9 +375,9 @@ def make(name, color, pattern=None, gloss=0.0, rim=1.0, variant=None, bump=1.0, 
                 n2.inputs["Detail"].default_value = 2.0
                 t.link(tc.outputs["Object"], n1.inputs["Vector"])
                 t.link(tc.outputs["Object"], n2.inputs["Vector"])
-                h = t.math("ADD", n1.outputs["Fac"], t.math("MULTIPLY", n2.outputs["Fac"], 0.12))
+                h = t.math("ADD", n1.outputs["Fac"], t.math("MULTIPLY", n2.outputs["Fac"], 0.04))
                 bp = t.node("ShaderNodeBump")
-                bp.inputs["Strength"].default_value = 0.55 * bump
+                bp.inputs["Strength"].default_value = 0.4 * bump
                 bp.inputs["Distance"].default_value = 0.012
                 t.link(h, bp.inputs["Height"])
                 t.link(bp.outputs[0], pb.inputs["Normal"])
@@ -386,8 +395,9 @@ def make(name, color, pattern=None, gloss=0.0, rim=1.0, variant=None, bump=1.0, 
     return m
 
 
-def flat(name, color, haze=True, strength=1.0):
-    """An unlit flat colour, the same in every look: eye darks, catchlights, mouth insides, sky cards."""
+def flat(name, color, haze=True, strength=1.0, follow=0.0):
+    """An unlit flat colour, the same in every look: eye darks, catchlights, mouth insides, thin wings.
+    follow: 0 = always the written colour; 0.4 = dims a little with the time of day (cheek blush)."""
     key = (name, "flat")
     if key in _CACHE:
         return _CACHE[key]
@@ -397,7 +407,10 @@ def flat(name, color, haze=True, strength=1.0):
     env = t.node("ShaderNodeGroup")
     env.node_tree = env_group()
     em = t.node("ShaderNodeEmission")
-    em.inputs["Color"].default_value = lin(color)
+    if follow > 0:
+        t.link(t.mul(lin(color), t.mixcol(follow, (1, 1, 1, 1), env.outputs["Shade"])), em.inputs["Color"])
+    else:
+        em.inputs["Color"].default_value = lin(color)
     em.inputs["Strength"].default_value = strength
     m.cycles.emission_sampling = "NONE"
     _finish(t, em.outputs[0], env, haze)

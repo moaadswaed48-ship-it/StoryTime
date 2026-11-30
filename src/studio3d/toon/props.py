@@ -167,25 +167,31 @@ def tuft(loc, size=0.22, seed=0, colour="#2fb552"):
     return root
 
 
-def butterfly(loc, size=0.07, wing="#ffd92e", dot="#ff8a1f", body="#4a2a1e", flap=35.0, turn=0.0, tilt=0.0):
-    """Lemon-yellow butterfly with one orange dot on each wing. flap: wing angle in degrees (0 = flat)."""
+def butterfly(loc, size=0.07, wing="#ffd92e", dot="#ff8a1f", body="#4a2a1e", flap=25.0, turn=0.0, tilt=0.0):
+    """Lemon-yellow butterfly with one orange dot on each upper wing. Built lying flat with its head toward +Y;
+    tilt 70-90 stands it up facing -Y. flap: how far the wings are folded up, in degrees (0 = flat)."""
     root = core.empty("butterfly", loc)
     root.rotation_euler = (math.radians(tilt), 0, math.radians(turn))
-    b = shapes.tube("bf_body", [(0, -size * 0.7, 0), (0, 0, 0), (0, size * 0.6, 0)], [size * 0.09, size * 0.12, size * 0.1],
+    b = shapes.tube("bf_body", [(0, -size * 0.62, 0), (0, 0, 0), (0, size * 0.55, 0)], [size * 0.07, size * 0.1, size * 0.09],
                     parent=root, segs=8, steps=8)
-    _p(b, materials.make("bf_body", body), "detail")
-    wm = materials.flat("bf_wing", wing)      # thin wings are always in full colour
-    dm = materials.flat("bf_dot", dot)
+    _p(b, materials.flat("bf_body", body), "detail", line=False)
+    wm = materials.flat("bf_wing", wing, follow=0.1)      # thin wings keep their full colour in any light
+    dm = materials.flat("bf_dot", dot, follow=0.1)
     for sx in (1, -1):
         hinge = core.empty("bf_hinge", parent=root)
         hinge.rotation_euler = (0, math.radians(-flap * sx), 0)
-        balls = [(sx * size * 0.62, size * 0.28, 0, size * 0.62, (1, 0.9, 0.07)),
-                 (sx * size * 0.5, -size * 0.42, 0, size * 0.45, (1, 0.95, 0.07))]
-        w = shapes.cluster("bf_wing", balls, parent=hinge, segs=18, rings=10)
+        balls = [(sx * size * 0.62, size * 0.36, 0, size * 0.6, (1, 0.86, 0.06)),
+                 (sx * size * 0.44, -size * 0.36, 0, size * 0.4, (1, 0.95, 0.06))]
+        w = shapes.cluster("bf_wing", balls, parent=hinge, segs=20, rings=10)
         _p(w, wm, "detail")
-        d = shapes.ball("bf_dot", 1.0, (size * 0.17, size * 0.17, size * 0.055), parent=hinge,
-                        loc=(sx * size * 0.7, size * 0.3, 0), segs=12, rings=8)
+        d = shapes.ball("bf_dot", 1.0, (size * 0.16, size * 0.16, size * 0.05), parent=hinge,
+                        loc=(sx * size * 0.68, size * 0.42, 0), segs=12, rings=8)
         materials.paint(d, dm)
+        an = shapes.tube("bf_feeler", [(sx * size * 0.03, size * 0.5, 0), (sx * size * 0.14, size * 0.82, size * 0.02),
+                                       (sx * size * 0.3, size * 1.0, size * 0.03)], size * 0.022, parent=root, segs=6, steps=6)
+        materials.paint(an, materials.flat("bf_body", body))
+    for o in root.children_recursive:        # small flying things never throw a shadow (it would cross a face)
+        o.visible_shadow = False
     return root
 
 
@@ -228,10 +234,11 @@ def bee(loc, size=0.035, turn=0.0):
 def leaf(loc, length=0.22, colour="#39c24f", vein="#1f9a45", turn=0.0, tilt=12.0):
     """A big simple leaf to stand a ladybird on."""
     pts = []
-    for i in range(9):
-        t = i / 8
-        w = math.sin(math.pi * t) ** 0.75 * length * 0.32
-        pts.append([(k * w, (t - 0.5) * length, 0.02 * math.sin(math.pi * t) - 0.012 * k * k * 3) for k in (-1, -0.5, 0, 0.5, 1)])
+    for i in range(17):
+        t = i / 16
+        w = (math.sin(math.pi * t) ** 0.7) * (1.15 - 0.5 * t) * length * 0.36 + 0.002
+        pts.append([(k * w, (t - 0.5) * length, 0.02 * math.sin(math.pi * t) - 0.03 * k * k * w / length * 4)
+                    for k in (-1, -0.8, -0.5, 0, 0.5, 0.8, 1)])
     o = shapes.sheet("leaf", pts, loc=loc)
     o.rotation_euler = (math.radians(tilt), 0, math.radians(turn))
     materials.paint(o, materials.make("leaf", colour, rim=0, pattern=dict(kind="band", color=vein, axis="X",

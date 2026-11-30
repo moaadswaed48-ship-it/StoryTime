@@ -1,0 +1,67 @@
+StoryTime toon kit: measured drawing times, 30 Nov 2026
+Machine: 4 CPU cores, no graphics card, Blender 5.2.5 Cycles, 1280x720, started with `nice -n 5`.
+The machine was shared with other helpers the whole time (headless browsers, builds), so two numbers are given:
+  seconds       = time on the clock for one picture
+  cpu_per_core  = processor seconds used / 4 = what the picture costs in pure work on this machine
+  load          = 1-minute machine load when the picture finished (4.0 = all four cores busy)
+run=1 includes sending the whole scene to the renderer (as an animated frame does); run=2 and 3 are repeats.
+
+--- Run A, 14:37-14:41, lower load (uptime before: load average 1.84, 3.10, 3.90) ---
+cel     wide   run1 3.35 s  cpu/core 2.49  load 2.01 | run2 2.84 s 2.00 load 2.01 | run3 2.90 s 1.98 load 2.65
+cel     medium run1 3.67 s  cpu/core 2.83  load 3.24 | run2 2.89 s 2.77 load 3.24 | run3 3.45 s 2.78 load 3.54
+cel     close  run1 2.93 s  cpu/core 2.74  load 3.54 | run2 2.87 s 2.77 load 3.58 | run3 3.06 s 2.86 load 3.61
+clay    wide   run1 5.51 s  cpu/core 5.16  load 3.65 | run2 5.32 s 4.89 load 3.67 | run3 7.72 s 5.11 load 3.88
+clay    medium run1 10.83 s cpu/core 7.41  load 4.27 | run2 9.74 s 7.16 load 4.38 | run3 8.15 s 7.13 load 4.35
+clay    close  run1 7.07 s  cpu/core 6.86  load 4.29 | run2 7.20 s 6.99 load 4.27 | run3 9.79 s 7.00 load 4.62
+plastic wide   run1 9.66 s  cpu/core 4.84  load 4.54 | run2 8.49 s 4.36 load 4.75 | run3 7.96 s 4.46 load 5.24
+plastic medium run1 11.67 s cpu/core 6.53  load 5.89 | run2 13.10 s 6.56 load 6.36 | run3 15.32 s 6.46 load 6.59
+plastic close  run1 11.75 s cpu/core 6.05  load 7.87 | run2 11.56 s 5.91 load 8.13 | run3 14.33 s 6.15 load 8.84
+
+--- Run B, 14:46-14:50, heavier load; these are the pictures on the sheets (raw log) ---
+# uptime before each look (the machine is shared with other helpers)
+ 14:46:08 up 55 min,  0 user,  load average: 4.81, 5.68, 4.95
+TOON_TIME variant=cel shot=wide run=1 seconds=5.58 cpu=10.46 cpu_per_core=2.62 samples=3 res=1280x720 load=4.78
+TOON_TIME variant=cel shot=wide run=2 seconds=4.63 cpu=9.24 cpu_per_core=2.31 samples=3 res=1280x720 load=5.44
+TOON_TIME variant=cel shot=wide run=3 seconds=3.91 cpu=8.55 cpu_per_core=2.14 samples=3 res=1280x720 load=5.73
+TOON_TIME variant=cel shot=medium run=1 seconds=7.14 cpu=12.83 cpu_per_core=3.21 samples=3 res=1280x720 load=5.75
+TOON_TIME variant=cel shot=medium run=2 seconds=5.70 cpu=11.84 cpu_per_core=2.96 samples=3 res=1280x720 load=5.77
+TOON_TIME variant=cel shot=medium run=3 seconds=4.93 cpu=12.07 cpu_per_core=3.02 samples=3 res=1280x720 load=5.79
+TOON_TIME variant=cel shot=close run=1 seconds=5.02 cpu=11.54 cpu_per_core=2.89 samples=3 res=1280x720 load=6.37
+TOON_TIME variant=cel shot=close run=2 seconds=4.33 cpu=11.49 cpu_per_core=2.87 samples=3 res=1280x720 load=6.18
+TOON_TIME variant=cel shot=close run=3 seconds=4.48 cpu=11.32 cpu_per_core=2.83 samples=3 res=1280x720 load=6.64
+ 14:46:56 up 56 min,  0 user,  load average: 6.64, 6.01, 5.10
+TOON_TIME variant=clay shot=wide run=1 seconds=12.52 cpu=23.01 cpu_per_core=5.75 samples=6 res=1280x720 load=7.36
+TOON_TIME variant=clay shot=wide run=2 seconds=12.76 cpu=22.79 cpu_per_core=5.70 samples=6 res=1280x720 load=7.31
+TOON_TIME variant=clay shot=wide run=3 seconds=9.95 cpu=21.12 cpu_per_core=5.28 samples=6 res=1280x720 load=7.54
+TOON_TIME variant=clay shot=medium run=1 seconds=14.15 cpu=30.28 cpu_per_core=7.57 samples=6 res=1280x720 load=8.65
+TOON_TIME variant=clay shot=medium run=2 seconds=14.62 cpu=31.12 cpu_per_core=7.78 samples=6 res=1280x720 load=9.28
+TOON_TIME variant=clay shot=medium run=3 seconds=12.26 cpu=29.95 cpu_per_core=7.49 samples=6 res=1280x720 load=9.56
+TOON_TIME variant=clay shot=close run=1 seconds=10.62 cpu=27.35 cpu_per_core=6.84 samples=6 res=1280x720 load=9.73
+TOON_TIME variant=clay shot=close run=2 seconds=14.10 cpu=27.86 cpu_per_core=6.97 samples=6 res=1280x720 load=9.40
+TOON_TIME variant=clay shot=close run=3 seconds=11.25 cpu=28.56 cpu_per_core=7.14 samples=6 res=1280x720 load=8.57
+ 14:48:50 up 57 min,  0 user,  load average: 8.57, 7.10, 5.62
+TOON_TIME variant=plastic shot=wide run=1 seconds=6.96 cpu=18.50 cpu_per_core=4.63 samples=6 res=1280x720 load=8.52
+TOON_TIME variant=plastic shot=wide run=2 seconds=6.09 cpu=17.12 cpu_per_core=4.28 samples=6 res=1280x720 load=8.05
+TOON_TIME variant=plastic shot=wide run=3 seconds=6.80 cpu=16.88 cpu_per_core=4.22 samples=6 res=1280x720 load=8.13
+TOON_TIME variant=plastic shot=medium run=1 seconds=11.26 cpu=25.46 cpu_per_core=6.36 samples=6 res=1280x720 load=8.18
+TOON_TIME variant=plastic shot=medium run=2 seconds=12.85 cpu=26.09 cpu_per_core=6.52 samples=6 res=1280x720 load=9.10
+TOON_TIME variant=plastic shot=medium run=3 seconds=10.74 cpu=25.86 cpu_per_core=6.46 samples=6 res=1280x720 load=8.63
+TOON_TIME variant=plastic shot=close run=1 seconds=11.21 cpu=24.52 cpu_per_core=6.13 samples=6 res=1280x720 load=8.81
+TOON_TIME variant=plastic shot=close run=2 seconds=12.79 cpu=25.82 cpu_per_core=6.45 samples=6 res=1280x720 load=8.60
+TOON_TIME variant=plastic shot=close run=3 seconds=11.74 cpu=25.53 cpu_per_core=6.38 samples=6 res=1280x720 load=8.43
+ 14:50:22 up 59 min,  0 user,  load average: 8.43, 7.47, 5.89
+
+--- Cel look, cost by number of samples (run 2 of each, 14:22-14:24, load 9-10) ---
+samples 1: close cpu/core 1.10, wide 0.88
+samples 2: close cpu/core 1.96, wide 1.46
+samples 4: close cpu/core 3.50
+samples 8: close cpu/core 6.69, wide 4.96
+Without the outline shells (4 samples, close): cpu/core 2.63 against 3.50 with them.
+Without noise cleaning (4 samples, close): cpu/core 3.15 against 3.50 with it.
+(These were taken before the last look changes; the scene was the same.)
+
+--- Other single measurements ---
+cel wide, golden evening: 4.87 s on the clock, cpu/core 2.67 (first run, load about 8)
+cel wide, night (with stars): 6.69 s on the clock, cpu/core 3.60 (first run, load about 8)
+model sheet cells (270x600 to 540x620 pixels, 8 samples): 0.2 to 2.7 s each
+motion test (640x360, 3 samples): 0.5 to 1.0 s a picture after the first (see motion-log.txt)

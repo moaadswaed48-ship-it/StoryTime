@@ -14,14 +14,14 @@ from .core import lin
 TIMES = {
     "morning": dict(
         sky=("#1f8fee", "#63c2f7", "#d3f3ff"),      # top, middle, horizon
-        sun_elev=40, sun_turn=-30,                   # degrees up; turn: 0 = from behind the camera, - = from the left
+        sun_elev=30, sun_turn=-30,                   # degrees up; turn: 0 = from behind the camera, - = from the left
         light="#ffffff", shade="#a79fe6",            # sunlight colour; what shadow does to a white surface
         rim="#fff3c4", rim_dir=(0.55, 0.6, 0.55), rim_amount=0.35,
         haze="#bfe9ff", haze_range=(9.0, 90.0, 0.55),
         ink="#2a1838", stars=0.0, glow="#fff6cf",
         ground=dict(grass="#4fcf52", grass_mark="#2fae4b", path="#ffc56b", path_mark="#f2a44c",
                     hill=("#34b862", "#5fd35a", "#a5e85a"), far="#7fd9a8"),
-        sky_light=0.4, sun_power=3.4,
+        sky_light=0.32, sun_power=3.7,
     ),
     "golden": dict(
         sky=("#3f7fe0", "#ffb46a", "#ffe08a"),
@@ -200,3 +200,27 @@ def apply(scene, time="morning", variant=None):
 
 def ground_colours(time="morning"):
     return TIMES[time]["ground"]
+
+
+def studio(scene, backdrop="#f7ecd9", variant=None, sun_elev=38, sun_turn=-28, shade="#b4abea"):
+    """A plain paper-coloured stage for model sheets: flat backdrop, one soft key from front left.
+    Add a big floor painted with the same colour and it disappears except for the contact shadows."""
+    variant = variant or materials.STATE["variant"]
+    res = apply(scene, "morning", variant)
+    w = scene.world
+    nt = w.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Color"].default_value = lin(backdrop)
+    nt.links.new(bg.outputs[0], out.inputs["Surface"])
+    sdir = sun_direction(sun_elev, sun_turn)
+    res["sun"].rotation_quaternion = sdir.to_track_quat("Z", "Y")
+    S = [core.srgb_to_linear(c) for c in _srgb(shade)]
+    ng = materials.env_group()
+    ng.nodes["Shade"].outputs[0].default_value = (*S, 1)
+    ng.nodes["Lift"].outputs[0].default_value = (*[1 - s for s in S], 1)
+    if variant == "cel":
+        res["sun"].data.color = (1, 1, 1)
+    materials.set_env(haze_range=(500.0, 1000.0, 0.0))
+    return res

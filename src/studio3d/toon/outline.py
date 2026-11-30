@@ -3,8 +3,8 @@
 Each object gets a slightly larger copy of itself (a Solidify modifier) painted with ink that is see-through
 from the front. Only the far side of the shell shows, as a line round the form. It is drawn in the same
 pass as the picture, so it costs almost nothing, blurs correctly with the lens and never flickers.
-(Freestyle was tried on this machine: it needs a second line pass and a view map per picture; the shell is
-both faster and steadier here.)
+(Freestyle, Blender's separate line drawer, was started once here and drew nothing without more set-up; it
+works as a second pass per picture, so it was not pursued. Its speed was not measured.)
 """
 import bpy
 
@@ -13,7 +13,7 @@ from . import materials
 MOD = "toon_outline"
 
 # line weights in pixels at 1280 wide, by role
-WEIGHT = {"body": 4.2, "prop": 3.6, "detail": 2.6, "set": 3.2, "far": 2.2}
+WEIGHT = {"body": 4.6, "prop": 3.8, "detail": 2.8, "set": 3.4, "far": 2.2}
 
 
 def add(obj, width=0.008, role="body"):
@@ -46,12 +46,16 @@ def fit(scene, camera=None, scale=1.0, objects=None):
     cam = camera or scene.camera
     bpy.context.view_layer.update()
     cpos = cam.matrix_world.translation
-    px_m = cam.data.sensor_width / (cam.data.lens * scene.render.resolution_x)   # metres per pixel at 1 m
-    px_m *= scene.render.resolution_x / 1280.0                                    # weights are given at 1280 wide
+    ortho = cam.data.type == "ORTHO"
+    if ortho:
+        px_m = cam.data.ortho_scale / scene.render.resolution_x                   # metres per pixel, any distance
+    else:
+        px_m = cam.data.sensor_width / (cam.data.lens * scene.render.resolution_x)   # metres per pixel at 1 m
+        px_m *= scene.render.resolution_x / 1280.0                                # weights are given at 1280 wide
     for o in (objects or scene.objects):
         if o.type != "MESH" or MOD not in o.modifiers:
             continue
-        d = max((o.matrix_world.translation - cpos).length, 0.05)
+        d = 1.0 if ortho else max((o.matrix_world.translation - cpos).length, 0.05)
         w = WEIGHT.get(o.get("toon_role", "body"), 2.5) * scale
         s = o.matrix_world.to_scale()
         avg = (abs(s.x) + abs(s.y) + abs(s.z)) / 3.0 or 1.0

@@ -48,11 +48,12 @@ def empty(name, loc=(0, 0, 0), parent=None):
     return link(o, parent)
 
 
-# Measured on this machine (4 CPU cores, no graphics card): a picture costs about
-# 0.4 s per sample at 1280x720 for direct light only, so the sample count IS the budget.
+# Measured on this machine (4 CPU cores, no graphics card) at 1280x720: the cel look costs about 0.3 s plus
+# 0.6 to 0.8 s per sample, so the sample count IS the budget. 3 samples is the film setting; 2 is a draft;
+# use 5 or 6 for a hero close-up or a shot with a very soft foreground. See docs/previews/toon/timings.txt.
 RENDER_PRESETS = {
     # variant: (samples, max_bounces, diffuse, glossy, denoise)
-    "cel": dict(samples=4, bounces=0, diffuse=0, glossy=0, denoise=True),
+    "cel": dict(samples=3, bounces=0, diffuse=0, glossy=0, denoise=True),
     "clay": dict(samples=6, bounces=1, diffuse=1, glossy=0, denoise=True),
     "plastic": dict(samples=6, bounces=2, diffuse=1, glossy=1, denoise=True),
 }

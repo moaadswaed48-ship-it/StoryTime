@@ -1,0 +1,24 @@
+MOTION frame=01 drawing=01 sami_z=0.000 stretch=1.000 cam_y=-3.4000 focus=1.515 drawn_in=2.49s
+MOTION frame=02 drawing=01 sami_z=0.000 stretch=1.000 cam_y=-3.3977 focus=1.510
+MOTION frame=03 drawing=03 sami_z=0.000 stretch=1.000 cam_y=-3.3907 focus=1.496
+MOTION frame=04 drawing=03 sami_z=0.000 stretch=1.000 cam_y=-3.3793 focus=1.479 drawn_in=0.85s
+MOTION frame=05 drawing=05 sami_z=0.000 stretch=0.710 cam_y=-3.3636 focus=1.465
+MOTION frame=06 drawing=05 sami_z=0.000 stretch=0.710 cam_y=-3.3439 focus=1.459
+MOTION frame=07 drawing=07 sami_z=0.131 stretch=1.227 cam_y=-3.3206 focus=1.476 drawn_in=1.05s
+MOTION frame=08 drawing=07 sami_z=0.131 stretch=1.227 cam_y=-3.2942 focus=1.525
+MOTION frame=09 drawing=09 sami_z=0.213 stretch=1.076 cam_y=-3.2650 focus=1.604
+MOTION frame=10 drawing=09 sami_z=0.213 stretch=1.076 cam_y=-3.2337 focus=1.709 drawn_in=0.96s
+MOTION frame=11 drawing=11 sami_z=0.204 stretch=1.112 cam_y=-3.2009 focus=1.835
+MOTION frame=12 drawing=11 sami_z=0.204 stretch=1.112 cam_y=-3.1671 focus=1.976
+MOTION frame=13 drawing=13 sami_z=0.104 stretch=1.246 cam_y=-3.1329 focus=2.124 drawn_in=0.94s
+MOTION frame=14 drawing=13 sami_z=0.104 stretch=1.246 cam_y=-3.0991 focus=2.271
+MOTION frame=15 drawing=15 sami_z=0.000 stretch=0.710 cam_y=-3.0663 focus=2.412
+MOTION frame=16 drawing=15 sami_z=0.000 stretch=0.710 cam_y=-3.0350 focus=2.538 drawn_in=0.92s
+MOTION frame=17 drawing=17 sami_z=0.000 stretch=1.060 cam_y=-3.0058 focus=2.643
+MOTION frame=18 drawing=17 sami_z=0.000 stretch=1.060 cam_y=-2.9794 focus=2.722
+MOTION frame=19 drawing=19 sami_z=0.000 stretch=1.000 cam_y=-2.9561 focus=2.771 drawn_in=0.84s
+MOTION frame=20 drawing=19 sami_z=0.000 stretch=1.000 cam_y=-2.9364 focus=2.788
+MOTION frame=21 drawing=21 sami_z=0.000 stretch=1.000 cam_y=-2.9207 focus=2.783
+MOTION frame=22 drawing=21 sami_z=0.000 stretch=1.000 cam_y=-2.9093 focus=2.770 drawn_in=0.93s
+MOTION frame=23 drawing=23 sami_z=0.000 stretch=1.000 cam_y=-2.9023 focus=2.757
+MOTION frame=24 drawing=23 sami_z=0.000 stretch=1.000 cam_y=-2.9000 focus=2.751
