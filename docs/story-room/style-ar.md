@@ -39,8 +39,9 @@ taught on purpose, worked [S, ages §E; one study, not causal by its authors' ow
 4. **Grammar to avoid in group A (2 to 3):** the dual verb (يَلْعَبانِ), the passive, relative clauses, كانَ with a
    participle, conditional sentences. In group B use them rarely; in group C freely [D].
 5. **Parents' names for themselves:** ماما and بابا in dialogue and in group-A narration (they are the child's own
-   words); أُمُّه، أَبوه، جَدُّه، جَدَّتُه in narration for groups B and C [D]. Grandparents in dialogue: جَدّي، جَدَّتي
-   (never the dialect تيتا، سيدو).
+   words); أُمُّه، أَبوه، جَدُّه، جَدَّتُه in narration for groups B and C [D]. The cast's own names تيتا وداد and
+   جدو نبيل are names: used in dialogue and narration. Other grandparents and other dialect words stay out.
+   **A native Arabic editor is still to confirm this rule** (set 30 Nov 2026 with the approved cast; see CAST-MAP.md).
 
 ---
 

@@ -7,7 +7,7 @@
   "pages": [
     {
       "n": 1,
-      "art": "A cool, dim living room on a hot summer afternoon: curtains half closed, a bright stripe of sun on the floor. Amir lies on a low sofa, cushion behind his head, laughing. The television stands on a low cabinet; on its screen (a screen inside the picture) a simple cartoon cat in a round space helmet bounces between big yellow stars, drawn in flat shapes, no words or numbers anywhere. A glass of water with ice and a small bowl of grapes on the floor beside him. Through the gap in the curtains: a garden, a fig tree, white glare. Feeling: lazy, cosy, summer. Calm area: the shadowed wall above the sofa, across the top.",
+      "art": "A cool, dim living room on a hot summer afternoon: curtains half closed, a bright stripe of sun on the floor. Amir lies on a low sofa, cushion behind his head, laughing. The television stands on a low cabinet; on its screen (a screen inside the picture) a simple cartoon cat in a round space helmet bounces between big yellow stars, drawn in flat shapes, no words or numbers anywhere. A glass of water with ice and a small bowl of grapes on the floor beside him. Through the gap in the curtains: the small shared courtyard of the old-city alley, with a patch of grass, a fig tree, pots of tomatoes, white glare. Feeling: lazy, cosy, summer. Calm area: the shadowed wall above the sofa, across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -25,7 +25,7 @@
     },
     {
       "n": 4,
-      "art": "Split view through the window: outside, Mum in a sun hat and a loose shirt, holding a watering can by the tomato plants, calling towards the house, one hand cupped by her mouth; the fig tree behind her is full of small birds (one bird silhouette repeated). Inside, Amir on the sofa waves a hand without looking away from the screen, where the ring of dots is shrinking again. Feeling: two worlds side by side. Calm area: the sky above the garden, across the top.",
+      "art": "Split view through the window: outside, Mum in a sun hat and a loose shirt, holding a watering can by the tomato plants, calling towards the house, one hand cupped by her mouth; the fig tree behind her is full of small birds (one bird silhouette repeated). Inside, Amir on the sofa waves a hand without looking away from the screen, where the ring of dots is shrinking again. Feeling: two worlds side by side. Calm area: the sky above the courtyard, across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -67,7 +67,7 @@
     },
     {
       "n": 11,
-      "art": "The garden in the last warm light: newspaper spread on the grass, a small pot of silver paint, two brushes. Amir paints the body of the rocket in long strokes; Mum kneels beside him painting the nose cone, smiling. The tomato plants and the fig tree behind them. Feeling: busy, together, proud. Calm area: the pale evening sky, across the top.",
+      "art": "The courtyard in the last warm light: newspaper spread on the grass, a small pot of silver paint, two brushes. Amir paints the body of the rocket in long strokes; Mum kneels beside him painting the nose cone, smiling. The tomato plants and the fig tree behind them. Feeling: busy, together, proud. Calm area: the pale evening sky, across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -79,7 +79,7 @@
     },
     {
       "n": 13,
-      "art": "The same garden a moment later: exactly above the tip of the silver rocket, the first star has appeared, small and bright. Amir points at it with his whole arm, mouth wide open; Mum has both hands over her mouth. Feeling: wonder. Calm area: the darkening sky on either side of the star, across the top.",
+      "art": "The same courtyard a moment later: exactly above the tip of the silver rocket, the first star has appeared, small and bright. Amir points at it with his whole arm, mouth wide open; Mum has both hands over her mouth. Feeling: wonder. Calm area: the darkening sky on either side of the star, across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -103,7 +103,7 @@
       { "n": 8, "page": 2, "action": "6 s. Amir shrugs and settles back into the cushion.", "sound": ["the jingle"], "lines": ["f04"] },
       { "n": 9, "page": 3, "action": "12 s. Montage of three quick dissolves: dots shrinking, a new episode, dots shrinking again; each time Amir has slid a little lower on the sofa.", "sound": ["blip, blip, blip", "the jingle, again and again"], "lines": ["f05"] },
       { "n": 10, "page": 3, "action": "8 s. Close details: the ice in his glass melts into water; the grape bowl is empty; one sock slides off. No words.", "sound": ["a tiny clink of melting ice"], "lines": [] },
-      { "n": 11, "page": 4, "action": "10 s. Scene 2, outside. Mum in the garden in her sun hat, watering the tomatoes; the fig tree above her twitters with small birds.", "sound": ["water from a watering can", "lots of small birds"], "lines": ["f06"] },
+      { "n": 11, "page": 4, "action": "10 s. Scene 2, outside. Mum in the alley's shared courtyard in her sun hat, watering the tomato pots; the fig tree above her twitters with small birds.", "sound": ["water from a watering can", "lots of small birds"], "lines": ["f06"] },
       { "n": 12, "page": 4, "action": "6 s. Inside, Amir waves a hand towards the window without turning his head.", "sound": ["the jingle"], "lines": ["f07"] },
       { "n": 13, "page": 4, "action": "6 s. On the screen the dots are already shrinking; the next episode begins. Outside, Mum shakes her head with a small smile and goes back to her tomatoes. No words.", "sound": ["blip, blip", "the jingle"], "lines": [] },
       { "n": 14, "page": 5, "action": "12 s. The key shot, in fast motion: Amir does not move at all while the light through the window turns from white to gold to orange, and the shadow of the fig tree crawls across the carpet to his feet. The cartoon jingle loops, a little slower each time. The line comes in the last seconds.", "sound": ["the jingle, slowing", "a clock-like tick under the music"], "lines": ["f08"] },
@@ -123,7 +123,7 @@
       { "n": 28, "page": 10, "action": "7 s. Scene 4, the rocket. Amir runs down the hallway, still a little wobbly, laughing at his own feet. No words.", "sound": ["running feet", "the summer tune returns, quicker"], "lines": [] },
       { "n": 29, "page": 10, "action": "10 s. In his room he pulls the rocket from under the bed and blows off the dust in a little cloud.", "sound": ["a scrape", "a puff of dust"], "lines": ["f17"] },
       { "n": 30, "page": 10, "action": "8 s. He straightens the bent fin and tapes it, then carries the rocket out in both arms, very carefully. No words.", "sound": ["tape pulled from a roll", "careful footsteps"], "lines": [] },
-      { "n": 31, "page": 11, "action": "7 s. Scene 5, the garden. Mum looks up from the tomatoes, delighted.", "sound": ["evening birds"], "lines": ["f18"] },
+      { "n": 31, "page": 11, "action": "7 s. Scene 5, the courtyard. Mum looks up from the tomato pots, delighted.", "sound": ["evening birds"], "lines": ["f18"] },
       { "n": 32, "page": 11, "action": "12 s. Newspaper on the grass, the pot of silver paint. Amir paints the body in long strokes, then holds the second brush out to Mum.", "sound": ["brush strokes", "the tune"], "lines": ["f19", "f20"] },
       { "n": 33, "page": 11, "action": "9 s. Mum and Amir blow on the wet paint together; a drop of silver lands on Amir's nose and Mum laughs. No words.", "sound": ["blowing", "Mum's laugh"], "lines": [] },
       { "n": 34, "page": 11, "action": "8 s. The rocket shines silver in the last of the sun. Hold on it. No words.", "sound": ["a soft shimmer"], "lines": [] },

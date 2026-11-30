@@ -73,7 +73,7 @@
     },
     {
       "n": 12,
-      "art": "Concert night in the school hall, warm stage light, rows of chairs with families seen from behind as a few figures and repeated shapes. In the front row, Teta in her best flowered scarf, Lulu beside her. On the side of the stage, Sari waits, holding the flute, his hands trembling (small motion lines). Feeling: nerves and expectation. Calm area: the dark upper hall across the top.",
+      "art": "Concert night in the school hall, warm stage light, rows of chairs with families seen from behind as a few figures and repeated shapes. In the front row, Teta in her best blue dress (no apron tonight), Lulu beside her. On the side of the stage, Sari waits, holding the flute, his hands trembling (small motion lines). Feeling: nerves and expectation. Calm area: the dark upper hall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -122,7 +122,7 @@
       { "n": 27, "page": 11, "action": "14 s. Scene 8, the whole song. The living room: Sari plays the whole melody, slowly, from start to end.", "sound": ["the melody on the flute, slow and whole"], "lines": ["f16"] },
       { "n": 28, "page": 11, "action": "7 s. His little sister bounces on the sofa, clapping.", "sound": ["clapping"], "lines": ["f17"] },
       { "n": 29, "page": 11, "action": "8 s. Teta hums along with her eyes closed. No words.", "sound": ["the melody, flute and humming together"], "lines": [] },
-      { "n": 30, "page": 12, "action": "12 s. Scene 9, concert night. The school hall full of chairs and families in warm light; Teta in the front row in her best scarf. No words.", "sound": ["a buzz of whispering", "chairs scraping"], "lines": [] },
+      { "n": 30, "page": 12, "action": "12 s. Scene 9, concert night. The school hall full of chairs and families in warm light; Teta in the front row in her best blue dress. No words.", "sound": ["a buzz of whispering", "chairs scraping"], "lines": [] },
       { "n": 31, "page": 12, "action": "7 s. The lights dim over the hall.", "sound": ["the whispering stops"], "lines": ["f18"] },
       { "n": 32, "page": 12, "action": "7 s. The music teacher steps forward and calls Sari.", "sound": ["a few claps"], "lines": ["f19"] },
       { "n": 33, "page": 12, "action": "6 s. Close on Sari's hands, shaking a little on the flute. No words.", "sound": ["a heartbeat"], "lines": [] },

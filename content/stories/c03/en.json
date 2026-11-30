@@ -39,8 +39,8 @@
     },
     {
       "n": 7,
-      "text": "Next came the school bags. What would Mama do now? Sari packed his books and his sister’s books. He put a pencil case in each bag and filled both water bottles. Then he whispered Mama’s morning words: “Bag, bottle, coat, hat.” Everything was ready.",
-      "speech": "Next came the school bags. What would Mama do now? Sari packed his books and his sister’s books. He put a pencil case in each bag and filled both water bottles. Then he whispered Mama’s morning words: “Bag, bottle, coat, hat.” Everything was ready."
+      "text": "Next came the bags. What would Mama do now? Sari packed his books and a pencil case in his school bag. In his sister’s kindergarten bag he put a pair of spare socks. He filled both water bottles. Then he whispered Mama’s morning words: “Bag, bottle, coat, hat.” Everything was ready.",
+      "speech": "Next came the bags. What would Mama do now? Sari packed his books and a pencil case in his school bag. In his sister’s kindergarten bag he put a pair of spare socks. He filled both water bottles. Then he whispered Mama’s morning words: “Bag, bottle, coat, hat.” Everything was ready."
     },
     {
       "n": 8,
@@ -54,8 +54,8 @@
     },
     {
       "n": 10,
-      "text": "Sari wrote in his very best letters: “Mama, we ate, we went to school, we love you.” Under the words, his sister drew one big heart, one small heart and one more small heart. “That’s you, and that’s me,” she said, pointing.",
-      "speech": "Sari wrote in his very best letters: “Mama, we ate, we went to school, we love you.” Under the words, his sister drew one big heart, one small heart and one more small heart. “That’s you, and that’s me,” she said, pointing."
+      "text": "Sari wrote in his very best letters: “Mama, we ate, we went with Teta, we love you.” Under the words, his sister drew one big heart, one small heart and one more small heart. “That’s you, and that’s me,” she said, pointing.",
+      "speech": "Sari wrote in his very best letters: “Mama, we ate, we went with Teta, we love you.” Under the words, his sister drew one big heart, one small heart and one more small heart. “That’s you, and that’s me,” she said, pointing."
     },
     {
       "n": 11,
@@ -64,8 +64,8 @@
     },
     {
       "n": 12,
-      "text": "There was a soft knock at the door. It was Teta Widad, with her big umbrella. She always walked them to school after Mama’s night shifts. Coats on. Hats on. The front door closed with the smallest click.",
-      "speech": "There was a soft knock at the door. It was Teta Widad, with her big umbrella. She always walked them to school after Mama’s night shifts. Coats on. Hats on. The front door closed with the smallest click."
+      "text": "There was a soft knock at the door. It was Teta Widad, with her big umbrella. She always walked them to school and kindergarten after Mama’s night shifts. Coats on. Hats on. The front door closed with the smallest click.",
+      "speech": "There was a soft knock at the door. It was Teta Widad, with her big umbrella. She always walked them to school and kindergarten after Mama’s night shifts. Coats on. Hats on. The front door closed with the smallest click."
     },
     {
       "n": 13,
@@ -173,8 +173,8 @@
     {
       "id": "f14",
       "speaker": "c03-sari",
-      "text": "Mama, we ate, we went to school, we love you.",
-      "speech": "Mama, we ate, we went to school, we love you.",
+      "text": "Mama, we ate, we went with Teta, we love you.",
+      "speech": "Mama, we ate, we went with Teta, we love you.",
       "emotion": "slow and careful, saying it as he writes"
     },
     {
@@ -229,8 +229,8 @@
     {
       "id": "f22",
       "speaker": "c03-hala",
-      "text": "Mama, we ate, we went to school, we love you.",
-      "speech": "Mama, we ate, we went to school, we love you.",
+      "text": "Mama, we ate, we went with Teta, we love you.",
+      "speech": "Mama, we ate, we went with Teta, we love you.",
       "emotion": "reading slowly, moved"
     },
     {

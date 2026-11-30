@@ -8,8 +8,8 @@
   "pages": [
     {
       "n": 1,
-      "text": "Lulu og Bedstefar venter på stationen. De skal til havet!",
-      "speech": "Lulu og Bedstefar venter på stationen. De skal til havet!"
+      "text": "Lulu og Bedstefar Nabil venter på stationen. De skal til havet!",
+      "speech": "Lulu og Bedstefar Nabil venter på stationen. De skal til havet!"
     },
     {
       "n": 2,
@@ -23,8 +23,8 @@
     },
     {
       "n": 4,
-      "text": "Lulu kigger på Bedstefar. Knapper på skjorten! Rundt, rundt, rundt.",
-      "speech": "Lulu kigger på Bedstefar. Knapper på skjorten! Rundt, rundt, rundt."
+      "text": "Lulu kigger på bedstefar. Knapper på skjorten! Rundt, rundt, rundt.",
+      "speech": "Lulu kigger på bedstefar. Knapper på skjorten! Rundt, rundt, rundt."
     },
     {
       "n": 5,
@@ -43,8 +43,8 @@
     },
     {
       "n": 8,
-      "text": "Lulu og Bedstefar stiger på. Togføreren vinker. Hej!",
-      "speech": "Lulu og Bedstefar stiger på. Togføreren vinker. Hej!"
+      "text": "Lulu og bedstefar stiger på. Togføreren vinker. Hej!",
+      "speech": "Lulu og bedstefar stiger på. Togføreren vinker. Hej!"
     },
     {
       "n": 9,

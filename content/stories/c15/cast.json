@@ -4,7 +4,7 @@
     "ref": "core-maya",
     "name": { "ar": "مايا", "he": "מָאיָה", "en": "Maya", "da": "Maja" },
     "stage": "child",
-    "build": { "height": 0.62, "heads": 4.5, "girth": 0.42, "shoulders": 1.15 },
+    "build": { "height": 0.68, "heads": 4.8, "girth": 0.42, "shoulders": 1.15 },
     "skin": "#c08a62",
     "hair": { "style": "ponytail", "color": "#241613" },
     "eyes": { "color": "#2e1c14", "size": 0.8 },

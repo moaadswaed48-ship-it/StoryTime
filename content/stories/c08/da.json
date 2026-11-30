@@ -43,13 +43,13 @@
     },
     {
       "n": 8,
-      "text": "»Men det er min yndlingsbold,« sagde Sari. Hans stemme dirrede. »Det ved jeg,« sagde Far. »Havet er stærkere end det ser ud til i dag. Og du betyder meget mere for mig end nogen bold.« Han klemte Saris hånd.",
-      "speech": "»Men det er min yndlingsbold,« sagde Sari. Hans stemme dirrede. »Det ved jeg,« sagde Far. »Havet er stærkere end det ser ud til i dag. Og du betyder meget mere for mig end nogen bold.« Han klemte Saris hånd."
+      "text": "»Men det er min yndlingsbold,« sagde Sari. Hans stemme dirrede. »Det ved jeg,« sagde far. »Havet er stærkere end det ser ud til i dag. Og du betyder meget mere for mig end nogen bold.« Han klemte Saris hånd.",
+      "speech": "»Men det er min yndlingsbold,« sagde Sari. Hans stemme dirrede. »Det ved jeg,« sagde far. »Havet er stærkere end det ser ud til i dag. Og du betyder meget mere for mig end nogen bold.« Han klemte Saris hånd."
     },
     {
       "n": 9,
-      "text": "De så efter bolden sammen, til den blev en lille prik, og til sidst kunne de slet ikke se den. Sari lænede sig ind mod Far. En tåre trillede ned ad hans kind, og vinden tørrede den.",
-      "speech": "De så efter bolden sammen, til den blev en lille prik, og til sidst kunne de slet ikke se den. Sari lænede sig ind mod Far. En tåre trillede ned ad hans kind, og vinden tørrede den."
+      "text": "De så efter bolden sammen, til den blev en lille prik, og til sidst kunne de slet ikke se den. Sari lænede sig ind mod far. En tåre trillede ned ad hans kind, og vinden tørrede den.",
+      "speech": "De så efter bolden sammen, til den blev en lille prik, og til sidst kunne de slet ikke se den. Sari lænede sig ind mod far. En tåre trillede ned ad hans kind, og vinden tørrede den."
     },
     {
       "n": 10,
@@ -68,13 +68,13 @@
     },
     {
       "n": 13,
-      "text": "Så klatrede livredderen op i tårnet, satte sig højt oppe i sin stol og holdt øje med vandet. Sari og Far gik i vandet sammen, tæt ved tårnet, hvor livredderen kunne se dem. Bølgerne løftede dem op og satte dem blidt ned igen.",
-      "speech": "Så klatrede livredderen op i tårnet, satte sig højt oppe i sin stol og holdt øje med vandet. Sari og Far gik i vandet sammen, tæt ved tårnet, hvor livredderen kunne se dem. Bølgerne løftede dem op og satte dem blidt ned igen."
+      "text": "Så klatrede livredderen op i tårnet, satte sig højt oppe i sin stol og holdt øje med vandet. Sari og far gik i vandet sammen, tæt ved tårnet, hvor livredderen kunne se dem. Bølgerne løftede dem op og satte dem blidt ned igen.",
+      "speech": "Så klatrede livredderen op i tårnet, satte sig højt oppe i sin stol og holdt øje med vandet. Sari og far gik i vandet sammen, tæt ved tårnet, hvor livredderen kunne se dem. Bølgerne løftede dem op og satte dem blidt ned igen."
     },
     {
       "n": 14,
-      "text": "Sari vinkede op til tårnet, og livredderen vinkede tilbage. På deres håndklæde lå den stribede bold i sikkerhed under Fars sandal, så vinden ikke kunne tage den igen. Sari sprøjtede vand på Far, og Far sprøjtede tilbage, lige dér hvor livredderen kunne se dem.",
-      "speech": "Sari vinkede op til tårnet, og livredderen vinkede tilbage. På deres håndklæde lå den stribede bold i sikkerhed under Fars sandal, så vinden ikke kunne tage den igen. Sari sprøjtede vand på Far, og Far sprøjtede tilbage, lige dér hvor livredderen kunne se dem."
+      "text": "Sari vinkede op til tårnet, og livredderen vinkede tilbage. På deres håndklæde lå den stribede bold i sikkerhed under fars sandal, så vinden ikke kunne tage den igen. Sari sprøjtede vand på far, og far sprøjtede tilbage, lige dér hvor livredderen kunne se dem.",
+      "speech": "Sari vinkede op til tårnet, og livredderen vinkede tilbage. På deres håndklæde lå den stribede bold i sikkerhed under fars sandal, så vinden ikke kunne tage den igen. Sari sprøjtede vand på far, og far sprøjtede tilbage, lige dér hvor livredderen kunne se dem."
     }
   ],
   "film": [
@@ -88,8 +88,8 @@
     {
       "id": "f02",
       "speaker": "c08-sari",
-      "text": "Kast den højt, Far!",
-      "speech": "Kast den højt, Far!",
+      "text": "Kast den højt, far!",
+      "speech": "Kast den højt, far!",
       "emotion": "excited, playful"
     },
     {
@@ -214,8 +214,8 @@
     {
       "id": "f20",
       "speaker": "c08-sari",
-      "text": "Klar, Far?",
-      "speech": "Klar, Far?",
+      "text": "Klar, far?",
+      "speech": "Klar, far?",
       "emotion": "grinning, bouncing"
     },
     {

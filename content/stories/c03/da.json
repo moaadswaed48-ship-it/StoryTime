@@ -39,8 +39,8 @@
     },
     {
       "n": 7,
-      "text": "Så var det skoletaskerne. Hvad ville mor gøre nu? Sari pakkede sine egne bøger og sin søsters bøger. Han lagde et penalhus i hver taske og fyldte begge vandflasker. Så hviskede han mors morgenremse: »Taske, flaske, jakke, hue.« Alt var klar.",
-      "speech": "Så var det skoletaskerne. Hvad ville mor gøre nu? Sari pakkede sine egne bøger og sin søsters bøger. Han lagde et penalhus i hver taske og fyldte begge vandflasker. Så hviskede han mors morgenremse: »Taske, flaske, jakke, hue.« Alt var klar."
+      "text": "Så var det taskerne. Hvad ville mor gøre nu? Sari pakkede sine bøger og et penalhus i sin skoletaske. I sin søsters børnehavetaske lagde han et par ekstra strømper. Han fyldte begge vandflasker. Så hviskede han mors morgenremse: »Taske, flaske, jakke, hue.« Alt var klar.",
+      "speech": "Så var det taskerne. Hvad ville mor gøre nu? Sari pakkede sine bøger og et penalhus i sin skoletaske. I sin søsters børnehavetaske lagde han et par ekstra strømper. Han fyldte begge vandflasker. Så hviskede han mors morgenremse: »Taske, flaske, jakke, hue.« Alt var klar."
     },
     {
       "n": 8,
@@ -54,8 +54,8 @@
     },
     {
       "n": 10,
-      "text": "Sari skrev med sine allerpæneste bogstaver: »Mor, vi har spist, vi er gået i skole, vi elsker dig.« Under ordene tegnede hans søster et stort hjerte, et lille hjerte og et lille hjerte mere. »Det er dig, og det er mig,« sagde hun og pegede.",
-      "speech": "Sari skrev med sine allerpæneste bogstaver: »Mor, vi har spist, vi er gået i skole, vi elsker dig.« Under ordene tegnede hans søster et stort hjerte, et lille hjerte og et lille hjerte mere. »Det er dig, og det er mig,« sagde hun og pegede."
+      "text": "Sari skrev med sine allerpæneste bogstaver: »Mor, vi har spist, vi er gået med Bedste, vi elsker dig.« Under ordene tegnede hans søster et stort hjerte, et lille hjerte og et lille hjerte mere. »Det er dig, og det er mig,« sagde hun og pegede.",
+      "speech": "Sari skrev med sine allerpæneste bogstaver: »Mor, vi har spist, vi er gået med Bedste, vi elsker dig.« Under ordene tegnede hans søster et stort hjerte, et lille hjerte og et lille hjerte mere. »Det er dig, og det er mig,« sagde hun og pegede."
     },
     {
       "n": 11,
@@ -64,8 +64,8 @@
     },
     {
       "n": 12,
-      "text": "Det bankede blidt på døren. Det var Bedste Widad med sin store paraply. Hun fulgte dem altid i skole efter mors nattevagter. Jakker på. Huer på. Hoveddøren lukkede med det allermindste klik.",
-      "speech": "Det bankede blidt på døren. Det var Bedste Widad med sin store paraply. Hun fulgte dem altid i skole efter mors nattevagter. Jakker på. Huer på. Hoveddøren lukkede med det allermindste klik."
+      "text": "Det bankede blidt på døren. Det var Bedste Widad med sin store paraply. Hun fulgte dem altid i skole og børnehave efter mors nattevagter. Jakker på. Huer på. Hoveddøren lukkede med det allermindste klik.",
+      "speech": "Det bankede blidt på døren. Det var Bedste Widad med sin store paraply. Hun fulgte dem altid i skole og børnehave efter mors nattevagter. Jakker på. Huer på. Hoveddøren lukkede med det allermindste klik."
     },
     {
       "n": 13,
@@ -173,8 +173,8 @@
     {
       "id": "f14",
       "speaker": "c03-sari",
-      "text": "Mor, vi har spist, vi er gået i skole, vi elsker dig.",
-      "speech": "Mor, vi har spist, vi er gået i skole, vi elsker dig.",
+      "text": "Mor, vi har spist, vi er gået med Bedste, vi elsker dig.",
+      "speech": "Mor, vi har spist, vi er gået med Bedste, vi elsker dig.",
       "emotion": "slow and careful, saying it as he writes"
     },
     {
@@ -229,8 +229,8 @@
     {
       "id": "f22",
       "speaker": "c03-hala",
-      "text": "Mor, vi har spist, vi er gået i skole, vi elsker dig.",
-      "speech": "Mor, vi har spist, vi er gået i skole, vi elsker dig.",
+      "text": "Mor, vi har spist, vi er gået med Bedste, vi elsker dig.",
+      "speech": "Mor, vi har spist, vi er gået med Bedste, vi elsker dig.",
       "emotion": "reading slowly, moved"
     },
     {

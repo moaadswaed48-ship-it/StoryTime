@@ -18,7 +18,7 @@
   {
     "id": "b04-teta",
     "ref": "core-teta",
-    "name": { "ar": "تيتا وِداد", "he": "סַבְתָּא וִידַאד", "en": "Teta Widad", "da": "Bedste Widad" },
+    "name": { "ar": "تيتا وِداد", "he": "סַבְתָּא וִידָאד", "en": "Teta Widad", "da": "Bedste Widad" },
     "stage": "elder",
     "build": { "height": 0.88, "heads": 5.8, "girth": 0.72, "shoulders": 1.45 },
     "skin": "#d9a47c",

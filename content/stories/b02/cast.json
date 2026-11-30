@@ -46,7 +46,7 @@
   {
     "id": "b02-layla",
     "ref": "core-layla",
-    "name": { "ar": "المُعَلّمة ليلى", "he": "הַגַּנֶּנֶת לַייְלָה", "en": "Teacher Layla", "da": "Layla" },
+    "name": { "ar": "المُعَلّمة لَيلى", "he": "הַגַּנֶּנֶת לַייְלָה", "en": "Teacher Layla", "da": "Layla" },
     "stage": "adult",
     "build": { "height": 0.97, "heads": 6, "girth": 0.5, "shoulders": 1.55 },
     "skin": "#e0a77e",

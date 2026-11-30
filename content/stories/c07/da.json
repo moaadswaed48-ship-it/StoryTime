@@ -29,8 +29,8 @@
     },
     {
       "n": 5,
-      "text": "Det sidste fodgængerfelt var et lille et, ved bageren. Der var ingen lyskurv dér, kun hvide striber på vejen. Det duftede af varmt brød fra bageriet. Amir stoppede ved kantstenen, ligesom før, og tog sin moster i hånden. Han lyttede. Ingen motorer. Ingen busser. Ingenting.",
-      "speech": "Det sidste fodgængerfelt var et lille et, ved bageren. Der var ingen lyskurv dér, kun hvide striber på vejen. Det duftede af varmt brød fra bageriet. Amir stoppede ved kantstenen, ligesom før, og tog sin moster i hånden. Han lyttede. Ingen motorer. Ingen busser. Ingenting."
+      "text": "Det sidste fodgængerfelt var et lille et, ved bageren. Der var intet lyskryds dér, kun hvide striber på vejen. Det duftede af varmt brød fra bageriet. Amir stoppede ved kantstenen, ligesom før, og tog sin moster i hånden. Han lyttede. Ingen motorer. Ingen busser. Ingenting.",
+      "speech": "Det sidste fodgængerfelt var et lille et, ved bageren. Der var intet lyskryds dér, kun hvide striber på vejen. Det duftede af varmt brød fra bageriet. Amir stoppede ved kantstenen, ligesom før, og tog sin moster i hånden. Han lyttede. Ingen motorer. Ingen busser. Ingenting."
     },
     {
       "n": 6,
@@ -117,8 +117,8 @@
     {
       "id": "f06",
       "speaker": "narrator",
-      "text": "Det lille fodgængerfelt ved bageren. Ingen lyskurv.",
-      "speech": "Det lille fodgængerfelt ved bageren. Ingen lyskurv.",
+      "text": "Det lille fodgængerfelt ved bageren. Intet lyskryds.",
+      "speech": "Det lille fodgængerfelt ved bageren. Intet lyskryds.",
       "emotion": "quieter, slowing down"
     },
     {

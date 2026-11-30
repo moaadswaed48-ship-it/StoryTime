@@ -7,7 +7,7 @@
   "pages": [
     {
       "n": 1,
-      "art": "A summer morning in a garden at the edge of a village: a lawn that slopes gently down to a row of tomato plants staked on sticks; low hills behind. Maya's mother, in work clothes and gloves, and Maya carry a pile of leftover pieces down the garden between them: wooden blocks, a long pipe, an orange cone; Maya's ball is tucked under her arm. Feeling: busy, sunny, a project starting. Calm area: the sky across the top.",
+      "art": "A summer morning in the shared community garden behind Maya's block of flats (the same block as Sari's): a lawn that slopes gently down to a row of tomato plants staked on sticks; low hills behind. Maya's mother, in work clothes and gloves, and Maya carry a pile of leftover pieces down the garden between them: wooden blocks, a long pipe, an orange cone; Maya's ball is tucked under her arm. Feeling: busy, sunny, a project starting. Calm area: the sky across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -81,7 +81,7 @@
   "film": {
     "targetSeconds": 250,
     "shots": [
-      { "n": 1, "page": 1, "action": "14 s. Scene 1, the garden. Morning at the edge of a village: the sloping lawn, the row of tomato plants at the bottom, hills behind. Maya and her mother carry the pieces down the garden. Keep the lower fifth calm for captions in every shot.", "sound": ["birdsong", "a cheerful plucked-string tune"], "lines": ["f01"] },
+      { "n": 1, "page": 1, "action": "14 s. Scene 1, the garden. Morning in the community garden behind the block of flats: the sloping lawn, the row of tomato plants at the bottom, hills behind. Maya and her mother carry the pieces down the garden. Keep the lower fifth calm for captions in every shot.", "sound": ["birdsong", "a cheerful plucked-string tune"], "lines": ["f01"] },
       { "n": 2, "page": 1, "action": "8 s. They drop the pile: each shape moves in its own way. The cubes thud and stay; the ball bounces away; the cone wobbles and settles; the pipe lies still for now.", "sound": ["thud, thud", "a bouncing ball", "a wobble"], "lines": [] },
       { "n": 3, "page": 1, "action": "7 s. Maya's mother pulls on her work gloves and checks each piece; Maya copies her, very seriously.", "sound": ["the tune"], "lines": [] },
       { "n": 4, "page": 2, "action": "9 s. Her mother turns a cube in her hand, showing its flat faces one by one.", "sound": ["a soft wooden knock"], "lines": ["f02"] },

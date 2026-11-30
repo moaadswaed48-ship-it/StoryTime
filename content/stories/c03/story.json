@@ -43,13 +43,13 @@
     },
     {
       "n": 7,
-      "art": "Two school bags open on the kitchen bench. Sari, now dressed, slides in books, a pencil case, a water bottle; the sister holds out her own bottle. Two coats and two woolly hats wait on chairs. Feeling: careful, grown-up, a checklist without words. Calm area: the wall across the top.",
+      "art": "Two bags open on the kitchen bench: Sari's school bag and his sister's small kindergarten bag. Sari, now dressed, slides books, a pencil case and a water bottle into his own and a pair of spare socks into hers; the sister holds out her own bottle. Two coats and two woolly hats wait on chairs. Feeling: careful, grown-up, a checklist without words. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
     {
       "n": 8,
-      "art": "In the corridor, the sister stands at the closed bedroom door, one small hand lifted towards the handle, tears shining in her eyes. Sari, a step behind with both school bags, has stopped mid-stride, alarmed. Feeling: the tense middle; love on both sides. Calm area: the plain corridor wall across the top.",
+      "art": "In the corridor, the sister stands at the closed bedroom door, one small hand lifted towards the handle, tears shining in her eyes. Sari, a step behind with both bags (his school bag, her kindergarten bag), has stopped mid-stride, alarmed. Feeling: the tense middle; love on both sides. Calm area: the plain corridor wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": null
     },
@@ -112,7 +112,7 @@
       { "n": 17, "page": 5, "action": "6 s. Sari even checks inside the fridge. A sound joke: the fridge hum gets louder while the door is open. No words.", "sound": ["the fridge hum swells", "the door closes softly"], "lines": [] },
       { "n": 18, "page": 6, "action": "9 s. Sari opens the bread basket to pack their bread: the sock, curled up among the rolls.", "sound": ["a single surprised note"], "lines": ["f09"] },
       { "n": 19, "page": 6, "action": "8 s. Silent laughter, hands over mouths, shoulders shaking, tears in their eyes. No words.", "sound": ["tiny squeaks of held-in laughter"], "lines": [] },
-      { "n": 20, "page": 7, "action": "10 s. Scene 6, getting ready. Two school bags open; Sari looks round again.", "sound": ["the piano, steady"], "lines": ["f10"] },
+      { "n": 20, "page": 7, "action": "10 s. Scene 6, getting ready. Two bags open, his school bag and her small kindergarten bag; Sari looks round again.", "sound": ["the piano, steady"], "lines": ["f10"] },
       { "n": 21, "page": 7, "action": "10 s. Packing on four soft beats: bag, bottle, coat, hat, each with a small plucked note.", "sound": ["four plucked notes"], "lines": ["f11"] },
       { "n": 22, "page": 8, "action": "8 s. Scene 7, goodbye. The sister stops at Mama's door.", "sound": ["the music thins out"], "lines": ["f12"] },
       { "n": 23, "page": 8, "action": "8 s. Her hand rises towards the handle; Sari's heartbeat thumps. No words.", "sound": ["a soft heartbeat", "silence"], "lines": [] },

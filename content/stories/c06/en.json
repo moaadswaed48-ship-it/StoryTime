@@ -64,8 +64,8 @@
     },
     {
       "n": 12,
-      "text": "Then came concert night. The school hall was full of chairs and families and whispering. Teta sat in the front row in her best scarf. When the music teacher called his name, Sari’s hands shook.",
-      "speech": "Then came concert night. The school hall was full of chairs and families and whispering. Teta sat in the front row in her best scarf. When the music teacher called his name, Sari’s hands shook."
+      "text": "Then came concert night. The school hall was full of chairs and families and whispering. Teta sat in the front row in her best blue dress. When the music teacher called his name, Sari’s hands shook.",
+      "speech": "Then came concert night. The school hall was full of chairs and families and whispering. Teta sat in the front row in her best blue dress. When the music teacher called his name, Sari’s hands shook."
     },
     {
       "n": 13,
@@ -208,8 +208,8 @@
     {
       "id": "f19",
       "speaker": "c06-music-teacher",
-      "text": "And now, here is Sari, with his grandmother’s flute.",
-      "speech": "And now, here is Sari, with his grandmother’s flute.",
+      "text": "And now, here is Sari, with Teta’s flute.",
+      "speech": "And now, here is Sari, with Teta’s flute.",
       "emotion": "proud, announcing"
     },
     {

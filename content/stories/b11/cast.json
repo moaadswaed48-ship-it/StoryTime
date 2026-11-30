@@ -51,13 +51,16 @@
     "ref": "guest-maya-mother",
     "name": { "ar": "أُمّ مايا", "he": "אִמָּא שֶׁל מָאיָה", "en": "Maya’s mum", "da": "Majas mor" },
     "stage": "adult",
-    "build": { "height": 0.95, "heads": 6, "girth": 0.5, "shoulders": 1.5 },
-    "skin": "#c98e62",
-    "hair": { "style": "covered", "color": "#2a1714", "cover": "#8fb7a8" },
-    "eyes": { "color": "#3a2418", "size": 0.55 },
-    "top": { "style": "coat", "color": "#7a5a8a", "trim": "#f4ecd8", "pattern": "plain" },
-    "bottom": { "style": "trousers", "color": "#3d3a4c" },
-    "shoes": { "style": "shoes", "color": "#5b3420" },
-    "manner": "Maya's mother, the builder (recurring guest, sheet guest-maya-mother-sheet.jpg in docs/film/cast/), here off duty. Background figure, never speaks. Watches from the bench with quiet pride; claps along softly; holds Maya's hand on the way home."
+    "build": { "height": 0.96, "heads": 6, "girth": 0.52, "shoulders": 1.55 },
+    "skin": "#c08560",
+    "hair": { "style": "bun", "color": "#1f1714" },
+    "eyes": { "color": "#3a2418", "size": 0.6 },
+    "brows": { "color": "#1f1714", "weight": 0.6 },
+    "top": { "style": "shirt", "color": "#8fb4dc", "trim": "#8fb4dc", "pattern": "plain" },
+    "bottom": { "style": "trousers", "color": "#b48a5a" },
+    "shoes": { "style": "boots", "color": "#7a4a2c" },
+    "extras": ["hat"],
+    "extraColors": { "hat": "#f0c23c" },
+    "manner": "Maya's mother, a builder (recurring guest; sheet guest-maya-mother-sheet.jpg in docs/film/cast/; never named). Her look as on the sheet: dark hair in a low bun, sky-blue work shirt with rolled sleeves, tan cargo trousers, brown boots, light work gloves, yellow helmet (a plain hard-hat shape, no logo). Here on her way home from work, helmet and gloves on her lap. Background figure, never speaks. Watches from the bench with quiet pride; claps along softly; holds Maya's hand on the way home."
   }
 ]

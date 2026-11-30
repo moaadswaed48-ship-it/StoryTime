@@ -37,7 +37,7 @@
     "stage": "elder",
     "build": { "height": 0.88, "heads": 5.8, "girth": 0.65, "shoulders": 1.4 },
     "skin": "#d9a47c",
-    "hair": { "style": "covered", "color": "#d9d4cf", "cover": "#8a6fa8" },
+    "hair": { "style": "bun", "color": "#d9d4cf" },
     "eyes": { "color": "#4a3a2c", "size": 0.5 },
     "brows": { "color": "#a9a29c", "weight": 0.4 },
     "top": { "style": "coat", "color": "#a0522d", "trim": "#f4ecd8", "pattern": "plain" },

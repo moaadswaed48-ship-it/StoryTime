@@ -4,7 +4,7 @@
     "ref": "core-sari",
     "name": { "ar": "ساري", "he": "סָארִי", "en": "Sari", "da": "Sari" },
     "stage": "child",
-    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "build": { "height": 0.68, "heads": 4.8, "girth": 0.45, "shoulders": 1.15 },
     "skin": "#d9a074",
     "hair": { "style": "curls", "color": "#3a1f16" },
     "eyes": { "color": "#3a2418", "size": 0.85 },

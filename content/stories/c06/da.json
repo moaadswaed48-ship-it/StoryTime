@@ -64,8 +64,8 @@
     },
     {
       "n": 12,
-      "text": "Så kom koncertaftenen. Skolens sal var fuld af stole og familier og hvisken. Bedste sad på første række med sit fineste tørklæde. Da musiklæreren sagde Saris navn, rystede hans hænder.",
-      "speech": "Så kom koncertaftenen. Skolens sal var fuld af stole og familier og hvisken. Bedste sad på første række med sit fineste tørklæde. Da musiklæreren sagde Saris navn, rystede hans hænder."
+      "text": "Så kom koncertaftenen. Skolens sal var fuld af stole og familier og hvisken. Bedste sad på første række i sin fineste blå kjole. Da musiklæreren sagde Saris navn, rystede hans hænder.",
+      "speech": "Så kom koncertaftenen. Skolens sal var fuld af stole og familier og hvisken. Bedste sad på første række i sin fineste blå kjole. Da musiklæreren sagde Saris navn, rystede hans hænder."
     },
     {
       "n": 13,
@@ -208,8 +208,8 @@
     {
       "id": "f19",
       "speaker": "c06-music-teacher",
-      "text": "Og nu Sari, med sin bedstemors fløjte.",
-      "speech": "Og nu Sari, med sin bedstemors fløjte.",
+      "text": "Og nu Sari, med Bedstes fløjte.",
+      "speech": "Og nu Sari, med Bedstes fløjte.",
       "emotion": "proud, announcing"
     },
     {

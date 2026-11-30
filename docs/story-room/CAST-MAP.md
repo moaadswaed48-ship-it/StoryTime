@@ -74,6 +74,19 @@ These are needed so that one family can play many stories without contradiction.
 - Maya's mother is a builder (B12, C13).
 - Amir's father is the baker (A09, B06, C01, C13).
 
+### Homes
+Each child has one home, the same on every shelf.
+- **Sari and Lulu** live with Mama Hala and Baba Karim in a block of flats in town, with a balcony over the street (B03).
+- **Maya** lives with her mother in the same block of flats, next door to Sari. The block has a shared courtyard (A10)
+  and a community garden behind it, where Maya and her mother grow tomatoes (B12).
+- **Amir** lives in the old part of the city, at the end of a narrow alley, behind a red door (B13). The alley has a
+  small shared courtyard with a fig tree, where his mother keeps her tomato pots (C09).
+- **Teta Widad and Jiddo Nabil** live in a stone house in the village, with the garden, the fig tree, the donkey and
+  the storeroom (B04, B08, C04, C15). The village stories happen at their house; the children visit or stay there,
+  and the text never says that the children live in the village.
+- The kindergarten, the school, the market and the bakery are in the children's own town (C13 takes place in Maya's
+  street, not in the village).
+
 ---
 
 ## 2. Count table
@@ -431,7 +444,7 @@ General notes for the writers:
 | Auntie | Amir's aunt on his mother's side; keeps goats on the hill; walks him to school. | B01, C07 |
 | Amir's big cousin | Auntie's daughter, 10 on the school shelf. | C07 |
 | Amir's uncle | His mother's brother; quiet; long scarf. | B09 |
-| Amir's mum | Easy-going; a garden with tomatoes and a fig tree. | C09 |
+| Amir's mum | Easy-going; keeps tomato pots in the alley's shared courtyard, under the fig tree. | C09 |
 | Dina | Amir's toddler cousin. | A09 |
 | Adam | A toddler boy in Lulu's little group. | A15 |
 
