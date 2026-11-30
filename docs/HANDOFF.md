@@ -1292,30 +1292,29 @@ and the test checkout after the price was removed (en; 390 and 1440).
   label-free style sheet, `a04-p5.jpg`, the named characters' sheets, the story's approved page 1 (and for the
   finished-sun pages, page 11; for the plain-sun pages 3-8, page 2). For a new story, add its `STORY[...]` entry (place, props, costume) and any new core
   character to `CORE`.
-- Cost and time: about 16 s per call, free allowance, no refusals. 37 calls for 13 pages over two rounds. Round 1:
-  23 calls. Round 2 (coordinator's fixes): per-page sun stage added to the template (`STORY[id]['stage']`), calm band
-  raised to half the page, and 14 more calls (page 1 tries 3-4; pages 2 and 9 try 3; pages 3, 4, 5, 6, 8 tries 3-4).
-  Finals: 1:t4 2:t3 3:t4 4:t2 5:t2 6:t4 7:t1 8:t4 9:t3 10:t2 11:t1 12:t2 13:t2. Pages changed in round 2: 1, 2, 3,
-  6, 8, 9. A plain no-beam sun only came out when the clean page-2 sun was sent as an extra reference.
-- Looked at every page at 390 px (`qa/out/b03-book/all/`, English and Arabic) and the four stops at 768 and 1440 px:
-  - Pass at all sizes: pages 2, 3, 6, 7, 8, 9, 10, 11, 12, 13 (page 9: the lowest beams sit under the words on a
-    phone; the sun and children are clear).
-  - Page 1 FAILS: it now reads clearly as a block of flats (three storeys, balconies, green door), but Baba Karim's
-    face is under the words at 390 px and partly at 1440 px (fine at 768). Four tries could not get his balcony into
-    the lower half: Nano Banana keeps a first-floor balcony in the upper third.
-  - Page 5 FAILS at 390 px: Baba Karim is half under the words (same cause). Tries 3 and 4 were no better; try 2 kept.
-  - Page 4: the anger glow still reads like flames. Try 3 drew Maya twice and try 4 drew real flames; try 2 kept.
-  - Ideas for these three: draw page 1 and 5 with Baba Karim on a raised ground-floor balcony (as in page-1 try 1)
-    or move their words to the bottom band in a redraw; for page 4, ask for a plain warm-red background colour
-    (a mood wash over the whole wall) instead of a glow around her.
+- Cost and time: about 16 s per call, free allowance, no refusals. 43 calls for 13 pages over three rounds.
+  Round 1: 23 calls. Round 2: per-page sun stage in the template (`STORY[id]['stage']`), calm band raised to half
+  the page, 14 calls (pages 1-6, 8, 9). Round 3 (coordinator approved up to 3 more for pages 1, 4, 5): 6 calls
+  (page 1 tries 5-7, pages 4 and 5 try 5-6). Finals: 1:t6 2:t3 3:t4 4:t5 5:t6 6:t4 7:t1 8:t4 9:t3 10:t2 11:t1 12:t2
+  13:t2. What worked: a LOW raised ground-floor balcony for Baba Karim (a first-floor one always lands in the top
+  third); sending the clean page-2 sun as a reference for the no-beam pages; for anger, "a soft warm-red colour wash
+  behind her, no glow around her body, no flames, exactly ONE Maya".
+- Looked at every page at 390 and 768 px and every spread at 1440 px, English and Arabic (`qa/out/b03-book/all/`,
+  file names `<lang>-<width>-pNN`, NN = book position; at 1440 a position is a two-page spread):
+  - Pass everywhere: pages 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13. Page 4 now has one Maya and a soft red wash, no
+    flames. Page 5: Baba Karim's face is clear of the words at all sizes. Page 9: the lowest beams sit under the
+    words on a phone; left as it is (the sun, the grey beam and both children are clear).
+  - Borderline, page 1 (English at 390 px, and 1440 px): Baba Karim's face sits in the soft fading edge of the words'
+    paper wash, visible but paler. Clear in Arabic at 390 and at 768. Tries 6 and 7 came out the same.
+  - Borderline, page 3 at 1440 px: Maya's face (left edge) is in the fading edge of the wash; clear at 390 and 768.
   - Other drift: on page 8 the stripe is faint; on pages 3-8 the tyre stripe sometimes runs beside the sun more
-    than through it.
+    than through it; page 5's sun has short beams again; on page 5 Maya points at Sari rather than at the stripe.
   - Pictures were checked by me only (faces, clothes, extra or duplicated people, hands, no text); no Haiku checker
-    or fresh reviewer yet. Nano Banana once copied Baba Karim from the page-1 reference into page 8 and once drew
-    Maya twice (page 4): both rejected.
+    or fresh reviewer yet. Rejected tries: Baba Karim copied into page 8 from a reference, Maya drawn twice (page 4),
+    flames (page 4).
 - Checks: typecheck clean; 556 unit tests pass; reader e2e (reader, stage4b1 incl. the rule-6 scans, stage4c, recheck-27nov, b03-book) 40 passed, 6 skipped (desktop-only checks on the phone project) (`tests/stage4c-local.test.ts` now allows a whole illustrated book);
   `e2e/b03-book.spec.ts` (sign-up, test pass for 4-5, B03 at 390/768/1440 in English and Arabic, every story page
-  has its loaded webp, screenshots) passes; after round 2 it passed again (2 of 2), unit tests and typecheck rerun.
+  has its loaded webp, screenshots) passes; after rounds 2 and 3 it passed again (2 of 2; it now also shoots every page at every size), unit tests and typecheck rerun.
 - To open it on the preview: sign up (any email, test mode), pick ages 4-5, start the trial, then buy a test pass for
   ages 4-5 (B03 is not one of the three trial stories), open "The Chalk Sun". Preview republished 30 Nov.
 - Screenshots (git-tracked, forced past the qa/out ignore): `qa/out/b03-book/` (cover, page 1, middle, last at 390,

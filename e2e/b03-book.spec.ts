@@ -94,12 +94,11 @@ for (const lang of ['en', 'ar'] as const) {
         }
         await page.screenshot({ path: `qa/out/b03-book/${lang}-${size.w}-${name}.jpg`, type: 'jpeg', quality: 82 })
       }
-      // On a phone every page, for the look at text over art (qa/out/b03-book/all/).
-      if (size.w === 390) {
-        for (let pos = 1; pos <= 13; pos++) {
-          await goTo(page, pos)
-          await page.screenshot({ path: `qa/out/b03-book/all/${lang}-390-p${String(pos).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 82 })
-        }
+      // Every page at every size, for the look at text over art (qa/out/b03-book/all/; "p" is the book position:
+      // a page on a phone or tablet, a spread of two pages at 1440 px).
+      for (let pos = 1; pos <= positions - 2; pos++) {
+        await goTo(page, pos)
+        await page.screenshot({ path: `qa/out/b03-book/all/${lang}-${size.w}-p${String(pos).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 82 })
       }
     }
     expect(errors).toEqual([])
