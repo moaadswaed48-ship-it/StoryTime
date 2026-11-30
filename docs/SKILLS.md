@@ -162,3 +162,22 @@ Not installed: the `resend` SDK. The Resend transport (`src/emails/send.ts`) cal
 | `lighthouse` | 13.6.0 (released 27 Oct 2026) | Speed, accessibility and SEO scores, `scripts/qa/lighthouse.mjs` | Installed first in a scratch folder with `--ignore-scripts`: none of its 118 packages has a preinstall, install or postinstall script or a native build file. Network: error reporting to Sentry is opt-in, asked only in an interactive terminal (otherwise off) and switched off explicitly by our script (`enableErrorReporting: false`); `--view` would open a browser (not used); otherwise it only loads the page it is given. Environment reads: browser paths (`CHROME_PATH`, `LIGHTHOUSE_CHROMIUM_PATH`), temp folders, `CI`, `HOME`; no keys or secrets. `configstore` keeps the error-reporting answer in `~/.config` only when the question is asked. Apache-2.0. Pins `axe-core` 4.14.0 itself. |
 
 Installed with `npm install --save-dev --save-exact --ignore-scripts`. Chromium comes from `/opt/pw-browsers` (no `playwright install`).
+
+## Project skill `storytime-director` (written 30 Nov 2026; ours, adapted in part from Lemo-Opuscar)
+
+**What it is:** `.claude/skills/storytime-director/`, a skill a helper loads to direct a story's film: the order of
+work with a file and a gate per step (treatment, `shots.json`, `cues.json` as the one timing source, model sheet,
+storyboard, key-moment test, full render, QC, splice-fix, encode, a separate QC pass, report), the age, consistency
+and sound rules, and four scripts: `validate.py` (plan against timing and age limits), `storyboard.py` (labelled
+grid), `qc.py` (black, blank, jump, 3x3 tiling, flashing, frozen and dark frames; loudness, true peak, length;
+strips at every cut), `splice.py` (flatten, patch, encode once). Python standard library, numpy and Pillow (already
+present) plus the system ffmpeg; nothing installed, no network calls, no secrets read. Each script has `--selftest`.
+Dry run on the hedgehog test film: `qa/out/director-dryrun/`.
+
+**Licence basis:** the directing method is adapted in our own words from Lemo-Opuscar's `DIRECTOR.md`,
+`TECHNIQUE.md` and `AGENTS.md` (commit `8ca0dd8`, CC BY-NC 4.0), under the "additional permission for the docs" in
+its `LICENSE` (adapting the docs into the project files of our own films, commercial films included; see the
+Lemo-Opuscar section above). Credited in the skill's `SKILL.md` and `CREDITS.md`. That permission does not cover
+shipping or publishing the docs, so the skill stays in `.claude/` and is never copied into the site, the app bundle
+or anything shipped. `scripts/storyboard.py` is adapted from Lemo-Opuscar's MIT `core/render/sheet.py`, with the MIT
+notice kept in the file.

@@ -1,0 +1,52 @@
+{
+  "_help": "Shot table. Field reference: templates/SCHEMA.md. Keys starting with _ are notes and are ignored by every tool. Frame numbers are film frames, 1-based, at 24 fps: frame N starts at (N - 1) / 24 s. Check with: python3 .claude/skills/storytime-director/scripts/validate.py shots.json cues.json",
+  "title": "<Title>",
+  "story": "<id>",
+  "ageGroup": "2-3",
+  "purpose": "film",
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "frames": 576,
+  "cast": {
+    "_help": "Every character in the film: real height in metres (the scene code reads it; never rescale per shot) and palette hex values from cast.json.",
+    "hero": { "height_m": 0.9, "palette": ["#c98b5f skin", "#5aa7d6 top"] },
+    "elder": { "height_m": 1.7, "palette": ["#b47a52 skin", "#b8643c jumper"] }
+  },
+  "light": {
+    "_help": "One key per time of day. Sun height, direction and colour belong to the key, not to a shot.",
+    "morning": "Low warm sun from frame right, pale clear sky, cool green shadows."
+  },
+  "screenDirection": {
+    "rule": "<The line of action, and which side of the frame home / the goal is on.>",
+    "travel": { "hero": "L>R", "elder": "L>R" }
+  },
+  "shots": [
+    {
+      "id": "S1", "name": "<short name>", "first": 1, "last": 192, "render_first": 1, "render_last": 192,
+      "sync": {},
+      "framing": "wide", "angle": "eye-level", "lens_mm": 28, "move": "locked", "focus": "deep",
+      "characters": ["hero", "elder"], "light": "morning",
+      "action": "<What happens, in one or two plain sentences.>",
+      "emotion": "<The feeling the child should have.>",
+      "eyeline": "<Where each character looks.>",
+      "screen": { "hero": "L>R" },
+      "why": "<Why this framing, angle and move serve the story here.>"
+    },
+    {
+      "id": "S2", "name": "<short name>", "first": 193, "last": 384, "render_first": 193, "render_last": 390,
+      "sync": { "key_action": 300 },
+      "framing": "close", "angle": "eye-level", "lens_mm": 85, "move": "push-in", "focus": "<hero's eyes>",
+      "characters": ["hero"], "light": "morning",
+      "action": "<...>", "emotion": "<...>", "eyeline": "<...>", "why": "<...>",
+      "_render_last": "390, not 384: this shot keeps drawing for the dissolve into S3 (cues.json transitions)."
+    },
+    {
+      "id": "S3", "name": "<short name>", "first": 385, "last": 576, "render_first": 379, "render_last": 576,
+      "sync": { "still_from": 480 },
+      "framing": "wide", "angle": "high", "lens_mm": 35, "move": "crane-up + settle", "focus": "deep",
+      "characters": ["hero", "elder"], "light": "morning",
+      "action": "<...>", "emotion": "<...>", "eyeline": "<...>", "why": "<...>"
+    }
+  ]
+}

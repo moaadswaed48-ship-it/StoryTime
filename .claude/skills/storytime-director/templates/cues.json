@@ -1,0 +1,41 @@
+{
+  "_help": "The one timing source of the film. Scene code, sound code, validate.py, qc.py and splice.py all read it. 24 fps; frame N starts at (N - 1) / 24 s. Field reference: templates/SCHEMA.md.",
+  "story": "<id>",
+  "ageGroup": "2-3",
+  "fps": 24,
+  "frames": 576,
+  "transitions": [
+    { "type": "fade-in", "first": 1, "last": 12 },
+    { "type": "dissolve", "from": "S2", "to": "S3", "first": 379, "last": 390 },
+    { "type": "fade-out", "first": 565, "last": 576 }
+  ],
+  "beats": [
+    { "id": "setup", "frame": 1, "what": "<...>" },
+    { "id": "turn", "frame": 300, "what": "<...>" },
+    { "id": "ending", "frame": 385, "what": "<...>" }
+  ],
+  "cuts": [
+    { "frame": 193, "to": "S2" },
+    { "frame": 385, "to": "S3", "type": "dissolve" }
+  ],
+  "actions": [
+    { "id": "key_action", "frame": 300, "shot": "S2", "what": "<the frame the action must land on>" },
+    { "id": "still_from", "frame": 480, "shot": "S3", "what": "Everything still from here." }
+  ],
+  "sounds": [
+    { "id": "bed", "layer": "ambience", "first": 1, "last": 576, "what": "<place and time of day>" },
+    { "id": "tune", "layer": "music", "first": 1, "last": 576, "what": "<instruments and shape; drops away before the turn>" },
+    { "id": "key-sound", "layer": "foley", "frame": 300, "for": "key_action", "what": "<the material of the action>" },
+    { "id": "last-note", "layer": "music", "frame": 480, "for": "still_from", "what": "<the tune settles>" }
+  ],
+  "silences": [
+    { "first": 270, "last": 298, "why": "Near-silence before the turn; the key sound is the first after it." }
+  ],
+  "quiet": [
+    { "id": "q-S1", "shot": "S1", "first": 40, "last": 150, "for": "f01", "stretch": "<what keeps moving if the line runs longer>" }
+  ],
+  "holds": [
+    { "first": 1, "last": 36, "why": "Held opening picture." },
+    { "first": 480, "last": 576, "why": "Held last picture, then the film stops." }
+  ]
+}
