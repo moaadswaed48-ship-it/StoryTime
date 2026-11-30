@@ -1,0 +1,528 @@
+{
+ "_help": "Shot table of A04. Authored by src/studio3d/films/a04/plan.py (edit there, then run it). Fields: .claude/skills/storytime-director/templates/SCHEMA.md. Frame N starts at (N - 1) / 24 s.",
+ "title": "Slow, Slow, Together",
+ "story": "a04",
+ "ageGroup": "2-3",
+ "purpose": "film",
+ "fps": 24,
+ "width": 1280,
+ "height": 720,
+ "frames": 3168,
+ "cast": {
+  "_help": "Real heights in metres (toon kit, STYLE-TOON.md section 2): Grandpa is exactly twice Sami. Palette hex values from content/stories/a04/cast.json.",
+  "sami": {
+   "height_m": 0.9,
+   "palette": [
+    "#c98b5f skin",
+    "#2b1a14 curls",
+    "#5aa7d6 T-shirt",
+    "#ffffff trim",
+    "#e8b84a shorts",
+    "#8a5a3a sandals"
+   ]
+  },
+  "grandpa": {
+   "height_m": 1.8,
+   "palette": [
+    "#b47a52 skin",
+    "#eeeae4 hair and beard",
+    "#b8643c jumper",
+    "#f2e6cf collar and cuffs",
+    "#d9cdb4 trousers",
+    "#5a3a2a shoes",
+    "#3a2a20 glasses",
+    "#7a5236 stick"
+   ]
+  }
+ },
+ "light": {
+  "morning": "Spring morning. One warm low sun, 30 degrees up, from the front left of the main side-on view (world direction from -X, -Y); soft-edged shadows. The sun is fixed in the world, so a cut never moves it. Cameras look between +X and +Y (or across the path) so the key is always in front of the lens, never behind the characters' faces."
+ },
+ "screenDirection": {
+  "rule": "The path runs up the hill to frame right. Going up = L>R in every side view; the camera stays on the -Y side of the path (Sami's side, Grandpa's right), so Sami is always nearer the lens when they walk hand in hand. Shots from behind or head-on are neutral and say so.",
+  "travel": {
+   "grandpa": "L>R",
+   "sami": "L>R"
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "name": "Morning on the green hill",
+   "first": 1,
+   "last": 192,
+   "render_first": 1,
+   "render_last": 192,
+   "sync": {
+    "walk_in": 61,
+    "arrive": 169
+   },
+   "framing": "wide",
+   "angle": "child-eye",
+   "lens_mm": 30,
+   "move": "locked",
+   "focus": "deep; the near flowers soft",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "The layered green hill in morning sun, the red patch on its top. 2.5 s with only the clouds and the flowers moving, then Grandpa and Sami walk in side by side from the left and stop at the foot of the path, turning a little toward each other.",
+   "emotion": "Calm; a promise of something up there.",
+   "eyeline": "Both look ahead along the path while walking; at the stop Sami looks up at Grandpa.",
+   "screen": {
+    "grandpa": "L>R",
+    "sami": "L>R"
+   },
+   "why": "A held establishing picture tells a 2-year-old where we are before anything happens: the hill, the path and the red top that the whole film climbs to. Locked camera: one thing moves at a time."
+  },
+  {
+   "id": "S2",
+   "name": "Look, up there",
+   "first": 193,
+   "last": 384,
+   "render_first": 193,
+   "render_last": 384,
+   "sync": {
+    "point": 229,
+    "sami_looks": 325
+   },
+   "framing": "two-shot",
+   "angle": "child-eye",
+   "lens_mm": 50,
+   "move": "locked",
+   "focus": "both faces; background soft",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Grandpa lifts his right arm and points up the hill (frame right, up). Then Sami's head turns slowly to follow; his mouth opens in a small 'o'. Hold on his face.",
+   "emotion": "Wonder, a little secret shared.",
+   "eyeline": "Grandpa looks up frame right along his arm; Sami first looks at Grandpa, then turns to look up frame right where he points.",
+   "why": "Medium two-shot at Sami's eye height so the child watching stands with Sami; the point goes out of frame toward the hill already shown in S1, so the eye follows it."
+  },
+  {
+   "id": "S3",
+   "name": "I'm going up!",
+   "first": 385,
+   "last": 552,
+   "render_first": 385,
+   "render_last": 552,
+   "sync": {
+    "burst": 433
+   },
+   "framing": "wide",
+   "angle": "child-eye",
+   "lens_mm": 32,
+   "move": "pan",
+   "focus": "Sami",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Sami bursts off up the path like a little plane, arms out; the camera pans with him (the one fast move of the film). Grandpa stays still at the left edge, then leaves the frame as the pan goes.",
+   "emotion": "Pure speed and fun.",
+   "eyeline": "Sami looks ahead up the hill; Grandpa watches him go.",
+   "screen": {
+    "sami": "L>R"
+   },
+   "why": "The only fast camera move, kept for the one fast feeling of the story; Sami grows smaller up the hill so the distance between the two is felt."
+  },
+  {
+   "id": "S4",
+   "name": "Stop! Where is Grandpa?",
+   "first": 553,
+   "last": 744,
+   "render_first": 553,
+   "render_last": 744,
+   "sync": {
+    "stop_dead": 589,
+    "turn_round": 635
+   },
+   "framing": "full",
+   "angle": "low",
+   "lens_mm": 40,
+   "move": "locked",
+   "focus": "Sami",
+   "characters": [
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Sami runs in from the left onto a small bump, stops dead (a squash and a wobble), stands still, then turns round on screen to face down the hill. A small worried brow. Hold.",
+   "emotion": "A first moment of noticing; a small, safe worry.",
+   "eyeline": "Ahead while running; after the turn, down the hill to frame left, slightly down.",
+   "screen": {
+    "sami": "L>R"
+   },
+   "crossing": "Sami turns round on screen (through facing the camera) and then looks frame left; he does not travel that way in this shot.",
+   "why": "Locked low camera: the stillness after the run is the point, so the camera stops with him. The turn is shown on screen so the change of direction is clear."
+  },
+  {
+   "id": "S5",
+   "name": "Far, far down the hill",
+   "first": 745,
+   "last": 936,
+   "render_first": 745,
+   "render_last": 936,
+   "sync": {},
+   "framing": "over-shoulder",
+   "angle": "high",
+   "lens_mm": 35,
+   "move": "locked",
+   "focus": "deep; Grandpa and Sami both sharp",
+   "characters": [
+    "sami",
+    "grandpa"
+   ],
+   "light": "morning",
+   "action": "Over Sami's shoulder (his hand shading his eyes) we look down the hill: far below, small, Grandpa climbs slowly toward us, stick, step, stick, step.",
+   "emotion": "Two speeds: he is fast, Grandpa is slow and far.",
+   "eyeline": "Sami looks down the hill at Grandpa; Grandpa looks down at the path ahead.",
+   "screen": {
+    "grandpa": "L>R"
+   },
+   "crossing": "Neutral shot: Grandpa walks toward the camera (head-on), so no screen direction is shown; it replaces the story's split frame.",
+   "why": "One deep picture does the job of the story's split frame (Sami near and still, Grandpa far and slow) and stays simple for a 2-year-old: his rust jumper is easy to find on the green."
+  },
+  {
+   "id": "S6",
+   "name": "Come on, Grandpa!",
+   "first": 937,
+   "last": 1080,
+   "render_first": 937,
+   "render_last": 1080,
+   "sync": {
+    "call": 961
+   },
+   "framing": "medium",
+   "angle": "child-eye",
+   "lens_mm": 50,
+   "move": "locked",
+   "focus": "Sami",
+   "characters": [
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Sami cups his hands round his mouth and calls down the hill, rising on his toes.",
+   "emotion": "Bright, eager.",
+   "eyeline": "Down the hill, frame left and slightly down.",
+   "why": "Close enough to read the cupped hands; he faces frame left, toward where Grandpa is, so the next shot can answer him."
+  },
+  {
+   "id": "S7",
+   "name": "Grandpa waves",
+   "first": 1081,
+   "last": 1224,
+   "render_first": 1081,
+   "render_last": 1224,
+   "sync": {
+    "wave": 1141
+   },
+   "framing": "medium",
+   "angle": "low",
+   "lens_mm": 50,
+   "move": "locked",
+   "focus": "Grandpa",
+   "characters": [
+    "grandpa"
+   ],
+   "light": "morning",
+   "action": "Grandpa, standing on the slope, lifts his face up the hill, smiles and waves his free right hand.",
+   "emotion": "Warm, patient, unhurried.",
+   "eyeline": "Up the hill, frame right and up (matching Sami's look down in S6).",
+   "screen": {
+    "grandpa": "L>R"
+   },
+   "why": "The reverse of S6 at a low angle from up the slope: his look meets Sami's, and his calm answers Sami's hurry."
+  },
+  {
+   "id": "S8",
+   "name": "Step... tap",
+   "first": 1225,
+   "last": 1416,
+   "render_first": 1225,
+   "render_last": 1416,
+   "sync": {},
+   "framing": "close",
+   "angle": "ground",
+   "lens_mm": 50,
+   "move": "truck",
+   "focus": "the stick tip and the shoes",
+   "characters": [
+    "grandpa"
+   ],
+   "light": "morning",
+   "action": "Low and close on Grandpa's feet and stick, side-on, moving up the path: the stick lands, then the foot, slow and even, again and again.",
+   "emotion": "Slow, even, untroubled.",
+   "eyeline": "Feet only; no face in this shot.",
+   "screen": {
+    "grandpa": "L>R"
+   },
+   "why": "The story's rhythm made visible: the camera trucks exactly at his pace, so the frame itself feels his slowness."
+  },
+  {
+   "id": "S9",
+   "name": "Let's go together",
+   "first": 1417,
+   "last": 1632,
+   "render_first": 1417,
+   "render_last": 1632,
+   "sync": {
+    "run_back": 1429,
+    "take_hand": 1537
+   },
+   "framing": "medium",
+   "angle": "child-eye",
+   "lens_mm": 45,
+   "move": "locked + push",
+   "focus": "the joined hands",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Sami runs back down from the right to Grandpa, stops, turns and puts his small hand into Grandpa's big hand. The camera pushes in slowly on the joined hands and holds there.",
+   "emotion": "The turn of the story: tenderness.",
+   "eyeline": "Sami looks up at Grandpa's face; Grandpa looks down at Sami.",
+   "screen": {
+    "sami": "R>L",
+    "grandpa": "L>R"
+   },
+   "crossing": "Sami really runs the other way here: back down to Grandpa. He arrives, turns round on screen and from then on faces up the hill (L>R) again.",
+   "why": "Locked while he arrives, so the arrival reads; then the only slow push-in of the film moves to the hands, the heart of the story."
+  },
+  {
+   "id": "S10",
+   "name": "Slow, slow, together",
+   "first": 1633,
+   "last": 1800,
+   "render_first": 1633,
+   "render_last": 1800,
+   "sync": {},
+   "framing": "wide",
+   "angle": "child-eye",
+   "lens_mm": 35,
+   "move": "truck",
+   "focus": "both",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Side-on, the two walk up the hill hand in hand: Grandpa's long slow steps with the stick, Sami's little quick ones. The camera trucks exactly at their pace.",
+   "emotion": "Content, rhythmic.",
+   "eyeline": "Both look ahead up the path; once, Sami glances up at Grandpa.",
+   "screen": {
+    "grandpa": "L>R",
+    "sami": "L>R"
+   },
+   "why": "From now on the camera moves only as fast as they walk: the film itself slows down."
+  },
+  {
+   "id": "S11",
+   "name": "A butterfly",
+   "first": 1801,
+   "last": 1992,
+   "render_first": 1801,
+   "render_last": 1992,
+   "sync": {
+    "stop_look": 1849,
+    "butterfly_up": 1873,
+    "butterfly_nose": 1905
+   },
+   "framing": "medium",
+   "angle": "child-eye",
+   "lens_mm": 50,
+   "move": "locked",
+   "focus": "Sami's face",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "They walk in and stop. A yellow butterfly lifts out of the grass and flutters in front of Sami's nose. Sami stops completely, mouth a small 'o'; Grandpa stops with him. Only the butterfly moves.",
+   "emotion": "Discovery: going slowly, the world opens up.",
+   "eyeline": "Sami follows the butterfly up to his nose, frame right; Grandpa looks down at the butterfly.",
+   "screen": {
+    "grandpa": "L>R",
+    "sami": "L>R"
+   },
+   "why": "Locked so the small flutter is the only motion; framed so Sami's face is a third of the picture height."
+  },
+  {
+   "id": "S12",
+   "name": "A ladybird on a leaf",
+   "first": 1993,
+   "last": 2184,
+   "render_first": 1993,
+   "render_last": 2184,
+   "sync": {
+    "ladybird_walk": 2005,
+    "lean_in": 2029
+   },
+   "framing": "macro",
+   "angle": "ground",
+   "lens_mm": 100,
+   "move": "locked + focus",
+   "focus": "the ladybird; the two faces soft behind",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Ground level, a big leaf; a red ladybird walks slowly across it. Behind, soft and large, the two faces lean in to look. Nobody touches it.",
+   "emotion": "Hush, wonder.",
+   "eyeline": "Both look down at the ladybird (toward the camera, slightly down).",
+   "screen": {
+    "sami": "L>R"
+   },
+   "why": "Macro at the ladybird's height makes the small thing big; the faces soft behind show who is looking without taking the eye away from it."
+  },
+  {
+   "id": "S13",
+   "name": "Buzz! A bee in a flower",
+   "first": 2185,
+   "last": 2352,
+   "render_first": 2185,
+   "render_last": 2352,
+   "sync": {
+    "bee_lands": 2221,
+    "giggle": 2257
+   },
+   "framing": "medium",
+   "angle": "child-eye",
+   "lens_mm": 50,
+   "move": "locked",
+   "focus": "Sami and the flower",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "A round bee bumbles into a red anemone and wiggles in it. Sami, crouched at a careful distance with his hands on his knees, giggles; Grandpa stands just behind, leaning on his stick, smiling down.",
+   "emotion": "Playful.",
+   "eyeline": "Sami looks at the bee in the flower (frame right); Grandpa looks down at Sami.",
+   "screen": {
+    "sami": "L>R",
+    "grandpa": "L>R"
+   },
+   "why": "A careful distance kept visible in the picture: we look, we do not touch."
+  },
+  {
+   "id": "S14",
+   "name": "The top",
+   "first": 2353,
+   "last": 2568,
+   "render_first": 2353,
+   "render_last": 2574,
+   "sync": {
+    "reach_top": 2413,
+    "arm_wide": 2449
+   },
+   "framing": "wide",
+   "angle": "low",
+   "lens_mm": 28,
+   "move": "crane-up + settle",
+   "focus": "deep",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Behind the two as they take the last steps to the top; the camera rises slowly over them and the whole hilltop of red anemones fills the picture. Sami flings his free arm wide.",
+   "emotion": "Joy: the big reveal.",
+   "eyeline": "Both look out over the red field.",
+   "screen": {
+    "grandpa": "L>R",
+    "sami": "L>R"
+   },
+   "crossing": "Seen from behind (a neutral shot), walking into the picture.",
+   "why": "The film's memorable moment: a slow crane that turns the small red patch of S1 into a whole field.",
+   "_render_last": "Keeps drawing 6 frames for the dissolve into S15."
+  },
+  {
+   "id": "S15",
+   "name": "A warm rock",
+   "first": 2569,
+   "last": 2760,
+   "render_first": 2563,
+   "render_last": 2760,
+   "sync": {
+    "sigh": 2617,
+    "sami_copies": 2677
+   },
+   "framing": "two-shot",
+   "angle": "child-eye",
+   "lens_mm": 45,
+   "move": "locked",
+   "focus": "both faces",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "They sit side by side on the big warm rock. Grandpa breathes out slowly, eyes closed. Then Sami leans his whole body against Grandpa's arm and breathes out too, copying him. Hold still.",
+   "emotion": "Rest, contentment.",
+   "eyeline": "Grandpa: eyes closed, face up to the sun; Sami looks up at Grandpa, then closes his eyes too.",
+   "why": "Faces front and the red field behind: the reward of the climb. The camera stays still so the breath is the only motion.",
+   "_render_first": "Starts drawing 6 frames early for the dissolve from S14."
+  },
+  {
+   "id": "S16",
+   "name": "Two hands and a ladybird",
+   "first": 2761,
+   "last": 2976,
+   "render_first": 2761,
+   "render_last": 2976,
+   "sync": {
+    "ladybird_cross": 2857
+   },
+   "framing": "insert",
+   "angle": "eye-level",
+   "lens_mm": 85,
+   "move": "locked",
+   "focus": "the hands and the ladybird",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Close on the two hands resting side by side on the rock. The red ladybird walks off Grandpa's big hand and onto Sami's small one, where the fingers touch.",
+   "emotion": "Still and warm.",
+   "eyeline": "Hands only.",
+   "screen": {
+    "sami": "R>L"
+   },
+   "crossing": "Only the ladybird travels (from Grandpa's hand, frame right, to Sami's, frame left); the people do not move.",
+   "why": "The book's last picture: an elder's pace and a child's, joined, with the small creature walking from one to the other."
+  },
+  {
+   "id": "S17",
+   "name": "Closing picture",
+   "first": 2977,
+   "last": 3168,
+   "render_first": 2977,
+   "render_last": 3168,
+   "sync": {
+    "fly_off": 3001,
+    "still_from": 3025
+   },
+   "framing": "wide",
+   "angle": "low",
+   "lens_mm": 30,
+   "move": "locked",
+   "focus": "deep; a near flower soft",
+   "characters": [
+    "grandpa",
+    "sami"
+   ],
+   "light": "morning",
+   "action": "Wide: the two small figures side by side on the rock on the red hilltop. A ladybird on a near flower opens its wings and flies off. Then nothing moves; the picture holds while the music ends.",
+   "emotion": "Peace; the end.",
+   "eyeline": "Both look out over the hill toward the camera.",
+   "why": "End on an echo of the opening: a wide, still picture of the place, now with the two together at the top. Held 6 s, then the film stops."
+  }
+ ]
+}

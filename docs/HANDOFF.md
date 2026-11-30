@@ -1022,3 +1022,83 @@ failed on the code before the fix and passes now. Nothing committed.
   migration only in PGlite, not on a real Supabase project; native readers have not seen the new wording; no fresh
   reviewer has looked at these fixes. Noticed, not changed: checkout still lets the family press "Continue" with no
   price, and `price_not_set` then shows the general error (it has no message of its own).
+
+## Site finishing (30 Nov 2026)
+
+Status: the open site work that needs no owner money, account or design decision. Not committed. Neutral tokens only;
+no story text, legal meaning, icons, share picture, brand look or landing graph touched; nothing run against a real
+Supabase, Resend or payment company; no new packages.
+
+### What changed, in plain words
+- **Checkout with no price.** When a pass has no price and a real payment company is connected, "Continue to
+  payment" is switched off and a box above it says why ("This pass cannot be bought yet": its price has not been set,
+  come back later or look at the other passes) with a "See passes" button. The button names the reason for screen
+  readers. The rule is the server's own (`priceBlocksOrder()` in `src/data/rules.ts`, the same test as
+  `create_order()`: no price and not the test provider), and the server refusal `price_not_set` stays as the
+  backstop. New words `commerce.checkout.noPriceTitle`, `noPriceLead`, `noPriceTestNote` in all four languages
+  (Arabic impersonal Modern Standard Arabic, Hebrew without gendered address).
+  - **Decision (say if you disagree):** the test checkout, the only one connected today, still lets a family try a
+    pass with no price, exactly as `create_order()` allows the test provider by design. Blocking it would have made
+    the preview untestable until an owner sets prices in that same browser, and would have changed what four
+    existing browser tests check. Instead the test checkout shows one short note: "This pass has no price yet. The
+    test checkout still lets you try it; once a payment company is connected, a pass without a price cannot be
+    bought." So the switched-off button is seen today only with a stand-in for a real company (below).
+- **Hebrew and Danish signed-in screens audited.** `e2e/a11y.spec.ts` now runs every audit and both keyboard walks in
+  all four languages (was English and Arabic), adds Settings with a refund in Payment history, the owner's refunds
+  screen after a refund is marked done, and checkout with no price through a stand-in real company; every audited
+  screen must also have no sideways scrolling. `A11Y_SHOTS=<folder>` saves a full-page screenshot of every audited
+  screen. Result: 0 axe violations, no touch target under 44 px, no sideways scrolling, in Hebrew and Danish as in
+  English and Arabic. Nothing to fix was found by axe.
+- **A test race fixed (`e2e/classroom.spec.ts`).** "Classroom mode (en), phone" failed every time, also on an
+  unchanged copy of HEAD: the switch's background save to the account (120 ms in test mode) was cut off by the
+  test's next full page load, so "remembered with the account" found nothing. The test now waits until the account
+  holds the choice before it reloads (a stronger check, not a weaker one). In real use the in-site links do not
+  reload the page, so the save is not cut off.
+- **Stand-in for a real payment company in browser tests** (`e2e/stand-in-provider.ts`): serves the built test
+  provider with its id changed and `isTest` off, in the test browser only; it fails loudly if the built code changes
+  shape. No site code changed for it.
+
+### Looked at by eye (`qa/out/site30/`, 390 and 1440 px)
+Hebrew and Danish library, storybook, flat book, film, activity, settings, Payment history with a refund, plans,
+checkout (with and without a price, test and stand-in), owner's messages, refunds (open and done) and prices,
+classroom storybook, library, book, film and activity; Arabic and English checkout with no price. Right-to-left
+layout, mirrored arrows, isolated emails, order numbers and amounts read correctly. Two points for native readers,
+not changed (both are typography choices, not faults):
+- Age ranges written with an en dash ("גילאי 4–5", "عمر 4–5") show the higher number on the left in right-to-left
+  text (the Unicode rule for a dash between numbers). Read right to left this is "4 to 5"; some readers expect the
+  numbers left to right ("4–5"). If native readers prefer that, the fix is one isolate or a hyphen in the
+  dictionaries.
+- An owner's refund note that mixes Latin, Hebrew and Arabic with brackets wraps on a phone with a bracket at an
+  odd place (the note is already isolated with `dir="auto"`; on one line it reads correctly). Real notes are usually
+  in one language.
+
+### Other "not done" items from the 26-27 Nov sections
+- Done: checkout no-price (above); Hebrew and Danish signed-in screens audited (launch readiness and owner part 2
+  listed them as not looked at).
+- Left, needs the owner or an outside account: a real Supabase project, Resend, a payment company (no real refund,
+  credit document or "declined"), the kindergarten privacy promise page (lawyer), the "receipt in the name of" field
+  (payment company), icons, manifest and share picture, domain and Search Console, native readers.
+- Left, needs Safari/WebKit or a real device (not installed here): iPhone held sideways, VoiceOver.
+- Left as a suggestion (a new feature, not a fix): a count of new messages on the owner's tab or dashboard.
+- Left for deploy time: `npm run emails:bundle` (the generated email bundle is not in git).
+
+### Checks
+- `nice -n 19 npm run typecheck`: 0 errors. `nice -n 19 npm test`: 454 passed in 41 files, 0 skipped (new
+  `tests/checkout-no-price.test.ts`, 4).
+- Whole Playwright suite on a private build (`BUILD_DIR=<scratchpad>/site30/build`, port 4730, `A11Y_SHOTS=qa/out/site30`):
+  `BUILD_DIR=… E2E_PORT=4730 A11Y_SHOTS=qa/out/site30 nice -n 19 npx playwright test`: **240 passed, 17 skipped,
+  1 failed** (21 min; 258 tests, was 202). Every skip is a check that runs once, in the other screen size, as before.
+  - The one failure: `classroom.spec.ts` "big screen (ar)", the curl (WebGL) book did not turn within 5 s after one
+    click, only when it ran beside other tests (both full runs; 1 of 2 in a 2-worker repeat). Run alone it passed
+    4 of 4; beside the landing tests 1 of 1; three 2-worker repeats of the whole classroom file 15 of 15. No reader or
+    classroom code was changed. Likely cause, not proven: the curl engine ignores a tap while it is still busy
+    (`engine.turn()` returns false), which a slow shared machine makes visible. Not changed; worth a look by whoever
+    owns the reader (a tap during loading is dropped and the child must tap again).
+  - First full run: the same plus the classroom race above (2 failed, 239 passed, 17 skipped).
+- New browser checks: `e2e/checkout-no-price.spec.ts` (16: four languages, phone and desktop, stand-in and test
+  checkout); `e2e/a11y.spec.ts` grew from 24 to 64 runs (both screen sizes).
+
+### Still not proven
+- The switched-off "Continue" is proven with the stand-in only; no real payment company exists to try.
+- Safari/WebKit and a real iPhone; screen readers; native Hebrew, Arabic and Danish readers of the new words.
+- No fresh reviewer has looked at this work.

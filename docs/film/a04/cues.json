@@ -1,0 +1,2418 @@
+{
+ "_help": "The one timing source of A04 (24 fps; frame N starts at (N - 1) / 24 s). Authored by src/studio3d/films/a04/plan.py. Read by film.py (scene), sound.mjs (sound), validate.py, qc.py and splice.py. 'moves' are the walks: the scene poses the feet from them and the foley footsteps below were computed from the same numbers. 'sfx' on a sound tells sound.mjs which code-made effect to use (src/audio/sfx.ts).",
+ "story": "a04",
+ "ageGroup": "2-3",
+ "fps": 24,
+ "frames": 3168,
+ "transitions": [
+  {
+   "type": "fade-in",
+   "first": 1,
+   "last": 12
+  },
+  {
+   "type": "dissolve",
+   "from": "S14",
+   "to": "S15",
+   "first": 2563,
+   "last": 2574
+  },
+  {
+   "type": "fade-out",
+   "first": 3145,
+   "last": 3168
+  }
+ ],
+ "beats": [
+  {
+   "id": "setup",
+   "frame": 1,
+   "what": "The hill, the path, the red top; Grandpa points; Sami runs off."
+  },
+  {
+   "id": "turn",
+   "frame": 1537,
+   "what": "Sami runs back down and takes Grandpa's hand: slow, slow, together."
+  },
+  {
+   "id": "ending",
+   "frame": 2569,
+   "what": "On the warm rock at the top; the ladybird walks from Grandpa's hand to Sami's."
+  }
+ ],
+ "cuts": [
+  {
+   "frame": 193,
+   "to": "S2"
+  },
+  {
+   "frame": 385,
+   "to": "S3"
+  },
+  {
+   "frame": 553,
+   "to": "S4"
+  },
+  {
+   "frame": 745,
+   "to": "S5"
+  },
+  {
+   "frame": 937,
+   "to": "S6"
+  },
+  {
+   "frame": 1081,
+   "to": "S7"
+  },
+  {
+   "frame": 1225,
+   "to": "S8"
+  },
+  {
+   "frame": 1417,
+   "to": "S9"
+  },
+  {
+   "frame": 1633,
+   "to": "S10"
+  },
+  {
+   "frame": 1801,
+   "to": "S11"
+  },
+  {
+   "frame": 1993,
+   "to": "S12"
+  },
+  {
+   "frame": 2185,
+   "to": "S13"
+  },
+  {
+   "frame": 2353,
+   "to": "S14"
+  },
+  {
+   "frame": 2569,
+   "to": "S15",
+   "type": "dissolve"
+  },
+  {
+   "frame": 2761,
+   "to": "S16"
+  },
+  {
+   "frame": 2977,
+   "to": "S17"
+  }
+ ],
+ "actions": [
+  {
+   "id": "walk_in",
+   "frame": 61,
+   "shot": "S1",
+   "what": "Grandpa and Sami step into the picture from the left."
+  },
+  {
+   "id": "arrive",
+   "frame": 169,
+   "shot": "S1",
+   "what": "Both stop at the foot of the path."
+  },
+  {
+   "id": "point",
+   "frame": 229,
+   "shot": "S2",
+   "what": "Grandpa's arm reaches its full point up the hill."
+  },
+  {
+   "id": "sami_looks",
+   "frame": 325,
+   "shot": "S2",
+   "what": "Sami's head has turned up to the hill; mouth a small 'o'."
+  },
+  {
+   "id": "burst",
+   "frame": 433,
+   "shot": "S3",
+   "what": "Sami pushes off and runs."
+  },
+  {
+   "id": "stop_dead",
+   "frame": 589,
+   "shot": "S4",
+   "what": "Sami's feet plant: he stops dead on the bump."
+  },
+  {
+   "id": "turn_round",
+   "frame": 635,
+   "shot": "S4",
+   "what": "Sami has turned round to face down the hill."
+  },
+  {
+   "id": "call",
+   "frame": 961,
+   "shot": "S6",
+   "what": "Sami's cupped hands reach his mouth: he calls."
+  },
+  {
+   "id": "wave",
+   "frame": 1141,
+   "shot": "S7",
+   "what": "Grandpa's hand is up: the wave."
+  },
+  {
+   "id": "run_back",
+   "frame": 1429,
+   "shot": "S9",
+   "what": "Sami runs in from the right."
+  },
+  {
+   "id": "take_hand",
+   "frame": 1537,
+   "shot": "S9",
+   "what": "Sami's hand is in Grandpa's hand (the turn of the story)."
+  },
+  {
+   "id": "stop_look",
+   "frame": 1849,
+   "shot": "S11",
+   "what": "Both stop."
+  },
+  {
+   "id": "butterfly_up",
+   "frame": 1873,
+   "shot": "S11",
+   "what": "The butterfly lifts out of the grass."
+  },
+  {
+   "id": "butterfly_nose",
+   "frame": 1905,
+   "shot": "S11",
+   "what": "The butterfly is in front of Sami's nose."
+  },
+  {
+   "id": "ladybird_walk",
+   "frame": 2005,
+   "shot": "S12",
+   "what": "The ladybird starts across the leaf."
+  },
+  {
+   "id": "lean_in",
+   "frame": 2029,
+   "shot": "S12",
+   "what": "The two faces have leaned in behind the leaf."
+  },
+  {
+   "id": "bee_lands",
+   "frame": 2221,
+   "shot": "S13",
+   "what": "The bee bumps into the flower and wiggles."
+  },
+  {
+   "id": "giggle",
+   "frame": 2257,
+   "shot": "S13",
+   "what": "Sami giggles."
+  },
+  {
+   "id": "reach_top",
+   "frame": 2413,
+   "shot": "S14",
+   "what": "They take the last step onto the top."
+  },
+  {
+   "id": "arm_wide",
+   "frame": 2449,
+   "shot": "S14",
+   "what": "Sami's free arm is flung wide."
+  },
+  {
+   "id": "sigh",
+   "frame": 2617,
+   "shot": "S15",
+   "what": "Grandpa breathes out: shoulders drop, eyes closed."
+  },
+  {
+   "id": "sami_copies",
+   "frame": 2677,
+   "shot": "S15",
+   "what": "Sami leans on Grandpa's arm and breathes out too."
+  },
+  {
+   "id": "ladybird_cross",
+   "frame": 2857,
+   "shot": "S16",
+   "what": "The ladybird steps from Grandpa's hand onto Sami's."
+  },
+  {
+   "id": "fly_off",
+   "frame": 3001,
+   "shot": "S17",
+   "what": "The ladybird opens its wings and flies off."
+  },
+  {
+   "id": "still_from",
+   "frame": 3025,
+   "shot": "S17",
+   "what": "Nothing moves from here: the closing picture."
+  }
+ ],
+ "moves": [
+  {
+   "shot": "S1",
+   "who": "grandpa",
+   "gait": "ELDER_STICK",
+   "at": [
+    -6.0,
+    0.0
+   ],
+   "heading": 90,
+   "start": 61,
+   "stop": 169,
+   "speed": 0.62,
+   "ease_in": 0.3,
+   "ease_out": 0.9,
+   "_ends_at": [
+    -3.582,
+    -0.0
+   ],
+   "_distance_m": 2.418
+  },
+  {
+   "shot": "S1",
+   "who": "sami",
+   "gait": "TODDLER_WALK",
+   "at": [
+    -5.85,
+    -0.52
+   ],
+   "heading": 90,
+   "start": 61,
+   "stop": 169,
+   "speed": 0.62,
+   "ease_in": 0.3,
+   "ease_out": 0.9,
+   "_ends_at": [
+    -3.432,
+    -0.52
+   ],
+   "_distance_m": 2.418
+  },
+  {
+   "shot": "S3",
+   "who": "sami",
+   "gait": "TODDLER_RUN",
+   "at": [
+    -3.432,
+    -0.52
+   ],
+   "heading": 90,
+   "start": 433,
+   "stop": 585,
+   "speed": 2.2,
+   "ease_in": 0.45,
+   "ease_out": 0.5,
+   "_ends_at": [
+    9.456,
+    -0.52
+   ],
+   "_distance_m": 12.888
+  },
+  {
+   "shot": "S4",
+   "who": "sami",
+   "gait": "TODDLER_RUN",
+   "at": [
+    22.2,
+    -0.55
+   ],
+   "heading": 90,
+   "start": 541,
+   "stop": 589,
+   "speed": 2.2,
+   "ease_in": 0.2,
+   "ease_out": 0.28,
+   "_ends_at": [
+    26.072,
+    -0.55
+   ],
+   "_distance_m": 3.872
+  },
+  {
+   "shot": "S5",
+   "who": "grandpa",
+   "gait": "ELDER_STICK",
+   "at": [
+    8.6,
+    0.0
+   ],
+   "heading": 90,
+   "start": 751,
+   "stop": 975,
+   "speed": 0.36,
+   "ease_in": 0.6,
+   "ease_out": 0.6,
+   "_ends_at": [
+    11.744,
+    -0.0
+   ],
+   "_distance_m": 3.144
+  },
+  {
+   "shot": "S8",
+   "who": "grandpa",
+   "gait": "ELDER_STICK",
+   "at": [
+    11.4,
+    0.0
+   ],
+   "heading": 90,
+   "start": 1235,
+   "stop": 1455,
+   "speed": 0.36,
+   "ease_in": 0.9,
+   "ease_out": 0.6,
+   "_ends_at": [
+    14.43,
+    -0.0
+   ],
+   "_distance_m": 3.03
+  },
+  {
+   "shot": "S9",
+   "who": "sami",
+   "gait": "TODDLER_RUN",
+   "at": [
+    19.4,
+    -0.52
+   ],
+   "heading": -90,
+   "start": 1411,
+   "stop": 1501,
+   "speed": 1.5,
+   "ease_in": 0.2,
+   "ease_out": 0.75,
+   "_ends_at": [
+    14.487,
+    -0.52
+   ],
+   "_distance_m": 4.912
+  },
+  {
+   "shot": "S10",
+   "who": "grandpa",
+   "gait": "ELDER_STICK",
+   "at": [
+    30.0,
+    0.0
+   ],
+   "heading": 90,
+   "start": 1573,
+   "stop": 1863,
+   "speed": 0.4,
+   "ease_in": 0.5,
+   "ease_out": 0.6,
+   "_ends_at": [
+    34.613,
+    -0.0
+   ],
+   "_distance_m": 4.613
+  },
+  {
+   "shot": "S10",
+   "who": "sami",
+   "gait": "TODDLER_WALK",
+   "at": [
+    30.0,
+    -0.5
+   ],
+   "heading": 90,
+   "start": 1573,
+   "stop": 1863,
+   "speed": 0.4,
+   "ease_in": 0.5,
+   "ease_out": 0.6,
+   "_ends_at": [
+    34.613,
+    -0.5
+   ],
+   "_distance_m": 4.613
+  },
+  {
+   "shot": "S11",
+   "who": "grandpa",
+   "gait": "ELDER_STICK",
+   "at": [
+    37.0,
+    0.0
+   ],
+   "heading": 90,
+   "start": 1771,
+   "stop": 1849,
+   "speed": 0.4,
+   "ease_in": 0.3,
+   "ease_out": 0.9,
+   "_ends_at": [
+    38.06,
+    -0.0
+   ],
+   "_distance_m": 1.06
+  },
+  {
+   "shot": "S11",
+   "who": "sami",
+   "gait": "TODDLER_WALK",
+   "at": [
+    37.0,
+    -0.5
+   ],
+   "heading": 90,
+   "start": 1771,
+   "stop": 1849,
+   "speed": 0.4,
+   "ease_in": 0.3,
+   "ease_out": 0.9,
+   "_ends_at": [
+    38.06,
+    -0.5
+   ],
+   "_distance_m": 1.06
+  },
+  {
+   "shot": "S14",
+   "who": "grandpa",
+   "gait": "ELDER_STICK",
+   "at": [
+    52.0,
+    0.0
+   ],
+   "heading": 90,
+   "start": 2323,
+   "stop": 2413,
+   "speed": 0.42,
+   "ease_in": 0.3,
+   "ease_out": 0.9,
+   "_ends_at": [
+    53.323,
+    -0.0
+   ],
+   "_distance_m": 1.323
+  },
+  {
+   "shot": "S14",
+   "who": "sami",
+   "gait": "TODDLER_WALK",
+   "at": [
+    52.0,
+    -0.5
+   ],
+   "heading": 90,
+   "start": 2323,
+   "stop": 2413,
+   "speed": 0.42,
+   "ease_in": 0.3,
+   "ease_out": 0.9,
+   "_ends_at": [
+    53.323,
+    -0.5
+   ],
+   "_distance_m": 1.323
+  }
+ ],
+ "sounds": [
+  {
+   "id": "amb-birds",
+   "layer": "ambience",
+   "first": 1,
+   "last": 3168,
+   "what": "morning birdsong, far",
+   "sfx": {
+    "name": "birds",
+    "gain": 0.16
+   }
+  },
+  {
+   "id": "amb-wind",
+   "layer": "ambience",
+   "first": 1,
+   "last": 3168,
+   "what": "soft wind in the grass",
+   "sfx": {
+    "name": "wind",
+    "gain": 0.22
+   }
+  },
+  {
+   "id": "amb-wind-flowers",
+   "layer": "ambience",
+   "first": 2353,
+   "last": 3168,
+   "what": "wind in the flowers on the top, a little fuller",
+   "sfx": {
+    "name": "wind",
+    "gain": 0.14
+   }
+  },
+  {
+   "id": "amb-bees-far",
+   "layer": "ambience",
+   "first": 2569,
+   "last": 2759,
+   "what": "bees far off",
+   "sfx": {
+    "name": "bee",
+    "gain": 0.05,
+    "pitch": 1.3
+   }
+  },
+  {
+   "id": "m-walk",
+   "layer": "music",
+   "first": 1,
+   "last": 384,
+   "what": "a slow walking tune on a plucked string, harp under it; enters after the held opening"
+  },
+  {
+   "id": "m-run",
+   "layer": "music",
+   "first": 425,
+   "last": 583,
+   "what": "the tune speeds up and skips (eighth notes), then stops when he stops"
+  },
+  {
+   "id": "m-held",
+   "layer": "music",
+   "first": 593,
+   "last": 1080,
+   "what": "one held, soft note: the noticing"
+  },
+  {
+   "id": "m-patient",
+   "layer": "music",
+   "first": 1081,
+   "last": 1487,
+   "what": "sparse plucks on the step-tap rhythm, unhurried"
+  },
+  {
+   "id": "m-warm",
+   "layer": "music",
+   "frame": 1537,
+   "what": "the tune returns, warm and slow, the moment the hands join (first sound after the near-silence)",
+   "for": "take_hand"
+  },
+  {
+   "id": "m-together",
+   "layer": "music",
+   "first": 1538,
+   "last": 2352,
+   "what": "the walking tune, slow, in step with them"
+  },
+  {
+   "id": "m-swell",
+   "layer": "music",
+   "first": 2353,
+   "last": 2568,
+   "what": "the music opens up softly at the top, never loud"
+  },
+  {
+   "id": "m-rest",
+   "layer": "music",
+   "first": 2569,
+   "last": 3024,
+   "what": "the walking tune, very soft, on a single string"
+  },
+  {
+   "id": "m-last",
+   "layer": "music",
+   "frame": 3025,
+   "what": "the last note of the tune; it rings out over the still picture",
+   "for": "still_from"
+  },
+  {
+   "id": "fx-arrive",
+   "layer": "foley",
+   "frame": 169,
+   "what": "the last two steps settle",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.5,
+    "gain": 0.3
+   },
+   "for": "arrive"
+  },
+  {
+   "id": "fx-walk-in",
+   "layer": "foley",
+   "frame": 61,
+   "what": "first rustle of the grass",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.18,
+    "dur": 0.6
+   },
+   "for": "walk_in"
+  },
+  {
+   "id": "fx-point",
+   "layer": "foley",
+   "frame": 223,
+   "what": "jumper sleeve rustle as the arm lifts",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.12,
+    "dur": 0.5
+   },
+   "for": "point"
+  },
+  {
+   "id": "fx-bird-call",
+   "layer": "ambience",
+   "frame": 237,
+   "what": "a single bird call, near",
+   "sfx": {
+    "name": "birds",
+    "gain": 0.3,
+    "dur": 1.2,
+    "seed": 41
+   }
+  },
+  {
+   "id": "fx-look",
+   "layer": "foley",
+   "frame": 323,
+   "what": "a tiny soft bell: wonder",
+   "sfx": {
+    "name": "bell",
+    "gain": 0.1,
+    "pitch": 1.5
+   },
+   "for": "sami_looks"
+  },
+  {
+   "id": "fx-burst",
+   "layer": "foley",
+   "frame": 431,
+   "what": "a soft whoosh as he takes off",
+   "sfx": {
+    "name": "whoosh",
+    "gain": 0.32,
+    "dur": 0.6
+   },
+   "for": "burst"
+  },
+  {
+   "id": "fx-stop",
+   "layer": "foley",
+   "frame": 589,
+   "what": "feet skid to a stop on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "sand",
+    "weight": 0.4,
+    "gain": 0.45
+   },
+   "for": "stop_dead"
+  },
+  {
+   "id": "fx-turn",
+   "layer": "foley",
+   "frame": 633,
+   "what": "a small shuffle as he turns",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.16,
+    "dur": 0.4
+   },
+   "for": "turn_round"
+  },
+  {
+   "id": "fx-call",
+   "layer": "foley",
+   "frame": 961,
+   "what": "a small echo on the call (two soft bell notes standing in until the voice)",
+   "sfx": {
+    "name": "bell",
+    "gain": 0.09,
+    "pitch": 1.2
+   },
+   "for": "call"
+  },
+  {
+   "id": "fx-wave",
+   "layer": "foley",
+   "frame": 1139,
+   "what": "sleeve rustle of the wave",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.12,
+    "dur": 0.5
+   },
+   "for": "wave"
+  },
+  {
+   "id": "fx-runback",
+   "layer": "foley",
+   "frame": 1429,
+   "what": "footsteps downhill begin",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.14,
+    "dur": 0.4
+   },
+   "for": "run_back"
+  },
+  {
+   "id": "fx-hand",
+   "layer": "foley",
+   "frame": 1537,
+   "what": "a tiny soft touch",
+   "sfx": {
+    "name": "pop",
+    "gain": 0.08,
+    "pitch": 0.8
+   },
+   "for": "take_hand"
+  },
+  {
+   "id": "fx-stop-look",
+   "layer": "foley",
+   "frame": 1849,
+   "what": "the last steps settle",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.4,
+    "gain": 0.25
+   },
+   "for": "stop_look"
+  },
+  {
+   "id": "fx-flutter",
+   "layer": "foley",
+   "frame": 1873,
+   "what": "a soft flutter",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.1,
+    "dur": 0.9,
+    "seed": 77
+   },
+   "for": "butterfly_up"
+  },
+  {
+   "id": "fx-chime",
+   "layer": "foley",
+   "frame": 1905,
+   "what": "a light chime",
+   "sfx": {
+    "name": "bell",
+    "gain": 0.12,
+    "pitch": 1.8
+   },
+   "for": "butterfly_nose"
+  },
+  {
+   "id": "fx-tick",
+   "layer": "foley",
+   "frame": 2005,
+   "what": "a tiny tick of ladybird feet (very soft)",
+   "sfx": {
+    "name": "pop",
+    "gain": 0.035,
+    "pitch": 2.4
+   },
+   "for": "ladybird_walk"
+  },
+  {
+   "id": "fx-lean",
+   "layer": "foley",
+   "frame": 2027,
+   "what": "clothes rustle as they lean in",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.08,
+    "dur": 0.7
+   },
+   "for": "lean_in"
+  },
+  {
+   "id": "fx-bee",
+   "layer": "foley",
+   "frame": 2191,
+   "what": "a bee buzzing in and wiggling",
+   "sfx": {
+    "name": "bee",
+    "gain": 0.28,
+    "dur": 4.5
+   },
+   "for": "bee_lands"
+  },
+  {
+   "id": "fx-giggle",
+   "layer": "foley",
+   "frame": 2257,
+   "what": "Sami's giggle (wordless chirps)",
+   "sfx": {
+    "name": "laugh",
+    "gain": 0.22,
+    "count": 5,
+    "pitch": 1.15
+   },
+   "for": "giggle"
+  },
+  {
+   "id": "fx-top",
+   "layer": "foley",
+   "frame": 2413,
+   "what": "a breath of wind over the top",
+   "sfx": {
+    "name": "wind",
+    "gain": 0.2,
+    "dur": 3.0,
+    "seed": 91
+   },
+   "for": "reach_top"
+  },
+  {
+   "id": "fx-arm",
+   "layer": "foley",
+   "frame": 2447,
+   "what": "a soft whoosh of the arm",
+   "sfx": {
+    "name": "whoosh",
+    "gain": 0.14,
+    "dur": 0.5
+   },
+   "for": "arm_wide"
+  },
+  {
+   "id": "fx-sigh",
+   "layer": "foley",
+   "frame": 2609,
+   "what": "a long, happy breath out",
+   "sfx": {
+    "name": "breath",
+    "gain": 0.32,
+    "dur": 1.6,
+    "pitch": 0.85
+   },
+   "for": "sigh"
+  },
+  {
+   "id": "fx-sigh2",
+   "layer": "foley",
+   "frame": 2673,
+   "what": "Sami's small breath out",
+   "sfx": {
+    "name": "breath",
+    "gain": 0.24,
+    "dur": 1.1,
+    "pitch": 1.5
+   },
+   "for": "sami_copies"
+  },
+  {
+   "id": "fx-tick2",
+   "layer": "foley",
+   "frame": 2857,
+   "what": "a tiny tick as it crosses",
+   "sfx": {
+    "name": "pop",
+    "gain": 0.035,
+    "pitch": 2.6
+   },
+   "for": "ladybird_cross"
+  },
+  {
+   "id": "fx-flyoff",
+   "layer": "foley",
+   "frame": 3001,
+   "what": "a tiny flutter of wings",
+   "sfx": {
+    "name": "rustle",
+    "gain": 0.08,
+    "dur": 0.5,
+    "seed": 88
+   },
+   "for": "fly_off"
+  },
+  {
+   "id": "S1-grandpa-tap-79",
+   "layer": "foley",
+   "frame": 79,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S1-grandpa-step-r-81",
+   "layer": "foley",
+   "frame": 81,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S1-grandpa-step-l-97",
+   "layer": "foley",
+   "frame": 97,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S1-grandpa-tap-111",
+   "layer": "foley",
+   "frame": 111,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S1-grandpa-step-r-113",
+   "layer": "foley",
+   "frame": 113,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S1-grandpa-step-l-129",
+   "layer": "foley",
+   "frame": 129,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S1-grandpa-tap-143",
+   "layer": "foley",
+   "frame": 143,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S1-grandpa-step-r-145",
+   "layer": "foley",
+   "frame": 145,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S1-sami-step-r-73",
+   "layer": "foley",
+   "frame": 73,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-l-81",
+   "layer": "foley",
+   "frame": 81,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-r-89",
+   "layer": "foley",
+   "frame": 89,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-l-97",
+   "layer": "foley",
+   "frame": 97,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-r-105",
+   "layer": "foley",
+   "frame": 105,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-l-113",
+   "layer": "foley",
+   "frame": 113,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-r-119",
+   "layer": "foley",
+   "frame": 119,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-l-127",
+   "layer": "foley",
+   "frame": 127,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-r-135",
+   "layer": "foley",
+   "frame": 135,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-l-143",
+   "layer": "foley",
+   "frame": 143,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-r-151",
+   "layer": "foley",
+   "frame": 151,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S1-sami-step-l-163",
+   "layer": "foley",
+   "frame": 163,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S3-sami-step-r-445",
+   "layer": "foley",
+   "frame": 445,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-449",
+   "layer": "foley",
+   "frame": 449,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-455",
+   "layer": "foley",
+   "frame": 455,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-461",
+   "layer": "foley",
+   "frame": 461,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-465",
+   "layer": "foley",
+   "frame": 465,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-471",
+   "layer": "foley",
+   "frame": 471,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-475",
+   "layer": "foley",
+   "frame": 475,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-481",
+   "layer": "foley",
+   "frame": 481,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-487",
+   "layer": "foley",
+   "frame": 487,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-491",
+   "layer": "foley",
+   "frame": 491,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-497",
+   "layer": "foley",
+   "frame": 497,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-501",
+   "layer": "foley",
+   "frame": 501,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-507",
+   "layer": "foley",
+   "frame": 507,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-511",
+   "layer": "foley",
+   "frame": 511,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-517",
+   "layer": "foley",
+   "frame": 517,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-523",
+   "layer": "foley",
+   "frame": 523,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-527",
+   "layer": "foley",
+   "frame": 527,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-533",
+   "layer": "foley",
+   "frame": 533,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-537",
+   "layer": "foley",
+   "frame": 537,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-l-543",
+   "layer": "foley",
+   "frame": 543,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S3-sami-step-r-549",
+   "layer": "foley",
+   "frame": 549,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-l-555",
+   "layer": "foley",
+   "frame": 555,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-r-559",
+   "layer": "foley",
+   "frame": 559,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-l-565",
+   "layer": "foley",
+   "frame": 565,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-r-571",
+   "layer": "foley",
+   "frame": 571,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-l-575",
+   "layer": "foley",
+   "frame": 575,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-r-581",
+   "layer": "foley",
+   "frame": 581,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S4-sami-step-l-587",
+   "layer": "foley",
+   "frame": 587,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S5-grandpa-tap-783",
+   "layer": "foley",
+   "frame": 783,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S5-grandpa-step-r-787",
+   "layer": "foley",
+   "frame": 787,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S5-grandpa-step-l-813",
+   "layer": "foley",
+   "frame": 813,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S5-grandpa-tap-837",
+   "layer": "foley",
+   "frame": 837,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S5-grandpa-step-r-841",
+   "layer": "foley",
+   "frame": 841,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S5-grandpa-step-l-869",
+   "layer": "foley",
+   "frame": 869,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S5-grandpa-tap-893",
+   "layer": "foley",
+   "frame": 893,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S5-grandpa-step-r-895",
+   "layer": "foley",
+   "frame": 895,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S5-grandpa-step-l-923",
+   "layer": "foley",
+   "frame": 923,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S8-grandpa-tap-1271",
+   "layer": "foley",
+   "frame": 1271,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S8-grandpa-step-r-1275",
+   "layer": "foley",
+   "frame": 1275,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S8-grandpa-step-l-1301",
+   "layer": "foley",
+   "frame": 1301,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S8-grandpa-tap-1325",
+   "layer": "foley",
+   "frame": 1325,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S8-grandpa-step-r-1329",
+   "layer": "foley",
+   "frame": 1329,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S8-grandpa-step-l-1357",
+   "layer": "foley",
+   "frame": 1357,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S8-grandpa-tap-1381",
+   "layer": "foley",
+   "frame": 1381,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S8-grandpa-step-r-1383",
+   "layer": "foley",
+   "frame": 1383,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S8-grandpa-step-l-1411",
+   "layer": "foley",
+   "frame": 1411,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S9-sami-step-r-1421",
+   "layer": "foley",
+   "frame": 1421,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-l-1429",
+   "layer": "foley",
+   "frame": 1429,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-r-1437",
+   "layer": "foley",
+   "frame": 1437,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-l-1445",
+   "layer": "foley",
+   "frame": 1445,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-r-1453",
+   "layer": "foley",
+   "frame": 1453,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-l-1459",
+   "layer": "foley",
+   "frame": 1459,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-r-1467",
+   "layer": "foley",
+   "frame": 1467,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-l-1475",
+   "layer": "foley",
+   "frame": 1475,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-r-1483",
+   "layer": "foley",
+   "frame": 1483,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S9-sami-step-l-1491",
+   "layer": "foley",
+   "frame": 1491,
+   "what": "little running footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.5
+   }
+  },
+  {
+   "id": "S10-grandpa-tap-1651",
+   "layer": "foley",
+   "frame": 1651,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S10-grandpa-step-r-1653",
+   "layer": "foley",
+   "frame": 1653,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S10-grandpa-step-l-1679",
+   "layer": "foley",
+   "frame": 1679,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S10-grandpa-tap-1701",
+   "layer": "foley",
+   "frame": 1701,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S10-grandpa-step-r-1703",
+   "layer": "foley",
+   "frame": 1703,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S10-grandpa-step-l-1727",
+   "layer": "foley",
+   "frame": 1727,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S10-grandpa-tap-1749",
+   "layer": "foley",
+   "frame": 1749,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S10-grandpa-step-r-1753",
+   "layer": "foley",
+   "frame": 1753,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S10-grandpa-step-l-1777",
+   "layer": "foley",
+   "frame": 1777,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S10-grandpa-tap-1799",
+   "layer": "foley",
+   "frame": 1799,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1639",
+   "layer": "foley",
+   "frame": 1639,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1651",
+   "layer": "foley",
+   "frame": 1651,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1663",
+   "layer": "foley",
+   "frame": 1663,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1675",
+   "layer": "foley",
+   "frame": 1675,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1687",
+   "layer": "foley",
+   "frame": 1687,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1699",
+   "layer": "foley",
+   "frame": 1699,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1711",
+   "layer": "foley",
+   "frame": 1711,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1723",
+   "layer": "foley",
+   "frame": 1723,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1735",
+   "layer": "foley",
+   "frame": 1735,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1747",
+   "layer": "foley",
+   "frame": 1747,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1759",
+   "layer": "foley",
+   "frame": 1759,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1771",
+   "layer": "foley",
+   "frame": 1771,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-r-1783",
+   "layer": "foley",
+   "frame": 1783,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S10-sami-step-l-1795",
+   "layer": "foley",
+   "frame": 1795,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S11-grandpa-step-l-1825",
+   "layer": "foley",
+   "frame": 1825,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S11-sami-step-r-1811",
+   "layer": "foley",
+   "frame": 1811,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S11-sami-step-l-1823",
+   "layer": "foley",
+   "frame": 1823,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S11-sami-step-r-1837",
+   "layer": "foley",
+   "frame": 1837,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S14-grandpa-step-l-2375",
+   "layer": "foley",
+   "frame": 2375,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S14-grandpa-tap-2395",
+   "layer": "foley",
+   "frame": 2395,
+   "what": "stick tip on the path",
+   "sfx": {
+    "name": "cane",
+    "gain": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "id": "S14-grandpa-step-r-2399",
+   "layer": "foley",
+   "frame": 2399,
+   "what": "slow footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.8,
+    "gain": 0.55
+   }
+  },
+  {
+   "id": "S14-sami-step-r-2361",
+   "layer": "foley",
+   "frame": 2361,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S14-sami-step-l-2373",
+   "layer": "foley",
+   "frame": 2373,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S14-sami-step-r-2385",
+   "layer": "foley",
+   "frame": 2385,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  },
+  {
+   "id": "S14-sami-step-l-2397",
+   "layer": "foley",
+   "frame": 2397,
+   "what": "small footstep on grass",
+   "sfx": {
+    "name": "step",
+    "ground": "grass",
+    "weight": 0.25,
+    "gain": 0.36
+   }
+  }
+ ],
+ "silences": [
+  {
+   "first": 1505,
+   "last": 1535,
+   "why": "Near-silence before the turn: music and footsteps stop, only a breath of wind; the warm return of the tune as the hands join is the first sound after it."
+  }
+ ],
+ "quiet": [
+  {
+   "id": "q-f01",
+   "shot": "S1",
+   "first": 13,
+   "last": 59,
+   "for": "f01",
+   "stretch": "clouds drift, flowers sway; the walk-in can start later"
+  },
+  {
+   "id": "q-f02",
+   "shot": "S2",
+   "first": 233,
+   "last": 303,
+   "for": "f02",
+   "stretch": "Grandpa holds the point and breathes; Sami blinks; Sami's turn waits"
+  },
+  {
+   "id": "q-f03",
+   "shot": "S3",
+   "first": 389,
+   "last": 429,
+   "for": "f03",
+   "stretch": "Sami bounces on his toes before the burst"
+  },
+  {
+   "id": "q-f04",
+   "shot": "S3",
+   "first": 457,
+   "last": 535,
+   "for": "f04",
+   "stretch": "Sami keeps running up the hill"
+  },
+  {
+   "id": "q-f05",
+   "shot": "S4",
+   "first": 643,
+   "last": 683,
+   "for": "f05",
+   "stretch": "Sami breathes, blinks"
+  },
+  {
+   "id": "q-f06",
+   "shot": "S5",
+   "first": 785,
+   "last": 895,
+   "for": "f06",
+   "stretch": "Grandpa keeps climbing, stick, step"
+  },
+  {
+   "id": "q-f07",
+   "shot": "S6",
+   "first": 965,
+   "last": 1017,
+   "for": "f07",
+   "stretch": "Sami bobs on his toes, hands cupped"
+  },
+  {
+   "id": "q-f08",
+   "shot": "S8",
+   "first": 1285,
+   "last": 1385,
+   "for": "f08",
+   "stretch": "the step-tap goes on"
+  },
+  {
+   "id": "q-f09",
+   "shot": "S9",
+   "first": 1585,
+   "last": 1631,
+   "for": "f09",
+   "stretch": "the held hands; both breathe"
+  },
+  {
+   "id": "q-f10",
+   "shot": "S10",
+   "first": 1643,
+   "last": 1723,
+   "for": "f10",
+   "stretch": "the slow walk goes on"
+  },
+  {
+   "id": "q-f11",
+   "shot": "S11",
+   "first": 1907,
+   "last": 1945,
+   "for": "f11",
+   "stretch": "the butterfly flutters by his nose"
+  },
+  {
+   "id": "q-f12",
+   "shot": "S12",
+   "first": 2023,
+   "last": 2083,
+   "for": "f12",
+   "stretch": "the ladybird keeps walking"
+  },
+  {
+   "id": "q-f13",
+   "shot": "S13",
+   "first": 2225,
+   "last": 2295,
+   "for": "f13",
+   "stretch": "the bee wiggles in the flower"
+  },
+  {
+   "id": "q-f14",
+   "shot": "S14",
+   "first": 2503,
+   "last": 2557,
+   "for": "f14",
+   "stretch": "flowers sway; Sami's arm stays wide"
+  },
+  {
+   "id": "q-f15",
+   "shot": "S15",
+   "first": 2619,
+   "last": 2665,
+   "for": "f15",
+   "stretch": "Grandpa's slow breath"
+  },
+  {
+   "id": "q-f16",
+   "shot": "S16",
+   "first": 2791,
+   "last": 2827,
+   "for": "f16",
+   "stretch": "the ladybird walks on Grandpa's hand"
+  },
+  {
+   "id": "q-f17",
+   "shot": "S16",
+   "first": 2833,
+   "last": 2869,
+   "for": "f17",
+   "stretch": "the ladybird reaches the fingers"
+  }
+ ],
+ "holds": [
+  {
+   "first": 1,
+   "last": 48,
+   "why": "Held opening picture: only clouds and flowers drift."
+  },
+  {
+   "first": 3025,
+   "last": 3168,
+   "why": "Held closing picture, 6 s, while the music ends; then the film stops. No autoplay."
+  }
+ ]
+}
