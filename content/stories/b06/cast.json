@@ -1,21 +1,23 @@
 [
   {
-    "id": "b06-karam",
-    "name": { "ar": "كَرَم", "he": "כֶּרֶם", "en": "Karam", "da": "Karam" },
+    "id": "b06-amir",
+    "ref": "core-amir",
+    "name": { "ar": "أَمير", "he": "אָמִיר", "en": "Amir", "da": "Amir" },
     "stage": "child",
-    "build": { "height": 0.62, "heads": 4.5, "girth": 0.5, "shoulders": 1.15 },
-    "skin": "#c8946a",
-    "hair": { "style": "short", "color": "#2a1a14" },
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#f0c8a4",
+    "hair": { "style": "short", "color": "#14100e" },
     "eyes": { "color": "#3a2418", "size": 0.9 },
-    "brows": { "color": "#2a1a14", "weight": 0.6 },
-    "top": { "style": "coat", "color": "#d9603f", "trim": "#f4e3bd" },
-    "bottom": { "style": "trousers", "color": "#3d4f7c" },
-    "shoes": { "style": "boots", "color": "#5b3420" },
-    "manner": "Gets absorbed in things that are being built; when he is scared he plants his feet and breathes; waves with both arms, big and slow, the way he practised."
+    "brows": { "color": "#14100e", "weight": 0.7 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c2602e" },
+    "bottom": { "style": "trousers", "color": "#b8ab92" },
+    "shoes": { "style": "shoes", "color": "#2a3560" },
+    "manner": "Wants to run and look everywhere; gets absorbed in things that are being built; when he is scared he plants his feet and breathes; waves with both arms, big and slow, the way he practised."
   },
   {
     "id": "b06-dad",
-    "name": { "ar": "أَبُو كَرَم", "he": "אַבָּא שֶׁל כֶּרֶם", "en": "Karam’s dad", "da": "Karams far" },
+    "ref": "guest-amir-father",
+    "name": { "ar": "أَبُو أَمير", "he": "אַבָּא שֶׁל אָמִיר", "en": "Amir’s dad", "da": "Amirs far" },
     "stage": "adult",
     "build": { "height": 1.02, "heads": 6, "girth": 0.55, "shoulders": 1.6 },
     "skin": "#b98058",
@@ -27,7 +29,7 @@
     "shoes": { "style": "shoes", "color": "#3a3a44" },
     "extras": ["hat"],
     "extraColors": { "hat": "#3a6fc4" },
-    "manner": "Always in his blue cap (the 'hat' extra, drawn as a cap); crouches to talk to Karam face to face; hurries with his cap in his hand and laughs with relief."
+    "manner": "Amir's father, the baker (recurring guest, sheet guest-amir-father-sheet.jpg in docs/film/cast/). Always in his blue cap (the 'hat' extra, drawn as a cap); crouches to talk to Amir face to face; hurries with his cap in his hand and laughs with relief."
   },
   {
     "id": "b06-worker",

@@ -1,17 +1,19 @@
 [
   {
-    "id": "b11-tala",
-    "name": { "ar": "تالا", "he": "טָלָה", "en": "Tala", "da": "Tala" },
+    "id": "b11-maya",
+    "ref": "core-maya",
+    "name": { "ar": "مايا", "he": "מָאיָה", "en": "Maya", "da": "Maja" },
     "stage": "child",
-    "build": { "height": 0.6, "heads": 4.5, "girth": 0.42, "shoulders": 1.1 },
-    "skin": "#d29a70",
-    "hair": { "style": "braids", "color": "#2a1814" },
-    "eyes": { "color": "#3a2418", "size": 0.88 },
-    "brows": { "color": "#2a1814", "weight": 0.5 },
-    "top": { "style": "dress", "color": "#e8705a", "trim": "#ffe9c4", "pattern": "dots" },
-    "bottom": { "style": "trousers", "color": "#34507e" },
-    "shoes": { "style": "sandals", "color": "#f6d98a" },
-    "manner": "Bright and bouncy; sits on her knees so she can spring up; thinks with a finger on her chin; when she is happy she claps without noticing."
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.42, "shoulders": 1.15 },
+    "skin": "#c08a62",
+    "hair": { "style": "ponytail", "color": "#241613" },
+    "eyes": { "color": "#2e1c14", "size": 0.8 },
+    "top": { "style": "dress", "color": "#7b3a5e", "trim": "#f4e6cf", "pattern": "plain" },
+    "bottom": { "style": "trousers", "color": "#2f5f63" },
+    "shoes": { "style": "shoes", "color": "#f4efe6" },
+    "extras": ["glasses"],
+    "extraColors": { "glasses": "#d9503f" },
+    "manner": "Thinks with a finger on her chin and works the answer out before she speaks; sits on her knees so she can spring up; when she is happy she claps without noticing."
   },
   {
     "id": "b11-drummer",
@@ -29,22 +31,25 @@
   },
   {
     "id": "b11-boy",
+    "ref": "core-amir",
     "name": { "ar": "وَلَد", "he": "יֶלֶד", "en": "a boy", "da": "en dreng" },
     "stage": "child",
-    "build": { "height": 0.64, "heads": 4.5, "girth": 0.5, "shoulders": 1.18 },
-    "skin": "#e9c2a0",
-    "hair": { "style": "short", "color": "#6b3f22" },
-    "eyes": { "color": "#4f7a5a", "size": 0.78 },
-    "top": { "style": "tee", "color": "#4f8a5c", "trim": "#f4e3bd", "pattern": "stripes" },
-    "bottom": { "style": "shorts", "color": "#3d4f7c" },
-    "shoes": { "style": "shoes", "color": "#c8553d" },
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#f0c8a4",
+    "hair": { "style": "short", "color": "#14100e" },
+    "eyes": { "color": "#3a2418", "size": 0.9 },
+    "brows": { "color": "#14100e", "weight": 0.7 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c2602e" },
+    "bottom": { "style": "trousers", "color": "#b8ab92" },
+    "shoes": { "style": "shoes", "color": "#2a3560" },
     "extras": ["hat"],
     "extraColors": { "hat": "#d9603f" },
-    "manner": "Background figure who speaks twice. Wears a cap; always first with his hand up, sure he knows the answer; shrugs with his whole body when he doesn't."
+    "manner": "Drawn as Amir; the text calls him only \"a boy\". Background figure who speaks twice. Wears a cap here (the 'hat' extra); always first with his hand up, sure he knows the answer; shrugs with his whole body when he doesn't."
   },
   {
     "id": "b11-mum",
-    "name": { "ar": "أُمّ تالا", "he": "אִמָּא שֶׁל טָלָה", "en": "Tala’s mum", "da": "Talas mor" },
+    "ref": "guest-maya-mother",
+    "name": { "ar": "أُمّ مايا", "he": "אִמָּא שֶׁל מָאיָה", "en": "Maya’s mum", "da": "Majas mor" },
     "stage": "adult",
     "build": { "height": 0.95, "heads": 6, "girth": 0.5, "shoulders": 1.5 },
     "skin": "#c98e62",
@@ -53,6 +58,6 @@
     "top": { "style": "coat", "color": "#7a5a8a", "trim": "#f4ecd8", "pattern": "plain" },
     "bottom": { "style": "trousers", "color": "#3d3a4c" },
     "shoes": { "style": "shoes", "color": "#5b3420" },
-    "manner": "Background figure, never speaks. Watches from the bench with quiet pride; claps along softly; holds Tala's hand on the way home."
+    "manner": "Maya's mother, the builder (recurring guest, sheet guest-maya-mother-sheet.jpg in docs/film/cast/), here off duty. Background figure, never speaks. Watches from the bench with quiet pride; claps along softly; holds Maya's hand on the way home."
   }
 ]

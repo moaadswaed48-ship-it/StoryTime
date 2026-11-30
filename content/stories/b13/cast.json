@@ -1,17 +1,18 @@
 [
   {
-    "id": "b13-ilan",
-    "name": { "ar": "إِيلان", "he": "אִילָן", "en": "Ilan", "da": "Ilan" },
+    "id": "b13-amir",
+    "ref": "core-amir",
+    "name": { "ar": "أَمير", "he": "אָמִיר", "en": "Amir", "da": "Amir" },
     "stage": "child",
-    "build": { "height": 0.56, "heads": 4.3, "girth": 0.5, "shoulders": 1.1 },
-    "skin": "#e0ae86",
-    "hair": { "style": "curls", "color": "#4a2c20" },
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#f0c8a4",
+    "hair": { "style": "short", "color": "#14100e" },
     "eyes": { "color": "#3a2418", "size": 0.9 },
-    "brows": { "color": "#4a2c20", "weight": 0.5 },
-    "top": { "style": "tee", "color": "#d9603f", "trim": "#f4e3bd", "pattern": "plain" },
-    "bottom": { "style": "shorts", "color": "#4f6a4a" },
-    "shoes": { "style": "sandals", "color": "#7a4a2c" },
-    "manner": "A small, watchful four-year-old; sits very still when he is interested; nods to any rhythm he hears; when he must wait he hops from foot to foot."
+    "brows": { "color": "#14100e", "weight": 0.7 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c2602e" },
+    "bottom": { "style": "trousers", "color": "#b8ab92" },
+    "shoes": { "style": "shoes", "color": "#2a3560" },
+    "manner": "Excitable and impatient, but sits very still when he is interested; nods to any rhythm he hears; when he must wait he hops from foot to foot."
   },
   {
     "id": "b13-tiler",
@@ -26,7 +27,7 @@
     "bottom": { "style": "trousers", "color": "#6b5a48" },
     "shoes": { "style": "boots", "color": "#5b3420" },
     "extras": ["moustache"],
-    "manner": "A young man who works on his knees and whistles in time with his hands; chatty; laughs at his own mistakes without embarrassment; treats Ilan as a fellow worker."
+    "manner": "A young man who works on his knees and whistles in time with his hands; chatty; laughs at his own mistakes without embarrassment; treats Amir as a fellow worker."
   },
   {
     "id": "b13-neighbour",

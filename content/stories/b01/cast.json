@@ -1,17 +1,18 @@
 [
   {
-    "id": "b01-rafi",
-    "name": { "ar": "رافِي", "he": "רָפִי", "en": "Rafi", "da": "Rafi" },
+    "id": "b01-amir",
+    "ref": "core-amir",
+    "name": { "ar": "أَمير", "he": "אָמִיר", "en": "Amir", "da": "Amir" },
     "stage": "child",
-    "build": { "height": 0.63, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
-    "skin": "#c99069",
-    "hair": { "style": "curls", "color": "#2a1a14" },
-    "eyes": { "color": "#3a2418", "size": 0.86 },
-    "brows": { "color": "#2a1a14", "weight": 0.6 },
-    "top": { "style": "jumper", "color": "#d9823a", "trim": "#f6e6c4", "pattern": "stripes" },
-    "bottom": { "style": "trousers", "color": "#4a5a7a" },
-    "shoes": { "style": "boots", "color": "#6b4030" },
-    "manner": "Eager and proud of his job; points at things with his whole arm; when something goes wrong he frowns, takes a breath and tries again, slowly and very seriously."
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#f0c8a4",
+    "hair": { "style": "short", "color": "#14100e" },
+    "eyes": { "color": "#3a2418", "size": 0.9 },
+    "brows": { "color": "#14100e", "weight": 0.7 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c2602e" },
+    "bottom": { "style": "trousers", "color": "#b8ab92" },
+    "shoes": { "style": "shoes", "color": "#2a3560" },
+    "manner": "Eager and proud of his job; points at things with his whole arm; rushes at first, and when something goes wrong he frowns, takes a breath and tries again, slowly and very seriously."
   },
   {
     "id": "b01-aunt",
@@ -27,6 +28,6 @@
     "shoes": { "style": "boots", "color": "#4a3028" },
     "extras": ["hat", "bag"],
     "extraColors": { "hat": "#c9a66b", "bag": "#8a5a3a" },
-    "manner": "A shepherd who knows every goat by its face; carries a long wooden staff; calm and unhurried, she lets Rafi do the counting and laughs easily, a deep warm laugh."
+    "manner": "Amir's aunt, his mother's sister. A shepherd who knows every goat by its face; carries a long wooden staff; calm and unhurried, she lets Amir do the counting and laughs easily, a deep warm laugh."
   }
 ]

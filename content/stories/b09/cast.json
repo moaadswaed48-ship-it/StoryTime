@@ -1,21 +1,22 @@
 [
   {
-    "id": "b09-rita",
-    "name": { "ar": "رِيتا", "he": "רִיטָה", "en": "Rita", "da": "Rita" },
+    "id": "b09-amir",
+    "ref": "core-amir",
+    "name": { "ar": "أَمير", "he": "אָמִיר", "en": "Amir", "da": "Amir" },
     "stage": "child",
-    "build": { "height": 0.62, "heads": 4.5, "girth": 0.42, "shoulders": 1.12 },
-    "skin": "#c9875e",
-    "hair": { "style": "curls", "color": "#33201a" },
-    "eyes": { "color": "#3a2418", "size": 0.85 },
-    "brows": { "color": "#33201a", "weight": 0.55 },
-    "top": { "style": "jumper", "color": "#2f8f83", "trim": "#f4e3bd", "pattern": "plain" },
-    "bottom": { "style": "trousers", "color": "#4a4a6a" },
-    "shoes": { "style": "shoes", "color": "#c8453a" },
-    "manner": "Quick and determined; runs before she thinks; when cross she crosses her arms and pushes out her bottom lip; when an idea comes, her whole body jumps with it."
+    "build": { "height": 0.62, "heads": 4.5, "girth": 0.45, "shoulders": 1.15 },
+    "skin": "#f0c8a4",
+    "hair": { "style": "short", "color": "#14100e" },
+    "eyes": { "color": "#3a2418", "size": 0.9 },
+    "brows": { "color": "#14100e", "weight": 0.7 },
+    "top": { "style": "jumper", "color": "#6b7a3a", "trim": "#c2602e" },
+    "bottom": { "style": "trousers", "color": "#b8ab92" },
+    "shoes": { "style": "shoes", "color": "#2a3560" },
+    "manner": "Quick and impatient; runs before he thinks; when cross he crosses his arms and pushes out his bottom lip; when an idea comes, his whole body jumps with it. In the wind his heavy fringe blows forward over his face."
   },
   {
     "id": "b09-uncle",
-    "name": { "ar": "خالُها", "he": "הַדּוֹד", "en": "her uncle", "da": "hendes onkel" },
+    "name": { "ar": "خالُه", "he": "הַדּוֹד", "en": "his uncle", "da": "hans onkel" },
     "stage": "adult",
     "build": { "height": 1.02, "heads": 6, "girth": 0.5, "shoulders": 1.6 },
     "skin": "#b77a52",
@@ -27,6 +28,6 @@
     "shoes": { "style": "shoes", "color": "#5b3420" },
     "extras": ["beard", "scarf"],
     "extraColors": { "scarf": "#e9a23b" },
-    "manner": "Calm and patient; says very little; sits close instead of giving advice; his long scarf always blows with the wind, so it shows where the wind comes from."
+    "manner": "Amir's uncle, his mother's brother. Calm and patient; says very little; sits close instead of giving advice; his long scarf always blows with the wind, so it shows where the wind comes from."
   }
 ]
