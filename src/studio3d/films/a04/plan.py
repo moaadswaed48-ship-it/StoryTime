@@ -291,7 +291,7 @@ def build():
         n = secs * FPS
         sh = dict(id=sid, name=name, first=f, last=f + n - 1, render_first=f, render_last=f + n - 1, sync={})
         sh.update(framing=fields["framing"], angle=fields["angle"], lens_mm=fields["lens_mm"], move=fields["move"],
-                  focus=fields["focus"], characters=fields["characters"], light="morning",
+                  focus=fields["focus"], characters=fields["characters"], light="afternoon",
                   action=fields["action"], emotion=fields["emotion"], eyeline=fields["eyeline"])
         if "screen" in fields:
             sh["screen"] = fields["screen"]
@@ -461,10 +461,11 @@ def main():
                                                       "#7a5236 stick"]},
         },
         "light": {
-            "morning": "Spring morning. One warm low sun, 30 degrees up, from the front left of the main side-on "
-                       "view (world direction from -X, -Y); soft-edged shadows. The sun is fixed in the world, so a "
-                       "cut never moves it. Cameras look between +X and +Y (or across the path) so the key is "
-                       "always in front of the lens, never behind the characters' faces.",
+            "afternoon": "The storybook look's warm afternoon light (STYLE-TOON.md section 0.4): one golden sun "
+                         "#FFCF8E, 36 degrees up, soft-edged shadows, cool sky fill, warm ground glow, AgX grade. "
+                         "For this film the sun is turned once (turn +60) so it comes from up the hill (+X) and a "
+                         "little toward the camera side (-Y): the walkers climb toward it and their faces are lit in "
+                         "every side view. Fixed in the world, so a cut never moves it.",
         },
         "screenDirection": {
             "rule": "The path runs up the hill to frame right. Going up = L>R in every side view; the camera stays on "

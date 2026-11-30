@@ -9,9 +9,9 @@ and 5, `docs/film/STYLE-TOON.md`, `docs/film/CHARACTERS-A04.md` (design ideas on
 The author's text is not used or changed here (this story is StoryTime's own; no words appear in the picture).
 
 **Look.** The owner's 30 Nov reference (`docs/film/reference/owner-style-30nov.jpg`): soft rounded 3D, no bold
-outlines, big glossy eyes, warm golden sun with soft shadows, lush flowers, shallow focus. The surfaces and light are
-being upgraded in `src/studio3d/toon/` by the art-direction helper; this plan, the motion and the sound do not
-depend on them. Storyboard and motion tests were drawn in the earlier flat cel look and say so.
+outlines, big glossy eyes, warm golden sun with soft shadows, lush flowers, shallow focus. The film is drawn in the
+kit's final "storybook" look (`docs/film/STYLE-TOON.md` section 0). The storyboard (`storyboard.jpg`) and the first
+motion tests were drawn earlier in the flat cel look and say so; three shots were restaged after it (S4, S11, S16).
 
 ## 1. Three structures, and the choice
 
@@ -59,13 +59,16 @@ free arm wide. It sits at the emotional peak, after the three small discoveries,
 
 ## 5. Look
 
-- **Light key** (`shots.json` `light`): `morning`, one warm sun 30 degrees up from the front left of the main
-  side-on view (world direction from -X, -Y). Fixed in the world for the whole film; no time change.
+- **Light key** (`shots.json` `light`): `afternoon`, the storybook look's warm golden sun (36 degrees up, soft
+  shadows, cool sky fill, warm ground glow), turned once for this film so it comes from up the hill and a little
+  toward the camera side. The walkers climb toward it, so faces are lit in the side views. Fixed in the world for
+  the whole film; no time change. Cost of the choice: in S14 (from behind them) the sun's glow shows in the sky,
+  and in S9 and S11 (from up the path) the light comes from behind the camera's left shoulder.
 - **Palette**: characters exactly the hex values of `cast.json` (kit specs `SAMI`, `GRANDPA`); grass and hill bands,
   path, anemone red `#f23a3a`, butterfly yellow `#ffd92e`, ladybird `#e8281e`. Red is saved for the flowers and the
   ladybird. Sami's sky-blue shirt is never staged against bare sky.
-- **Lenses and camera height**: wides 28-35 mm, two-shots 45-50 mm, the feet and the hands 50-85 mm, the ladybird
-  100 mm. Camera at Sami's eye height (about 0.75 m) or lower, except S5 (over his shoulder, looking down the hill).
+- **Lenses and camera height**: wides 28-35 mm, two-shots and mediums 40-50 mm, the feet 50 mm, the ladybird a
+  35 mm lens at the leaf's height (so the two faces stay in the picture behind it). Camera at Sami's eye height (about 0.75 m) or lower, except S5 (over his shoulder, looking down the hill).
 - **Screen direction**: the path climbs to frame right. Uphill is L>R in every side view; the camera stays on the -Y
   side of the path, which is Grandpa's right and Sami's side, so Sami is always nearer the lens when they walk hand
   in hand. Neutral shots: S5 (Grandpa head-on), S14 (from behind). Sami's run back down in S9 is the one real R>L
@@ -81,19 +84,19 @@ Lives in `shots.json` (one source). Summary:
 | S1 | 1-192 | 8 | wide 30, locked | held hill, then the two walk in and stop |
 | S2 | 193-384 | 8 | two-shot 50, locked | Grandpa points up; Sami turns to look, "o" |
 | S3 | 385-552 | 7 | wide 32, pan | Sami bursts off like a little plane; the one fast pan |
-| S4 | 553-744 | 8 | full 40 low, locked | he stops dead on a bump, turns round, small worry |
+| S4 | 553-744 | 8 | full 40 low, locked (three-quarter front) | he stops dead on a bump, turns round, small worry |
 | S5 | 745-936 | 8 | over-shoulder 35 high, locked | far below, Grandpa climbs: stick, step |
 | S6 | 937-1080 | 6 | medium 50, locked | Sami calls with cupped hands |
 | S7 | 1081-1224 | 6 | medium 50 low, locked | Grandpa looks up, smiles, waves |
 | S8 | 1225-1416 | 8 | close 50 ground, truck | feet and stick: step... tap |
 | S9 | 1417-1632 | 9 | medium 45, locked then push | Sami runs back, takes his hand (the turn) |
 | S10 | 1633-1800 | 7 | wide 35, truck | slow, slow, together |
-| S11 | 1801-1992 | 8 | medium 50, locked | the butterfly at Sami's nose |
-| S12 | 1993-2184 | 8 | macro 100, locked | the ladybird on a leaf, faces soft behind |
-| S13 | 2185-2352 | 7 | medium 50, locked | the bee in the flower; Sami giggles |
+| S11 | 1801-1992 | 8 | two-shot 40, locked (head-on, from up the path) | the butterfly at Sami's nose |
+| S12 | 1993-2184 | 8 | insert 35 at ground level, locked | the ladybird on a leaf, faces soft behind |
+| S13 | 2185-2352 | 7 | medium 40, locked | the bee in the flower; Sami giggles |
 | S14 | 2353-2568 | 9 | wide 28, crane up | the red top (dissolve out) |
 | S15 | 2569-2760 | 8 | two-shot 45, locked | on the warm rock: breathing out |
-| S16 | 2761-2976 | 9 | insert 85, locked | the ladybird walks from his hand to Sami's |
+| S16 | 2761-2976 | 9 | medium-close 40 high, locked | resting; the ladybird walks from his hand to Sami's |
 | S17 | 2977-3168 | 8 | wide 30, locked | closing picture, held 6 s, fade out |
 
 ## 7. Beat sheet
@@ -199,6 +202,7 @@ The standing list in `.claude/skills/storytime-director/reference/review.md` sec
 - **Walking on a slope** with the kit's hose legs: feet are placed on the ground by the height function, but the
   steepest part of the hill (about 13 degrees) is where S4-S9 happen.
 - **Hand-holding** with mitten hands: the two hands are placed at one shared point; at close range (S9 push-in) they
-  may look like they touch rather than hold.
+  look like they touch rather than hold. The book's two-hands close-up (page 11) read as shapeless mittens at insert
+  size, so S16 shows the hands inside a closer two-shot instead.
 - **Render time**: the new look may cost more per picture than the cel look's 2-3 s; the time plan assumes locked
   shots are drawn once per held drawing (half the pictures).

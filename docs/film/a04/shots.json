@@ -36,7 +36,7 @@
   }
  },
  "light": {
-  "morning": "Spring morning. One warm low sun, 30 degrees up, from the front left of the main side-on view (world direction from -X, -Y); soft-edged shadows. The sun is fixed in the world, so a cut never moves it. Cameras look between +X and +Y (or across the path) so the key is always in front of the lens, never behind the characters' faces."
+  "afternoon": "The storybook look's warm afternoon light (STYLE-TOON.md section 0.4): one golden sun #FFCF8E, 36 degrees up, soft-edged shadows, cool sky fill, warm ground glow, AgX grade. For this film the sun is turned once (turn +60) so it comes from up the hill (+X) and a little toward the camera side (-Y): the walkers climb toward it and their faces are lit in every side view. Fixed in the world, so a cut never moves it."
  },
  "screenDirection": {
   "rule": "The path runs up the hill to frame right. Going up = L>R in every side view; the camera stays on the -Y side of the path (Sami's side, Grandpa's right), so Sami is always nearer the lens when they walk hand in hand. Shots from behind or head-on are neutral and say so.",
@@ -66,7 +66,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "The layered green hill in morning sun, the red patch on its top. 2.5 s with only the clouds and the flowers moving, then Grandpa and Sami walk in side by side from the left and stop at the foot of the path, turning a little toward each other.",
    "emotion": "Calm; a promise of something up there.",
    "eyeline": "Both look ahead along the path while walking; at the stop Sami looks up at Grandpa.",
@@ -96,7 +96,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Grandpa lifts his right arm and points up the hill (frame right, up). Then Sami's head turns slowly to follow; his mouth opens in a small 'o'. Hold on his face.",
    "emotion": "Wonder, a little secret shared.",
    "eyeline": "Grandpa looks up frame right along his arm; Sami first looks at Grandpa, then turns to look up frame right where he points.",
@@ -121,7 +121,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Sami bursts off up the path like a little plane, arms out; the camera pans with him (the one fast move of the film). Grandpa stays still at the left edge, then leaves the frame as the pan goes.",
    "emotion": "Pure speed and fun.",
    "eyeline": "Sami looks ahead up the hill; Grandpa watches him go.",
@@ -149,7 +149,7 @@
    "characters": [
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Sami runs in from the left onto a small bump, stops dead (a squash and a wobble), stands still, then turns round on screen to face down the hill. A small worried brow. Hold.",
    "emotion": "A first moment of noticing; a small, safe worry.",
    "eyeline": "Ahead while running; after the turn, down the hill (frame left), his face turned three-quarters toward us, slightly down.",
@@ -176,7 +176,7 @@
     "sami",
     "grandpa"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Over Sami's shoulder (his hand shading his eyes) we look down the hill: far below, small, Grandpa climbs slowly toward us, stick, step, stick, step.",
    "emotion": "Two speeds: he is fast, Grandpa is slow and far.",
    "eyeline": "Sami looks down the hill at Grandpa; Grandpa looks down at the path ahead.",
@@ -204,7 +204,7 @@
    "characters": [
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Sami cups his hands round his mouth and calls down the hill, rising on his toes.",
    "emotion": "Bright, eager.",
    "eyeline": "Down the hill, frame left and slightly down.",
@@ -228,7 +228,7 @@
    "characters": [
     "grandpa"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Grandpa, standing on the slope, lifts his face up the hill, smiles and waves his free right hand.",
    "emotion": "Warm, patient, unhurried.",
    "eyeline": "Up the hill, frame right and up (matching Sami's look down in S6).",
@@ -253,7 +253,7 @@
    "characters": [
     "grandpa"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Low and close on Grandpa's feet and stick, side-on, moving up the path: the stick lands, then the foot, slow and even, again and again.",
    "emotion": "Slow, even, untroubled.",
    "eyeline": "Feet only; no face in this shot.",
@@ -282,7 +282,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Sami runs back down from the right to Grandpa, stops, turns and puts his small hand into Grandpa's big hand. The camera pushes in slowly on the joined hands and holds there.",
    "emotion": "The turn of the story: tenderness.",
    "eyeline": "Sami looks up at Grandpa's face (frame right, up); Grandpa looks down at Sami (frame left, down).",
@@ -310,7 +310,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "From the side and a little ahead, the two walk up the hill hand in hand: Grandpa's long slow steps with the stick, Sami's little quick ones. The camera trucks exactly at their pace.",
    "emotion": "Content, rhythmic.",
    "eyeline": "Both look ahead up the path; once, Sami glances up at Grandpa.",
@@ -341,7 +341,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Hand in hand they walk toward us up the path and stop. A yellow butterfly lifts out of the grass and flutters in front of Sami's nose. Sami stops completely, mouth a small 'o'; Grandpa stops with him. Only the butterfly moves.",
    "emotion": "Discovery: going slowly, the world opens up.",
    "eyeline": "Sami follows the butterfly up to his nose (toward us, a little frame right); Grandpa looks down at it.",
@@ -372,7 +372,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Ground level, a big leaf; a red ladybird walks slowly across it. Behind, soft and large, the two faces lean in to look. Nobody touches it.",
    "emotion": "Hush, wonder.",
    "eyeline": "Both look down at the ladybird (toward the camera, slightly down).",
@@ -401,7 +401,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "A round bee bumbles into a red anemone and wiggles in it. Sami, crouched at a careful distance with his hands on his knees, giggles; Grandpa stands just behind, leaning on his stick, smiling down.",
    "emotion": "Playful.",
    "eyeline": "Sami looks at the bee in the flower (frame right); Grandpa looks down at Sami.",
@@ -431,7 +431,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Behind the two as they take the last steps to the top; the camera rises slowly over them and the whole hilltop of red anemones fills the picture. Sami flings his free arm wide.",
    "emotion": "Joy: the big reveal.",
    "eyeline": "Both look out over the red field.",
@@ -463,7 +463,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "They sit side by side on the big warm rock. Grandpa breathes out slowly, eyes closed. Then Sami leans his whole body against Grandpa's arm and breathes out too, copying him. Hold still.",
    "emotion": "Rest, contentment.",
    "eyeline": "Grandpa: eyes closed, face up to the sun; Sami looks up at Grandpa, then closes his eyes too.",
@@ -489,7 +489,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Closer and from a little above: the two rest on the rock, eyes closed, smiling, their hands side by side on the warm stone. The red ladybird walks off Grandpa's big hand and onto Sami's small one, where they touch.",
    "emotion": "Still and warm.",
    "eyeline": "Both rest with eyes closed, faces turned a little up to the sun.",
@@ -519,7 +519,7 @@
     "grandpa",
     "sami"
    ],
-   "light": "morning",
+   "light": "afternoon",
    "action": "Wide: the two small figures side by side on the rock on the red hilltop. A ladybird on a near flower opens its wings and flies off. Then nothing moves; the picture holds while the music ends.",
    "emotion": "Peace; the end.",
    "eyeline": "Both look out over the hill toward the camera.",

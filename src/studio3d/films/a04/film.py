@@ -330,7 +330,9 @@ def S3(ctx):
 def S4(ctx):
     ms = move("S4", "sami")
     ts = travel(ms)
-    S = Shot(ctx, (16, 34), keepout=[(27.6, -3.3, 0.8), (27.1, -2.4, 0.6), (26.6, -1.5, 0.5)], who=("sami",))
+    # nothing may stand between the lens and Sami's face while he runs in: keep the strip in front of his line clear
+    clear = [(27.6, -3.3, 0.8), (27.1, -2.4, 0.6), (26.6, -1.5, 0.5)] + [(x * 0.5, -1.35, 0.7) for x in range(42, 55)]
+    S = Shot(ctx, (16, 34), keepout=clear, who=("sami",))
     sami = S.sami
     stop, turn = ACT["stop_dead"], ACT["turn_round"]
     ex, ey = ms["_ends_at"]
@@ -439,7 +441,7 @@ def S7(ctx):
         u = up * (1 - low)
         w = math.sin(2 * math.pi * (f - wave) / 16.0) if wave <= f <= wave + 56 else 0.0
         rest = (-0.245, -0.02, 0.82)
-        high = (-0.38 + 0.07 * w, -0.2, 1.6)
+        high = (-0.5 + 0.08 * w, -0.26, 1.52)          # out to his side and forward: a wave, not a salute
         gp.pose(**stand(gp, lean=gait.lerp(7, 3, look), head=hd, hip=(0, 0, 0.005 * gait.breathe(f)),
                         r_hand=gait.lerp(rest, high, u), r_bend=(-1, 0.3, -0.2)))
         if f0 + 36 <= f < f0 + 110:
@@ -537,7 +539,7 @@ def S9(ctx):
 def S10(ctx):
     mg, ms = move("S10", "grandpa"), move("S10", "sami")
     tg, ts = travel(mg), travel(ms)
-    S = Shot(ctx, (27, 42), keepout=[])
+    S = Shot(ctx, (27, 42), keepout=[(x, -4.6, 1.4) for x in range(31, 40)])     # the camera's track
     f0 = ctx.first
 
     def draw(f):
