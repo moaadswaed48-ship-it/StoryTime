@@ -310,7 +310,7 @@ def S3(ctx):
 def S4(ctx):
     ms = move("S4", "sami")
     ts = travel(ms)
-    S = Shot(ctx, (16, 34), keepout=[(25.55, -4.0, 0.7)], who=("sami",))
+    S = Shot(ctx, (16, 34), keepout=[(27.6, -3.3, 0.8), (27.1, -2.4, 0.6), (26.6, -1.5, 0.5)], who=("sami",))
     sami = S.sami
     stop, turn = ACT["stop_dead"], ACT["turn_round"]
     ex, ey = ms["_ends_at"]
@@ -325,7 +325,7 @@ def S4(ctx):
         sq = K(f, [(stop, 0.84), (stop + 4, 1.07), (stop + 8, 0.97), (stop + 12, 1.0)])
         ln = K(f, [(stop, 12), (stop + 4, -6), (stop + 10, 2), (stop + 16, 0)])
         arm = K(f, [(stop, 1.0), (stop + 6, 0.55), (stop + 14, 0.0)])
-        h = K(f, [(t0, 90.0), (t0 + 12, 2.0), (turn, -90.0)], gait.smooth)
+        h = K(f, [(t0, 90.0), (t0 + 12, 20.0), (turn, -38.0)], gait.smooth)
         step = 0.03 * max(0.0, math.sin(math.pi * (f - t0) / 8.0)) if t0 <= f <= turn else 0.0
         side = 1 if ((f - t0) // 8) % 2 == 0 else -1
         sami.place(ex, ey, h, squash=sq)
@@ -337,7 +337,7 @@ def S4(ctx):
             x0, y0, z0 = pk[k]
             pk[k] = (x0, y0, z0 + step)
         if f >= t0 + 12:
-            pk["head"] = gait.lerp((0, 0, 0), (34, -8, -5), R(f, t0 + 12, turn + 4))
+            pk["head"] = gait.lerp((0, 0, 0), (38, -9, -5), R(f, t0 + 12, turn + 4))
         sami.pose(**pk)
         if f < t0:
             sami.face(f, mouth="o", brows=0.8, wide=1.06, blinks=False)
@@ -347,7 +347,7 @@ def S4(ctx):
             sami.face(f, mouth="worried", brows=0.25, brow_tilt=0.5)
 
     gz = G(26.0, -0.55)
-    S.camera("medium", 40, (25.55, -4.0, gz + 0.42), (25.35, -0.55, gz + 0.5), focus=(26.0, -0.55, gz + 0.5), depth=0.7)
+    S.camera("medium", 40, (27.6, -3.3, gz + 0.45), (25.75, -0.5, gz + 0.48), focus=(26.0, -0.55, gz + 0.5), depth=0.7)
     S.finish(draw, 1.0)
 
 
@@ -539,7 +539,7 @@ def S11(ctx):
     mg, ms = move("S11", "grandpa"), move("S11", "sami")
     tg, ts = travel(mg), travel(ms)
     ex = ms["_ends_at"]
-    S = Shot(ctx, (32, 44), keepout=[(38.75, -3.85, 0.6)])
+    S = Shot(ctx, (32, 44), keepout=[(40.1, -3.4, 0.6)])
     stop, up, nose = ACT["stop_look"], ACT["butterfly_up"], ACT["butterfly_nose"]
     gz = G(ex[0], ex[1])
     bf = props.butterfly((38.8, -1.1, G(38.8, -1.1) + 0.03), size=0.05, turn=-20, flap=10, tilt=0)
@@ -581,7 +581,7 @@ def S11(ctx):
             S.sami.face(f, mouth="smile", brows=0.3)
             S.gp.face(f, mouth="smile")
 
-    S.camera("medium", 40, (38.75, -3.85, gz + 0.62), (38.1, -0.35, gz + 0.82), focus=(38.1, -0.5, gz + 0.8),
+    S.camera("medium", 40, (40.1, -3.4, gz + 0.62), (38.0, -0.3, gz + 0.82), focus=(38.1, -0.5, gz + 0.8),
              depth=0.9)
     S.finish(draw, 1.0)
 

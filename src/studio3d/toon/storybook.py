@@ -589,9 +589,9 @@ def _sky(scene, p, sun_dir, plain=None):
         cr.interpolation = "EASE"
         cr.elements[0].position = 0.0
         cr.elements[0].color = lin(p["sky"][2])
-        cr.elements[1].position = 0.6
+        cr.elements[1].position = 0.8
         cr.elements[1].color = lin(p["sky"][0])
-        mid = cr.elements.new(0.2)
+        mid = cr.elements.new(0.3)
         mid.color = lin(p["sky"][1])
         t.link(z, ramp.inputs[0])
         col = ramp.outputs[0]
@@ -646,7 +646,7 @@ def studio(scene, backdrop="#f7ecd9"):
 
 
 GRADE = dict(look="AgX - Punchy", bloom=True, bloom_threshold=1.6, bloom_strength=0.12, bloom_size=0.35,
-             warm=(1.03, 1.0, 0.95))
+             warm=6900)      # warm: white-balance temperature; 6500 = neutral, higher = warmer picture
 
 
 def grade(scene):
@@ -661,6 +661,11 @@ def grade(scene):
         vs.view_transform = "Filmic"
     vs.exposure = TIMES[time]["exposure"]
     vs.gamma = 1.0
+    try:                                 # the gentle warm grade (not on the paper stage or at night)
+        vs.use_white_balance = bool(GRADE["warm"]) and time not in ("studio", "night")
+        vs.white_balance_temperature = float(GRADE["warm"] or 6500)
+    except (AttributeError, TypeError):
+        pass
     c = scene.cycles
     c.use_light_tree = False             # one lamp: nothing to choose between
     c.use_animated_seed = False          # the same grain pattern on every picture: it does not boil
@@ -823,6 +828,16 @@ def finish_character(ch):
     materials.paint(teeth, materials.flat(n + "_teeth", "#fff3e6"))
     ch.mouths["grin"].append(teeth)
     ch.parts.append(teeth)
+    # the top is a garment, not paint: a soft hem where it ends over the trousers or shorts
+    prof = s["torso"]
+    wz = s["waist"]
+    wr = next((r0 + (r1 - r0) * (wz - z0) / (z1 - z0) for (r0, z0), (r1, z1) in zip(prof, prof[1:]) if z0 <= wz <= z1), None)
+    if wr:
+        sxy = s.get("torso_xy", (1.0, 1.0))
+        hem = shapes.ring(n + "_hem", wr * 1.02, 0.011, loc=(0, 0, wz + 0.004), parent=ch.hips, plane="XY", segs=36,
+                          scale=(sxy[0], sxy[1]))
+        materials.paint(hem, ch.mats["top"])
+        ch.parts.append(hem)
     for o in ch.parts:      # small face parts never throw shadows on the face
         if any(k in o.name for k in ("_m_", "_brow", "_eyehappy", "_eyerest", "_nose")):
             o.visible_shadow = False

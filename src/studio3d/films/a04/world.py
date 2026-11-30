@@ -146,6 +146,8 @@ def build_path(colours):
     while x <= 64.5:
         pts.append((x, path_y(x)))
         x += 1.0
+    if materials.STATE["variant"] == "storybook":     # the storybook look's own path: pebbles, grass over its edges
+        return props.path(pts, lambda t: PATH_W if t < 0.92 else PATH_W * 0.8, H, colours)
     rows = []
     for (px, py) in pts:
         w = PATH_W if px < 56 else PATH_W * (1 - 0.25 * min(1.0, (px - 56) / 8))

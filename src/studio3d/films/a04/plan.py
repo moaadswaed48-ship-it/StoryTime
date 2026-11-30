@@ -62,7 +62,7 @@ SHOTS = [
         action="Sami runs in from the left onto a small bump, stops dead (a squash and a wobble), stands still, then "
                "turns round on screen to face down the hill. A small worried brow. Hold.",
         emotion="A first moment of noticing; a small, safe worry.",
-        eyeline="Ahead while running; after the turn, down the hill to frame left, slightly down.",
+        eyeline="Ahead while running; after the turn, down the hill (frame left), his face turned three-quarters toward us, slightly down.",
         screen={"sami": "L>R"}, crossing="Sami turns round on screen (through facing the camera) and then looks "
                                          "frame left; he does not travel that way in this shot.",
         why="Locked low camera: the stillness after the run is the point, so the camera stops with him. The turn "
