@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -332,6 +333,37 @@ function builtFiles(root: string): { path: string; text: string }[] {
   return files
 }
 
+/** Hash of every story picture, recording and film in content/stories (pages, cover, audio, film, activity). */
+function storyMediaHashes(): Map<string, string> {
+  const out = new Map<string, string>()
+  const walk = (dir: string) => {
+    for (const f of readdirSync(dir)) {
+      const p = join(dir, f)
+      if (statSync(p).isDirectory()) walk(p)
+      else if (/\.(webp|png|jpe?g|svg|mp3|m4a|mp4|webm)$/i.test(p)) out.set(createHash('sha256').update(readFileSync(p)).digest('hex'), p)
+    }
+  }
+  walk('content/stories')
+  return out
+}
+
+/** Built files whose bytes are a story's media file (rule 6: story pictures never ship in a launch build). */
+function mediaHits(root: string, media: Map<string, string>): string[] {
+  const found: string[] = []
+  const walk = (dir: string) => {
+    for (const f of readdirSync(dir)) {
+      const p = join(dir, f)
+      if (statSync(p).isDirectory()) walk(p)
+      else {
+        const src = media.get(createHash('sha256').update(readFileSync(p)).digest('hex'))
+        if (src) found.push(`${p.split(/[\\/]/).slice(-2).join('/')} = ${src}`)
+      }
+    }
+  }
+  walk(root)
+  return found
+}
+
 const hits = (files: { path: string; text: string }[], lines: string[]) =>
   lines.flatMap((l) => files.filter((f) => f.text.includes(l)).map((f) => `${f.path.split(/[\\/]/).slice(-2).join('/')}: ${l.slice(0, 50)}`))
 
@@ -358,6 +390,10 @@ test('a launch build publishes no story text and no test-mode backend, in any fi
     const lines = storyLines()
     expect(lines.length).toBeGreaterThan(1000)
     expect(hits(files, lines)).toEqual([])
+    // No story picture, recording or film either, under any name (compared by their bytes).
+    const media = storyMediaHashes()
+    expect(media.size).toBeGreaterThan(10)
+    expect(mediaHits(root, media)).toEqual([])
     // The test-mode backend's own keys (its accounts store and its test clock) are nowhere in the output.
     for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session']) {
       expect(files.filter((f) => f.text.includes(marker)).map((f) => f.path), marker).toEqual([])
@@ -377,6 +413,9 @@ test('the story-text scan is not blind: it finds the stories in the test-mode bu
   const js = builtFiles(root).filter((f) => f.path.endsWith('.js'))
   const found = hits(js, storyLines())
   expect(found.length).toBeGreaterThan(1000)
+  // The picture check is not blind either: the test-mode build carries the story pictures (B03's pages among them).
+  const pictures = mediaHits(root, storyMediaHashes())
+  expect(pictures.some((p) => p.includes('content/stories/b03/pages/'))).toBe(true)
   // The test build keeps the reader's test hook, which the browser tests use; the launch-build check above looks for it.
   expect(js.some((f) => f.text.includes('__reader'))).toBe(true)
 })

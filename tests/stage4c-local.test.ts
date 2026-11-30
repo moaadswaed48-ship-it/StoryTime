@@ -74,8 +74,12 @@ describe('all 45 stories are in the app', () => {
         expect(s.title.trim(), where).not.toBe('')
         expect(s.pages.map((p) => p.pageNo), where).toEqual(c.story.pages.map((p) => p.n))
         for (const p of s.pages) expect(p.display.trim().length, `${where} p${p.pageNo}`).toBeGreaterThan(0)
-        // No art, recording or film file exists yet: the screens show marked placeholders and "coming soon".
-        expect(s.pages.every((p) => p.pictureUrl === null && p.readAlong === null), where).toBe(true)
+        // A story's pictures come as a whole book (B03 is the first, 30 Nov) or not at all: then the screens show
+        // marked placeholders. No recording exists yet ("coming soon").
+        const drawn = s.pages.filter((p) => p.pictureUrl !== null).length
+        expect([0, s.pages.length], `${where} pictures`).toContain(drawn)
+        if (c.id === 'b03') expect(drawn, where).toBe(s.pages.length)
+        expect(s.pages.every((p) => p.readAlong === null), where).toBe(true)
         expect(s.film, where).toMatchObject({ videoUrl: null })
         expect(s.activity, where).not.toBeNull()
         expect(s.activity!.steps.length, where).toBeGreaterThan(0)

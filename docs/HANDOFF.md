@@ -1276,3 +1276,42 @@ and the test checkout after the price was removed (en; 390 and 1440).
 - Arabic style guide §1.5 now allows the cast names تيتا وداد and جدو نبيل (native editor to confirm).
 - Open: no native reader has seen the new Arabic and Hebrew wording; a09's bakery is drawn as a village bakery.
 - Next: the first fully illustrated book (master plan Step 2 pilot).
+
+## 30 Nov 2026 (late): Book pictures, the first illustrated book (B03 "The Chalk Sun")
+- All 13 pages drawn with Nano Banana Pro and in the reader (test backend only):
+  `content/stories/b03/pages/01..13.webp` (896 x 1200, 3:4, webp quality 80, 736 KB in all); `story.json`
+  `pages[].image` points at them. The local loader (`src/data/local/content.ts`) serves them as hashed build files only
+  after the access check; a launch build carries none (the rule-6 scan in `e2e/stage4b1.spec.ts` now also compares
+  every built file's bytes with every story picture, recording and film, and checks the test build is not blind).
+- How a page is drawn: `scripts/book-pages.py STORY OUTDIR [PAGES] --try N --extra-ref <approved page 1>` (key from
+  `GEMINI_KEY_FILE`, run with `python3 -I`; `NOTE="..."` adds a per-page line for a redraw). It builds the prompt from
+  the template in the script: approved look → the story's fixed place and props (`STORY[id]`) → ONLY the characters
+  the art note names, with their sheet look and the story's costume pieces (Maya's sun hat, Sari's helmet) → the art
+  note without its "Calm area" sentence → the calm band (top or bottom HALF, from `zone.v`; faces and action in the
+  middle two-thirds of the width, because a phone crops the sides) → no words or numbers. References sent: the
+  label-free style sheet, `a04-p5.jpg`, the named characters' sheets, the story's approved page 1 (and for the
+  finished-sun pages, page 11). For a new story, add its `STORY[...]` entry (place, props, costume) and any new core
+  character to `CORE`.
+- Cost and time: about 16 s per call, free allowance, no refusals. 23 calls for 13 pages (page 1 twice; pages
+  2, 3, 4, 5, 6, 8, 10, 12, 13 redrawn once; picked 1:t1 2:t2 3:t1 4:t2 5:t2 6:t2 7:t1 8:t1 9:t1 10:t2 11:t1 12:t2
+  13:t2). Looking, picking and redrawing took longer than drawing (about 1 hour for the book).
+- Weak points (all looked at in `qa/out/b03-book/` and `qa/out/b03-book/all/`, every page at 390 px in both languages):
+  - On a phone the words' band reaches about half the page. Page 1: Baba Karim's face is under the words (fine at 768
+    and 1440 px). Page 2: the lower half of the chalk sun is under the words. Page 5: Baba Karim is half covered.
+    These were drawn with a 40% calm band; the template now asks for half. Pages 1, 2 and 5 need a third try (the
+    two-try cap was kept).
+  - The story's "state" drifts: the sun already has beams on pages 3 and 6 (they come on page 9); on page 8 the grey
+    stripe is missing and the scooter stands instead of lying down; page 9's stripe is not grey. Say the sun's state
+    in every prompt (the template's `props` is one fixed line; a per-page state is the next improvement).
+  - Page 4's anger glow reads a little like flames. Page 1 shows a ground-floor-height balcony on a plain wall, not a
+    clear block of flats; later pages show more of the block.
+  - Pictures were checked by me only (faces, clothes, no extra people, hands, no text); no Haiku checker or fresh
+    reviewer yet. Nano Banana copied Baba Karim from the page-1 reference into page 8 once (rejected): keep "ONLY
+    these characters" and reject such tries.
+- Checks: typecheck clean; 556 unit tests pass; reader e2e (reader, stage4b1 incl. the rule-6 scans, stage4c, recheck-27nov, b03-book) 40 passed, 6 skipped (desktop-only checks on the phone project) (`tests/stage4c-local.test.ts` now allows a whole illustrated book);
+  `e2e/b03-book.spec.ts` (sign-up, test pass for 4-5, B03 at 390/768/1440 in English and Arabic, every story page
+  has its loaded webp, screenshots) passes.
+- To open it on the preview: sign up (any email, test mode), pick ages 4-5, start the trial, then buy a test pass for
+  ages 4-5 (B03 is not one of the three trial stories), open "The Chalk Sun". Preview republished 30 Nov.
+- Screenshots (git-tracked, forced past the qa/out ignore): `qa/out/b03-book/` (cover, page 1, middle, last at 390,
+  768, 1440 px, English and Arabic; at 1440 px "page1" is the spread of pages 2-3) and `qa/out/b03-book/all/`.
