@@ -25,3 +25,14 @@ Every session and helper reads this before building or drawing. His own words ar
 - He wants to see real options to choose a look, not abstract descriptions (inferred).
 - "i really don't know what is taking you so long!" (26 Nov): say early how long a job will take, and send something
   he can look at as soon as it exists.
+
+## THE target look (30 Nov 2026, his picture: `docs/film/reference/owner-style-30nov.jpg`)
+- "btw i want this style of cartoon remember that." The picture: a feature-film-style 3D cartoon. A toddler girl in a
+  pink dress and a baby elephant walk down a sunny garden path between flower beds and tiled-roof houses.
+- What defines it (my reading): soft rounded 3D forms; big glossy eyes with a coloured iris, a dark pupil and
+  catchlights; rosy cheeks; skin and hide that look soft and warm, not plastic; warm golden late-afternoon sun with
+  soft shadows; a saturated but natural palette (pink, green, sky blue, terracotta); lush foliage and flowers with
+  shallow focus (foreground flowers blurred); a cheerful, wide-open expression. No outlines.
+- This picture is a style reference only. It is never used in the product (it looks AI-made). Everything we ship is
+  still drawn in code.
+- It replaces the "SpongeBob" direction where they differ: no bold outlines, softer and more natural light.
