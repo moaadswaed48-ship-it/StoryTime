@@ -1383,3 +1383,63 @@ Status: DONE for the 45 library stories (the author's story is untouched, rule 3
   فتغني).
 - `storytool.py check` still reports "B03 page image must be null" (13 errors): the tool predates book pictures;
   to be updated when the B03 pages are redrawn.
+
+## 1 Dec 2026: landing page rebuilt around the old build's front end (Fable helper)
+
+Why: the owner said the first build's landing page "was much better than the empty, depressed landing page" of the
+rebuild. Comparison, with screenshots of both: `docs/landing/OLD-VS-NEW.md`.
+
+What the page is now (`src/routes/landing.tsx`, everything visual under `src/features/landing/`, own stylesheet
+`landing.css` scoped to `.lp`, so the app keeps its neutral look and the two do not look alike):
+1. **Hero:** the owner's book-mountain picture (the clean plate of his original, copied byte for byte from the old
+   branch; which file and why is in OLD-VS-NEW §4), golden light, butterflies, depth with the pointer or the tilt
+   of a phone, and the old "walk into the picture" scroll with the rising mist. The art is not mirrored for Arabic and
+   Hebrew: the picture slides aside and melts into the sky. The honest "ready today" line stays beside the headline.
+2. **Friends:** a wide family picture of the nine approved cast members and their nine faces (crops of the approved
+   sheets) with names from the dictionaries.
+3. **3D stage:** the old Sari model (`assets/sari.glb`) with its acting code (`sari/`: stand, wave, run, turn with a
+   finger, look at the pointer) beside the code-built figures (`HeroStage`, now with labels from the dictionaries;
+   sheets maya, lulu, hala, karim, widad, nabil, salma). three.js loads only when the stage nears the screen.
+4. **Inside a story:** the old scroll-dealt deck of cards, now four (read, listen, watch, do), with the A04 excerpt.
+5. Values, evidence (the same graph), steps, ages, passes with the cancellation link, questions, a closing call.
+   Words unchanged except the four story examples, whose names now match the recast stories.
+
+Pictures: 6 Nano Banana Pro calls were made for this page before the spending-cap notice (the family picture twice,
+four part cards); none after. They are not book pages (rule 6): they live in `src/features/landing/assets/`. Not
+checked by a Haiku checker; small drift seen by eye (Lulu's sandals, Jiddo's trousers).
+
+Rest states (rule 8): `motion.ts` switches motion on only for `(prefers-reduced-motion: no-preference) and
+(min-height: 540px)`. Otherwise nothing is pinned or hidden, the butterflies are still, Sari stands and moves only on
+a button. No WebGL: Sari's sheet picture and the pre-drawn stills (`src/hero3d/stills/`, redrawn for the seven sheets
+on the page with `node scripts/hero/shots.mjs stills --cast=all --ids=...`). GSAP loads after the page's load event.
+
+Fixed along the way: the 3D canvases' names were on a wrapper `<div>` (axe: prohibited attribute); they are now on
+the canvas (`HeroStage.tsx`, `SariCanvas.tsx`).
+
+Checks on the final code (1 Dec):
+- `nice -n 19 npm run typecheck`: 0 errors. `nice -n 19 npm test`: 561 passed in 44 files.
+- Playwright on a private build (`BUILD_DIR=qa/out/lpbuild E2E_PORT=4872`): `landing`, `stage4b1` (rule-6 scans,
+  launch build included), `a11y` (axe on every screen, keyboard) and `public`: **110 passed, 4 skipped, 0 failed**.
+  New landing tests: hero picture loaded, friends and names, Sari's stage (3D or picture, never empty), the dealt
+  cards with motion, and everything visible and unpinned with reduced motion.
+- Screenshots looked at, English and Arabic at 390, 768 and 1440 px: `qa/out/landing-compare/sheet-new-*.jpg`
+  (frames in `new/`; old build in `old/`, the page before in `before/`; `scripts/qa/landing-shots.mjs` takes them).
+  Also looked at: Hebrew at 1440, Danish with reduced motion at 390, the stage without WebGL.
+- Lighthouse, mobile: see the numbers in the commit after this one (run on the published preview).
+
+Weak points (honest):
+- **Speed:** the page is heavier than the word-only page was (about 1.1 MB uncompressed on first load against 0.55
+  MB; performance about 75 on the local uncompressed server against 98 to 100). The first picture is 60 KB on a phone;
+  the rest is the app's shared script and the motion library.
+- **Length:** about 16 phone screens (the plan asked for shorter than 15). The pinned hero and deck add scroll.
+- **The code-built figures look flat beside the Sari model.** Kept on the owner's word; worth showing him side by side.
+- **Not tested on a real iPhone or in Safari** (no WebKit here): the pinned sections, `svh` units, the tilt effect
+  (iOS asks permission for tilt, so it will simply not move there) and 3D speed are unproven on the device that
+  matters most.
+- **Header and footer are the shared plain ones**, only recoloured; on a phone the header (name, menu, four
+  languages, test notice) takes about 230 px above the hero.
+- **Fonts are still the system's** (the Arabic font choice is the owner's, U5).
+- **New words** in four languages have not been read by a native speaker (COPY-NOTES §6).
+- **Hero picture rights:** made with Nano Banana Pro from a MotionSites-style mock-up (old audit R3); to be checked
+  before launch with the other AI pictures.
+- No fresh-context reviewer has looked at the page yet.

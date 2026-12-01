@@ -91,3 +91,22 @@ book, a short film and an activity to share. The voice is left out of the hero o
 copywriting (diagnosis: blank brief; three-question gate; no AI tells), cro (one main action above the fold, trial
 terms near the top), marketing-psychology (no false scarcity or social proof), copy-editing, signup, pricing. All read
 as advice only; nothing was run or installed.
+
+---
+
+## 6. Words added and changed on 1 Dec 2026 (picture-led landing)
+
+- **New keys, four languages** (`landing-schema.ts`): `hero.pictureAlt`; `inside.{read,listen,watch,do}.picture`
+  (text alternatives of the four pictures); `friends` (title, lead, picture alternative, the nine cast names as in
+  `docs/film/cast/CAST.md`); `stage` (title, lead, Sari's three buttons, the hint, and the labels of the code-built
+  stage: ten movements, next, previous).
+- **Claims checked:** "return in story after story" is true of the recast library (CAST-MAP, all 45 stories); it does
+  not say "in every story", because heroes are not in all of them. The friends lead says "their families", since Maya
+  is not Sari's sister. No sentence about the 3D figures promises anything in the app.
+- **Four story examples updated to the recast stories** (the names in them had gone stale): the bus seat is Sari's
+  (B14), the shell is Maya's (B02), the keys are picked up by Lulu (A03), the pomegranates are shared out by Maya and
+  Sari (C01). The old woman draws her waves *under* his sun, as in the story.
+- **The closing section adds no words:** it repeats the headline and the trial line.
+- **For a native editor:** the Arabic stage lead is impersonal («يدور باللمس، ويلوّح ويركض عند الضغط على الأزرار»);
+  «والاختيار لكم» addresses the reader in the plural. Hebrew uses the impersonal plural («בוחרים דמות ותנועה»).
+  Danish names Layla without a title, as in CAST.md. None of these new lines has been read by a native speaker yet.

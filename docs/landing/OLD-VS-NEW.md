@@ -10,7 +10,8 @@ Screenshots (every screen while scrolling, 390 px and 1440 px):
   frames in `qa/out/landing-compare/old/`;
 - the rebuild before this work (Arabic): `qa/out/landing-compare/sheet-before-390.jpg`, `sheet-before-1440.jpg`,
   frames in `qa/out/landing-compare/before/`;
-- the page now: `qa/out/landing-compare/sheet-new-<lang>-<width>.jpg`, frames in `qa/out/landing-compare/new/`.
+- the page now (English and Arabic, 390, 768 and 1440 px): `qa/out/landing-compare/sheet-new-<lang>-<width>.jpg`,
+  frames in `qa/out/landing-compare/new/`.
 
 How they were taken: the old branch was built in a scratch worktree (`git worktree add`, `npm ci`, `vite build`,
 `vite preview`), the rebuild with `npm run build`; both were scrolled by `scripts/qa/landing-shots.mjs` in Chromium.
