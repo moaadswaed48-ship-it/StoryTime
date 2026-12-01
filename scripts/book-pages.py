@@ -63,7 +63,11 @@ STORY = {
                  11: 'block-establishing.jpg', 12: 'block-terrace.jpg', 13: 'block-entrance.jpg'},
         # Per-page lessons from earlier tries (said in that page's prompt).
         'notes': {
-            4: 'Show her anger only by her face, fists and shoulders and a soft warm-red colour wash in the air behind '
+            1: 'Maya is larger and closer, kneeling in the middle distance; her face, hands and the chalk box sit above '
+               'the middle of the page.',
+            3: 'The chalk sun lies in the UPPER half of the page (a higher camera looking down the courtyard); the '
+               'tyre mark is ONE single grey stripe; Maya stands fully inside the picture, not cut by its edge.',
+            4: 'The chalk sun with its stripe is visible in the UPPER half, beside Maya. Show her anger only by her face, fists and shoulders and a soft warm-red colour wash in the air behind '
                'her: NO flames, NO fire, NO glow around her body, exactly ONE Maya.',
         },
         # Prop and costume sheets, sent when the character who wears them is on the page.

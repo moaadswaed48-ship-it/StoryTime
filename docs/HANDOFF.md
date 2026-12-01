@@ -1345,6 +1345,11 @@ approved A04 golden look.
 - **Pages (NOT done):** 4 of 13 drawn once (`qa/out/b03-v2/p01..p04-t1.webp`). Page 1 passes my look (Maya a little
   small, her face near the half line). Page 2 and 3 fail: the sun has beams too early (stage text has since been made
   stricter). Page 4 fails: flames behind Maya (a no-flames note is now in the script). Pages 5-13 not drawn.
+- **Haiku checker (second pass, run on the 4 trial pages):** all four REDRAW. Page 1: Maya's hands and the chalk box
+  sit just below the half line (58-64% of the height). Page 2: beams too early. Page 3: beams too early, the stripe
+  looks like two tracks, the sun and scooter sit in the bottom half, Maya cut by the right edge. Page 4: flames, the
+  sun in the bottom half. Hat rule passed or could not be faulted on all four. These lessons are now page notes in the
+  script (`STORY['b03']['notes']`), ready for the next tries.
 - **Why it stopped:** Google answered HTTP 429 "Your project is temporarily rate-limited to prevent exceeding its
   monthly spending cap" (status RESOURCE_EXHAUSTED). The key's project has a spending cap, so these calls may not be
   free. Per the rule (429 or billing: stop and report) no more pictures were drawn. One test call ("a red apple") was
