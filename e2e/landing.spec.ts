@@ -110,3 +110,67 @@ test('the story excerpt appears only on the landing pages', async ({}, info) => 
     expect(hits.map((f) => f.replace(/\\/g, '/')), lang).toEqual([expect.stringMatching(new RegExp(`/${lang}/index\\.html$`))])
   }
 })
+
+/* ── The picture-led landing (1 Dec 2026): hero picture, the family of friends, the 3D stage, the dealt cards ── */
+
+test('the hero shows the book-mountain picture, and the page has the friends and the 3D stage', async ({ page }) => {
+  const errors = watchErrors(page)
+  const t = DICTS.en.landing
+  await page.goto('en/')
+  const hero = page.getByRole('img', { name: t.hero.pictureAlt })
+  await expect(hero).toBeVisible()
+  expect(await hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
+  await expect(page.getByRole('heading', { level: 2, name: t.friends.title })).toBeVisible()
+  const family = page.getByRole('img', { name: t.friends.pictureAlt })
+  await family.scrollIntoViewIfNeeded()
+  await expect(family).toBeVisible()
+  for (const name of Object.values(t.friends.names)) await expect(page.locator('.lp-faces').getByText(name, { exact: true })).toBeVisible()
+  // Sari's stage: his three big buttons, and either the 3D model or his picture (never an empty box).
+  await page.getByRole('heading', { level: 2, name: t.stage.title }).scrollIntoViewIfNeeded()
+  const sari = page.locator('.lp-sari__stage')
+  await expect(sari).toHaveAttribute('data-sari', /ready|flat/, { timeout: 30_000 })
+  if ((await sari.getAttribute('data-sari')) === 'ready') {
+    for (const b of [t.stage.stand, t.stage.wave, t.stage.run]) await expect(page.locator('.lp-sari__acts').getByRole('button', { name: b })).toBeVisible()
+    await page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.run }).click()
+    await expect(page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.run })).toHaveAttribute('aria-pressed', 'true')
+  } else await expect(page.getByRole('img', { name: t.stage.sariLabel })).toBeVisible()
+  // The code-built friends, with their labels in the page's language.
+  await expect(page.getByRole('region', { name: t.stage.labels.stage })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('button', { name: t.stage.labels.gestures.dance })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('with motion, the four parts are dealt one by one as the page scrolls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const t = DICTS.ar.landing.inside
+  await page.goto('ar/')
+  const section = page.locator('.lp-inside')
+  await expect(section).toHaveClass(/is-live/)
+  const track = page.locator('.lp-inside__track')
+  const place = (f: number) => track.evaluate((el, frac) => scrollTo(0, el.getBoundingClientRect().top + scrollY + ((el as HTMLElement).offsetHeight - innerHeight) * frac), f)
+  await place(0.02)
+  await expect(page.locator('.lp-part.is-on h3')).toContainText(t.read.name)
+  await place(0.98)
+  await expect(page.locator('.lp-part.is-on h3')).toContainText(t.do.name)
+  await expect(page.locator('.lp-part.is-on').getByText(t.do.text)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false)
+})
+
+test('with reduced motion nothing is pinned or hidden: every part and its words stand on the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const t = DICTS.da.landing
+  await page.goto('da/')
+  await page.waitForTimeout(800)
+  await expect(page.locator('.lp')).not.toHaveClass(/lp-live/)
+  await expect(page.locator('.lp-inside')).not.toHaveClass(/is-live/)
+  for (const k of ['read', 'listen', 'watch', 'do'] as const) {
+    await expect(page.getByText(t.inside[k].text)).toBeVisible()
+    await expect(page.getByRole('img', { name: t.inside[k].picture })).toBeVisible()
+  }
+  const state = await page.evaluate(() => ({
+    hero: getComputedStyle(document.querySelector('.lp-hero__pin')!).position,
+    hidden: [...document.querySelectorAll('[data-reveal]')].filter((el) => getComputedStyle(el).opacity !== '1').length,
+    flapping: document.querySelector('.lp-bf__wings')!.getAnimations().length,
+  }))
+  expect(state).toEqual({ hero: 'relative', hidden: 0, flapping: 0 })
+})

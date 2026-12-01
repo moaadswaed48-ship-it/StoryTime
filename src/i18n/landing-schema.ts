@@ -5,7 +5,8 @@
  * rule 4); the lines to revisit as production lands are listed in docs/landing/COPY-NOTES.md.
  */
 
-type Part = { name: string; text: string }
+/** `picture` is the text alternative of the part's picture on the landing page. */
+type Part = { name: string; text: string; picture: string }
 type Value = { value: string; group: string; text: string }
 type Step = { title: string; text: string }
 type QA = { q: string; a: string }
@@ -21,6 +22,8 @@ export type LandingDict = {
     note: string
     primary: string
     secondary: string
+    /** Text alternative of the hero picture (the owner's book-mountain picture). */
+    pictureAlt: string
   }
   /** "What is inside every story", shown through the pilot A04. */
   inside: {
@@ -42,6 +45,33 @@ export type LandingDict = {
     do: Part
     /** Honest status line: what exists today and what is still in production. */
     status: string
+  }
+  /** The recurring cast (docs/film/cast/CAST.md): the family picture and the nine names. */
+  friends: {
+    title: string
+    lead: string
+    pictureAlt: string
+    names: Record<'sari' | 'maya' | 'amir' | 'lulu' | 'mama' | 'baba' | 'teta' | 'jiddo' | 'layla', string>
+  }
+  /** The 3D stage: the Sari model (stand, wave, run) and the code-built figures (src/hero3d/HeroStage.tsx labels). */
+  stage: {
+    title: string
+    lead: string
+    sariLabel: string
+    hint: string
+    stand: string
+    wave: string
+    run: string
+    othersTitle: string
+    othersLead: string
+    labels: {
+      stage: string
+      choose: string
+      move: string
+      next: string
+      previous: string
+      gestures: Record<'wave' | 'dance' | 'jump' | 'clap' | 'spin' | 'bow' | 'cheer' | 'think' | 'peek' | 'hug', string>
+    }
   }
   values: {
     title: string

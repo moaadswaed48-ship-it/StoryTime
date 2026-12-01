@@ -98,6 +98,13 @@ export function HeroStage({ sheets, lang = 'en', initial, labels, mode: forced, 
   const shared = useRef<Shared>({ look: null, frozen: null, dirty: true }).current
   const invalidateRef = useRef<() => void>(() => {})
   const sheet = sheets[index] ?? sheets[0]
+  // the character's name labels the canvas itself (on the wrapper <div> it would name nothing)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const nameRef = useRef('')
+  nameRef.current = sheet?.name[lang] ?? ''
+  useEffect(() => {
+    canvasRef.current?.setAttribute('aria-label', sheet?.name[lang] ?? '')
+  }, [sheet, lang])
 
   // which mode: no WebGL → pictures; reduced motion → still poses; else live
   useEffect(() => {
@@ -300,9 +307,10 @@ export function HeroStage({ sheets, lang = 'en', initial, labels, mode: forced, 
               invalidateRef.current = () => state.invalidate()
               const el = state.gl.domElement
               el.setAttribute('role', 'img')
+              canvasRef.current = el
+              el.setAttribute('aria-label', nameRef.current)
               el.addEventListener('webglcontextlost', () => setMode('flat'))
             }}
-            aria-label={sheet.name[lang]}
           >
             <Scene rt={rt} shared={shared} animate={animate} />
           </Canvas>
