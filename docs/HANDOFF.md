@@ -1372,3 +1372,14 @@ Status: DONE for the 45 library stories (the author's story is untouched, rule 3
 - [ ] Not machine-checkable: whether each case ending is the grammatically right one. Every story was read once
       by the Arabic editor helper; a native Arabic editor still has to confirm (open words listed in the report).
 - Note: `storytool.py check` still exits 1 only on B03 "image must be null" (the B03 picture work), not on Arabic.
+
+## 1 Dec 2026: Arabic full marks reviewed
+- Full تشكيل in every voice copy (commit 49ee8bb; `storytool.py fullmarks`, `tests/arabic-full-marks.test.ts`).
+- A second reviewer (6 stories, word by word) found no real grammar errors. Kept by decision:
+  - جِدُّو is the cast NAME "Jiddo" (like تيتا), not the MSA common noun;
+  - the shadda+sukun on final doubled letters at a pause (about 150 places) is the F7 convention.
+- Put on the ElevenLabs pronunciation test (Stage 10): ّْ endings, شْشْشْ, pausal ـةْ, the sound words, and the 7
+  grammar questions in the 1 Dec editor report (B15 كبر, هيا + indicative/jussive, A07 أهدأ, C13 خمس رسومات, B04
+  فتغني).
+- `storytool.py check` still reports "B03 page image must be null" (13 errors): the tool predates book pictures;
+  to be updated when the B03 pages are redrawn.
