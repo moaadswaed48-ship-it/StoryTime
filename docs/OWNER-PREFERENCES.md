@@ -66,3 +66,10 @@ Every session and helper reads this before building or drawing. His own words ar
   `docs/film/cast/` (CAST.md) are the master reference. Teacher Layla stays as drawn, without a headscarf.
 - All languages equal (30 Nov): "make something that be applicable for all languages versions, non get special
   privileges, all the same." No language gets extra content, better pictures or earlier features.
+- Arabic vowel marks (1 Dec, his answer): FULL تشكيل in the voice copy (`speech`), so ElevenLabs never misreads a word;
+  lighter marks on screen (`text`) as before. "Arabic is a language that no one pays attention to… treat it well."
+- Pictures (30 Nov night): every page must be consistent and logical (same building, doors behind balconies, no hair
+  through hats) and must reach the warm golden, lush, depth-of-field look of the approved A04 pages. "Cheap and
+  generic" is rejected.
+- Landing (30 Nov night): the previous build's landing front end was "much better" than the current "empty,
+  depressed" one; keep the current good buttons.
