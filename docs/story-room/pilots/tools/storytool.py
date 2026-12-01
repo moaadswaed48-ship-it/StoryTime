@@ -5,6 +5,7 @@ folder against content/SCHEMA.md and the age briefs.
 
   python3 docs/story-room/pilots/tools/storytool.py build     # src/<id>.ar.json, src/<id>.he.json -> content/stories/<id>/
   python3 docs/story-room/pilots/tools/storytool.py check     # all checks, prints a report, exit 1 on any error
+  python3 docs/story-room/pilots/tools/storytool.py fullmarks # the full-marks rule (F0) on the Arabic voice copy, per story
 
 Arabic source files hold only the full layer (style-ar F1-F12) with two writer's markers that never reach the
 output:  "|" after a one-letter prefix (وَ| بِ| لِ| فَ| كَ|), so rule L8 can strip it;  "^" after a word whose
@@ -235,6 +236,147 @@ def ar_fully_marked(s):
     return errs
 
 
+# ---------------------------------------------------------------- Arabic: the full-marks measure (rule F0, 1 Dec 2026)
+# The owner's decision of 1 Dec 2026: the voice copy carries FULL tashkil. "Full" is defined in style-ar.md §2.1 (F0)
+# and README.md. The letters below are the ONLY ones allowed to stay bare; every other letter needs a vowel, a
+# tanwin, a sukun, or a shadda with one of those.
+FULL_EXCEPTIONS = [
+    'E1  ا  plain alif: long ā, the alif of al-, hamzat al-wasl, the alif after tanwin fatha (ـًا), the silent alif '
+    'after the plural و (ـُوا)',
+    'E2  آ  alif with madda (the madda is its mark)',
+    'E3  ى  alif maqsura (long ā at the end of a word)',
+    'E4  و  long ū: bare و right after a letter with damma',
+    'E5  ي  long ī: bare ي right after a letter with kasra',
+    'E6  ل  the lam of al- before a sun letter (the sun letter carries the shadda)',
+    'E7  the repeats in a stretched sound word (rule F13: three or more of one letter, e.g. وِييي)',
+]
+# Pausal exceptions (not letters but endings): E8 an item said on its own in a spoken list (counting aloud, a called-out
+# checklist, a clapped syllable) takes the pausal form before a comma too. Every other word before a comma keeps its
+# case ending (F7: a comma is not a pause).
+PAUSE_AFTER = re.compile(r'\s*(?:[.!؟?:»…]|$)')  # the end of a string (a title, a film line) is a pause too
+LIST_BEFORE = re.compile(r'(?:^|[،:«…!.؟])\s*$')
+LIST_AFTER = re.compile(r'\s*[،…]')
+VOWELS_ALL = set([FATHA, DAMMA, KASRA, SUKUN, TF, TD, TK])
+
+
+def ar_full_measure(s):
+    """Measure one voice string against the full-marks rule (F0).
+    Returns {'need': letters that need a mark, 'have': of those, how many carry one, 'problems': [...]}.
+    A problem is either a bare letter that needs a mark or a broken structural rule (pausal form, case ending on a
+    definite word or a ta marbuta in connected speech, sun-letter shadda, fatha before a long alif, shadda alone)."""
+    need = have = 0
+    probs = []
+    for wm in AR_WORD.finditer(s):
+        raw = wm.group(0)
+        if not re.search('[ء-ي]', raw):
+            continue
+        at_pause = bool(PAUSE_AFTER.match(s, wm.end()))
+        parts = raw.replace('^', '').split('|')
+        word = ''.join(parts)
+        stem_at = len(ar_clusters(''.join(parts[:-1]))) if len(parts) > 1 else 0
+        if raw.startswith('|') or not ar_clusters(word):
+            continue
+        cl = ar_clusters(word)
+        letters = [c for c, _ in cl]
+        stem = cl[stem_at:]
+        # the article: ال at the stem start, or ل after the prefix لِ (لِلْبَيْتِ، لِلشَّمْسِ)
+        art_lam = None
+        if len(stem) > 2 and stem[0][0] == 'ا' and stem[1][0] == 'ل' and SHADDA not in stem[1][1]:
+            art_lam = stem_at + 1  # (a lam with shadda is the relative pronoun: الَّذِي، الَّتِي)
+        elif stem_at and parts[-2].startswith('ل') and len(stem) > 1 and stem[0][0] == 'ل' and \
+                (SHADDA in stem[1][1] or stem[0][1] == [SUKUN]):
+            art_lam = stem_at
+        if art_lam is not None and art_lam + 1 < len(cl) and cl[art_lam][1] == [SUKUN] and \
+                cl[art_lam + 1][0] in SUN and SHADDA not in cl[art_lam + 1][1]:
+            art_lam = None  # a form-VIII verb, not the article: الْتَقَى، الْتَفَتَ (the article never puts sukun before a sun letter)
+        wasl_after_art = art_lam is not None and art_lam + 1 < len(cl) and cl[art_lam + 1][0] == 'ا'
+        for i, (c, m) in enumerate(cl):
+            prev = cl[i - 1] if i else None
+            nxt = cl[i + 1] if i + 1 < len(cl) else None
+            vow = [x for x in m if x in VOWELS_ALL]
+            if len(vow) > 1:
+                probs.append(f'{word}: two vowels on {c}')
+            if c == 'ا':
+                if m:
+                    probs.append(f'{word}: a mark on a plain alif (F5, F8)')
+                elif i > stem_at and not (wasl_after_art and i == art_lam + 1) and prev[0] != 'ا':
+                    # a long alif inside the word: the letter before carries fatha (or tanwin fatha, or it is the
+                    # silent alif after the plural و). Skipped: the first letter of a word (hamzat al-wasl, the
+                    # alif of al-), the wasl alif after al- (الِاثْنَانِ), and the repeats of a stretched alif (F13).
+                    if not (FATHA in prev[1] or TF in prev[1] or (prev[0] == 'و' and i == len(cl) - 1)):
+                        probs.append(f'{word}: no fatha before the long alif')
+                continue
+            if c in 'آى':
+                continue
+            if not m:
+                if c == 'و' and prev and DAMMA in prev[1]:
+                    continue
+                if c == 'ي' and prev and KASRA in prev[1]:
+                    continue
+                if i == art_lam and nxt and SHADDA in nxt[1]:
+                    continue
+                if prev and prev[0] == c and (letters[max(0, i - 2):i + 1] == [c] * 3 or letters[i - 1:i + 2] == [c] * 3):
+                    continue
+            need += 1
+            if vow:
+                have += 1
+            else:
+                probs.append(f'{word}: bare {c}' if not m else f'{word}: shadda without its vowel on {c}')
+        if art_lam is not None and art_lam + 1 < len(cl):
+            c, m = cl[art_lam + 1]
+            if c in SUN and SHADDA not in m:
+                probs.append(f'{word}: sun letter {c} after al- without shadda')
+            if c not in SUN and SUKUN not in cl[art_lam][1] and not (c == 'ا' and KASRA in cl[art_lam][1]):
+                probs.append(f'{word}: lam of al- before a moon letter without sukun')
+        last_c, last_m = cl[-1]
+        if at_pause:
+            if any(x in last_m for x in (FATHA, DAMMA, KASRA, TD, TK)):
+                probs.append(f'{word}: not pausal before a full stop, question, colon or closing quote (F7)')
+            elif last_c == 'ة' and TF in last_m:
+                probs.append(f'{word}: ta marbuta keeps tanwin at a pause; the pausal form is ـةْ (F7)')
+        elif SUKUN in last_m and len(cl) > 1 and not (LIST_BEFORE.search(s[:wm.start()]) and LIST_AFTER.match(s, wm.end())):
+            # (E8: an item said on its own in a spoken list, such as counting aloud, takes the pausal form even
+            # before a comma: «وَاحِدْ، اثْنَانْ، ثَلَاثَةْ…»)
+            if last_c == 'ة':
+                probs.append(f'{word}: ta marbuta with sukun in connected speech (needs its case ending, F6)')
+            elif art_lam is not None:
+                probs.append(f'{word}: definite word without its case ending in connected speech (F6)')
+        for j, (c, m) in enumerate(cl[:-1]):
+            if set(m) & {TD, TK} or (TF in m and cl[j + 1][0] not in 'اى'):
+                probs.append(f'{word}: tanwin inside the word')
+    for m in re.finditer('([ء-يً-ْ]+)ْ (ا)', s.replace('|', '').replace('^', '')):
+        probs.append(f'sukun before hamzat al-wasl: {m.group(0)}')
+    if 'ـ' in s:
+        probs.append('tatweel')
+    if 'ٱ' in s:
+        probs.append('alif wasla sign')
+    return {'need': need, 'have': have, 'problems': probs}
+
+
+def ar_spoken(src):
+    """Every string the voice reads in one Arabic source file: the title, each page, each film line."""
+    return [('title', src['title'])] + [(f"page {p['n']}", p['speech']) for p in src['pages']] + \
+        [(f['id'], f['speech']) for f in src['film']]
+
+
+def fullmarks(stories=None, quiet=False):
+    """Coverage of the full-marks rule per story; returns (rows, problems)."""
+    rows, problems = [], []
+    for sid in stories or STORIES:
+        f = SRC / f'{sid}.ar.json'
+        if not f.exists():
+            continue
+        need = have = 0
+        for tag, s in ar_spoken(json.loads(f.read_text('utf-8'))):
+            r = ar_full_measure(s)
+            need += r['need']
+            have += r['have']
+            problems += [f'{sid} {tag}: {e}' for e in r['problems']]
+        bad = sum(1 for p in problems if p.startswith(sid + ' '))
+        rows.append((sid, need, have, bad))
+    return rows, problems
+
+
 HE_LETTER = re.compile('[א-ת]')
 HE_VOWEL = set(chr(c) for c in range(0x05b0, 0x05bc)) | {'ׇ'}
 
@@ -351,10 +493,15 @@ def check():
                 src = json.loads((SRC / f'{sid}.ar.json').read_text('utf-8'))
                 for p, r in zip(d['pages'] + d['film'], src['pages'] + src['film']):
                     tag = p.get('n', p.get('id'))
-                    for e in ar_fully_marked(p['speech']):
+                    for e in ar_full_measure(r['speech'])['problems']:  # rule F0, measured on the source (it keeps the prefix markers)
                         E(f'ar {tag} {e}')
                     if ar_light(r['speech']) != p['text'] or ar_clean(r['speech']) != p['speech']:
                         E(f'ar {tag} regenerating the light layer from the full layer does not give the same text')
+                for e in ar_full_measure(src['title'])['problems']:
+                    E(f'ar title {e}')
+                need, have = map(sum, zip(*[(m['need'], m['have']) for m in (ar_full_measure(t) for _, t in ar_spoken(src))]))
+                report.append(f'- ar voice copy, full marks (F0): {have} of {need} letters that need a mark carry one '
+                              f'({100 * have / need:.1f}%)')
                 sa = src['activity']
                 for t in [sa[k] for k in ('goal', 'safety', 'forAdult', 'inClass')] + sa['materials'] + [x['caption'] for x in sa['steps']]:
                     for e in ar_fully_marked(re.sub(r'\d+', '', t)):
@@ -413,6 +560,17 @@ if __name__ == '__main__':
         STORIES[:] = ids
     if cmd == 'build':  # "build" = Arabic and Hebrew; "build ar" or "build he" = one language only
         build(tuple(a for a in rest if a in ('ar', 'he')) or ('ar', 'he'))
+    elif cmd == 'fullmarks':  # the full-marks rule (F0) on every Arabic voice string: coverage per story, then problems
+        rows, probs = fullmarks()
+        print('story  letters needing a mark  marked  coverage  problems')
+        for sid, need, have, bad in rows:
+            print(f'{sid}    {need:>6}  {have:>6}  {100 * have / need:6.1f}%  {bad}')
+        tn, th = sum(r[1] for r in rows), sum(r[2] for r in rows)
+        print(f'all    {tn:>6}  {th:>6}  {100 * th / tn:6.1f}%  {len(probs)}')
+        print('\nLetters allowed to stay bare:\n  ' + '\n  '.join(FULL_EXCEPTIONS))
+        for e in probs:
+            print('-', e)
+        sys.exit(1 if probs or th != tn else 0)
     elif cmd == 'light':
         for line in sys.stdin:
             print(ar_light(line.rstrip('\n')))

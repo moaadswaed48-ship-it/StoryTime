@@ -1360,3 +1360,15 @@ approved A04 golden look.
 - **Next:** once the owner confirms the key's cost (or raises the cap), run
   `GEMINI_KEY_FILE=... python3 -I scripts/book-pages.py b03 OUT 2 3 4 5 6 7 8 9 10 11 12 13 --try 2`, check each page
   against QC.md, run the Haiku checker, then swap all 13 in, flip the zones, run `e2e/b03-book.spec.ts`, republish.
+
+## Arabic voice copy: full vowel marks (1 Dec 2026)
+
+Status: DONE for the 45 library stories (the author's story is untouched, rule 3).
+- [x] Rule F0 written: `docs/story-room/README.md` ("Rule F0") and a pointer in `style-ar.md` §2.1.
+- [x] Check: `storytool.py fullmarks` (coverage per story + problems); `check` runs the same rule on titles, pages
+      and film lines; `tests/arabic-full-marks.test.ts`.
+- [x] Result: 51,628 of 51,628 letters that need a mark carry one (100% in every story); 21 pausal and
+      case-ending problems in 13 stories and one gender ending (C15 f14) fixed in the sources, Arabic rebuilt.
+- [ ] Not machine-checkable: whether each case ending is the grammatically right one. Every story was read once
+      by the Arabic editor helper; a native Arabic editor still has to confirm (open words listed in the report).
+- Note: `storytool.py check` still exits 1 only on B03 "image must be null" (the B03 picture work), not on Arabic.

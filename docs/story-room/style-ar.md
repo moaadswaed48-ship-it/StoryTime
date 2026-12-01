@@ -62,6 +62,10 @@ improve ElevenLabs pronunciation is unknown and must be tested [S that it is unk
 
 ### 2.1 The full layer: twelve rules
 
+**F0 (owner, 1 Dec 2026): the voice copy is fully marked.** F1 to F13 together define "full"; the exact rule, its
+eight exceptions (E1 to E8) and the machine check are in `README.md` (Rule F0). Run
+`python3 docs/story-room/pilots/tools/storytool.py fullmarks`: every story must show 100% and no problems.
+
 | # | Rule | Example |
 |---|---|---|
 | F1 | Every pronounced short vowel is written: fatha, damma, kasra. | كَتَبَ |

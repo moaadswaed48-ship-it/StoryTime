@@ -76,6 +76,45 @@ the 45 outlines and tightened the briefs and style guides; its findings and the 
 
 ---
 
+## Rule F0: what "full vowel marks" means in the Arabic voice copy (owner, 1 Dec 2026)
+
+The owner decided that the copy the narrator voice reads (`speech`) carries **full** تشكيل, so the voice never has to
+guess a word, while the on-screen copy (`text`) keeps its lighter marks (L1 to L8 in `style-ar.md`). "Full" means
+standard full vocalisation, and it is checked by a machine on every spoken string: each story's title, every page
+and every film line.
+
+1. **Every consonant carries its mark:** a vowel (fatha, damma, kasra), a sukun, or a shadda together with its
+   vowel. A shadda alone is not enough.
+2. **Case and mood endings everywhere** (إعراب, by the grammar of the sentence), except at a true pause: before
+   `. ! ? ؟ : » …` and at the end of a title or film line. There the pausal rule applies: a final short vowel or
+   tanwin with damma or kasra becomes sukun, ta marbuta becomes ـةْ, tanwin fatha stays ـًا. A comma is not a pause,
+   so a word before a comma keeps its ending; a definite word or a ta marbuta with sukun in the middle of a
+   sentence is an error.
+3. **Tanwin, hamza and madda:** tanwin fatha sits on the letter before the alif (شُكْرًا, never شكراً); hamzat
+   al-qat' is written with its hamza and its vowel (أَ أُ إِ ؤ ئ ء); hamzat al-wasl is a plain ا; madda is آ.
+   A word that ends in sukun before hamzat al-wasl takes a helping vowel (مِنَ الْبَيْتِ، قَالَتِ الْبِنْتُ).
+4. **Sun letters take shadda after al-** (الشَّمْسُ) and that lam stays bare; before a moon letter the lam takes
+   sukun (الْقَمَرُ); before hamzat al-wasl it takes kasra (الِاثْنَانِ).
+5. **Left bare, by standard full vocalisation, and only these:** E1 plain ا (long ā, the alif of al-, hamzat
+   al-wasl, the alif after tanwin fatha, the silent alif after the plural و); E2 آ; E3 ى; E4 و lengthening a damma;
+   E5 ي lengthening a kasra; E6 the lam of al- before a sun letter; E7 the repeats in a stretched sound word (F13).
+   The letter before a long ا, و or ي carries the matching short vowel.
+6. **Two spoken forms the check accepts on purpose:** E8 an item said on its own in a spoken list (counting aloud
+   «وَاحِدْ، اثْنَانْ، ثَلَاثَةْ», a whispered checklist, clapped syllables) takes the pausal form even before a
+   comma; a cited word is put in «» so it pauses (حِينَ أَقُولُ «ثَلَاثَةْ»).
+7. **A word a child's voice could misread is always fully marked,** which rules 1 to 5 already force: no letter is
+   left for the voice to guess (كُسِرَ, not a bare كسر).
+
+**The check:** `python3 docs/story-room/pilots/tools/storytool.py fullmarks` prints, per story, how many letters
+need a mark and how many carry one, then every problem; `check` runs the same rule and fails on any problem;
+`tests/arabic-full-marks.test.ts` pins what the rule accepts and rejects and requires 100% on every story. What no
+machine can check is whether an ending is the right one for the grammar; that stays with the writer and the
+native editor. First run, 1 Dec 2026: 51,628 of 51,628 letters already carried a mark (an earlier count of about 75%
+on B03 had counted every letter, long vowels included, which full vocalisation leaves bare); 21 pausal and
+case-ending problems in 13 stories were fixed, plus one gender ending (C15 f14).
+
+---
+
 ## Open questions for a native editor, per language
 
 ### Arabic
