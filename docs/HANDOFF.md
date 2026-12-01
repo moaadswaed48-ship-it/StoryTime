@@ -1319,3 +1319,39 @@ and the test checkout after the price was removed (en; 390 and 1440).
   ages 4-5 (B03 is not one of the three trial stories), open "The Chalk Sun". Preview republished 30 Nov.
 - Screenshots (git-tracked, forced past the qa/out ignore): `qa/out/b03-book/` (cover, page 1, middle, last at 390,
   768, 1440 px, English and Arabic; at 1440 px "page1" is the spread of pages 2-3) and `qa/out/b03-book/all/`.
+
+## 1 Dec 2026: B03 pictures, rebuild round (location bible, hat, QC) — STOPPED at the Google spending cap
+Owner's complaints on B03 (30 Nov): nonsense architecture (a balcony with no door, a different building on every
+page), Maya's hat with hair coming through it, many small uncaught mistakes, and flat cheap colour instead of the
+approved A04 golden look.
+- **Location bible (done):** `docs/film/places/PLACES.md` plus five pictures of ONE building and its courtyard
+  (`block-establishing`, `block-terrace`, `block-entrance`, `block-courtyard`, `block-drawing-spot`, all `.jpg`):
+  a low two-storey honey-cream Mediterranean block, terracotta roof, teal-green shutters; Sari's family's raised
+  ground-floor terrace with a clear glass door into the flat (left); arched teal door with three steps (centre);
+  Maya's shuttered windows (right); lamp post left of the steps, olive tree and bench right; sandstone paving; low
+  golden sun from the left. All five drawn first try and consistent with each other.
+- **Maya's hat (done):** `docs/film/props/maya-sunhat-sheet.jpg`. Fix: in hat stories her ponytail is LOW at the
+  nape and comes out below the brim; solid crown. It held on all four new pages drawn.
+- **QC checklist (done):** `docs/film/places/QC.md`, ten items, two passes per page (own look, then a fresh Haiku
+  checker given only the picture, the checklist and the references).
+- **Script (done):** `scripts/book-pages.py` now always sends the page's location view first, then the style sheet
+  and two golden A04 pages (`a04-p5`, `a04-p1b`), the cast sheets, and Maya's hat sheet; the place and light text
+  come from PLACES.md; per-page lessons go in `STORY[...]['notes']`; calls are paced (`PACE`, default 20 s); a refusal
+  prints its reason. B03 draws with the words' band at the BOTTOM half (`zone_v`), so faces stay in the top half on a
+  phone. **When the new pages go in, set every B03 page's `zone.v` in `story.json` to "bottom"** (left as it was for
+  now, because the live pages were drawn for the old bands). Art notes in `story.json` now say courtyard, raised
+  ground-floor terrace and entrance steps instead of city street, first-floor balcony and kerb (the story text in the
+  four languages is unchanged).
+- **Pages (NOT done):** 4 of 13 drawn once (`qa/out/b03-v2/p01..p04-t1.webp`). Page 1 passes my look (Maya a little
+  small, her face near the half line). Page 2 and 3 fail: the sun has beams too early (stage text has since been made
+  stricter). Page 4 fails: flames behind Maya (a no-flames note is now in the script). Pages 5-13 not drawn.
+- **Why it stopped:** Google answered HTTP 429 "Your project is temporarily rate-limited to prevent exceeding its
+  monthly spending cap" (status RESOURCE_EXHAUSTED). The key's project has a spending cap, so these calls may not be
+  free. Per the rule (429 or billing: stop and report) no more pictures were drawn. One test call ("a red apple") was
+  made after the first 429, before its text was seen; it succeeded. Calls this round: 10 pictures (5 places, 1 hat,
+  4 pages) plus that test call.
+- **Live book unchanged:** `content/stories/b03/pages/` still holds the old 13 pages; the preview was not republished.
+  Mixing 4 new pages with 9 old ones would bring back the "different place on every page" fault.
+- **Next:** once the owner confirms the key's cost (or raises the cap), run
+  `GEMINI_KEY_FILE=... python3 -I scripts/book-pages.py b03 OUT 2 3 4 5 6 7 8 9 10 11 12 13 --try 2`, check each page
+  against QC.md, run the Haiku checker, then swap all 13 in, flip the zones, run `e2e/b03-book.spec.ts`, republish.

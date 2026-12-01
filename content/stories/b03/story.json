@@ -7,7 +7,7 @@
   "pages": [
     {
       "n": 1,
-      "art": "A summer morning in a city street. A pale block of flats with a row of balconies (simple repeated rectangles); the pavement in front of it lies in the building's cool morning shade, while the road beyond is bright with sun. Maya, in a sun hat, kneels on the pavement beside an open box of coloured chalk sticks. On a first-floor balcony Sari’s father, Baba Karim, leans on the railing with a watering can by his pot plants, watching her. Feeling: easy, warm, the whole morning ahead. Calm area: the pale wall of the building across the top.",
+      "art": "A hot summer morning in the paved front courtyard of a low block of flats, in low golden sun. Maya, in her sun hat, kneels on the paving in front of the entrance steps beside an open box of coloured chalk sticks. On the raised ground-floor terrace balcony, in front of its glass door, Sari’s father, Baba Karim, leans on the railing with a watering can by his pot plants, watching her. Feeling: easy, warm, the whole morning ahead. Calm area: the pale wall of the building across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": "pages/01.webp"
     },
@@ -19,7 +19,7 @@
     },
     {
       "n": 3,
-      "art": "Sari, in a bike helmet, whizzes round the corner on his scooter, leaning forward, grinning, looking ahead down the street, not at the ground. His front wheel has just crossed the chalk sun, leaving a smudged grey stripe straight through the middle. A few curved speed lines behind him (no letters). Maya, at the edge of the picture, gasps. Feeling: a sudden, fast surprise. Calm area: the wall across the top.",
+      "art": "Sari, in a bike helmet, whizzes round the corner of the building on his scooter, leaning forward, grinning, looking ahead down the street, not at the ground. His front wheel has just crossed the chalk sun, leaving a smudged grey stripe straight through the middle. A few curved speed lines behind him (no letters). Maya, at the edge of the picture, gasps. Feeling: a sudden, fast surprise. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": "pages/03.webp"
     },
@@ -67,19 +67,19 @@
     },
     {
       "n": 11,
-      "art": "Wide: the finished chalk sun fills the pavement from the bench to the lamp post, its beams reaching to the kerb, wearing its sunglasses and smile; the grey stripe is the longest beam. Maya and Sari stand back side by side, chalky hands on hips. Feeling: amazed at what they made together. Calm area: the wall across the top.",
+      "art": "Wide: the finished chalk sun fills the pavement from the bench to the lamp post, its beams reaching towards the low front wall, wearing its sunglasses and smile; the grey stripe is the longest beam. Maya and Sari stand back side by side, chalky hands on hips. Feeling: amazed at what they made together. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": "pages/11.webp"
     },
     {
       "n": 12,
-      "art": "Baba Karim leans over the balcony railing, smiling broadly, one hand cupped to call down. Below, Maya and Sari look up and laugh. Feeling: warm, proud, the day turned good. Calm area: the plain pavement in the bottom band.",
+      "art": "Baba Karim leans over the terrace railing, smiling broadly, one hand cupped to call down. Below, Maya and Sari look up and laugh. Feeling: warm, proud, the day turned good. Calm area: the plain pavement in the bottom band.",
       "zone": { "side": "full", "v": "bottom", "size": "m" },
       "image": "pages/12.webp"
     },
     {
       "n": 13,
-      "art": "Maya and Sari sit side by side on the doorstep of the building, in the shade, chalky and happy, the scooter beside them. In front of them the giant chalk sun with the long grey beam through the middle. Last picture of the book: calm and bright. Calm area: the wall across the top.",
+      "art": "Maya and Sari sit side by side on the entrance steps of the building, in warm low sun, chalky and happy, the scooter beside them. In front of them the giant chalk sun with the long grey beam through the middle. Last picture of the book: calm and bright. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
       "image": "pages/13.webp"
     }
