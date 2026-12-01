@@ -1,0 +1,93 @@
+[
+  {
+    "url": "en/",
+    "performance": 75,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 6352,
+    "fcpMs": 1959,
+    "tbtMs": 116,
+    "cls": 0,
+    "kb": 1112,
+    "runs": [
+      {
+        "performance": 79,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 75,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 75,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "interactive",
+      "mainthread-work-breakdown",
+      "unused-javascript",
+      "document-latency-insight",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "max-potential-fid"
+    ]
+  },
+  {
+    "url": "ar/",
+    "performance": 72,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 6491,
+    "fcpMs": 2109,
+    "tbtMs": 191,
+    "cls": 0.007,
+    "kb": 1130,
+    "runs": [
+      {
+        "performance": 74,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 72,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 66,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "interactive",
+      "mainthread-work-breakdown",
+      "unused-javascript",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "max-potential-fid",
+      "forced-reflow-insight",
+      "total-blocking-time"
+    ]
+  }
+]

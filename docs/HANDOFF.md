@@ -1425,12 +1425,18 @@ Checks on the final code (1 Dec):
 - Screenshots looked at, English and Arabic at 390, 768 and 1440 px: `qa/out/landing-compare/sheet-new-*.jpg`
   (frames in `new/`; old build in `old/`, the page before in `before/`; `scripts/qa/landing-shots.mjs` takes them).
   Also looked at: Hebrew at 1440, Danish with reduced motion at 390, the stage without WebGL.
-- Lighthouse, mobile: see the numbers in the commit after this one (run on the published preview).
+- Lighthouse, mobile profile, median of 3 runs, home page in English / Arabic (`scripts/qa/lighthouse.mjs`):
+  - on the published preview (a real host, compressed): performance 98 / 94, accessibility 100 / 100, best practices
+    100 / 100, first big picture after about 2.1 / 2.3 s. Search score 66 there only because the preview is hidden
+    from search on purpose.
+  - on a local launch-style build (no compression, so slower than any real host): performance 75 / 72, accessibility
+    100, best practices 100, search 100.
+  Files: `qa/out/landing-compare/lighthouse-preview.json`, `lighthouse.json`.
+- Preview republished 1 Dec: https://moaadswaed48-ship-it.github.io/StoryTime/next/
 
 Weak points (honest):
-- **Speed:** the page is heavier than the word-only page was (about 1.1 MB uncompressed on first load against 0.55
-  MB; performance about 75 on the local uncompressed server against 98 to 100). The first picture is 60 KB on a phone;
-  the rest is the app's shared script and the motion library.
+- **Weight:** the page is heavier than the word-only page was (about 1.1 MB uncompressed on first load against 0.55
+  MB). On the real host it still scores 94 to 98; on a slow phone the Arabic page is the slower of the two.
 - **Length:** about 16 phone screens (the plan asked for shorter than 15). The pinned hero and deck add scroll.
 - **The code-built figures look flat beside the Sari model.** Kept on the owner's word; worth showing him side by side.
 - **Not tested on a real iPhone or in Safari** (no WebKit here): the pinned sections, `svh` units, the tilt effect
