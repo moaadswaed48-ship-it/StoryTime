@@ -1,0 +1,1 @@
+var e=e=>({side:e,action:`idle`,yaw:0,vel:0,dragging:!1,lastInput:0,shown:0,run:0,px:0,py:0,reduced:!1,introAt:0}),t=.38,n=.62,r=.0085,i=2600,a=e=>((e+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;export{e as a,i,t as n,a as o,n as r,r as t};
