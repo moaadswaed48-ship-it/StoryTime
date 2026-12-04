@@ -30,7 +30,8 @@ What the script checks for every story:
 - **Shape:** page numbers run 1..N; same page numbers, film line ids (in shot order) and step numbers in all four
   languages; cast ids equal the `cast.json` sheets; names given for every cast id in every language; speakers are
   `narrator` or a cast id; every line has an emotion; every sheet has the `Sheet` fields with hex colours; zones are
-  valid; `image` is null.
+  valid; `image` is null on every page, or every page names a file in the story's `pages/` folder that exists (a
+  book is drawn whole or not at all).
 - **Age limits** (from each brief): spreads; total words, words per spread and longest sentence. These are held for
   English and Danish. Arabic and Hebrew must stay under the cap and the sentence limit, because the briefs set word
   counts for English only. The checks also cover the film total against the brief's range and `targetSeconds` (each

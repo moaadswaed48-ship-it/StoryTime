@@ -4,7 +4,7 @@ export default {
   hero: {
     title: 'Read it, watch it, do it together',
     lead: 'Stories for ages 2 to 8 that teach respect and kindness. Each one will have a picture book, a short film and an activity to share.',
-    note: 'Ready today: the words and the activity of every story, in all four languages. Still being made: the pictures, the films and the narrator’s voice.',
+    note: 'Ready today: the words and the activity of every story, in all four languages, and every picture of one book, “The Chalk Sun”. Still being made: the pictures of the other books, the films and the narrator’s voice.',
     primary: 'Start the free trial',
     secondary: 'See plans',
     pictureAlt: 'A stack of old books on a green mountain top above the clouds, with butterflies around it.',
@@ -17,11 +17,11 @@ export default {
     storyLine: 'Sami runs up the hill to the red flowers, and Grandpa falls far behind.',
     excerptLabel: 'A page from the book',
     excerpt: 'Sami runs back down. He takes Grandpa’s hand. Slow, slow, together.',
-    read: { name: 'Read', text: 'The book, with pages that turn like paper. Today it holds the words; the pictures beside them are being drawn.', picture: 'Sari and Maya share a big picture book on the grass.' },
+    read: { name: 'Read', text: 'The book, with pages that turn like paper. One book, “The Chalk Sun”, has all its pictures; the pictures for the others are being drawn now.', picture: 'Sari and Maya share a big picture book on the grass.' },
     listen: { name: 'Listen', text: 'A narrator will read each page aloud, and the page can then turn by itself. The voice is not recorded yet.', picture: 'Jiddo Nabil tells a story, and Lulu listens with her eyes closed.' },
     watch: { name: 'Watch', text: 'A short film of the same story, being made now: Sami’s dash and Grandpa’s steps, until they walk at one pace.', picture: 'Mama Hala, Sari and Amir watch a film together on the sofa.' },
     do: { name: 'Do', text: 'The Looking Frame: tear the middle out of a paper plate, walk slowly outside hand in hand, and name what you see inside the frame.', picture: 'Maya looks at a butterfly through a paper-plate frame, hand in hand with Teta Widad.' },
-    status: 'Being made now: the first stories are written in all four languages. Their pictures, films and recorded voice are still in production.',
+    status: 'Being made now: the first stories are written in all four languages. One book, “The Chalk Sun”, has all its pictures; the other pictures, the films and the recorded voice are still in production.',
   },
   friends: {
     title: 'Friends to meet again and again',

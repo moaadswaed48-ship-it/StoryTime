@@ -404,6 +404,23 @@ def he_fully_marked(s):
     return errs
 
 
+def page_image_errors(base, pages):
+    """A book is either not drawn yet (every page's `image` is null) or fully drawn: every page's `image` is a file
+    under the story's own pages/ folder (e.g. "pages/01.webp") that exists on disk. A half-drawn book, a missing
+    file, or a path outside pages/ is an error."""
+    errs = [f'page {p["n"]} has no image field (null or a path)' for p in pages if 'image' not in p]
+    drawn = [p for p in pages if p.get('image') is not None]
+    for p in drawn:
+        img = p['image']
+        if not isinstance(img, str) or not re.fullmatch(r'pages/[A-Za-z0-9_-]+\.(webp|png|jpg|jpeg|svg)', img):
+            errs.append(f'page {p["n"]} image {img!r} is not a file in pages/')
+        elif not (base / img).is_file():
+            errs.append(f'page {p["n"]} image {img} is missing on disk')
+    if drawn and len(drawn) != len(pages):
+        errs.append(f'only {len(drawn)} of {len(pages)} pages are drawn (a book is drawn whole or not at all)')
+    return errs
+
+
 def check():
     errors, report = [], []
     for sid in STORIES:
@@ -426,8 +443,8 @@ def check():
             z = p['zone']
             if z['side'] not in ('start', 'end', 'full') or z['v'] not in ('top', 'middle', 'bottom') or z['size'] not in 's m l'.split():
                 E(f'page {p["n"]} bad zone')
-            if p.get('image', 'x') is not None:
-                E(f'page {p["n"]} image must be null')
+        for msg in page_image_errors(base, story['pages']):
+            E(msg)
         ids = [c['id'] for c in cast]
         if sorted(ids) != sorted(story['cast']):
             E('cast.json ids differ from story.cast')

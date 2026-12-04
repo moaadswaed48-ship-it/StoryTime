@@ -91,6 +91,7 @@ export default {
     saving: 'Gemmer…',
     offline: 'Du er offline. Intet kan gemmes, før forbindelsen er tilbage.',
     testMode: 'Testtilstand: konti og køb gemmes kun i denne browser. Der trækkes ingen penge, og der sendes ingen e-mail.',
+    testModeShort: 'Testtilstand: intet betales, ingen e-mail sendes.',
   },
   gate: {
     title: 'For voksne',

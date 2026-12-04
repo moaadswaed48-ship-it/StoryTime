@@ -198,6 +198,8 @@ export type AccountDict = {
     saving: string
     offline: string
     testMode: string
+    /** The test-mode notice in one short line (the landing page on a phone). */
+    testModeShort: string
   }
   gate: {
     title: string

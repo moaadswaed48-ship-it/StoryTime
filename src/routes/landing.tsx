@@ -75,7 +75,7 @@ export default function Landing() {
   return (
     <div ref={root} className="lp">
       <OfflineBanner />
-      <SiteHeader />
+      <SiteHeader compact />
       <main id="main">
         {/* 1. Hero: one main action, one secondary, and the honest line about what is ready. */}
         <Hero t={t.hero} motion={motion}>

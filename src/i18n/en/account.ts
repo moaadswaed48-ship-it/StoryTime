@@ -91,6 +91,7 @@ export default {
     saving: 'Saving…',
     offline: 'You are offline. Nothing can be saved until the connection is back.',
     testMode: 'Test mode: accounts and purchases are kept only in this browser. Nothing is charged and no email is sent.',
+    testModeShort: 'Test mode: nothing is charged, no email is sent.',
   },
   gate: {
     title: 'For adults',

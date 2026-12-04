@@ -4,7 +4,7 @@ export default {
   hero: {
     title: 'Én historie. Læs, se og leg sammen',
     lead: 'Historier til børn på 2 til 8 år om respekt og venlighed. Hver historie får en billedbog, en kort film og en aktivitet, I laver sammen.',
-    note: 'Klar i dag: ordene og aktiviteten i hver historie, på alle fire sprog. Bliver stadig lavet: billederne, filmene og fortællerens stemme.',
+    note: 'Klar i dag: ordene og aktiviteten i hver historie, på alle fire sprog, og alle billeder i én bog, »Kridtsolen«. Bliver stadig lavet: billederne til de andre bøger, filmene og fortællerens stemme.',
     primary: 'Start den gratis prøveperiode',
     secondary: 'Se pakkerne',
     pictureAlt: 'En stak gamle bøger på en grøn bjergtop over skyerne, med sommerfugle omkring.',
@@ -17,11 +17,11 @@ export default {
     storyLine: 'Sami løber op ad bakken mod de røde blomster, og bedstefar bliver langt tilbage.',
     excerptLabel: 'En side fra bogen',
     excerpt: 'Sami løber ned igen. Han tager bedstefars hånd. Langsomt, langsomt, sammen.',
-    read: { name: 'Læs', text: 'Bogen, hvor siderne vender som papir. I dag rummer den ordene; billederne ved siden af bliver tegnet nu.', picture: 'Sari og Maja deler en stor billedbog i græsset.' },
+    read: { name: 'Læs', text: 'Bogen, hvor siderne vender som papir. Én bog, »Kridtsolen«, har alle sine billeder; billederne til de andre bliver tegnet nu.', picture: 'Sari og Maja deler en stor billedbog i græsset.' },
     listen: { name: 'Lyt', text: 'En fortæller kommer til at læse hver side højt, og så kan siden vende af sig selv. Stemmen er ikke indtalt endnu.', picture: 'Bedstefar Nabil fortæller en historie, og Lulu lytter med lukkede øjne.' },
     watch: { name: 'Se', text: 'En kort film om den samme historie, som bliver lavet nu: Samis løb og bedstefars skridt, indtil de går i samme tempo.', picture: 'Mor Hala, Sari og Amir ser en film sammen i sofaen.' },
     do: { name: 'Gør', text: 'Kiggerammen: Riv midten ud af en papirtallerken, gå langsomt udenfor hånd i hånd, og sig navnet på det, der er inde i rammen.', picture: 'Maja ser på en sommerfugl gennem en ramme af en paptallerken, hånd i hånd med Bedste Widad.' },
-    status: 'Under arbejde: De første historier er skrevet på alle fire sprog. Billeder, film og indtalt stemme er stadig under produktion.',
+    status: 'Under arbejde: De første historier er skrevet på alle fire sprog. Én bog, »Kridtsolen«, har alle sine billeder; de andre billeder, film og indtalt stemme er stadig under produktion.',
   },
   friends: {
     title: 'Venner, man møder igen og igen',
