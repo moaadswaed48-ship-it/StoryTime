@@ -73,3 +73,6 @@ Every session and helper reads this before building or drawing. His own words ar
   generic" is rejected.
 - Landing (30 Nov night): the previous build's landing front end was "much better" than the current "empty,
   depressed" one; keep the current good buttons.
+- Arabic font: Noto Naskh Arabic (chosen 4 Dec). He saw it on the landing page and a book page at weight 400 for
+  text and 600 for headings, and hated the old bold system font. Buttons and labels 500; never 700 to 900 in Arabic;
+  Western digits (123).

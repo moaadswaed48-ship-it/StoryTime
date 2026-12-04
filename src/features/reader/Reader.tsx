@@ -12,7 +12,8 @@ import { layoutZone, scriptOf, TEXT_SCALES } from '@/reader/zone'
 import { IconArrow, IconAutoFlip, IconClose, IconPause, IconPlay, IconTextLarger, IconTextSmaller } from '@/features/family/icons'
 import { usePrefs, useReducedMotion } from '@/features/family/prefs'
 import { FullscreenButton } from '@/features/classroom/Classroom'
-import { measureAt, paintPage, PAPER_RGB, type PaintSpec } from './paint'
+import { clearMeasures, measureIn, paintPage, PAPER_RGB, type PaintSpec } from './paint'
+import { arabicFontReady } from '@/ui/fonts'
 import { PageView, type PageModel } from './PageView'
 import { useVoice } from './useVoice'
 import './reader.css'
@@ -88,12 +89,29 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   // page leaving: a child who presses Forward on the title page can press Back at once.
   const [aim, setAim] = useState<number | null>(null)
 
+  // An Arabic book is set in Noto Naskh Arabic (owner, 4 Dec): once its faces have loaded, the lines are measured
+  // again in it (until then they were measured in a stand-in font, and the painted pages are redrawn).
+  const [fontsLoaded, setFontsLoaded] = useState(0)
+  useEffect(() => {
+    if (lang !== 'ar') return
+    let live = true
+    void arabicFontReady().then(() => {
+      if (!live) return
+      clearMeasures()
+      setFontsLoaded((n) => n + 1)
+    })
+    return () => {
+      live = false
+    }
+  }, [lang])
+
   const layouts = useMemo(() => {
     if (!stage) return []
+    const measure = (text: string, px: number) => measureIn(lang, text, px)
     return content.pages.map((p) =>
-      layoutZone({ pageW: stage.pageW, pageH: stage.pageH, zone: p.zone, rtl, group, scale: prefs.textScale, script: scriptOf(lang), text: p.display, measure: measureAt, classroom }),
+      layoutZone({ pageW: stage.pageW, pageH: stage.pageH, zone: p.zone, rtl, group, scale: prefs.textScale, script: scriptOf(lang), text: p.display, measure, classroom }),
     )
-  }, [stage, content.pages, rtl, group, prefs.textScale, lang, classroom])
+  }, [stage, content.pages, rtl, group, prefs.textScale, lang, classroom, fontsLoaded])
 
   const credit = content.credit === 'author' ? dict.stories.doors.authorCredit : dict.stories.doors.storyCredit
   const models: PageModel[] = useMemo(() => pages.map((p): PageModel => {
@@ -127,10 +145,10 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   const specFor = useCallback((i: number): PaintSpec => {
     const m = models[i]
     if (!m || m.kind === 'blank') return { kind: 'blank' }
-    if (m.kind === 'end') return { kind: 'end', text: t.theEnd, rtl }
-    if (m.kind === 'title') return { kind: 'title', img: imageFor(m.picture), title: m.title, credit: m.credit, rtl }
-    return { kind: 'story', img: imageFor(m.picture), layout: m.layout, rtl }
-  }, [models, imageFor, rtl, t.theEnd])
+    if (m.kind === 'end') return { kind: 'end', text: t.theEnd, rtl, lang }
+    if (m.kind === 'title') return { kind: 'title', img: imageFor(m.picture), title: m.title, credit: m.credit, rtl, lang }
+    return { kind: 'story', img: imageFor(m.picture), layout: m.layout, rtl, lang }
+  }, [models, imageFor, rtl, t.theEnd, lang])
   const specRef = useRef(specFor)
   specRef.current = specFor
 

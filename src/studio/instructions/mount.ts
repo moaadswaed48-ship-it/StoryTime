@@ -14,7 +14,8 @@ import { DIRECTIONS } from './index'
 import type { ActivityId, Card, CardKey } from './types'
 
 const LATIN = "'Andika', 'Atkinson Hyperlegible Next', 'Inter', system-ui, sans-serif"
-const ARABIC = "'Noto Kufi Arabic', 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', 'DejaVu Sans', sans-serif"
+/** Arabic: Noto Naskh Arabic, the site's Arabic font (owner, 4 Dec), never heavier than 600. */
+const ARABIC = "'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', 'DejaVu Sans', sans-serif"
 const HEBREW = "'Noto Sans Hebrew', 'Arial Hebrew', 'Segoe UI', 'DejaVu Sans', sans-serif"
 export const fontFor = (lang: Lang) => (lang === 'ar' ? ARABIC : lang === 'he' ? HEBREW : LATIN)
 
@@ -54,7 +55,7 @@ export function mountCard(root: HTMLElement, dirId: DirectionId, activityId: Act
   const words = document.createElement('figcaption')
   words.textContent = card.caption[lang]
   const sizeK = lang === 'ar' ? 1.04 : 1
-  const type = `margin:0;font-family:${fontFor(lang)};font-weight:${cap.weight};color:${cap.color};line-height:${rtl ? 1.4 : 1.16};text-align:center;text-wrap:balance;letter-spacing:${rtl ? 'normal' : '-0.005em'}`
+  const type = `margin:0;font-family:${fontFor(lang)};font-weight:${lang === 'ar' ? Math.min(600, cap.weight) : cap.weight};color:${cap.color};line-height:${lang === 'ar' ? 1.6 : rtl ? 1.4 : 1.16};text-align:center;text-wrap:balance;letter-spacing:${rtl ? 'normal' : '-0.005em'}`
   let zone: HTMLElement
   if (cap.place === 'over' && cap.box) {
     const b = card.n === 0 && cap.box0 ? cap.box0 : cap.box
@@ -153,7 +154,7 @@ export function mountSet(root: HTMLElement, dirId: DirectionId, o: SetOpts = {})
     age.style.cssText = `flex:none;font-weight:800;font-size:${cols > 1 ? 1.9 : 3.8}cqw;padding:.25em .7em;border-radius:99em;background:#33283a;color:#fff8ea;font-family:${LATIN};direction:ltr`
     const title = document.createElement('h2')
     title.textContent = a.title[lang]
-    title.style.cssText = `margin:0;font-weight:800;font-size:${cols > 1 ? 3 : 5.6}cqw;line-height:1.2`
+    title.style.cssText = `margin:0;font-weight:${lang === 'ar' ? 600 : 800};font-size:${cols > 1 ? 3 : 5.6}cqw;line-height:${lang === 'ar' ? 1.5 : 1.2}`
     head.append(age, title)
     wrap.appendChild(head)
     const grid = document.createElement('div')

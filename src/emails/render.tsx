@@ -71,7 +71,7 @@ export function buildEmail<T extends TemplateId>(template: T, lang: Lang, params
   const f = (s: string) => fmt(s, values)
   const stories = Array.isArray(p.stories) ? (p.stories as string[]) : []
   const body = b.body.flatMap((line): (string | ReactElement)[] => {
-    if (line === '{stories}') return [<ul key="stories" style={{ margin: '0 0 14px', paddingInlineStart: '22px' }}>{stories.map((s, i) => <li key={i} style={{ fontSize: '16px', lineHeight: '1.6' }}>{s}</li>)}</ul>]
+    if (line === '{stories}') return [<ul key="stories" style={{ margin: '0 0 14px', paddingInlineStart: '22px' }}>{stories.map((s, i) => <li key={i} style={{ fontSize: '16px', lineHeight: lang === 'ar' ? '1.8' : '1.6' }}>{s}</li>)}</ul>]
     if (line === '{reply}') return String(p.reply ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
     return [f(line)]
   })

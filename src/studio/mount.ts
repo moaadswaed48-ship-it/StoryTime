@@ -61,7 +61,7 @@ export function mountScene(root: HTMLElement, id: string, o: MountOpts = {}): Mo
       p.lang = lang
       p.dir = rtl ? 'rtl' : 'ltr'
       p.textContent = w.text[lang]
-      p.style.cssText = `position:relative;margin:0;padding:0 1.6cqw;box-sizing:border-box;font-family:${fontFor(lang)};font-size:${(w.size ?? 0.021) * (lang === 'ar' ? 1.06 : 1) * 100}cqw;line-height:${rtl ? 1.62 : 1.5};font-weight:500;color:#3a2238;text-align:start;text-wrap:pretty;white-space:pre-line`
+      p.style.cssText = `position:relative;margin:0;padding:0 1.6cqw;box-sizing:border-box;font-family:${fontFor(lang)};font-size:${(w.size ?? 0.021) * (lang === 'ar' ? 1.06 : 1) * 100}cqw;line-height:${lang === 'ar' ? 1.8 : rtl ? 1.62 : 1.5};font-weight:${lang === 'ar' ? 400 : 500};color:#3a2238;text-align:start;text-wrap:pretty;white-space:pre-line`
       zone.append(wash, p)
       box.appendChild(zone)
     }

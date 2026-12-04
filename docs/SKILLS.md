@@ -132,6 +132,12 @@ Not installed: the `resend` SDK. The Resend transport (`src/emails/send.ts`) cal
 |---|---|---|---|
 | `media-chrome` (+ its one dependency `ce-la-react` 0.3.2, BSD-3-Clause) | 4.19.4 (released 23 Oct 2026; 4.19.5 is under two weeks old) | The film player (`src/features/film/`), the verdict above | No install scripts in either package. No hard-coded hosts in the code. The only `fetch` is in `media-theme-element`, which loads a theme template from an address the page gives it (not used here). No storage or cookie access. Loaded only inside the signed-in app (a lazy chunk). |
 
+## Arabic font: `@fontsource/noto-naskh-arabic` (read 4 Dec 2026, the owner's choice of 4 Dec)
+
+| Package | Version (pinned) | Why | What was checked |
+|---|---|---|---|
+| `@fontsource/noto-naskh-arabic` | 5.3.0 (published July 2026) | Noto Naskh Arabic for every Arabic word on the site, self-hosted (no request to Google when a visitor opens a page) | Packed with `npm pack` and read before installing. Licence OFL-1.1 (font, `LICENSE` in the package); package metadata OFL-1.1. Contents: 30 CSS files, 40 font files (`woff`, `woff2`), 3 JSON, 2 SCSS, 1 empty type file (`export {}`), README and CHANGELOG. **No JavaScript at all, no install or postinstall scripts, no dependencies.** Every `url()` in the CSS points to a file inside the package (`./files/...`); the only web address anywhere is a GitHub issue link inside an SCSS `@warn` message (not used). Installed with `--save-exact --ignore-scripts`. We import only `arabic-400.css`, `arabic-500.css` and `arabic-600.css` (Arabic letters only, about 53 to 57 KB each as `woff2`); the Latin, math and symbol subsets and the 700 weight are never loaded. |
+
 ## Lemo-Opuscar film-style library (read 25 Nov 2026, trial only, not installed in the project)
 
 **What it is:** github.com/lemomo-ai/lemo-opuscar, commit `8ca0dd805e214bcc1d30714cd5b9d21cc02a454b` (version 2.0.0). A library of 99 film styles for coding agents: each style has a `STYLE.md` and a demo film drawn in code (canvas, WebGL/three.js), rendered by a headless browser and muxed with ffmpeg, with music from sample libraries or code synthesis. Cloned into the session scratch folder, never into this repository.

@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { ZoneLayout } from '@/reader/zone'
+import type { Lang } from '@/i18n/config'
+import { ARABIC_FONT } from '@/ui/fonts'
 
 /**
  * The look of a book page, shared by the two ways it is shown: as real DOM text at rest (PageView) and painted into
@@ -10,29 +12,40 @@ export const PAPER = '#fbf8f1'
 export const PAPER_RGB: [number, number, number] = [0xfb / 255, 0xf8 / 255, 0xf1 / 255]
 export const INK = '#26221d'
 export const WASH_ALPHA = 0.9
+/** Page text weight: 500 in Latin and Hebrew; Arabic in Noto Naskh Arabic at its regular 400 (owner, 4 Dec). */
 export const TEXT_WEIGHT = 500
+export const textWeight = (lang: Lang): number => (lang === 'ar' ? 400 : TEXT_WEIGHT)
 
 let fontFamily = 'system-ui, sans-serif'
-/** The reader's font: the page's own font stack (no brand fonts yet). */
-export function readerFont(): string {
+/** The reader's font: the page's own font stack, and Noto Naskh Arabic for an Arabic book (whatever the site's language). */
+export function readerFont(lang?: Lang): string {
+  if (lang === 'ar') return ARABIC_FONT
   if (typeof document !== 'undefined') fontFamily = getComputedStyle(document.body).fontFamily || fontFamily
   return fontFamily
 }
 
 let ctx: CanvasRenderingContext2D | null = null
 const widths = new Map<string, number>()
-/** Width of a run of text at a size, in the reader's font (canvas measure, cached). */
-export function measureAt(text: string, px: number): number {
-  const key = `${px}|${text}`
+/** Forgets measured widths (call once a web font has loaded, so lines are measured in it, not in a stand-in). */
+export function clearMeasures() {
+  widths.clear()
+}
+/** Width of a run of text at a size, in the reader's font for `lang` (canvas measure, cached). */
+export function measureIn(lang: Lang, text: string, px: number): number {
+  const key = `${lang}|${px}|${text}`
   const hit = widths.get(key)
   if (hit !== undefined) return hit
   if (!ctx) ctx = document.createElement('canvas').getContext('2d')
   if (!ctx) return text.length * px * 0.55
-  ctx.font = `${TEXT_WEIGHT} ${px}px ${readerFont()}`
+  ctx.font = `${textWeight(lang)} ${px}px ${readerFont(lang)}`
   const w = ctx.measureText(text).width
   if (widths.size > 4000) widths.clear()
   widths.set(key, w)
   return w
+}
+/** Width of a run of text at a size, in the site's font (a book in Latin or Hebrew script). */
+export function measureAt(text: string, px: number): number {
+  return measureIn('en', text, px)
 }
 
 /** CSS for the paper wash: paper colour, faded to nothing over `fade` px at every edge (bands reach past the page). */
@@ -128,9 +141,9 @@ function drawWash(g: CanvasRenderingContext2D, l: ZoneLayout) {
 }
 
 export type PaintSpec =
-  | { kind: 'story'; img: HTMLImageElement | null; layout: ZoneLayout; rtl: boolean }
-  | { kind: 'title'; img: HTMLImageElement | null; title: string; credit: string; rtl: boolean }
-  | { kind: 'end'; text: string; rtl: boolean }
+  | { kind: 'story'; img: HTMLImageElement | null; layout: ZoneLayout; rtl: boolean; lang?: Lang }
+  | { kind: 'title'; img: HTMLImageElement | null; title: string; credit: string; rtl: boolean; lang?: Lang }
+  | { kind: 'end'; text: string; rtl: boolean; lang?: Lang }
   | { kind: 'blank' }
 
 /** Paints one page at `w × h` device px; `scale` is device px per CSS px. */
@@ -144,14 +157,15 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
   g.scale(scale, scale)
   const cw = w / scale
   const ch = h / scale
-  const family = readerFont()
+  const lang = spec.kind === 'blank' ? undefined : spec.lang
+  const family = readerFont(lang)
   if (spec.kind === 'story') {
     if (spec.img?.complete && spec.img.naturalWidth) drawCover(g, spec.img, cw, ch)
     else if (!spec.img) drawPlaceholder(g, cw, ch)
     const l = spec.layout
     drawWash(g, l)
     g.fillStyle = INK
-    g.font = `${TEXT_WEIGHT} ${l.fontSize}px ${family}`
+    g.font = `${lang ? textWeight(lang) : TEXT_WEIGHT} ${l.fontSize}px ${family}`
     g.textBaseline = 'middle'
     g.direction = spec.rtl ? 'rtl' : 'ltr'
     g.textAlign = spec.rtl ? 'right' : 'left'

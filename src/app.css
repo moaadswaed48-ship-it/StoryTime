@@ -1,8 +1,14 @@
 @import 'tailwindcss';
+/* Arabic: Noto Naskh Arabic, chosen by the owner on 4 Dec 2026. Self-hosted from @fontsource (OFL-1.1), Arabic
+   letters only (Latin letters and digits in Arabic text fall back to the stack below, so digits stay Western). Only
+   the three weights the site uses; nothing is fetched from Google. */
+@import '@fontsource/noto-naskh-arabic/arabic-400.css';
+@import '@fontsource/noto-naskh-arabic/arabic-500.css';
+@import '@fontsource/noto-naskh-arabic/arabic-600.css';
 
 /*
  * Neutral tokens only. The brand (colour, type, shape) is decided in Stage 2; nothing here is a design choice.
- * Fonts are the platform's own until then.
+ * Fonts are the platform's own until then, except Arabic: Noto Naskh Arabic, the owner's choice (4 Dec).
  */
 @theme {
   --color-paper: oklch(0.985 0 0);
@@ -12,6 +18,8 @@
   --color-line: oklch(0.87 0 0);
   --color-focus: oklch(0.55 0.14 255);
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'DejaVu Sans', sans-serif;
+  /* Keep in step with ARABIC_FONT in src/ui/fonts.ts (the reader paints with it). */
+  --font-arabic: 'Noto Naskh Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'DejaVu Sans', sans-serif;
   --radius-control: 0.75rem;
 }
 
@@ -25,6 +33,31 @@
   }
   body {
     min-height: 100dvh;
+  }
+  /* Arabic in Noto Naskh Arabic (owner, 4 Dec): body 400, labels and buttons 500, headings 600, never heavier.
+     Tailwind's bold, extrabold and black step down to 600 in Arabic; a weight above 600 asked for anywhere else
+     picks the 600 face, and the browser never fakes a heavier one. Line height 1.8 so the vowel marks never clip. */
+  :lang(ar) {
+    font-family: var(--font-arabic);
+    font-synthesis-weight: none;
+    --font-weight-bold: 600;
+    --font-weight-extrabold: 600;
+    --font-weight-black: 600;
+    --text-xs--line-height: 1.8;
+    --text-sm--line-height: 1.8;
+    --text-base--line-height: 1.8;
+    --text-lg--line-height: 1.75;
+    --text-xl--line-height: 1.6;
+    --text-2xl--line-height: 1.5;
+    --text-3xl--line-height: 1.45;
+    --text-4xl--line-height: 1.4;
+  }
+  :lang(ar) :is(b, strong, th) {
+    font-weight: 600;
+  }
+  body:lang(ar),
+  :lang(ar) :is(p, dd, blockquote) {
+    line-height: 1.8;
   }
   /* Never letter-space Arabic or Hebrew. */
   :lang(ar),

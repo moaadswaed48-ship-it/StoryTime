@@ -39,6 +39,12 @@
   background: rgb(0 0 0 / 0.62);
   color: #fff;
 }
+/* Arabic captions in Noto Naskh Arabic (owner, 4 Dec), regular weight, with room for the vowel marks. */
+.film-frame video:lang(ar)::cue {
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  line-height: 1.8;
+}
 .film-frame .film-big-play {
   --media-button-icon-height: 44px;
   width: 88px;

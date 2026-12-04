@@ -3,7 +3,7 @@ import { dirOf, type Lang } from '@/i18n/config'
 import type { ZoneLayout } from '@/reader/zone'
 import { ArtPlaceholder } from '@/features/family/Placeholder'
 import { IconArrow } from '@/features/family/icons'
-import { INK, PAPER, TEXT_WEIGHT, washStyle } from './paint'
+import { INK, PAPER, textWeight, washStyle } from './paint'
 
 /**
  * One page as real DOM: the picture filling the page, the paper wash, and the words over it as selectable text that
@@ -95,7 +95,7 @@ export const PageView = memo(function PageView({ page, box, lang, activeWord, en
         data-min-font={l.minFont}
         data-overflow={l.overflow ? 'true' : 'false'}
       >
-        <p style={{ fontSize: l.fontSize, lineHeight: `${l.lineHeight}px`, fontWeight: TEXT_WEIGHT }}>
+        <p style={{ fontSize: l.fontSize, lineHeight: `${l.lineHeight}px`, fontWeight: textWeight(lang) }}>
           {l.lines.map((line, li) => (
             <span key={li} className="block whitespace-nowrap">
               {line.split(' ').map((word, wi, all) => {

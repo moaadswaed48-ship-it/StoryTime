@@ -11,6 +11,9 @@ const INK = '#1f1f1f'
 const MUTED = '#5a5a5a'
 const LINE = '#dedede'
 const FONT = "-apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', Arial, sans-serif"
+/** Arabic: the site's Noto Naskh Arabic first (owner's choice, 4 Dec), where the reader has it installed; email apps
+ * cannot load our self-hosted font, so web-safe faces that carry Arabic follow. Never heavier than 600. */
+const FONT_AR = "'Noto Naskh Arabic', 'Geeza Pro', 'Arabic Typesetting', Tahoma, Arial, sans-serif"
 
 export type Row = { label: string; value: string; placeholder?: boolean }
 
@@ -32,7 +35,8 @@ export function EmailLayout(props: {
 }) {
   const dir = dirOf(props.lang)
   const align = dir === 'rtl' ? 'right' : 'left'
-  const text = { color: INK, fontSize: '16px', lineHeight: '1.6', margin: '0 0 14px', textAlign: align } as const
+  const ar = props.lang === 'ar'
+  const text = { color: INK, fontSize: '16px', lineHeight: ar ? '1.8' : '1.6', margin: '0 0 14px', textAlign: align } as const
   const small = { color: MUTED, fontSize: '13px', lineHeight: '1.55', margin: '0 0 8px', textAlign: align } as const
   return (
     <Html lang={props.lang} dir={dir}>
@@ -41,11 +45,11 @@ export function EmailLayout(props: {
         <meta name="color-scheme" content="light only" />
         <meta name="supported-color-schemes" content="light" />
       </Head>
-      <Body style={{ backgroundColor: '#f4f4f2', fontFamily: FONT, margin: 0, padding: '20px 10px' }}>
+      <Body style={{ backgroundColor: '#f4f4f2', fontFamily: ar ? FONT_AR : FONT, margin: 0, padding: '20px 10px' }}>
         <Preview>{props.preview}</Preview>
         <Container dir={dir} style={{ backgroundColor: '#ffffff', border: `1px solid ${LINE}`, borderRadius: '12px', maxWidth: '560px', padding: '28px 24px' }}>
           <Text dir={dir} style={{ ...small, fontWeight: 600, letterSpacing: dir === 'rtl' ? 'normal' : '0.02em', margin: '0 0 20px' }}>StoryTime</Text>
-          <Heading as="h1" dir={dir} style={{ color: INK, fontSize: '22px', lineHeight: '1.35', margin: '0 0 18px', textAlign: align }}>{props.heading}</Heading>
+          <Heading as="h1" dir={dir} style={{ color: INK, fontSize: '22px', lineHeight: ar ? '1.6' : '1.35', ...(ar ? { fontWeight: 600 } : {}), margin: '0 0 18px', textAlign: align }}>{props.heading}</Heading>
           <Text dir={dir} style={text}>{props.greeting}</Text>
           {props.body.map((b, i) => (typeof b === 'string' ? <Text key={i} dir={dir} style={{ ...text, whiteSpace: 'pre-line' }}>{b}</Text> : <Section key={i} dir={dir}>{b}</Section>))}
           {props.rows && props.rows.length > 0 && (
@@ -63,7 +67,7 @@ export function EmailLayout(props: {
           )}
           {props.cta && (
             <Section dir={dir} style={{ margin: '8px 0 20px', textAlign: align }}>
-              <Button href={props.cta.href} style={{ backgroundColor: INK, borderRadius: '10px', boxSizing: 'border-box', color: '#ffffff', display: 'inline-block', fontSize: '16px', fontWeight: 600, padding: '14px 22px', textDecoration: 'none' }}>
+              <Button href={props.cta.href} style={{ backgroundColor: INK, borderRadius: '10px', boxSizing: 'border-box', color: '#ffffff', display: 'inline-block', fontSize: '16px', fontWeight: ar ? 500 : 600, padding: '14px 22px', textDecoration: 'none' }}>
                 {props.cta.label}
               </Button>
               {props.linkFallback && (

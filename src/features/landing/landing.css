@@ -64,12 +64,17 @@
   font-weight: 700;
   line-height: 1.25;
 }
-.lp :lang(ar) :is(.lp-h1, .lp-h2),
 .lp :lang(he) :is(.lp-h1, .lp-h2),
-.lp:lang(ar) :is(.lp-h1, .lp-h2, .lp-close__title),
 .lp:lang(he) :is(.lp-h1, .lp-h2, .lp-close__title) {
   font-weight: 700;
   line-height: 1.24;
+}
+/* Arabic: Noto Naskh Arabic (owner, 4 Dec). Its marks sit high and low, so the big titles get more air; weights are
+   the site's Arabic ones (titles 600, buttons and labels 500, never 700 to 900). The full list is at the end. */
+.lp :lang(ar) :is(.lp-h1, .lp-h2),
+.lp:lang(ar) :is(.lp-h1, .lp-h2, .lp-close__title) {
+  font-weight: 600;
+  line-height: 1.45;
 }
 .lp-lead {
   max-width: 38rem;
@@ -1213,4 +1218,24 @@
 }
 .lp > footer {
   margin-block-start: 0;
+}
+
+/* ── Arabic weights (owner, 4 Dec: Noto Naskh Arabic at 400 for text, 600 for titles; never 700 to 900) ──── */
+.lp :is(.lp-h3, .lp-story__title, .lp-part__n, .lp-steplist__n, .lp-age dt, .lp-passes__len):lang(ar),
+.lp .lp-inside.is-live .lp-part__txt .lp-h3:lang(ar) {
+  font-weight: 600;
+}
+.lp :is(.lp-cta, .lp-chip, .lp-hero__trial, .lp-faces li, .lp-sari__acts button, .lp-tabs li, .lp-evidence__own):lang(ar) {
+  font-weight: 500;
+}
+.lp :is(.lp-lead, .lp-hero__lead, .lp-card, .lp-evidence__txt, .lp-steplist li, .lp-ticks li, .lp-excerpt blockquote):lang(ar),
+.lp .lp-inside.is-live .lp-part__txt:lang(ar) {
+  line-height: 1.8;
+}
+.lp .lp-excerpt blockquote:lang(ar) {
+  font-weight: 400;
+}
+.lp .lp-close__title:lang(ar) {
+  font-weight: 600;
+  line-height: 1.45;
 }
