@@ -1470,3 +1470,28 @@ Finished from the unchecked work-in-progress commit 34a3ac5 (kept as it was; che
   (`BUILD_DIR=qa/out/lpbuild E2E_PORT=4892`): 83 passed, 1 skipped; `storytool.py check` exit 0. Screenshots looked
   at: `qa/out/landing-fix-3dec/{en,ar}-{390,768,1440}-{top,read-card}.jpg`.
 - Not done: no fresh-context reviewer; not seen on a real iPhone.
+
+## 4 Dec 2026: Arabic font, Noto Naskh Arabic (owner's choice, U5)
+- **Package:** `@fontsource/noto-naskh-arabic` 5.3.0, pinned, OFL-1.1, installed with `--ignore-scripts` after a full
+  read of the packed files (CSS and font files only, no JavaScript, no scripts, no outside addresses; `docs/SKILLS.md`).
+  Only the Arabic subset at 400, 500 and 600 is imported (`src/app.css`); nothing is fetched from Google.
+- **Where:** `src/app.css` sets it on everything in Arabic (`:lang(ar)`, token `--font-arabic`), steps Tailwind's
+  bold/extrabold/black down to 600, sets `font-synthesis-weight: none`, and line height 1.8 for Arabic text sizes.
+  Landing (`landing.css`): Arabic titles 600, buttons and labels 500, text 400 with line height 1.8. Reader
+  (`paint.ts`, `Reader.tsx`, `PageView.tsx`, `src/ui/fonts.ts`): an Arabic book is measured and painted in Naskh at
+  400, and re-measured once the font has loaded. Film captions (`film.css`): `video:lang(ar)::cue`. Lab cards
+  (`src/studio/...mount.ts`): Naskh first, never above 600. Emails (`Layout.tsx`, `render.tsx`): Arabic lists
+  'Noto Naskh Arabic', then Geeza Pro, Arabic Typesetting, Tahoma, Arial; heading 600, button 500, line height 1.8.
+  Hebrew, English and Danish unchanged. Digits stay Western (the subset has no digits; locales use `nu-latn`).
+- **Preload:** not added. Arabic landing on the published preview scores the same as before without it (94).
+- **Checks:** typecheck 0 errors; `npm test` 567 passed (45 files); Playwright `landing`, `reader`, `a11y`, `emails`,
+  `b03-book` on a private build (`BUILD_DIR=qa/out/fontbuild E2E_PORT=4893`): **95 passed, 5 skipped, 0 failed**.
+  In the browser (`qa/out/arabic-font/_shots.mjs`, report `report.json`): `document.fonts.check('16px "Noto Naskh
+  Arabic"')` true; on the landing, library, B03 page 2 and checkout at 390/768/1440 every visible Arabic element
+  computes to Noto Naskh Arabic, the heaviest weight is 600, no horizontal overflow, reader text not clipped.
+  Screenshots looked at: `qa/out/arabic-font/ar-{390,768,1440}-{landing-top,library,reader-p2,checkout}.jpg`.
+- **Lighthouse** (mobile, median of 3, published preview): Arabic performance 94, accessibility 100, best practices
+  100 (LCP 2.7 s, CLS 0); English 97 / 100 / 100. Search 66 only because the preview is hidden on purpose.
+  `qa/out/arabic-font/lighthouse-preview.json`.
+- Preview republished 4 Dec: https://moaadswaed48-ship-it.github.io/StoryTime/next/
+- Not done: not seen on a real iPhone or in Safari; email apps will show Naskh only where it is installed.
