@@ -1449,3 +1449,24 @@ Weak points (honest):
 - **Hero picture rights:** made with Nano Banana Pro from a MotionSites-style mock-up (old audit R3); to be checked
   before launch with the other AI pictures.
 - No fresh-context reviewer has looked at the page yet.
+
+## 4 Dec 2026: landing on phones, truthful picture wording, storytool book pictures, named libraries
+Finished from the unchecked work-in-progress commit 34a3ac5 (kept as it was; checked below).
+- **Landing header on a phone:** `SiteHeader compact` (landing only): name and the four languages on one row, the
+  menu on the next, every link still 44 px tall; the test notice is one small line with a short wording
+  (`account.states.testModeShort`, four languages) below 640 px, the full sentence from 640 px. The app's header is
+  unchanged. Header plus notice at 390 px: **before 230 px (English, Arabic), 178 (Hebrew), 250 (Danish); after
+  126 px in all four.** Headline now starts at 150 px (was 254) and the hero picture at 473 px (was 577), inside the
+  first 844 px screen. 768 and 1440 px unchanged (106 px).
+- **Wording:** hero note, the "Read" card and the status line now say one book, "The Chalk Sun", has all its
+  pictures and the others are being drawn (en, ar, he, da). Titles match `content/stories/b03/<lang>.json`.
+- **storytool:** `check` accepts a book whose every page names an existing file in `pages/`; fails on a missing
+  file, a path outside `pages/`, a missing `image` field or a half-drawn book. `check` exits 0 (B03 is whole).
+  `tests/storytool-images.test.ts` covers it; CHECKS.md updated.
+- **Libraries the owner named:** `docs/SKILLS.md`, "Named by the owner (12 Nov), not yet used". Nothing installed.
+  The gluestack receipt-printing element was not found on gluestack's pages: ask the owner for the link.
+- Scratch scripts `scripts/qa/_measure-tmp.mjs` and `_shots-tmp.mjs` deleted.
+- Checks: typecheck 0 errors; `npm test` 567 passed (45 files); Playwright `landing` + `a11y` on a private build
+  (`BUILD_DIR=qa/out/lpbuild E2E_PORT=4892`): 83 passed, 1 skipped; `storytool.py check` exit 0. Screenshots looked
+  at: `qa/out/landing-fix-3dec/{en,ar}-{390,768,1440}-{top,read-card}.jpg`.
+- Not done: no fresh-context reviewer; not seen on a real iPhone.

@@ -181,3 +181,27 @@ Lemo-Opuscar section above). Credited in the skill's `SKILL.md` and `CREDITS.md`
 shipping or publishing the docs, so the skill stays in `.claude/` and is never copied into the site, the app bundle
 or anything shipped. `scripts/storyboard.py` is adapted from Lemo-Opuscar's MIT `core/render/sheet.py`, with the MIT
 notice kept in the file.
+
+## Named by the owner (12 Nov), not yet used
+Read from their public pages on 4 Dec 2026 (no code downloaded, nothing installed). Owner's request: U3 in
+`docs/REQUESTS-ORGANIZED.md` (the receipt-printing element for the payment page; Lightswind; bencho).
+
+- **gluestack-ui** (https://gluestack.io/ui, source https://github.com/gluestack/gluestack-ui; npm `gluestack-ui`
+  5.0.3 and `@gluestack-ui/core` 5.0.16). Licence: **MIT** (npm). Copy-paste components for **React Native and
+  Expo**, styled with NativeWind; our site is React for the web with Tailwind 4, so its components do not drop in.
+  **The receipt-printing element was not found** on gluestack's public pages (component list, docs, its market blog)
+  or by web search. Close matches elsewhere, licences NOT checked yet: Kokonut UI "Receipt Printer"
+  (kokonutui.com/docs/cards/receipt-printer), a 21st.dev community "Receipt Printer", Tactile UI "printer"
+  (tactileui.dev/objects/printer). **What we would take:** the pattern only (after payment, the receipt rises line by
+  line from a slot; with reduced motion it simply appears), written by us in our own code and dictionaries. Open
+  question for the owner: the link to the exact element he saw.
+- **Lightswind UI** (https://lightswind.com; npm `lightswind` 3.2.5). Licence: npm says **MIT**, but the site's own
+  licence page (lightswind.com/license) adds limits (no repackaging or redistributing its source as a kit, theme or
+  registry) and its Pro blocks need a paid key. Animated React + Tailwind components. **What we would take:** patterns
+  only (ideas for card and text motion), written by us with GSAP, which the site already uses; no package, no Pro.
+- **Bencho** (https://bencho.dev, by Lorenzo Cabra; source link github.com/cabralorenzo/bencho). Licence: free blocks
+  **MIT**; Pro blocks under the Bencho Pro licence (paid, EUR 79 a year or EUR 129 once; one person per licence; no
+  passing the blocks on as a kit; no use in model-training data). The photographs inside blocks are not licensed for
+  reuse. Interactive React micro-interactions (slide to confirm, one-time code, toasts, rolling counter). **What we
+  would take:** patterns only, or at most a free MIT block copied by hand with its copyright notice kept, after a code
+  read for network calls; no Pro (it costs money: owner's yes needed), no Bencho MCP, no sounds.
