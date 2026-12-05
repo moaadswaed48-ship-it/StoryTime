@@ -134,9 +134,10 @@ describe('page layouts', () => {
         expect(x.lines.join(' '), `${layout} scale ${s}`).toBe(TEXT)
       }
     }
-    // Classroom mode never goes below its own floor in a designed layout.
-    const room = layoutPage({ ...base, pageW: 900, pageH: 1100, text: TEXT, design, classroom: true })
-    expect(room.fontSize).toBeGreaterThanOrEqual(MIN_FONT['4-5'] * 1.5)
+    // Classroom mode does not trade size for a layout: the words are as big as the classic band gives them.
+    const input = { ...base, pageW: 900, pageH: 1100, text: `${TEXT} ${TEXT} ${TEXT}`, design, classroom: true }
+    expect(layoutPage(input).fontSize).toBe(layoutZone(input).fontSize)
+    expect(layoutPage({ ...input, text: 'Short words here.' }).layout).toBe('corner')
   })
 
   it('the paper under the words is strong enough for AA contrast on any picture', () => {

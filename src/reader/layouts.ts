@@ -419,10 +419,12 @@ export function layoutPage(i: PageInput): ZoneLayout {
       : []
     chain.push((s) => band(c, s))
     // A layout shrinks the type toward the floor to fit before it steps down (a wave only a little: its paper costs
-    // height, and small type beside a big picture is worse than a band). Classroom mode keeps its own higher floor.
-    const floor = i.classroom ? f.roomFloor : f.floor
+    // height, and small type beside a big picture is worse than a band).
+    const floor = f.floor
     chain.forEach((build, n) => {
-      const to = n < chain.length - 1 && d.layout === 'wave' ? Math.max(floor, f.start * WAVE_SHRINK) : floor
+      // Classroom mode (words for a whole room) does not trade size for a layout: a design is used only where the
+      // big words fit as they are; otherwise the classic band grows over the picture, as it always did there.
+      const to = i.classroom ? f.start : n < chain.length - 1 && d.layout === 'wave' ? Math.max(floor, f.start * WAVE_SHRINK) : floor
       for (let font = f.start; !found && font >= to - 0.01; font -= 0.5) found = build(Math.max(to, font))
     })
     if (found) return found
