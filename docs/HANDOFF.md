@@ -1556,3 +1556,59 @@ Finished from the unchecked work-in-progress commit 34a3ac5 (kept as it was; che
 - Preview republished from commit 9f01f94 in a clean worktree; live at 390 px the parts open and close, no errors.
 - Not done: English is 12.9 screens, a little over 12 (Arabic 12.3); no fresh-context reviewer; not seen on a real
   iPhone. Idea for later: the 3D stage lead ("turn him with a finger") repeats the hint under Sari.
+
+## 5 Dec 2026: book page layouts (words and picture together), piloted on B03
+
+Owner's verdict on the old reader: "terrible… it shouldn't be split like above and below… like the 'tight' wrap option
+in Word… the text can overlay a bit of the image where it fades out… margins, like waves." Every page was one band.
+
+**What was built.** Five page layouts, named per page in `story.json` (`layout`, `areas`, `keep`; rules in
+`content/SCHEMA.md`, "Page layouts"). Engine: `src/reader/layouts.ts` (`layoutPage`), drawn by
+`src/features/reader/PageView.tsx` (real text, each line a positioned span; the paper is an SVG shape with a CSS
+blur) and `paint.ts` (the same lines and paper painted into the page-turn texture during a turn only).
+- `corner`: the picture fills the page; the words float in a calm corner on a soft rounded pool of paper.
+- `split`: first sentences in one calm area, the rest in another (cut at a sentence end, never inside a quotation).
+- `wrap`: the words flow round a subject listed in `keep`; each line is as long as the subject leaves room for.
+- `wave`: the picture ends in a soft hand-drawn wave (each page its own) and the words sit on the paper past it.
+- `band`: the classic band, now kept clear of faces (the type goes down a size before the band covers one).
+
+**Rules the engine keeps** (unit-tested in `tests/layouts.test.ts`, browser-tested in `e2e/book-layouts.spec.ts`):
+minimum type sizes of `zone.ts` unchanged; words never on a `keep` box (faces, key action); a layout that cannot fit
+steps down (wrap and split to corner, all to band; only the last-resort band may grow over the picture and scroll with
+the "More" button); `start`/`end` mirror in Arabic and Hebrew, `left`/`right` stay with the picture, the picture never
+flips; ink contrast at least 4.5:1 against what is really behind every line (measured from screenshots with the words
+hidden, every B03 page, en and ar, 390/768/1440). `storytool.py check` validates the fields, needs two sentences in
+every language on a split page, and enforces variety (no layout on more than half the pages, no three in a row).
+
+**B03 today, and what the redraw should compose for** (one picture serves all four languages, so a one-sided calm
+area is pinned `left`/`right`):
+
+| Page | Layout now | On a 390 px phone | For the redraw |
+|---|---|---|---|
+| 1 | band, top | band | wave, top: lower Baba Karim so the top third is plain wall |
+| 2 | wave, bottom | wave | keep: the empty pavement suits it |
+| 3 | wave, top | band (heads start at 36 % of the height; the wave needs more room) | wave, top: children lower, top 40 % plain wall |
+| 4 | split, top right + bottom | split | keep; leave the wall above Sari plain (no window, no lamp) |
+| 5 | wrap, top left (corner when nothing reaches into the words) | corner | wrap: bring the balcony closer so the words really flow round it |
+| 6 | wrap, top left, round the balcony | wrap | keep |
+| 7 | band, bottom | band | wave, bottom: the sun a little higher |
+| 8 | wave, top | wave | corner on a plain sky or wall: today the words cover windows |
+| 9 | split, top + bottom | split | keep; clear the bench and scooter from the top strip |
+| 10 | corner, top start | corner | keep; move the balcony flowers out of the corner |
+| 11 | corner, top end | corner | keep; lamp post out of the corner |
+| 12 | split, top right + bottom | split | keep |
+| 13 | corner, top start | corner | wrap round the two children on the step, with a plain wall on one side |
+
+**Known weak points.** (1) On a phone the layouts are still mostly "words at the top or bottom", because a 390 px
+page has no room for a side column at the minimum type size; the variety there is in the shapes (pools, waves, split,
+the wrap on page 6). (2) Only one page (6) shows a true wrap today; the pictures were composed for bands. (3) Pages 1
+and 3 are tight: the type goes down a little to stay off the heads. (4) Type size differs between pages (each page
+uses the largest size that fits its calm area). (5) Chromium only: Safari was not run here (no WebKit build); the
+paper uses an SVG path with a CSS `filter: blur()` on the `<svg>` element and a canvas shadow for the turn, both chosen
+because they work in Safari, but that is not verified on a real iPhone. (6) The owner's editor (`ZonePicker`) does not
+edit `layout`, `areas` or `keep` yet; they are set in `story.json`. (7) The Supabase data layer does not carry the
+layout fields yet (it does not carry `zone` either). (8) Hebrew and Danish were checked by the unit tests only, not by
+screenshots.
+
+**Working copy.** This work was done in a second git worktree, `/home/user/StoryTime-layouts`, so that the build and
+the preview did not pick up the other helpers' unfinished files. Remove it with `git worktree remove` when done.

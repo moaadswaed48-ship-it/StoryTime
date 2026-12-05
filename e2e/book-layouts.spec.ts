@@ -9,7 +9,7 @@ import en from '../src/i18n/en/index.ts'
  * On every page in view: the words are real text inside the page, at or above the minimum size, nothing scrolls or
  * is cut, no line sits on a part of the picture the page keeps clear, and the ink has at least 4.5:1 contrast (WCAG
  * AA) against what is really behind every line, measured from a screenshot with the words taken away. The book uses
- * at least four different layouts on a phone. Also: the flat book (reduced motion, no WebGL) shows the same layouts.
+ * at least four different layouts at every size and never the same one three pages running. Also: the flat book (reduced motion, no WebGL) shows the same layouts.
  * Screenshots: qa/out/book-layouts/<lang>-<width>-p<position>.jpg.
  */
 const DICTS = { en, ar } as const
@@ -96,7 +96,7 @@ async function inspect(page: Page) {
       }),
   )
   // 2. What is behind the words: the same screen with the words hidden, read back pixel by pixel in the browser.
-  await page.addStyleTag({ content: '[data-testid="page-text"] { visibility: hidden !important }' }).then((tag) => tag.evaluate((el) => el.setAttribute('data-probe', '1')))
+  await page.addStyleTag({ content: '[data-testid="page-text"] { visibility: hidden !important }' }).then((tag) => tag.evaluate((el) => (el as HTMLElement).setAttribute('data-probe', '1')))
   const shot = await page.screenshot({ type: 'png' })
   await page.evaluate(() => document.querySelector('style[data-probe]')?.remove())
   const worst = await page.evaluate(
@@ -186,6 +186,7 @@ for (const lang of ['en', 'ar'] as const) {
       const list = story.pages.map((p) => used.get(p.n)!)
       report[`${lang}-${size.w}`] = list
       expect(new Set(list).size, `${lang} ${size.w}px layouts: ${list.join(' ')}`).toBeGreaterThanOrEqual(4)
+      for (let k = 0; k + 2 < list.length; k++) expect(list[k] === list[k + 1] && list[k] === list[k + 2], `${lang} ${size.w}px, three pages in a row alike: ${list.join(' ')}`).toBe(false)
       // Arabic mirrors the reading side, never the picture: every line starts at the right of its box.
       if (lang === 'ar') {
         await goTo(page, 2)
@@ -202,12 +203,12 @@ test('B03 page layouts: the flat book (reduced motion, no page-turn engine) show
   test.skip(info.project.name !== 'phone', 'the phone is enough')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await parentWithPass(page, 'en', 'layouts-flat@example.test')
-  await page.goto('en/app/story/b03/read')
-  const reader = page.getByTestId('reader')
-  await expect(reader).toHaveAttribute('data-mode', 'flat', { timeout: 20_000 })
   const seen: string[] = []
-  for (let pos = 1; pos <= 13; pos++) {
-    await goTo(page, pos)
+  for (let n = 1; n <= 13; n++) {
+    // The flat book has no page-turn engine to drive: each page is opened by its own address.
+    await page.goto(`en/app/story/b03/read?page=${n}`)
+    await expect(page.getByTestId('reader')).toHaveAttribute('data-mode', 'flat', { timeout: 20_000 })
+    await expect(page.locator(`[data-page-no="${n}"]:not([data-testid="reader"]):visible`)).toHaveCount(1)
     const text = page.locator('[data-page-no]:not([data-testid="reader"]):visible [data-testid="page-text"]')
     await expect(text).toHaveCount(1)
     await expect(text).toHaveAttribute('data-overflow', 'false')

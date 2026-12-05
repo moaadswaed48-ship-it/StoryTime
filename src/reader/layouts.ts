@@ -11,8 +11,7 @@
  * Rules, in order:
  *   1. the type sizes are the ones of zone.ts: never below the age group's minimum;
  *   2. words never sit on a part of the picture the page lists in `keep` (faces, the key action);
- *   3. a layout that cannot hold the words inside its calm area, clear of `keep`, without going more than a little
- *      below the page's natural type size, steps down to the simpler one (wrap and split to corner, every one to the band), so a small screen or a larger chosen text size
+ *   3. a layout that cannot hold the words inside its calm area, clear of `keep`, at an allowed type size, steps down to the simpler one (wrap and split to corner, every one to the band), so a small screen or a larger chosen text size
  *      degrades instead of overflowing. Only the band may grow over the picture and, at the very last, scroll;
  *   4. "start" and "end" mirror with the reading direction; "left" and "right" stay with the picture, which never
  *      flips. Inside its box a line always starts at the reading side;
@@ -43,8 +42,8 @@ const CORNER_W: Record<Size, number> = { s: 0.5, m: 0.6, l: 0.7 }
 const CORNER_MAX: Record<Size, number> = { s: 0.34, m: 0.46, l: 0.58 }
 const SPLIT_W: Record<Size, number> = { s: 0.52, m: 0.6, l: 0.68 }
 const WRAP_MAX: Record<Size, number> = { s: 0.4, m: 0.52, l: 0.64 }
-/** How far below the page's natural type size a designed layout may go before the simpler one takes over. */
-const DESIGN_SHRINK = 0.85
+/** How far below the page's natural type size a wave page may go (its paper costs height) before the band takes over. */
+const WAVE_SHRINK = 0.85
 /** Each half of a split page, and both together, as shares of the page height. */
 const SPLIT_PART_MAX = 0.42
 const SPLIT_BOTH_MAX = 0.68
@@ -348,7 +347,12 @@ function wrapRound(c: Ctx, font: number, place: PagePlace): ZoneLayout | null {
     const room: [number, number][] = []
     let k = 0
     for (let n = 0; n < count && k < words.length; n++) {
-      const [a, b] = roomAt(c, y + n * lh, lh, side, x0, x1, font * 0.7)
+      let [a, b] = roomAt(c, y + n * lh, lh, side, x0, x1, font * 0.7)
+      // Past the subject the lines open out again little by little, so the edge of the words stays one curve (and a
+      // right-to-left line, which starts at that edge, does not jump away from the lines above it).
+      const prev = room[n - 1]
+      if (prev && side === 'left') b = Math.min(b, prev[1] + font * 2.5)
+      if (prev && side === 'right') a = Math.max(a, prev[0] - font * 2.5)
       if (b - a < minW) return null
       let line = words[k]!
       if (at(line) > b - a) return null
@@ -414,12 +418,11 @@ export function layoutPage(i: PageInput): ZoneLayout {
       : d.layout === 'corner' ? [(s) => corner(c, s, first)]
       : []
     chain.push((s) => band(c, s))
-    // A designed layout gives up a little type size to fit (down to DESIGN_SHRINK of the page's natural size), then
-    // steps down; the band may go all the way to the floor before it covers a kept part of the picture. Classroom
-    // mode keeps its own higher floor in all of them.
+    // A layout shrinks the type toward the floor to fit before it steps down (a wave only a little: its paper costs
+    // height, and small type beside a big picture is worse than a band). Classroom mode keeps its own higher floor.
     const floor = i.classroom ? f.roomFloor : f.floor
     chain.forEach((build, n) => {
-      const to = n === chain.length - 1 ? floor : Math.max(floor, f.start * DESIGN_SHRINK)
+      const to = n < chain.length - 1 && d.layout === 'wave' ? Math.max(floor, f.start * WAVE_SHRINK) : floor
       for (let font = f.start; !found && font >= to - 0.01; font -= 0.5) found = build(Math.max(to, font))
     })
     if (found) return found

@@ -16,7 +16,7 @@
     {
       "n": 2,
       "art": "Seen from above: Maya has drawn a giant chalk sun across the grey pavement slabs: a big yellow circle with an orange middle, nearly as wide as Maya is tall. She sits back on her heels, yellow chalk dust on her fingers and knees, admiring it. Feeling: pride, a big achievement. Calm area: the plain pavement in the bottom band.",
-      "zone": { "side": "full", "v": "bottom", "size": "m" },
+      "zone": { "side": "full", "v": "bottom", "size": "l" },
       "layout": "wave",
       "keep": [[0.6, 0.18, 0.3, 0.34], [0.03, 0.36, 0.57, 0.19]],
       "image": "pages/02.webp"
