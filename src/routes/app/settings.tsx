@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { getApi } from '@/data'
 import { codeOf, type ErrorCode } from '@/data/errors'
-import { daysLeft, passView } from '@/data/rules'
+import { daysLeft, orderRef, passView } from '@/data/rules'
 import { MIN_PASSWORD } from '@/data/validate'
 import { AGE_GROUPS, type AgeGroup, type Learner, type Order, type OrderRefund } from '@/data/types'
 import { useAccess } from '@/features/access/useAccess'
@@ -13,6 +13,7 @@ import { useSession } from '@/features/account/session'
 import { usePrefs } from '@/features/family/prefs'
 import { ClassroomSwitch } from '@/features/classroom/Classroom'
 import { CancelPass } from '@/features/commerce/CancelPass'
+import { Receipt } from '@/features/commerce/Receipt'
 import { ENDONYM, LANGS, type Lang } from '@/i18n/config'
 import { fmt, formatDate, formatShekels } from '@/i18n/format'
 import { useLang } from '@/i18n/use-dict'
@@ -245,6 +246,8 @@ function PassesSection() {
   const { access, error, reload } = useAccess()
   const [orders, setOrders] = useState<Order[] | null>(null)
   const [cancelled, setCancelled] = useState(false)
+  // The order whose purchase slip is open (one at a time, so "Save / print" prints that one).
+  const [slip, setSlip] = useState<string | null>(null)
   const loadOrders = () => getApi().then((a) => a.listOrders()).then(setOrders, () => setOrders([]))
   useEffect(() => void loadOrders(), [])
   return (
@@ -288,10 +291,18 @@ function PassesSection() {
                     <bdi>{formatShekels(o.amountAgorot, lang)}</bdi>
                     {o.priceWasPlaceholder && <PlaceholderTag>{dict.commerce.plans.placeholderBadge}</PlaceholderTag>}
                     <span className="text-ink-muted">{t.orderStatus[o.status]}</span>
-                    <span dir="ltr" className="font-mono text-ink-muted">{o.id.slice(0, 8).toUpperCase()}</span>
+                    <span dir="ltr" className="font-mono text-ink-muted">{orderRef(o.id)}</span>
                   </span>
                 </div>
                 {o.refund && <RefundLines refund={o.refund} />}
+                {(o.status === 'paid' || o.status === 'refunded') && (
+                  <>
+                    <Button variant="secondary" className="self-start" aria-expanded={slip === o.id} onClick={() => setSlip(slip === o.id ? null : o.id)} data-testid="receipt-toggle">
+                      {slip === o.id ? dict.commerce.receipt.hide : dict.commerce.receipt.show}
+                    </Button>
+                    {slip === o.id && <Receipt order={o} pass={access?.passes.find((p) => p.orderId === o.id) ?? null} />}
+                  </>
+                )}
               </li>
             ))}
           </ul>

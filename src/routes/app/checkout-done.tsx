@@ -5,11 +5,12 @@ import { codeOf, type ErrorCode } from '@/data/errors'
 import type { Order, Pass } from '@/data/types'
 import { errorText } from '@/features/account/messages'
 import { checkoutPath } from '@/features/commerce/PlanCards'
+import { Receipt } from '@/features/commerce/Receipt'
 import { fmt, formatDate } from '@/i18n/format'
 import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
 import { localPath } from '@/seo/paths'
-import { ButtonLink, Notice, Spinner } from '@/ui/controls'
+import { ButtonLink, Notice, Spinner, TextLink } from '@/ui/controls'
 
 export const meta = () => privateMeta('StoryTime')
 
@@ -67,20 +68,21 @@ export default function CheckoutDone() {
         </>
       )}
       {order?.status === 'paid' && (
-        <Notice
-          tone="success"
-          title={t.successTitle}
-          action={<><ButtonLink to={localPath(lang, 'app/library')}>{t.toLibrary}</ButtonLink><ButtonLink to={localPath(lang, 'app/settings')} variant="secondary">{t.toPasses}</ButtonLink></>}
-        >
-          {pass && (
-            <p>
-              {new Date(pass.startsAt).getTime() > new Date(now).getTime() + 60_000
-                ? fmt(t.successQueued, { group: dict.commerce.groups[pass.ageGroup], start: formatDate(pass.startsAt, lang), date: formatDate(pass.endsAt, lang) })
-                : fmt(t.successLead, { group: dict.commerce.groups[pass.ageGroup], date: formatDate(pass.endsAt, lang) })}
-            </p>
-          )}
-          <p className="text-sm">{t.orderRef}: <span dir="ltr" className="font-mono">{order.id.slice(0, 8).toUpperCase()}</span></p>
-        </Notice>
+        <>
+          <div className="flex flex-col gap-2 text-center" data-testid="checkout-success">
+            <h1 className="text-3xl font-semibold">{t.successTitle}</h1>
+            {pass && (
+              <p className="text-ink-muted">
+                {new Date(pass.startsAt).getTime() > new Date(now).getTime() + 60_000
+                  ? fmt(t.successQueued, { group: dict.commerce.groups[pass.ageGroup], start: formatDate(pass.startsAt, lang), date: formatDate(pass.endsAt, lang) })
+                  : fmt(t.successLead, { group: dict.commerce.groups[pass.ageGroup], date: formatDate(pass.endsAt, lang) })}
+              </p>
+            )}
+          </div>
+          {/* The slip prints once the pass is known, so its start and end dates are on it from the first line. */}
+          {now && <Receipt order={order} pass={pass} />}
+          <TextLink to={localPath(lang, 'app/settings')} className="self-center">{t.toPasses}</TextLink>
+        </>
       )}
       {(order?.status === 'failed' || order?.status === 'cancelled') && (
         <Notice

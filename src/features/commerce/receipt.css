@@ -1,0 +1,143 @@
+/*
+ * The purchase slip (owner's pick 3A, 5 Dec 2026): warm thermal paper fed out of a small printer slot, a torn
+ * zig-zag bottom edge and a soft warm shadow. The paper stays light in dark mode, as real paper does. Figures are
+ * monospace; words use the site's fonts (Noto Naskh Arabic in Arabic). Logical properties only.
+ */
+.rcpt {
+  --rcpt-paper: #fffaf0;
+  --rcpt-paper-edge: #f6ead2;
+  --rcpt-ink: #22343a;
+  --rcpt-muted: #5b6a6e;
+  --rcpt-rule: #d9c49b;
+  --rcpt-sun: #f5b63f;
+  --rcpt-sun-soft: #fdebc4;
+  --rcpt-machine: #12313a;
+  --rcpt-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+/* The printer: a deep teal body with a dark slot the paper comes out of, and a small light that blinks while it prints. */
+.rcpt__printer {
+  position: relative;
+  z-index: 2;
+  height: 3.25rem;
+  border-radius: 1rem 1rem 0.6rem 0.6rem;
+  background: var(--rcpt-machine);
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.28), 0 6px 14px -8px rgb(18 49 58 / 0.5);
+}
+.rcpt__light {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-end: 1rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #7fd18a;
+}
+.rcpt__slot {
+  position: absolute;
+  bottom: 0.6rem;
+  inset-inline: 0.9rem;
+  height: 0.4rem;
+  border-radius: 0.3rem;
+  background: #04161b;
+}
+
+/* The paper comes out under the slot: anything above the slot is hidden, as if still inside the printer. */
+.rcpt__out {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.85rem;
+  padding: 0 0.85rem 1.4rem;
+  overflow: hidden;
+}
+.rcpt__feed {
+  filter: drop-shadow(0 10px 12px rgb(122 77 0 / 0.16)) drop-shadow(0 2px 2px rgb(18 49 58 / 0.1));
+}
+.rcpt__paper {
+  position: relative;
+  padding: 1.6rem 1.1rem 1.9rem;
+  background:
+    linear-gradient(180deg, rgb(18 49 58 / 0.1), transparent 1.1rem),
+    linear-gradient(90deg, var(--rcpt-paper-edge), var(--rcpt-paper) 6%, var(--rcpt-paper) 94%, var(--rcpt-paper-edge));
+  color: var(--rcpt-ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  /* The torn edge: a row of 12 px zig-zag teeth along the bottom. */
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+}
+
+.rcpt__mono { font-family: var(--rcpt-mono); font-variant-numeric: tabular-nums; }
+.rcpt__brand {
+  margin: 0;
+  text-align: center;
+  font: 700 1.35rem/1.2 var(--rcpt-mono);
+  letter-spacing: 0.14em;
+}
+.rcpt__heading { margin: 0.15rem 0 0; text-align: center; font-weight: 600; }
+.rcpt__seller { margin: 0.5rem 0 0; text-align: center; font-size: 0.8rem; color: var(--rcpt-muted); }
+.rcpt__tag {
+  display: inline-block;
+  margin-inline-end: 0.35rem;
+  padding: 0 0.45rem;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.rcpt__rule { margin: 0.8rem 0; border: 0; border-top: 1.5px dashed var(--rcpt-rule); }
+.rcpt__stars { margin: 0.8rem 0 0; text-align: center; letter-spacing: 0.5em; color: var(--rcpt-rule); font: 700 0.8rem/1 var(--rcpt-mono); }
+.rcpt__item { margin: 0; font-weight: 600; }
+.rcpt__rows { margin: 0; }
+.rcpt__row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.12rem 0; }
+.rcpt__row dt { color: var(--rcpt-muted); }
+.rcpt__row dd { margin: 0; text-align: end; font-weight: 500; }
+.rcpt__note { display: block; font-size: 0.75rem; font-weight: 500; color: var(--rcpt-muted); }
+.rcpt__total {
+  margin: 0.35rem -0.4rem 0;
+  padding: 0.45rem 0.4rem;
+  border-radius: 0.35rem;
+  background: var(--rcpt-sun-soft);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.rcpt__total dt { color: var(--rcpt-ink); }
+.rcpt__total dd { font-weight: 700; }
+.rcpt__foot { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.9rem; }
+.rcpt__qr { flex: none; width: 4.25rem; height: 4.25rem; color: var(--rcpt-ink); }
+.rcpt__thanks { margin: 0; font-weight: 600; }
+.rcpt__nottax { margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--rcpt-muted); }
+
+.rcpt__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.25rem; }
+
+/* Printing: about 1.2 s, fed out in small jerks like a thermal printer, while the light blinks. */
+.rcpt--play .rcpt__feed { animation: rcpt-feed 1.2s cubic-bezier(0.3, 0.1, 0.3, 1) both; }
+.rcpt--play .rcpt__light { animation: rcpt-blink 0.2s steps(2) 6; }
+@keyframes rcpt-feed {
+  0% { transform: translateY(-100%); }
+  18% { transform: translateY(-84%); }
+  26% { transform: translateY(-80%); }
+  46% { transform: translateY(-56%); }
+  54% { transform: translateY(-51%); }
+  76% { transform: translateY(-20%); }
+  84% { transform: translateY(-15%); }
+  100% { transform: translateY(0); }
+}
+@keyframes rcpt-blink { 50% { opacity: 0.25; } }
+
+/* Reduced motion: the slip is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .rcpt--play .rcpt__feed, .rcpt--play .rcpt__light { animation: none; }
+}
+
+/* "Save / print" prints the slip alone (the print rules in app.css hide the rest of the page). */
+@media print {
+  .rcpt__printer, .rcpt__actions { display: none !important; }
+  .rcpt { max-width: 80mm; margin: 0 auto; }
+  .rcpt__out { margin: 0; padding: 0; overflow: visible; }
+  .rcpt__feed { animation: none !important; transform: none !important; filter: none; }
+  .rcpt__paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

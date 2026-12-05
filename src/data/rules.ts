@@ -88,6 +88,12 @@ export const maxCancellationFee = (amountAgorot: number) => Math.min(Math.floor(
 export const refundReturned = (paidAgorot: number, feeAgorot: number | null, declined = false) => (declined ? 0 : paidAgorot - (feeAgorot ?? 0))
 
 /**
+ * The order number a family sees (purchase slip, test payment page, Settings): "ST-" and the first 8 characters of
+ * the order id. orderRefMatches() reads it back from the cancellation form ("S" and "T" are not hexadecimal).
+ */
+export const orderRef = (orderId: string) => `ST-${orderId.slice(0, 8).toUpperCase()}`
+
+/**
  * Whether what someone typed as the order number on the public cancellation form names this order: any run of 8 or
  * more hexadecimal characters (hyphens allowed, case ignored) that the order's id starts with. The family sees the
  * first 8 characters in Settings and the whole id in the purchase email. private.order_ref_matches() in SQL.

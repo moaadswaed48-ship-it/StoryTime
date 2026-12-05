@@ -396,6 +396,36 @@ export type CommerceDict = {
     amount: string
     signInFirst: string
   }
+  /**
+   * The purchase slip (owner's pick 3A, 5 Dec): a paper slip that prints out of a slot after a test payment, and again
+   * from Settings. It is a purchase confirmation, not a tax receipt (no business is registered yet).
+   */
+  receipt: {
+    /** Read by screen readers as the name of the slip. */
+    slipLabel: string
+    heading: string
+    itemName: string
+    groupLabel: string
+    lengthLabel: string
+    startsLabel: string
+    endsLabel: string
+    priceLabel: string
+    /** Next to the amount while every payment goes through the test checkout. */
+    testNote: string
+    vatLabel: string
+    /** VAT has no figure until the business is registered (placeholder). */
+    vatPlaceholder: string
+    totalLabel: string
+    methodLabel: string
+    testCard: string
+    refLabel: string
+    dateLabel: string
+    thanks: string
+    notTax: string
+    print: string
+    show: string
+    hide: string
+  }
   cancel: {
     title: string
     lead: string
