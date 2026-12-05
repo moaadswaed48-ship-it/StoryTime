@@ -165,7 +165,7 @@ function SariStage({ lang, t }: { lang: Lang; t: LandingDict['stage'] }) {
       >
         <span className="lp-sari__glow" aria-hidden="true" />
         {/* his picture: shown without WebGL, and under the canvas until the model has arrived */}
-        {(flat || !ready) && <img className="lp-sari__still" src={sariStill} alt={flat ? t.sariLabel : ''} width={330} height={737} loading="lazy" decoding="async" draggable={false} />}
+        {(flat || !ready) && <img className="lp-sari__still" src={sariStill} alt={flat ? t.stillAlt : ''} width={330} height={737} loading="lazy" decoding="async" draggable={false} />}
         {!flat && Canvas3D && <Canvas3D rt={rt} onReady={() => setReady(true)} onLost={() => setFlat(true)} running={visible && (!reduced || busy)} label={t.sariLabel} />}
       </div>
       {!flat && (

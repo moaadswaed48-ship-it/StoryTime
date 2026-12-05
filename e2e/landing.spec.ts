@@ -148,6 +148,7 @@ test('the hero shows the book-mountain picture, and the page has the friends and
   await expect(family).toBeVisible()
   for (const name of Object.values(t.friends.names)) await expect(page.locator('.lp-faces').getByText(name, { exact: true })).toBeVisible()
   // Sari's stage: his three big buttons, and either the 3D model or his picture (never an empty box).
+  await expect(page.getByText(t.stage.lead)).toBeVisible()
   await page.getByRole('heading', { level: 2, name: t.stage.title }).scrollIntoViewIfNeeded()
   const sari = page.locator('.lp-sari__stage')
   await expect(sari).toHaveAttribute('data-sari', /ready|flat/, { timeout: 30_000 })
@@ -155,7 +156,7 @@ test('the hero shows the book-mountain picture, and the page has the friends and
     for (const b of [t.stage.stand, t.stage.wave, t.stage.run]) await expect(page.locator('.lp-sari__acts').getByRole('button', { name: b })).toBeVisible()
     await page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.run }).click()
     await expect(page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.run })).toHaveAttribute('aria-pressed', 'true')
-  } else await expect(page.getByRole('img', { name: t.stage.sariLabel })).toBeVisible()
+  } else await expect(page.getByRole('img', { name: t.stage.stillAlt })).toBeVisible()
   // The code-built friends, with their labels in the page's language.
   await expect(page.getByRole('region', { name: t.stage.labels.stage })).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('button', { name: t.stage.labels.gestures.dance })).toBeVisible()

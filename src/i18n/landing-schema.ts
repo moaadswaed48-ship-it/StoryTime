@@ -54,8 +54,11 @@ export type LandingDict = {
   /** The 3D stage: the Sari model (stand, wave, run) and the code-built figures (src/hero3d/HeroStage.tsx labels). */
   stage: {
     title: string
+    /** True with the 3D model and with only his picture; the how-to lives in `hint` beside the model. */
     lead: string
     sariLabel: string
+    /** Text alternative of Sari's picture, shown in place of the 3D model when the device cannot draw 3D. */
+    stillAlt: string
     hint: string
     stand: string
     wave: string

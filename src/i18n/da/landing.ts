@@ -40,8 +40,9 @@ export default {
   },
   stage: {
     title: 'Sig hej til Sari',
-    lead: 'Drej ham med en finger, og få ham til at vinke eller løbe.',
+    lead: 'Mød Sari helt tæt på.',
     sariLabel: 'Sari i 3D',
+    stillAlt: 'Et billede af Sari, drengen fra historierne, i en gul hættetrøje.',
     hint: 'Træk for at dreje ham',
     stand: 'Stå',
     wave: 'Vink',

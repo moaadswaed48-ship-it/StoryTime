@@ -40,8 +40,9 @@ export default {
   },
   stage: {
     title: 'Say hello to Sari',
-    lead: 'Turn him with a finger, and ask him to wave or to run.',
+    lead: 'Meet Sari up close.',
     sariLabel: 'Sari in 3D',
+    stillAlt: 'A picture of Sari, the boy from the stories, in a yellow hoodie.',
     hint: 'Drag to turn him',
     stand: 'Stand',
     wave: 'Wave',

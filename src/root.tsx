@@ -4,6 +4,9 @@ import { dirOf, FALLBACK, isLang, type Lang } from '@/i18n/config'
 import { NoLanguageNotFound } from '@/ui/NotFound'
 import type { Route } from './+types/root'
 import './app.css'
+// The Arabic headline weight, preloaded on Arabic pages: without it the headline first draws in a fallback font on three
+// lines, then jumps to two when Naskh arrives (a layout shift Lighthouse counted, 5 Dec 2026). Same file app.css uses.
+import naskhHeading from '@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-600-normal.woff2?url'
 
 /** The language a URL is in: its first segment, English for the lab, the fallback otherwise. */
 function langOf(pathname: string): Lang {
@@ -30,6 +33,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {/* No icon until the brand exists (design stage): an empty one stops the browser asking for /favicon.ico,
             which answered 404 and showed as a console error on every first visit. Replace with the real icons. */}
         <link rel="icon" href="data:," />
+        {lang === 'ar' && <link rel="preload" href={naskhHeading} as="font" type="font/woff2" crossOrigin="anonymous" />}
         <Meta />
         <Links />
       </head>
