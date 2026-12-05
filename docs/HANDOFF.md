@@ -1495,3 +1495,39 @@ Finished from the unchecked work-in-progress commit 34a3ac5 (kept as it was; che
   `qa/out/arabic-font/lighthouse-preview.json`.
 - Preview republished 4 Dec: https://moaadswaed48-ship-it.github.io/StoryTime/next/
 - Not done: not seen on a real iPhone or in Safari; email apps will show Naskh only where it is installed.
+
+## 5 Dec 2026: purchase slip, the "printing receipt" (owner's pick 3A)
+- **Owner's words:** option A, "make it just a bit more like a receipt, add the price that has been paid, details,
+  make it cool". Mock-up: choices page, option 3A.
+- **Where it appears:** the checkout done page (`src/routes/app/checkout-done.tsx`) once the test payment is paid,
+  and Settings, payment history: each paid or refunded order has "Show the purchase slip" (`settings.tsx`).
+- **Component:** `src/features/commerce/Receipt.tsx` + `receipt.css`. Warm thermal paper (stays light in dark mode),
+  deep-teal printer with a slot and a blinking light, torn zig-zag bottom edge, soft warm shadow, monospace figures,
+  site fonts for words. Feeds out in small jerks over 1.2 s; still under reduced motion. No sound: `src/audio/synth.ts`
+  exists but no site page switches sound on, so the slip is silent.
+- **What it shows, all from the order and its pass:** StoryTime; seller with the "Placeholder" tag and the existing
+  seller text; story pass, age group, length; start and end dates (from the pass); pass price = `order.amountAgorot`
+  with "test, nothing charged" whenever the provider is the test one or the price was a placeholder; VAT with a
+  "Placeholder" tag and "shown once the business is registered" (no figure: none is known until registration);
+  total; "Test card •• 42" (test provider only); order number; date and time (paid time, dd.mm.yyyy HH:MM); a
+  decorative square mark drawn from the order id (encodes nothing, hidden from screen readers); thank-you line;
+  "This is a purchase confirmation, not a tax receipt…"; "Save / print" (prints the slip alone through the existing
+  `data-print-root` print rules) and "Go to the library".
+- **Order number:** `orderRef()` in `src/data/rules.ts` = "ST-" + first 8 characters, now used on the slip, the test
+  payment page and Settings so the family sees one number everywhere. `orderRefMatches()` still reads it on the
+  cancellation form (unit test `tests/receipt.test.ts`). Owner pages still show the bare 8 characters.
+- **Languages:** `commerce.receipt` in all four dictionaries and the schema. Arabic and Hebrew: "4–5" is wrapped
+  left to right (`ltrDigits`), dates, amounts and the order number are left-to-right runs.
+- **Checks:** typecheck 0 errors; `npm test` 569 passed (46 files, 2 new); Playwright on a private build
+  (`BUILD_DIR=qa/out/build-receipt E2E_PORT=4391`): `receipt` (new, 12 tests: price, order number and date on the
+  slip in all four languages, again from Settings, placeholder price, reduced motion, print view), plus
+  `checkout-no-price`, `account`, `states`, `review-26nov`, `recheck-27nov`, `a11y`: **153 passed, 1 failed**. The
+  failure is outside this work: `review-26nov` "classroom film keeps a usable size on short screens (ar)", desktop,
+  the film is 770 px tall where 768 is the limit (watch page, not touched here).
+- **Screenshots looked at:** `qa/out/receipt/` (`done-*`, `print-mid-*` mid-print frame, `settings-*`, en and ar,
+  `-phone` 390 px and `-desktop` 1440 px; `live-preview-en-390.png` from the published preview).
+- Preview republished 5 Dec from commit 1f05d6e (built in a clean worktree, so the landing work in progress was not
+  published): https://moaadswaed48-ship-it.github.io/StoryTime/next/
+- **Live check (5 Dec, 04:15):** on the published preview at 390 px, signed in as the demo account, Plans → 3 months
+  → test payment printed the slip (ST-17954A81, ₪0.00 "test, nothing charged", dates, Test card •• 42).
+- Not done: no 768 px shots; no fresh-context reviewer; not seen on a real iPhone or in Safari.
