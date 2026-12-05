@@ -87,6 +87,15 @@ export type StorySummary = {
 /** Where the calm area for words sits on a page (content/SCHEMA.md). "start" is the reading side. */
 export type PageZone = { side: 'start' | 'end' | 'full'; v: 'top' | 'middle' | 'bottom'; size: 's' | 'm' | 'l' }
 
+/** The page layouts of a picture book (content/SCHEMA.md, src/reader/layouts.ts). */
+export type LayoutName = 'band' | 'wave' | 'corner' | 'split' | 'wrap'
+/** A place on the page for a block of words. "left" and "right" stay with the picture; "start" and "end" mirror. */
+export type PagePlace = { side: 'start' | 'end' | 'left' | 'right' | 'full'; v: 'top' | 'middle' | 'bottom' }
+/** A box on the picture, as shares of its width and height: [x, y, w, h], from the top left. */
+export type KeepBox = [number, number, number, number]
+/** How a page's words and picture sit together. */
+export type PageDesign = { layout: LayoutName; areas?: PagePlace[]; keep?: KeepBox[] }
+
 /** A page's recording and when each word of its text is spoken (see WordTiming in src/content/schema.ts). */
 export type ReadAlong = { audioUrl: string; timing: { duration: number; words: [number, number][] } }
 
@@ -97,6 +106,8 @@ export type StoryPage = {
   pictureUrl: string | null
   /** null: no zone known (the reader uses a full-width band at the bottom). */
   zone: PageZone | null
+  /** The page's layout and the parts of its picture the words keep clear of. Absent: the classic band in `zone`. */
+  design?: PageDesign | null
   /** null: no recording for this page in this language yet. */
   readAlong: ReadAlong | null
 }

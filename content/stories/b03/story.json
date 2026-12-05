@@ -9,78 +9,109 @@
       "n": 1,
       "art": "A hot summer morning in the paved front courtyard of a low block of flats, in low golden sun. Maya, in her sun hat, kneels on the paving in front of the entrance steps beside an open box of coloured chalk sticks. On the raised ground-floor terrace balcony, in front of its glass door, Sari’s father, Baba Karim, leans on the railing with a watering can by his pot plants, watching her. Feeling: easy, warm, the whole morning ahead. Calm area: the pale wall of the building across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
+      "layout": "band",
+      "keep": [[0.62, 0.39, 0.15, 0.2], [0.33, 0.64, 0.27, 0.25]],
       "image": "pages/01.webp"
     },
     {
       "n": 2,
       "art": "Seen from above: Maya has drawn a giant chalk sun across the grey pavement slabs: a big yellow circle with an orange middle, nearly as wide as Maya is tall. She sits back on her heels, yellow chalk dust on her fingers and knees, admiring it. Feeling: pride, a big achievement. Calm area: the plain pavement in the bottom band.",
       "zone": { "side": "full", "v": "bottom", "size": "m" },
+      "layout": "wave",
+      "keep": [[0.6, 0.18, 0.3, 0.34], [0.03, 0.36, 0.57, 0.19]],
       "image": "pages/02.webp"
     },
     {
       "n": 3,
       "art": "Sari, in a bike helmet, whizzes round the corner of the building on his scooter, leaning forward, grinning, looking ahead down the street, not at the ground. His front wheel has just crossed the chalk sun, leaving a smudged grey stripe straight through the middle. A few curved speed lines behind him (no letters). Maya, at the edge of the picture, gasps. Feeling: a sudden, fast surprise. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
+      "layout": "wave",
+      "keep": [[0.02, 0.36, 0.22, 0.36], [0.44, 0.37, 0.42, 0.45]],
       "image": "pages/03.webp"
     },
     {
       "n": 4,
       "art": "Close on Maya: her face is red, warm orange and red colour rising behind her like heat from a road; her hands are tight fists at her sides; her shoulders are up. Sari, a little way off, has stopped his scooter but does not yet see what happened. Feeling: hot, big anger, held inside. Calm area: the plain pavement in the bottom band.",
       "zone": { "side": "full", "v": "bottom", "size": "m" },
+      "layout": "split",
+      "areas": [{ "side": "right", "v": "top" }, { "side": "full", "v": "bottom" }],
+      "keep": [[0.12, 0.17, 0.25, 0.42], [0.64, 0.25, 0.2, 0.28], [0.05, 0.57, 0.86, 0.14]],
       "image": "pages/04.webp"
     },
     {
       "n": 5,
       "art": "Maya stamps one foot on the pavement (a few small curved lines around her foot) and shouts, mouth wide, one arm pointing at the stripe through her sun. Her fists are open now: one hand points, the other is pressed to her side. Sari's eyebrows shoot up. On the balcony, Baba Karim has straightened, listening, but stays where he is. Feeling: loud, clear, honest. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
+      "layout": "wrap",
+      "areas": [{ "side": "left", "v": "top" }],
+      "keep": [[0.63, 0.38, 0.15, 0.3], [0.14, 0.58, 0.42, 0.3]],
       "image": "pages/05.webp"
     },
     {
       "n": 6,
       "art": "Sari stands beside his scooter, looking down at the chalk sun and the stripe his wheel made. His cheeks are pink; one hand rubs the back of his helmet. He looks sorry. Maya, arms folded, is still breathing hard. Feeling: the anger meets an apology; things begin to cool. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
+      "layout": "wrap",
+      "areas": [{ "side": "left", "v": "top" }],
+      "keep": [[0.62, 0.02, 0.38, 0.27], [0.2, 0.4, 0.26, 0.42], [0.58, 0.4, 0.24, 0.4]],
       "image": "pages/06.webp"
     },
     {
       "n": 7,
       "art": "Close, from above: the chalk sun with its grey stripe running out from the middle like a long straight ray. Maya's face at the edge, looking at it with her head tilted; the red glow behind her is fading to soft yellow. Feeling: cooling down; an idea arriving. Calm area: the plain pavement in the bottom band.",
       "zone": { "side": "full", "v": "bottom", "size": "m" },
+      "layout": "band",
+      "keep": [[0.2, 0.28, 0.33, 0.28], [0.25, 0.52, 0.3, 0.12]],
       "image": "pages/07.webp"
     },
     {
       "n": 8,
       "art": "Sari has laid his scooter down on its side by the wall. He crouches by the chalk box and holds up a yellow chalk stick towards Maya, eyebrows raised in a question. Maya, arms unfolding, gives a small nod. Feeling: a shy offer, accepted. Calm area: the wall across the top.",
       "zone": { "side": "full", "v": "top", "size": "m" },
+      "layout": "wave",
+      "keep": [[0.3, 0.6, 0.48, 0.27]],
       "image": "pages/08.webp"
     },
     {
       "n": 9,
       "art": "Seen from above: Maya and Sari kneel on opposite sides of the sun, both drawing beams outward: long straight beams, short ones, wiggly ones, in yellow and orange. Chalk dust on both of them. The grey stripe is now one beam among many. Feeling: busy, happy teamwork. Calm area: the plain pavement in the bottom band.",
       "zone": { "side": "full", "v": "bottom", "size": "m" },
+      "layout": "split",
+      "areas": [{ "side": "full", "v": "top" }, { "side": "full", "v": "bottom" }],
+      "keep": [[0.28, 0.31, 0.45, 0.17], [0.3, 0.47, 0.3, 0.19]],
       "image": "pages/09.webp"
     },
     {
       "n": 10,
       "art": "Close on the sun's face: Sari draws two round eyes; Maya draws a wide smile and then, laughing, a pair of big dark sunglasses over the eyes. Both children are giggling. Feeling: silly, shared fun. Calm area: the wall across the top.",
-      "zone": { "side": "full", "v": "top", "size": "m" },
+      "zone": { "side": "start", "v": "top", "size": "m" },
+      "layout": "corner",
+      "keep": [[0.3, 0.56, 0.2, 0.25], [0.5, 0.47, 0.2, 0.3], [0.3, 0.77, 0.44, 0.12]],
       "image": "pages/10.webp"
     },
     {
       "n": 11,
       "art": "Wide: the finished chalk sun fills the pavement from the bench to the lamp post, its beams reaching towards the low front wall, wearing its sunglasses and smile; the grey stripe is the longest beam. Maya and Sari stand back side by side, chalky hands on hips. Feeling: amazed at what they made together. Calm area: the wall across the top.",
-      "zone": { "side": "full", "v": "top", "size": "m" },
+      "zone": { "side": "end", "v": "top", "size": "m" },
+      "layout": "corner",
+      "keep": [[0.28, 0.48, 0.34, 0.3], [0.3, 0.79, 0.44, 0.12]],
       "image": "pages/11.webp"
     },
     {
       "n": 12,
       "art": "Baba Karim leans over the terrace railing, smiling broadly, one hand cupped to call down. Below, Maya and Sari look up and laugh. Feeling: warm, proud, the day turned good. Calm area: the plain pavement in the bottom band.",
       "zone": { "side": "full", "v": "bottom", "size": "m" },
+      "layout": "split",
+      "areas": [{ "side": "right", "v": "top" }, { "side": "full", "v": "bottom" }],
+      "keep": [[0.08, 0.1, 0.3, 0.22], [0.3, 0.38, 0.4, 0.26], [0.32, 0.65, 0.36, 0.09]],
       "image": "pages/12.webp"
     },
     {
       "n": 13,
       "art": "Maya and Sari sit side by side on the entrance steps of the building, in warm low sun, chalky and happy, the scooter beside them. In front of them the giant chalk sun with the long grey beam through the middle. Last picture of the book: calm and bright. Calm area: the wall across the top.",
-      "zone": { "side": "full", "v": "top", "size": "m" },
+      "zone": { "side": "start", "v": "top", "size": "m" },
+      "layout": "corner",
+      "keep": [[0.3, 0.47, 0.42, 0.3], [0.3, 0.79, 0.45, 0.13]],
       "image": "pages/13.webp"
     }
   ],

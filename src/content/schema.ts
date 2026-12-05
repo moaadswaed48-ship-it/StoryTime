@@ -12,7 +12,7 @@
  *              steps[].loop is true), activity/material-<id>.(webp|png|jpg|svg) (one per materials[] id)
  * <nn> is the page number with two digits (01, 02, ...).
  */
-import type { AgeGroup } from '@/data/types'
+import type { AgeGroup, KeepBox, LayoutName, PageDesign, PagePlace } from '@/data/types'
 import { LANGS, type Lang } from '@/i18n/config'
 
 export type ZoneSide = 'start' | 'end' | 'full'
@@ -27,7 +27,16 @@ export type StoryJson = {
   owner: 'storytime' | 'author'
   lesson: string
   cast: string[]
-  pages: { n: number; art: string; zone: Zone; image: string | null }[]
+  pages: {
+    n: number
+    art: string
+    zone: Zone
+    /** How the words and the picture sit together (content/SCHEMA.md, "Page layouts"). Absent: the band in `zone`. */
+    layout?: LayoutName
+    areas?: PagePlace[]
+    keep?: KeepBox[]
+    image: string | null
+  }[]
   film?: {
     targetSeconds: number
     shots: { n: number; page: number | null; action: string; sound: string[]; lines: string[] }[]
@@ -77,6 +86,36 @@ export const isZone = (z: unknown): z is Zone => {
 }
 export const DEFAULT_ZONE: Zone = { side: 'full', v: 'bottom', size: 'm' }
 
+export const LAYOUTS: readonly LayoutName[] = ['band', 'wave', 'corner', 'split', 'wrap']
+const PLACE_SIDES: readonly string[] = ['start', 'end', 'left', 'right', 'full']
+const isPlace = (a: unknown): a is PagePlace => !!a && PLACE_SIDES.includes((a as PagePlace).side) && ZONE_VS.includes((a as PagePlace).v)
+const isKeep = (k: unknown): k is KeepBox =>
+  Array.isArray(k) && k.length === 4 && k.every((v) => typeof v === 'number' && v >= 0 && v <= 1) && k[0] + k[2] <= 1.0001 && k[1] + k[3] <= 1.0001 && k[2] > 0 && k[3] > 0
+
+/** What is wrong with a page's layout fields (content/SCHEMA.md, "Page layouts"); empty when they are well formed. */
+export function layoutProblems(p: { layout?: unknown; areas?: unknown; keep?: unknown; zone?: Zone }): string[] {
+  const out: string[] = []
+  if (p.layout === undefined) {
+    if (p.areas !== undefined) out.push('has areas but no layout')
+    return out
+  }
+  if (!LAYOUTS.includes(p.layout as LayoutName)) return [`has an unknown layout "${String(p.layout)}"`]
+  if (p.keep !== undefined && !(Array.isArray(p.keep) && p.keep.every(isKeep))) out.push('has a keep box that is not [x, y, w, h] in shares of the picture (0 to 1)')
+  if (p.areas !== undefined && !(Array.isArray(p.areas) && p.areas.every(isPlace))) out.push('has an area that is not { side, v }')
+  const areas = Array.isArray(p.areas) ? p.areas.length : 0
+  if (p.layout === 'split' && areas !== 0 && areas !== 2) out.push('is a split page and needs exactly two areas (or none)')
+  if ((p.layout === 'corner' || p.layout === 'wrap') && areas > 1) out.push(`is a ${p.layout} page and takes one area at most`)
+  if ((p.layout === 'wave' || p.layout === 'band') && areas) out.push(`is a ${p.layout} page and takes no areas (it uses the zone)`)
+  if (p.layout === 'wave' && p.zone && (p.zone.side !== 'full' || p.zone.v === 'middle')) out.push('is a wave page and needs a full-width zone at the top or bottom')
+  if (p.layout === 'wrap' && !(Array.isArray(p.keep) && p.keep.length)) out.push('is a wrap page and needs a keep box to flow round')
+  return out
+}
+/** The layout fields of a story.json page as the reader takes them; null when there are none or they are wrong. */
+export function designOf(p: { layout?: LayoutName; areas?: PagePlace[]; keep?: KeepBox[]; zone?: Zone }): PageDesign | null {
+  if (!p.layout || layoutProblems(p).length) return null
+  return { layout: p.layout, ...(p.areas ? { areas: p.areas } : {}), ...(p.keep ? { keep: p.keep } : {}) }
+}
+
 /**
  * Checks one story against the rules of content/SCHEMA.md. Returns the problems found (empty when the story is
  * well formed). The loader skips a story with problems rather than showing half of it.
@@ -90,6 +129,7 @@ export function checkStory(story: StoryJson, langs: Partial<Record<Lang, LangJso
   story.pages?.forEach((p, i) => {
     if (p.n !== i + 1) out.push(`story.json: page ${i + 1} is numbered ${p.n}`)
     if (!isZone(p.zone)) out.push(`story.json: page ${p.n} has no valid zone`)
+    for (const problem of layoutProblems(p)) out.push(`story.json: page ${p.n} ${problem}`)
   })
   const filmIds = new Set((story.film?.shots ?? []).flatMap((s) => s.lines))
   const stepNs = (story.activity?.steps ?? []).map((s) => s.n)

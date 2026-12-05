@@ -34,7 +34,7 @@ export const TEXT_SCALES = [1, 1.15, 1.3, 1.5] as const
 
 const LINE: Record<Script, number> = { arabic: 1.8, hebrew: 1.55, latin: 1.45 }
 const COLUMN: Record<PageZone['size'], number> = { s: 0.42, m: 0.52, l: 0.62 }
-const BAND_MAX: Record<PageZone['size'], number> = { s: 0.3, m: 0.42, l: 0.56 }
+export const BAND_MAX: Record<PageZone['size'], number> = { s: 0.3, m: 0.42, l: 0.56 }
 const COLUMN_MAX: Record<PageZone['size'], number> = { s: 0.5, m: 0.66, l: 0.82 }
 export const FALLBACK_ZONE: PageZone = { side: 'full', v: 'bottom', size: 'm' }
 
@@ -80,12 +80,23 @@ export type ZoneLayout = {
   overflow: boolean
   /** The smallest size this page was allowed to use. */
   minFont: number
+  /** The page layout in use (src/reader/layouts.ts). Absent: the classic band or column above. */
+  layout?: 'band' | 'wave' | 'corner' | 'split' | 'wrap'
+  /**
+   * The lines of a designed layout, each in its own place (page CSS px; the words start at the reading side of the
+   * line's box). When present, the page is drawn from these and `box` is the rectangle around them all.
+   */
+  rows?: { x: number; y: number; w: number; text: string }[]
+  /** The paper under the words of a designed layout: soft-edged shapes (SVG path data in page CSS px). */
+  washes?: { d: string; alpha: number; blur: number }[]
+  /** True when words sit on a part of the picture the page asked to keep clear (only the last-resort band can). */
+  keepHit?: boolean
 }
 
 const round = (v: number) => Math.round(v)
 
-export function layoutZone(i: ZoneInput): ZoneLayout {
-  const zone = i.zone ?? FALLBACK_ZONE
+/** The type sizes a page may use and the room it keeps free at its edges (shared with src/reader/layouts.ts). */
+export function frameOf(i: ZoneInput) {
   const scale = TEXT_SCALES[Math.min(TEXT_SCALES.length - 1, Math.max(0, i.scale))]!
   const min = MIN_FONT[i.group]
   const [share, cap] = NATURAL[i.group]
@@ -102,7 +113,13 @@ export function layoutZone(i: ZoneInput): ZoneLayout {
   const marginY = round(Math.min(40, Math.max(12, Math.min(i.pageW, i.pageH) * 0.045)))
   const top = marginY + (i.insetTop ?? 0)
   const bottom = marginY + (i.insetBottom ?? 0)
-  const hardMax = i.pageH - top - bottom
+  return { start, floor, roomFloor, margin, top, bottom, hardMax: i.pageH - top - bottom }
+}
+export const lineHeightOf = (script: Script, font: number) => round(font * LINE[script])
+
+export function layoutZone(i: ZoneInput): ZoneLayout {
+  const zone = i.zone ?? FALLBACK_ZONE
+  const { start, floor, roomFloor, margin, top, bottom, hardMax } = frameOf(i)
   const physLeft = zone.side === 'start' ? !i.rtl : zone.side === 'end' ? i.rtl : false
 
   const fit = (kind: 'band' | 'column', font: number) => {

@@ -83,21 +83,35 @@ export const PageView = memo(function PageView({ page, box, lang, activeWord, en
     <div className={common} style={style} data-page-no={page.pageNo}>
       {page.picture && <img src={page.picture} alt="" draggable={false} className="absolute inset-0 size-full object-cover" onError={() => onImageError?.(page.picture!)} />}
       {!page.picture && <ArtPlaceholder label={placeholderLabel} tagAt={l.v === 'top' ? 'bottom' : 'top'} />}
-      <div aria-hidden="true" className="absolute" style={washStyle(l)} />
+      {l.washes
+        ? l.washes.map((wash, wi) => (
+            // A designed layout's paper: a soft-edged shape. It runs past the page's edges, so only the side toward
+            // the picture is soft. Still, like the picture: nothing here moves.
+            <svg key={wi} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible" data-testid="page-wash" style={{ filter: `blur(${wash.blur}px)` }}>
+              <path d={wash.d} fill={PAPER} fillOpacity={wash.alpha} />
+            </svg>
+          ))
+        : <div aria-hidden="true" className="absolute" style={washStyle(l)} />}
       <div
         ref={textRef}
-        className="pointer-events-auto absolute select-text"
-        style={{ left: l.box.x, top: l.box.y, width: l.box.w, height: l.box.h, padding: `${l.padY}px ${l.padX}px`, overflowY: l.overflow ? 'auto' : 'visible' }}
+        className={`absolute select-text ${l.rows ? 'pointer-events-none' : 'pointer-events-auto'}`}
+        style={l.rows
+          ? { left: l.box.x, top: l.box.y, width: l.box.w, height: l.box.h }
+          : { left: l.box.x, top: l.box.y, width: l.box.w, height: l.box.h, padding: `${l.padY}px ${l.padX}px`, overflowY: l.overflow ? 'auto' : 'visible' }}
         lang={lang}
         dir={dir}
         data-testid="page-text"
         data-font-size={l.fontSize}
         data-min-font={l.minFont}
         data-overflow={l.overflow ? 'true' : 'false'}
+        data-layout={l.layout ?? 'band'}
+        data-keep-hit={l.keepHit ? 'true' : 'false'}
       >
         <p style={{ fontSize: l.fontSize, lineHeight: `${l.lineHeight}px`, fontWeight: textWeight(lang) }}>
           {l.lines.map((line, li) => (
-            <span key={li} className="block whitespace-nowrap">
+            // A designed layout places every line itself (physical page px; the words start at the reading side).
+            <span key={li} className={l.rows ? 'pointer-events-auto absolute block whitespace-nowrap' : 'block whitespace-nowrap'}
+              style={l.rows ? { left: l.rows[li]!.x - l.box.x, top: l.rows[li]!.y - l.box.y, width: l.rows[li]!.w, height: l.lineHeight } : undefined}>
               {line.split(' ').map((word, wi, all) => {
                 const index = k++
                 return (

@@ -140,6 +140,25 @@ function drawWash(g: CanvasRenderingContext2D, l: ZoneLayout) {
   g.drawImage(off, x, y)
 }
 
+/**
+ * A soft-edged paper shape (a designed layout's wash), as the page shows it with an SVG path and a CSS blur. Canvas
+ * filters are missing in Safari, so the soft edge is the shape's own shadow: the shape is drawn off the canvas and
+ * only its blurred shadow lands on the page.
+ */
+function drawSoftPath(g: CanvasRenderingContext2D, wash: { d: string; alpha: number; blur: number }, scale: number) {
+  if (typeof Path2D === 'undefined') return
+  const away = 100000
+  g.save()
+  g.shadowColor = `rgba(251,248,241,${wash.alpha})`
+  g.shadowBlur = wash.blur * 2 * scale
+  g.shadowOffsetX = away * scale
+  g.shadowOffsetY = 0
+  g.translate(-away, 0)
+  g.fillStyle = '#000'
+  g.fill(new Path2D(wash.d))
+  g.restore()
+}
+
 export type PaintSpec =
   | { kind: 'story'; img: HTMLImageElement | null; layout: ZoneLayout; rtl: boolean; lang?: Lang }
   | { kind: 'title'; img: HTMLImageElement | null; title: string; credit: string; rtl: boolean; lang?: Lang }
@@ -163,14 +182,16 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
     if (spec.img?.complete && spec.img.naturalWidth) drawCover(g, spec.img, cw, ch)
     else if (!spec.img) drawPlaceholder(g, cw, ch)
     const l = spec.layout
-    drawWash(g, l)
+    if (l.washes) for (const wash of l.washes) drawSoftPath(g, wash, scale)
+    else drawWash(g, l)
     g.fillStyle = INK
     g.font = `${lang ? textWeight(lang) : TEXT_WEIGHT} ${l.fontSize}px ${family}`
     g.textBaseline = 'middle'
     g.direction = spec.rtl ? 'rtl' : 'ltr'
     g.textAlign = spec.rtl ? 'right' : 'left'
+    if (l.rows) for (const row of l.rows) g.fillText(row.text, spec.rtl ? row.x + row.w : row.x, row.y + l.lineHeight / 2)
     const x = spec.rtl ? l.box.x + l.box.w - l.padX : l.box.x + l.padX
-    l.lines.forEach((line, i) => g.fillText(line, x, l.box.y + l.padY + i * l.lineHeight + l.lineHeight / 2))
+    if (!l.rows) l.lines.forEach((line, i) => g.fillText(line, x, l.box.y + l.padY + i * l.lineHeight + l.lineHeight / 2))
   } else if (spec.kind === 'title') {
     if (spec.img?.complete && spec.img.naturalWidth) {
       g.globalAlpha = 0.22

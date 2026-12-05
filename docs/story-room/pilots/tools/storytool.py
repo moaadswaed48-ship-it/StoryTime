@@ -421,6 +421,75 @@ def page_image_errors(base, pages):
     return errs
 
 
+LAYOUTS = ('band', 'wave', 'corner', 'split', 'wrap')
+
+
+def can_split(text):
+    """True when a page's words can be cut in two at a sentence end (or at a colon that opens a quotation), the way
+    the reader's split layout does it (src/reader/layouts.ts, splitSentences). A sentence that ends inside quotation
+    marks is not a cut."""
+    ws = text.split()
+    return any(re.search(r'[.!?؟…]$', w) or (w.endswith(':') and re.match(r'[«“„"״]', ws[k + 1])) for k, w in enumerate(ws[:-1]))
+
+
+def page_layout_errors(pages, texts=None):
+    """The page-layout rules of content/SCHEMA.md ("Page layouts"). `texts` maps a language to its list of page texts
+    (for the split layout). A book with no `layout` on any page is fine (the classic band everywhere)."""
+    errs = []
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    for p in pages:
+        n, lay = p['n'], p.get('layout')
+        if lay is None:
+            if 'areas' in p:
+                errs.append(f'page {n} has areas but no layout')
+            continue
+        if lay not in LAYOUTS:
+            errs.append(f'page {n} has an unknown layout {lay!r}')
+            continue
+        keep = p.get('keep', [])
+        if not isinstance(keep, list) or any(
+                not (isinstance(k, list) and len(k) == 4 and all(num(v) and 0 <= v <= 1 for v in k) and k[2] > 0 and k[3] > 0
+                     and k[0] + k[2] <= 1.0001 and k[1] + k[3] <= 1.0001) for k in keep):
+            errs.append(f'page {n} has a keep box that is not [x, y, w, h] in shares of the picture (0 to 1)')
+            keep = []
+        areas = p.get('areas', [])
+        if not isinstance(areas, list) or any(
+                not (isinstance(a, dict) and a.get('side') in ('start', 'end', 'left', 'right', 'full') and a.get('v') in ('top', 'middle', 'bottom'))
+                for a in areas):
+            errs.append(f'page {n} has an area that is not {{ side, v }}')
+            areas = []
+        if lay == 'split' and len(areas) not in (0, 2):
+            errs.append(f'page {n} is a split page and needs exactly two areas (or none)')
+        if lay in ('corner', 'wrap') and len(areas) > 1:
+            errs.append(f'page {n} is a {lay} page and takes one area at most')
+        if lay in ('wave', 'band') and areas:
+            errs.append(f'page {n} is a {lay} page and takes no areas (it uses the zone)')
+        z = p.get('zone') or {}
+        if lay == 'wave' and (z.get('side') != 'full' or z.get('v') == 'middle'):
+            errs.append(f'page {n} is a wave page and needs a full-width zone at the top or bottom')
+        if lay == 'wrap' and not keep:
+            errs.append(f'page {n} is a wrap page and needs a keep box to flow round')
+        if p.get('image') is not None and not keep:
+            errs.append(f'page {n} is drawn and has a layout but no keep boxes (its faces and key action)')
+        if lay == 'split':
+            for l, pts in (texts or {}).items():
+                if n - 1 < len(pts) and not can_split(pts[n - 1]):
+                    errs.append(f'page {n} is a split page but its {l} text is one sentence')
+    # Variety: a designed book does not repeat one layout on most pages or three pages running.
+    named = [p.get('layout') for p in pages]
+    if all(named) and len(named) >= 6:
+        for lay in set(named):
+            if named.count(lay) * 2 > len(named):
+                errs.append(f'layout {lay!r} is on {named.count(lay)} of {len(named)} pages (more than half)')
+        for i in range(len(named) - 2):
+            if named[i] == named[i + 1] == named[i + 2]:
+                errs.append(f'pages {i + 1} to {i + 3} all use the layout {named[i]!r}')
+                break
+    elif any(named) and not all(named):
+        errs.append('some pages have a layout and some do not (a book is designed whole or not at all)')
+    return errs
+
+
 def check():
     errors, report = [], []
     for sid in STORIES:
@@ -444,6 +513,8 @@ def check():
             if z['side'] not in ('start', 'end', 'full') or z['v'] not in ('top', 'middle', 'bottom') or z['size'] not in 's m l'.split():
                 E(f'page {p["n"]} bad zone')
         for msg in page_image_errors(base, story['pages']):
+            E(msg)
+        for msg in page_layout_errors(story['pages'], {l: [p['text'] for p in files[l]['pages']] for l in LANGS}):
             E(msg)
         ids = [c['id'] for c in cast]
         if sorted(ids) != sorted(story['cast']):

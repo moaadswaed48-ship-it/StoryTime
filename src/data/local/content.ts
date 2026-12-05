@@ -1,4 +1,4 @@
-import { checkStory, isZone, type LangJson, type StoryJson, type WordTiming } from '@/content/schema'
+import { checkStory, designOf, isZone, type LangJson, type StoryJson, type WordTiming } from '@/content/schema'
 import { LANGS, type Lang } from '@/i18n/config'
 import { DataError } from '../errors'
 import { isAgeGroup, type ActivityContent, type FilmContent, type StoryContent, type StoryPage, type StorySummary } from '../types'
@@ -151,6 +151,7 @@ export async function loadContent(c: ContentStory, want: Lang): Promise<StoryCon
         speech: t.speech || t.text,
         pictureUrl: await url(pagePicturePath(dir, p.n, p.image)),
         zone: isZone(p.zone) ? p.zone : null,
+        design: designOf(p),
         readAlong: await readAlongFor(dir, lang, p.n),
       }
     }),

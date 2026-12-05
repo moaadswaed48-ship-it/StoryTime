@@ -8,7 +8,8 @@ import { useLang } from '@/i18n/use-dict'
 import { CurlEngine } from '@/reader/curl/engine'
 import { stageFor, type Stage } from '@/reader/layout'
 import { IDLE, listenStep, type ListenEvent, type ListenState } from '@/reader/listen'
-import { layoutZone, scriptOf, TEXT_SCALES } from '@/reader/zone'
+import { layoutPage } from '@/reader/layouts'
+import { scriptOf, TEXT_SCALES } from '@/reader/zone'
 import { IconArrow, IconAutoFlip, IconClose, IconPause, IconPlay, IconTextLarger, IconTextSmaller } from '@/features/family/icons'
 import { usePrefs, useReducedMotion } from '@/features/family/prefs'
 import { FullscreenButton } from '@/features/classroom/Classroom'
@@ -109,7 +110,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     if (!stage) return []
     const measure = (text: string, px: number) => measureIn(lang, text, px)
     return content.pages.map((p) =>
-      layoutZone({ pageW: stage.pageW, pageH: stage.pageH, zone: p.zone, rtl, group, scale: prefs.textScale, script: scriptOf(lang), text: p.display, measure, classroom }),
+      layoutPage({ pageW: stage.pageW, pageH: stage.pageH, zone: p.zone, design: p.design, pageNo: p.pageNo, rtl, group, scale: prefs.textScale, script: scriptOf(lang), text: p.display, measure, classroom }),
     )
   }, [stage, content.pages, rtl, group, prefs.textScale, lang, classroom, fontsLoaded])
 
