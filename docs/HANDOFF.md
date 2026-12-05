@@ -1531,3 +1531,28 @@ Finished from the unchecked work-in-progress commit 34a3ac5 (kept as it was; che
 - **Live check (5 Dec, 04:15):** on the published preview at 390 px, signed in as the demo account, Plans → 3 months
   → test payment printed the slip (ST-17954A81, ₪0.00 "test, nothing charged", dates, Test card •• 42).
 - Not done: no 768 px shots; no fresh-context reviewer; not seen on a real iPhone or in Safari.
+
+## 5 Dec 2026: landing, owner's choice B (about 12 phone screens, nothing removed)
+- **Tap-to-open parts** (`src/features/landing/Fold.tsx`): "Why stories like these matter" (graph and research)
+  and "Questions and answers". Heading row is one button (44 px or more) with `aria-expanded`, a chevron that turns,
+  height eased 250 ms ease-out (instant under reduced motion), panel `inert` while closed, logical CSS so it mirrors
+  in Arabic and Hebrew. Closed, the research part still shows a one-line summary and the "sample numbers" label
+  (now beside the title, `ImpactChart showLabel={false}`); the questions part shows what it covers. One answer open
+  at a time; every question reachable by tap and Tab. The Help page keeps its own `<details>` list.
+- **New words, four languages:** `evidence.summary`, `faq.summary`.
+- **Cleanup:** removed `inside.status` (repeated the hero note); the passes lead no longer repeats "1, 3 or 12
+  months" (the list below shows them). COPY-NOTES updated.
+- **Phone only:** hero scroll walk 150 to 130svh, card deck 330 to 250svh (about half a screen per card), section
+  padding 3.25 to 2.75rem. Desktop unchanged.
+- **Height at 390x844 (with motion / reduced motion):** before en 13,466 px = 15.95 screens / 13.51; ar 12,894 =
+  15.28 / 12.70. After en 10,894 = 12.91 / 11.46; ar 10,351 = 12.26 / 10.69. Same on the published preview.
+- **Checks:** typecheck 0 errors; `npm test` 569 passed (46 files); Playwright `landing` + `a11y` on a private
+  build (`BUILD_DIR=qa/out/lp12after E2E_PORT=4922`): 89 passed, 1 skipped (new tests: keyboard Enter/Space, chevron
+  turn, 250 ms, inert, RTL chevron side, reduced motion, one answer at a time). Lighthouse mobile, published preview,
+  median of 3: en 98 / 100 / 100, ar 94 / 100 / 100 (CLS 0.073 in Arabic, was 0; still "good").
+  `qa/out/landing-12/lighthouse-preview.json`.
+- **Screenshots looked at:** `qa/out/landing-12/{en,ar}-{390,768,1440}-{top,evidence-closed,evidence-open,
+  faq-closed,faq-open,inside-end,after-deck}.jpg`; live: `live-preview-ar-390-{evidence,faq}-open.jpg`.
+- Preview republished from commit 9f01f94 in a clean worktree; live at 390 px the parts open and close, no errors.
+- Not done: English is 12.9 screens, a little over 12 (Arabic 12.3); no fresh-context reviewer; not seen on a real
+  iPhone. Idea for later: the 3D stage lead ("turn him with a finger") repeats the hint under Sari.
