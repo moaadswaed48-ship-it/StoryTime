@@ -17,6 +17,7 @@ export default [
           route('studio', 'lab/studio.tsx'),
           route('instructions', 'lab/instructions.tsx'),
           route('hero', 'lab/hero.tsx'),
+          route('pilot3d', 'lab/pilot3d.tsx'),
           route('emails', 'lab/emails.tsx'),
         ]),
       ]
