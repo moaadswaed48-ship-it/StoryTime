@@ -1610,6 +1610,15 @@ edit `layout`, `areas` or `keep` yet; they are set in `story.json`. (7) The Supa
 layout fields yet (it does not carry `zone` either). (8) Hebrew and Danish were checked by the unit tests only, not by
 screenshots.
 
+**Checks (5 Dec).** typecheck clean; `npm test` 585 passed; e2e `book-layouts`, `reader`, `b03-book`, `a11y` passed
+(84 passed, 8 skipped in the run that also held `classroom`); `classroom.spec` has two Arabic failures that are
+identical at the commit before this work (b02 classroom type size 34.2 against a wanted 41.6, and the film 3 to 5 px
+taller than a 1920 x 1080 screen): not caused by the layouts, not fixed here. `storytool.py check`: no errors.
+Screenshots of every B03 page, en and ar, at 390, 768 and 1440 px: `qa/out/book-layouts/`. Preview republished
+(gh-pages ea1b569) and read back on the live link at 390 px with `node qa/out/book-layouts/live-check.mjs`: every
+page reports its layout (en: band, wave, band, split, corner, wrap, band, wave, split, corner, corner, split,
+corner). No fresh-context reviewer looked at this yet.
+
 **Working copy.** This work was done in a second git worktree, `/home/user/StoryTime-layouts`, so that the build and
 the preview did not pick up the other helpers' unfinished files. Remove it with `git worktree remove` when done.
 - **Follow-up (5 Dec, commit 36cbadf):** Sari's lead is now "Meet Sari up close" in four languages (it repeated the
