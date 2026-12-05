@@ -32,7 +32,9 @@ DEFAULTS = {
     'height': 1.1,
     'yaw_deg': 0,  # turn about the vertical so the face looks toward Blender's -Y
     'tris': 36000,
-    'tex': 1024,
+    'tex': 2048,
+    'uv_angle': 66,
+    'face_slant': 0.5,  # head surfaces turned further from the camera than this are not painted from the front
     # joint heights as a share of body height; widths as a share of height (x outward from the middle)
     'hip_z': 0.315, 'knee_z': 0.175, 'ankle_z': 0.055, 'leg_x': 0.075,
     'spine_z': 0.40, 'chest_z': 0.50, 'neck_z': 0.615, 'head_z': 0.665, 'head_top_z': 0.93,
@@ -177,16 +179,71 @@ def centre_joints(ob, j, cfg):
             q[a] = float(c[a])
         j[name] = tuple(q)
 
-    for S in ('Left', 'Right'):
-        for n, r in (('Leg', 0.06), ('Foot', 0.06), ('ForeArm', 0.055), ('Hand', 0.05), ('HandEnd', 0.05)):
+    for S, sg in (('Left', 1), ('Right', -1)):
+        for n, r in (('Leg', 0.06), ('Foot', 0.06)):
             mid(S + n, r)
         mid(S + 'UpLeg', 0.07, axes=(1,))
         mid(S + 'Arm', 0.07, axes=(1,))
+        # the arm, wherever it points: from the shoulder to the fingertips (the outermost points on that side)
+        side = co[(co[:, 0] * sg > cfg['shoulder_x'] * H) & (co[:, 2] < 0.7 * H)]
+        tip = side[np.argsort(-side[:, 0] * sg)[:40]].mean(0)
+        sh = np.array(j[S + 'Arm'])
+        for n, t in (('ForeArm', 0.47), ('Hand', 0.80)):
+            g = sh + (tip - sh) * t
+            near = side[np.linalg.norm(side - g, axis=1) < 0.05 * H]
+            j[S + n] = tuple(float(c) for c in (near.mean(0) if len(near) > 8 else g))
+        j[S + 'HandEnd'] = tuple(float(c) for c in tip)
     for n in ('Hips', 'Spine', 'Spine01', 'Neck'):
         mid(n, 0.2, axes=(1,))
     mid('Head', 0.12, axes=(1,))
     j['HeadTop'] = (0, j['Head'][1], j['HeadTop'][2])
+    # the ponytail: everything that hangs behind the back of the body, above the waist
+    pony = pony_mask(co, cfg)
+    if pony.sum() > 50:
+        pc = co[pony]
+        zs = np.sort(pc[:, 2])
+        tip = pc[pc[:, 2] <= zs[int(len(zs) * 0.06)]].mean(0)
+        top = pc[pc[:, 2] >= zs[int(len(zs) * 0.88)]].mean(0)
+        j['pony_tip'] = (0.0, float(tip[1]), float(tip[2]))
+        j['pony_mid'] = (0.0, float(top[1]), float(top[2]))
+        j['pony_root'] = (0.0, float(j['Head'][1] + 0.07 * H), float(top[2] - 0.01 * H))
     return j
+
+
+def pony_mask(co, cfg):
+    H = cfg['height']
+    ring = co[np.abs(co[:, 2] - 0.8 * H) < 0.02 * H]  # a slice through the forehead
+    r = (ring[:, 0].max() - ring[:, 0].min()) / 2
+    return (co[:, 1] > ring[:, 1].min() + 1.95 * r) & (co[:, 2] > 0.5 * H)
+
+
+def bind_ponytail(ob, j, cfg):
+    """The ponytail is what lies behind the ball of the head. Automatic weights hand the hanging ponytail to the back and shoulders. Give it to its own two bones."""
+    co = np.array([v.co[:] for v in ob.data.vertices])
+    idx = np.nonzero(pony_mask(co, cfg))[0]
+    if not len(idx):
+        return
+    H = cfg['height']
+
+    def seg_dist(p, a, b):
+        a, b = np.array(a), np.array(b)
+        t = np.clip(((p - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
+        return np.linalg.norm(p - (a + t[:, None] * (b - a)), axis=1)
+
+    pc = co[idx]
+    d1 = seg_dist(pc, j['pony_root'], j['pony_mid'])
+    d2 = seg_dist(pc, j['pony_mid'], j['pony_tip'])
+    w1, w2 = 1 / (d1 + 0.01 * H) ** 2, 1 / (d2 + 0.01 * H) ** 2
+    near_root = np.clip(1 - np.linalg.norm(pc - np.array(j['pony_root']), axis=1) / (0.09 * H), 0, 1)
+    wh = near_root * (w1 + w2)
+    tot = w1 + w2 + wh
+    for g in ob.vertex_groups:
+        g.remove([int(i) for i in idx])
+    for name, w in (('Ponytail', w1 / tot), ('Ponytail01', w2 / tot), ('Head', wh / tot)):
+        g = ob.vertex_groups[name]
+        for i, x in zip(idx, w):
+            if x > 0.01:
+                g.add([int(i)], float(x), 'REPLACE')
 
 
 def build_rig(ob, j):
@@ -224,6 +281,8 @@ def load_rgba(path):
 def bleed(px, rounds=40):
     """Spreads the edge colours outward into the transparent area, so a sample just off the figure is still paint."""
     rgb, a = px[..., :3].copy(), (px[..., 3] > 0.5)
+    for _ in range(3):  # the outermost pixels are a mix of figure and paper: do not paint with them
+        a = a & np.roll(a, 1, 0) & np.roll(a, -1, 0) & np.roll(a, 1, 1) & np.roll(a, -1, 1)
     rgb[~a] = 0
     for _ in range(rounds):
         acc = np.zeros_like(rgb)
@@ -253,13 +312,80 @@ def sample(rgb, u, v):
             + rgb[y0 + 1, x0] * (1 - fx) * fy + rgb[y0 + 1, x0 + 1] * fx * fy)
 
 
+def silhouette(pts, tris, R=360):
+    """Filled outline of the mesh seen flat-on. pts: (n, 2) in 0..1 (across, up). Row 0 = top."""
+    mask = np.zeros((R, R), bool)
+    p = pts * (R - 1)
+    for t in tris:
+        a, b, c = p[t[0]], p[t[1]], p[t[2]]
+        x0, x1 = int(min(a[0], b[0], c[0])), int(max(a[0], b[0], c[0])) + 1
+        y0, y1 = int(min(a[1], b[1], c[1])), int(max(a[1], b[1], c[1])) + 1
+        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(d) < 1e-9:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+        w0 = ((b[1] - c[1]) * (gx - c[0]) + (c[0] - b[0]) * (gy - c[1])) / d
+        w1 = ((c[1] - a[1]) * (gx - c[0]) + (a[0] - c[0]) * (gy - c[1])) / d
+        ins = (w0 >= -0.01) & (w1 >= -0.01) & (w0 + w1 <= 1.01)
+        mask[np.clip(R - 1 - gy[ins], 0, R - 1), np.clip(gx[ins], 0, R - 1)] = True
+    return mask
+
+
+def fit_view(mask, alpha, box, top=1.0):
+    """Finds where the picture sits on the mesh outline: starts from the two bounding boxes, then nudges the
+    scale and offset until the outlines overlap best. Returns (au, bu, av, bv): pixel = a * share + b, with the
+    share measured across (0..1) and down from the top (0..1). `top` < 1 scores only that upper share (the head)."""
+    R = mask.shape[0]
+    x0, x1, y0, y1 = box
+    q = [float(x1 - x0), float(x0), float(y1 - y0), float(y0)]
+    gy, gx = np.mgrid[0:R, 0:R] / (R - 1)
+    h, w = alpha.shape
+    rows = int(R * top)
+
+    def score(q):
+        u = np.clip((q[0] * gx + q[1]).astype(int), 0, w - 1)
+        v = np.clip((q[2] * gy + q[3]).astype(int), 0, h - 1)
+        a, m = alpha[v, u][:rows], mask[:rows]
+        return (a & m).sum() / max(1, (a | m).sum())
+
+    best = score(q)
+    first = best
+    for step in (8, 4, 2, 1):
+        moved = True
+        while moved:
+            moved = False
+            for i in range(4):
+                for d in (-step, step):
+                    t = list(q)
+                    t[i] += d
+                    sc = score(t)
+                    if sc > best + 1e-5:
+                        q, best, moved = t, sc, True
+    print(f'outline overlap {first:.3f} -> {best:.3f}')
+    if DEBUG_DIR:
+        u = np.clip((q[0] * gx + q[1]).astype(int), 0, w - 1)
+        v = np.clip((q[2] * gy + q[3]).astype(int), 0, h - 1)
+        dbg = np.dstack([mask, alpha[v, u], np.zeros_like(mask), np.ones_like(mask)]).astype(np.float32)
+        img = bpy.data.images.new('dbg', R, R)
+        img.pixels = dbg[::-1].ravel()
+        img.filepath_raw = os.path.join(DEBUG_DIR, f'outline-{fit_view.count}.png')
+        img.file_format = 'PNG'
+        img.save()
+        fit_view.count += 1
+    return q
+
+
+fit_view.count = 0
+DEBUG_DIR = None
+
+
 def paint(ob, front_path, side_path, cfg, out_png):
     me = ob.data
     bpy.context.view_layer.objects.active = ob
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.mesh.quads_convert_to_tris()
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.006)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(cfg['uv_angle']), island_margin=0.004)  # a wide angle keeps bumpy hair in a few big islands
     bpy.ops.object.mode_set(mode='OBJECT')
 
     N = cfg['tex']
@@ -278,6 +404,8 @@ def paint(ob, front_path, side_path, cfg, out_png):
     for v in me.vertices:
         if v.groups:
             vpart[v.index] = part_of[max(v.groups, key=lambda g: g.weight).group]
+    # coarse parts for painting: 0 body (trunk, skirt, legs, shoes), 3 head and hair, 11 / 21 her left / right arm
+    vpart = np.where(vpart % 10 == 1, vpart, np.where(vpart == 3, 3, 0))
 
     # rasterise every triangle into texture space: position, normal and body part per texel
     pos = np.zeros((N, N, 3), np.float32)
@@ -320,44 +448,82 @@ def paint(ob, front_path, side_path, cfg, out_png):
     prt = part[ys, xs]
     print('texels', len(P))
 
-    # is each texel seen by the front camera (looking along +y) and by a side camera (looking inward along x)?
+    # Is each texel seen by the front camera (looking along +y)? If not, which body part does the front camera see
+    # at that spot? Head texels are also tested against a side camera (looking inward along x).
     bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
+    face_part = np.array([vpart[pl.vertices[0]] for pl in me.polygons])
     vis_f = np.zeros(len(P), bool)
     vis_s = np.zeros(len(P), bool)
+    same = np.zeros(len(P), bool)
     eps = 0.004
     for i in range(len(P)):
         p, n = P[i], Nn[i]
         o = Vector(p + n * eps)
         if n[1] < -0.05:
             vis_f[i] = bvh.ray_cast(o, Vector((0, -1, 0)))[0] is None
-        if abs(n[0]) > 0.05:
+        if not vis_f[i]:
+            first = bvh.ray_cast(Vector((p[0], -10, p[2])), Vector((0, 1, 0)))
+            same[i] = first[0] is not None and face_part[first[2]] == prt[i]
+        if prt[i] == 3 and abs(n[0]) > 0.05:
             vis_s[i] = bvh.ray_cast(o, Vector((math.copysign(1, n[0]), 0, 0)))[0] is None
 
     front, side = load_rgba(front_path), load_rgba(side_path)
     f_rgb, s_rgb = bleed(front), bleed(side)
-    fx0, fx1, fy0, fy1 = alpha_box(front)
-    sx0, sx1, sy0, sy1 = alpha_box(side)
     lo, hi = co.min(0), co.max(0)
-    # front picture: across = x (her left is picture right), down = -z
-    fu = fx0 + (P[:, 0] - lo[0]) / (hi[0] - lo[0]) * (fx1 - fx0)
-    fv = fy1 - (P[:, 2] - lo[2]) / (hi[2] - lo[2]) * (fy1 - fy0)
-    # side picture: she looks to picture right, so across = -y (forward), down = -z; used for both sides
-    su = sx0 + (hi[1] - P[:, 1]) / (hi[1] - lo[1]) * (sx1 - sx0)
-    sv = sy1 - (P[:, 2] - lo[2]) / (hi[2] - lo[2]) * (sy1 - sy0)
+    span = hi - lo
+    H = cfg['height']
+    # front picture: across = x (her left is picture right); side picture: she looks to picture right, so
+    # across = -y (forward). The side picture is used for the head and hair only, on both sides, and is lined up
+    # on the head alone (the legs stand differently in the two pictures).
+    nf = np.stack([(co[:, 0] - lo[0]) / span[0], (co[:, 2] - lo[2]) / span[2]], 1)
+    ns = np.stack([(hi[1] - co[:, 1]) / span[1], (co[:, 2] - lo[2]) / span[2]], 1)
+    qf = fit_view(silhouette(nf, tri_v), front[..., 3] > 0.5, alpha_box(front))
+    qs = fit_view(silhouette(ns, tri_v), side[..., 3] > 0.5, alpha_box(side), top=1 - cfg['neck_cut_z'])
+    down = 1 - (P[:, 2] - lo[2]) / span[2]
+    back = np.clip(Nn[:, 1], 0, 1)
+    # on the back of the dress the front picture is read nearer its edges, so the pocket and buttons stay in front
+    x = P[:, 0].copy()
+    torso = (prt == 0) & (P[:, 2] > 0.3 * H)
+    hw = 0.11 * H
+    push = np.clip(back * 3, 0, 1) * torso
+    x = np.where(push > 0, np.sign(x) * ((0.55 * hw + 0.45 * np.abs(x)) * push + np.abs(x) * (1 - push)), x)
+    fu = qf[0] * (x - lo[0]) / span[0] + qf[1]
+    fv = qf[2] * down + qf[3]
+    # round the back of the head the side picture is slid forward a little, so hair strands wrap instead of smearing
+    wrap = back * np.clip(1 - np.abs(P[:, 0]) / (0.16 * H), 0, 1) * 0.1 * H
+    su = qs[0] * (hi[1] - P[:, 1] + wrap) / span[1] + qs[1]
+    sv = qs[2] * down + qs[3]
     cf, cs = sample(f_rgb, fu, fv), sample(s_rgb, su, sv)
+    head = prt == 3
+    head_y = co[vpart == 3][:, 1].mean()
 
-    wf = vis_f * np.clip(-Nn[:, 1], 0, 1) ** 2
-    ws = vis_s * np.clip(np.abs(Nn[:, 0]), 0, 1) ** 2 * 0.8
-    # the back: hair from the side view above the neck, clothes from the front view seen through the body below it
-    back = np.clip(Nn[:, 1], 0, 1) ** 2
-    hair = P[:, 2] > cfg['neck_cut_z'] * cfg['height']
-    wbs, wbf = back * hair, back * ~hair
-    wsum = wf + ws + wbs + wbf
-    col = (cf * (wf + wbf)[:, None] + cs * (ws + wbs)[:, None]) / np.maximum(wsum, 1e-9)[:, None]
+    # 1. what the front picture sees, it paints: the face, the glasses, the pocket
+    #    (on the head only where the surface really faces the camera: at a slant the picture smears)
+    facing = np.clip(-Nn[:, 1] * 1.6, 0, 1) ** 1.5
+    facing = np.where(head, np.clip((-Nn[:, 1] - cfg['face_slant']) / 0.22, 0, 1), facing)
+    wf = vis_f * facing * 4
+    # 2. head and hair away from the front: the side picture (sides), slid round for the back
+    #    (not the parts of the face that look forward but sit behind the glasses: those are filled in step 4)
+    behind = P[:, 1] > head_y
+    ws = head * np.maximum(vis_s * np.clip(np.abs(Nn[:, 0]), 0, 1) ** 2, np.maximum(back ** 2, behind * 0.05)) * ((Nn[:, 1] > -0.35) | behind)
+    # 3. body away from the front: the front picture "seen through" the same body part. Stripes, dress and
+    #    leggings run level, so they wrap round arms, body and legs without a seam.
+    #    On the head the side picture is trusted for hair only (dark, or the teal hair tie): its face does not line
+    #    up with this shape, so skin and ears away from the front are filled in step 4 from the skin beside them.
+    r_, g_, b_ = cs[:, 0], cs[:, 1], cs[:, 2]
+    hairlike = ((r_ < 0.62) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.5)) | ((g_ > r_ * 1.15) & (b_ > r_))
+    ws = ws * hairlike
+    wt = (~head) * same * (1 - facing * vis_f)
+    wsum = wf + ws + wt
+    col = (cf * (wf + wt)[:, None] + cs * ws[:, None]) / np.maximum(wsum, 1e-9)[:, None]
     known = wsum > 0.03
-    # hidden in every picture: take the nearest painted texel of the same body part
+    # 4. hidden in every picture (under an arm, between the legs): the nearest painted texel of the same body part
+    DEPTH = np.array([1, 3, 1])  # depth counts triple: skin behind the glasses takes skin beside it, not the frame
     for pid in np.unique(prt):
-        src = np.nonzero(known & (prt == pid))[0]
+        ok = known & (prt == pid)
+        if pid == 3:  # never spread the shine of the lenses or the whites of the eyes over skin
+            ok &= col.mean(1) < 0.72
+        src = np.nonzero(ok)[0]
         dst = np.nonzero(~known & (prt == pid))[0]
         if not len(dst):
             continue
@@ -367,13 +533,16 @@ def paint(ob, front_path, side_path, cfg, out_png):
         src = src[::step]
         kd = KDTree(len(src))
         for k, i in enumerate(src):
-            kd.insert(P[i], k)
+            kd.insert(P[i] * DEPTH, k)
         kd.balance()
         for i in dst:
-            near = kd.find_n(P[i], 4)
+            near = kd.find_n(P[i] * DEPTH, 4)
             col[i] = np.mean([col[src[k]] for _, k, _ in near], axis=0)
-    print(f'painted: front {int((wf > 0.03).sum())}, side {int((ws > 0.03).sum())}, hidden filled {int((~known).sum())}')
+    print(f'painted: front {int((wf > 0.03).sum())}, head side {int((ws > 0.03).sum())}, wrapped {int((wt > 0.03).sum())}, hidden filled {int((~known).sum())}')
 
+    if cfg.get('debug') == 'source':  # red = front picture, green = side picture, blue = wrapped front, white = filled
+        col = np.stack([wf / np.maximum(wsum, 1e-9), ws / np.maximum(wsum, 1e-9), wt / np.maximum(wsum, 1e-9)], 1)
+        col[~known] = 1
     tex = np.zeros((N, N, 3), np.float32)
     tex[ys, xs] = col
     filled = hit.copy()
@@ -441,6 +610,8 @@ def renders(out_dir, cfg, tag='check'):
 def main():
     shape, front, side, out_dir, cfg = args()
     os.makedirs(out_dir, exist_ok=True)
+    global DEBUG_DIR
+    DEBUG_DIR = out_dir if cfg.get('debug') else None
     ob = load_shape(shape, cfg)
     if cfg.get('shape_only'):
         mat = bpy.data.materials.new('clay')
@@ -450,6 +621,7 @@ def main():
     j = centre_joints(ob, joints(cfg), cfg)
     json.dump(j, open(os.path.join(out_dir, 'joints.json'), 'w'), indent=1)
     rig, ok = build_rig(ob, j)
+    bind_ponytail(ob, j, cfg)
     paint(ob, front, side, cfg, os.path.join(out_dir, cfg['name'] + '-colour.png'))
     renders(out_dir, cfg)
     bpy.ops.object.select_all(action='SELECT')

@@ -1,0 +1,59 @@
+"""Lifts a character's hanging arms away from the body in a cut-out front view, with no AI: plain picture editing.
+
+Why: the shape model welds an arm that touches the body onto it, and a welded arm cannot be raised. A picture with
+the arms held out a little (an "A-pose") gives a shape whose arms are free.
+
+How: each arm is a hand-drawn outline (a few points) with a shoulder point. The arm is lifted off the picture,
+the strip of clothes it covered is mended from the cloth beside it (OpenCV "inpaint", a classic filter), and the
+arm is put back turned outward about the shoulder. The second arm is the mirror image of the first unless given.
+
+Usage: apose.py front-rgba.png out-rgba.png arms.json
+arms.json: {"centre_x": 512, "angle": 32, "grow": 4, "arm": [[x, y], ...], "shoulder": [x, y], "cloth_edge": [[x, y], [x, y]]}
+  arm         outline of the arm on the picture's left side, in pixels of the 1024 px view
+  cloth_edge  two points on the edge of the clothes under that arm, top then bottom; right of that line is cloth
+"""
+import json
+import sys
+import cv2
+import numpy as np
+
+src, out, cfg_path = sys.argv[1:4]
+cfg = json.load(open(cfg_path))
+im = cv2.imread(src, cv2.IMREAD_UNCHANGED)
+h, w = im.shape[:2]
+base = im.copy()
+layers = []
+for mirror in (False, True):
+    flip = (lambda p: [2 * cfg['centre_x'] - p[0], p[1]]) if mirror else (lambda p: p)
+    arm = np.array([flip(p) for p in cfg['arm']], np.int32)
+    sx, sy = flip(cfg['shoulder'])
+    (ax, ay), (bx, by) = (flip(p) for p in cfg['cloth_edge'])
+    mask = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(mask, [arm], 255)
+    tight = mask.copy()
+    if cfg.get('grow'):  # a few pixels wider, so no rim of the old arm is left behind
+        mask = cv2.dilate(mask, np.ones((3, 3), np.uint8), iterations=cfg['grow'])
+    yy, xx = np.mgrid[0:h, 0:w]
+    keep = (xx - sx) ** 2 + (yy - sy) ** 2 < cfg.get('shoulder_radius', 26) ** 2  # the shoulder itself stays put
+    lift = (mask > 0) & ~keep
+    # the arm, on its own layer, turned outward about the shoulder
+    layer = im.copy()
+    layer[tight == 0] = 0
+    if cfg.get('cloth_is_purple'):  # the rim of the dress that the outline caught stays on the body
+        b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
+        layer[(b > g * 1.2) & (r > g * 1.3) & (r < 180)] = 0
+    angle = cfg['angle'] * (1 if mirror else -1)
+    M = cv2.getRotationMatrix2D((float(sx), float(sy)), angle, 1.0)
+    layers.append(cv2.warpAffine(layer, M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)))
+    # under the arm: cloth on the body side of the edge line (mended), nothing on the other side
+    side = (bx - ax) * (yy - ay) - (by - ay) * (xx - ax)
+    cloth = lift & ((side < 0) if not mirror else (side > 0)) & (yy > ay) & (yy < by)
+    base[lift] = 0
+    mend = cv2.inpaint(np.ascontiguousarray(base[..., :3]), (lift & (base[..., 3] == 0)).astype(np.uint8) * 255, 6, cv2.INPAINT_TELEA)
+    base[cloth, :3] = mend[cloth]
+    base[cloth, 3] = 255
+for layer in layers:
+    a = layer[..., 3:4].astype(np.float32) / 255
+    base[..., :3] = (layer[..., :3] * a + base[..., :3] * (1 - a)).astype(np.uint8)
+    base[..., 3] = np.maximum(base[..., 3], layer[..., 3])
+cv2.imwrite(out, base)

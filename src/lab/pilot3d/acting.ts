@@ -25,6 +25,8 @@ export type Rig = {
   hipsP: THREE.Vector3
   thigh: number
   shin: number
+  /** How far the arms must come down from the bind pose (arms held out) to hang by her sides (rad). */
+  hang: number
   order: string[]
 }
 
@@ -44,7 +46,9 @@ export function readRig(root: THREE.Object3D): Rig {
     order.push(o.name)
   })
   const at = (n: string) => bones[n].getWorldPosition(new THREE.Vector3())
-  return { bones, restQ, worldQ, order, hipsP: bones.Hips.position.clone(), thigh: at('LeftUpLeg').distanceTo(at('LeftLeg')), shin: at('LeftLeg').distanceTo(at('LeftFoot')) }
+  const arm = at('LeftHand').sub(at('LeftArm'))
+  const hang = Math.max(0, Math.atan2(Math.abs(arm.x), -arm.y) - 0.3)
+  return { bones, restQ, worldQ, order, hang, hipsP: bones.Hips.position.clone(), thigh: at('LeftUpLeg').distanceTo(at('LeftLeg')), shin: at('LeftLeg').distanceTo(at('LeftFoot')) }
 }
 
 /** Keeps both feet where they stand while the hips drop by `drop` and shift sideways by `shift` (model units). */
@@ -115,6 +119,9 @@ export function poseAt(rig: Rig, act: PilotAct, t: number): PoseOut {
     T.Ponytail01 = [0.08 * bob * g, 0, -0.3 * Math.sin(Math.PI * (beat - 0.6)) * g]
   }
 
+  // the turns above are written from arms hanging by her sides; the bind pose holds them out
+  T.LeftArm[2] -= rig.hang
+  T.RightArm[2] += rig.hang
   plantLegs(rig, out, drop, shift)
   return out
 }

@@ -76,7 +76,14 @@ function Maya({ state, onReady }: { state: PilotState; onReady: () => void }) {
       m.frustumCulled = false
       const mat = m.material as THREE.MeshStandardMaterial
       if (mat.map) mat.map.anisotropy = 8
-      mat.envMapIntensity = 0.9
+      // Her colours come from the approved picture, which already holds its own soft light. So most of the picture
+      // glows as painted, and the stage lights only add a little shape and the golden rim on top.
+      mat.emissiveMap = mat.map
+      mat.emissive.set('#ffffff')
+      mat.emissiveIntensity = 0.62
+      mat.color.setScalar(0.42)
+      mat.roughness = 0.85
+      mat.envMapIntensity = 0.5
     })
     return s
   }, [gltf.scene])
