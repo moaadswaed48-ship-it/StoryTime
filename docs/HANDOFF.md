@@ -1612,3 +1612,13 @@ screenshots.
 
 **Working copy.** This work was done in a second git worktree, `/home/user/StoryTime-layouts`, so that the build and
 the preview did not pick up the other helpers' unfinished files. Remove it with `git worktree remove` when done.
+- **Follow-up (5 Dec, commit 36cbadf):** Sari's lead is now "Meet Sari up close" in four languages (it repeated the
+  "Drag to turn him" hint and was false when only his picture shows); new `stage.stillAlt` describes his picture
+  when there is no 3D (was "Sari in 3D"). Arabic layout shift: the headline drew on three lines in a fallback font,
+  then jumped to two when Naskh 600 arrived (present before choice B too). Arabic pages now preload that one font
+  file (`src/root.tsx`). Measured shift on the Arabic hero 0.068 to 0.014; Lighthouse on the live preview: ar 95 /
+  100 / 100, CLS 0.019 (was 0.073); en 98 / 100 / 100, CLS 0.006 (`qa/out/landing-12/lighthouse-preview-2.json`).
+  Specs: landing + a11y 88 passed, 1 skipped, 1 failed then passed on rerun (axe da classroom storybook on the phone,
+  "no h1" timing; a page not touched here). Unit tests: 1 failure and 2 type errors belong to the book-layouts work
+  in progress (d430c7b), not the landing. Preview republished from 36cbadf (clean worktree); live at 390 px:
+  `qa/out/landing-12/live-preview-{ar,en}-390-sari.jpg`.
