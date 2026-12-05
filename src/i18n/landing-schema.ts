@@ -43,8 +43,6 @@ export type LandingDict = {
     listen: Part
     watch: Part
     do: Part
-    /** Honest status line: what exists today and what is still in production. */
-    status: string
   }
   /** The recurring cast (docs/film/cast/CAST.md): the family picture and the nine names. */
   friends: {
@@ -82,8 +80,11 @@ export type LandingDict = {
     numbers: Value
     adultNote: string
   }
+  /** A tap-to-open part on the landing page: the title, `summary` and the chart's `label` stay visible when closed. */
   evidence: {
     title: string
+    /** One line under the title, visible while the part is closed. */
+    summary: string
     chart: {
       title: string
       /** The fixed label inside the graphic: an illustration with sample numbers, not study results. */
@@ -123,8 +124,11 @@ export type LandingDict = {
     noRenew: string
     cta: string
   }
+  /** A tap-to-open part on the landing page; the Help page shows the same questions. */
   faq: {
     title: string
+    /** One line under the title, visible while the part is closed: what the questions cover. */
+    summary: string
     items: Nine<QA>
   }
 }

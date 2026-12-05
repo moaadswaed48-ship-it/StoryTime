@@ -32,12 +32,13 @@ book, a short film and an activity to share. The voice is left out of the hero o
 
 - **The four parts of a story** (section 2) describe A04 "Slow, Slow, Together": title, excerpt (page 5) and activity
   ("The Looking Frame") come from `content/stories/a04/`. A test fails if the excerpt or titles drift from the story.
-  The status line says plainly that pictures, films and the recorded voice are still in production.
+  Each part's own line (read, listen, watch) and the hero note say plainly what is still in production; the separate
+  status line under the cards was removed on 5 Dec 2026 because it repeated the hero note word for word.
 - **Values examples** come from the outlines: A03 (mother), B02 (classmates, written), B14 (elders), C01 (numbers,
   written). The lead says they come from "stories written and being written", because A03 and B14 are outlines only.
 - **The graph** is an illustration with sample numbers (master plan §3.10). The label is fixed above the plot in the
   page's language, the axes carry words only (Start/Later, Less/More), and there is no hover tooltip, so the sample
-  values never read as data. The text alternative repeats that it is an illustration.
+  values never read as data. The text alternative repeats that it is an illustration. On the landing (5 Dec) the graph sits in a tap-to-open part; the label stays visible under its title even while the part is closed.
 - **Research lines**, only from items the research marked verified (`docs/research/ages-raw.md`):
   WHO 2019 (section C, page fetched) on reading and storytelling with a caregiver; Durlak 2011 (section F2: 213
   programmes, about 11 percentile points where achievement was measured); Jones, Greenberg and Crowley 2015 (section
@@ -53,7 +54,7 @@ book, a short film and an activity to share. The voice is left out of the hero o
 
 | When | Line | Change |
 |---|---|---|
-| A04 pictures, film and voice exist | `inside.status`; `inside.read`, `inside.listen`, `inside.watch` (each says what is not made yet) | Delete or reword. |
+| A04 pictures, film and voice exist | `inside.read`, `inside.listen`, `inside.watch` (each says what is not made yet) | Delete or reword. |
 | Pictures, films and voice exist for the stories | `hero.lead` ("will have"), `hero.note`, FAQ screen-time and languages answers ("once the films are ready"), `pages.landing.description` in `pages.ts`, onboarding `languageLead` in `account.ts` | Back to the present tense; delete `hero.note`. |
 | The recorded voice is in | `faq.items[8]` (recorded voice) | Rewrite as a yes. |
 | The library holds 15 per group | `ages.planned`; values `lead` ("being written") | Reword or delete. |

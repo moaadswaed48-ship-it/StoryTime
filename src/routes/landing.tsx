@@ -4,7 +4,8 @@ import { lengthPriced, PRICES } from '@/data/prices'
 import { usePublicPrices } from '@/features/commerce/usePrices'
 import { PASS_MONTHS } from '@/data/types'
 import { castById } from '@/cast/cast'
-import { Faq, Ranges } from '@/features/landing/Faq'
+import { Ranges } from '@/features/landing/Faq'
+import { FoldSection, Questions } from '@/features/landing/Fold'
 import { Friends } from '@/features/landing/Friends'
 import { Hero } from '@/features/landing/Hero'
 import { ImpactChart } from '@/features/landing/ImpactChart'
@@ -117,30 +118,37 @@ export default function Landing() {
           <p className="lp-muted" data-reveal>{t.values.adultNote}</p>
         </Block>
 
-        {/* 6. Evidence: illustration graph beside verified research only. */}
-        <section aria-labelledby="lp-evidence-title" className="lp-evidence lp-night">
-          <div className="lp-wrap">
-            <h2 id="lp-evidence-title" className="lp-h2" data-reveal>{t.evidence.title}</h2>
-            <div className="lp-evidence__grid">
-              <div className="lp-evidence__chart" data-reveal>
-                <ImpactChart words={t.evidence.chart} />
-              </div>
-              <div className="lp-evidence__txt" data-reveal>
-                <h3 className="lp-h3">{t.evidence.researchTitle}</h3>
-                <ul>
-                  {(['who', 'durlak', 'jones'] as const).map((k) => (
-                    <li key={k}>
-                      <p>{t.evidence[k].text}</p>
-                      <a href={SOURCES[k]} rel="noopener">{t.evidence[k].source}</a>
-                    </li>
-                  ))}
-                </ul>
-                <p className="lp-evidence__scope">{t.evidence.scope}</p>
-                <p className="lp-evidence__own">{t.evidence.ownStudy}</p>
-              </div>
+        {/* 6. Evidence, a tap-to-open part: closed, it still shows its one-line summary and the honest "sample numbers" label. */}
+        <FoldSection
+          title={t.evidence.title}
+          className="lp-evidence lp-night"
+          testId="evidence-fold"
+          peek={
+            <>
+              <p className="lp-lead">{t.evidence.summary}</p>
+              <p role="note" className="lp-evidence__label" data-testid="impact-label">{t.evidence.chart.label}</p>
+            </>
+          }
+        >
+          <div className="lp-evidence__grid">
+            <div className="lp-evidence__chart">
+              <ImpactChart words={t.evidence.chart} showLabel={false} />
+            </div>
+            <div className="lp-evidence__txt">
+              <h3 className="lp-h3">{t.evidence.researchTitle}</h3>
+              <ul>
+                {(['who', 'durlak', 'jones'] as const).map((k) => (
+                  <li key={k}>
+                    <p>{t.evidence[k].text}</p>
+                    <a href={SOURCES[k]} rel="noopener">{t.evidence[k].source}</a>
+                  </li>
+                ))}
+              </ul>
+              <p className="lp-evidence__scope">{t.evidence.scope}</p>
+              <p className="lp-evidence__own">{t.evidence.ownStudy}</p>
             </div>
           </div>
-        </section>
+        </FoldSection>
 
         {/* 7. How it works. */}
         <Block title={t.steps.title} className="lp-steps">
@@ -207,10 +215,10 @@ export default function Landing() {
           </div>
         </Block>
 
-        {/* 10. Questions and answers (also on the Help page). */}
-        <Block title={t.faq.title} className="lp-faq">
-          <Faq items={t.faq.items} />
-        </Block>
+        {/* 10. Questions and answers (also on the Help page), a tap-to-open part; one answer open at a time. */}
+        <FoldSection title={t.faq.title} className="lp-faq" testId="faq-fold" peek={<p className="lp-lead">{t.faq.summary}</p>}>
+          <Questions items={t.faq.items} />
+        </FoldSection>
 
         {/* 11. The way in: the trial once more, No new claim: the headline and the trial line from above. */}
         <section aria-label={t.hero.primary} className="lp-close lp-night">

@@ -21,7 +21,6 @@ export default {
     listen: { name: 'Listen', text: 'A narrator will read each page aloud, and the page can then turn by itself. The voice is not recorded yet.', picture: 'Jiddo Nabil tells a story, and Lulu listens with her eyes closed.' },
     watch: { name: 'Watch', text: 'A short film of the same story, being made now: Sami’s dash and Grandpa’s steps, until they walk at one pace.', picture: 'Mama Hala, Sari and Amir watch a film together on the sofa.' },
     do: { name: 'Do', text: 'The Looking Frame: tear the middle out of a paper plate, walk slowly outside hand in hand, and name what you see inside the frame.', picture: 'Maya looks at a butterfly through a paper-plate frame, hand in hand with Teta Widad.' },
-    status: 'Being made now: the first stories are written in all four languages. One book, “The Chalk Sun”, has all its pictures; the other pictures, the films and the recorded voice are still in production.',
   },
   friends: {
     title: 'Friends to meet again and again',
@@ -80,6 +79,7 @@ export default {
   },
   evidence: {
     title: 'Why stories like these matter',
+    summary: 'Three published sources on reading together and on social skills, with links.',
     chart: {
       title: 'Sample graph: positive behaviour over time',
       label: 'Illustration with sample numbers. Not study results.',
@@ -113,12 +113,13 @@ export default {
   },
   plans: {
     title: 'Passes',
-    lead: 'One pass per age group, for 1, 3 or 12 months. Every pass has every feature.',
+    lead: 'One pass per age group. Every pass has every feature.',
     noRenew: 'A pass is paid once and never renews by itself.',
     cta: 'See plans',
   },
   faq: {
     title: 'Questions and answers',
+    summary: 'Age groups, screen time, the free trial, cancelling, privacy and more.',
     items: [
       { q: 'Which age group fits my child?', a: 'Choose by age: 2–3, 4–5 or 6–8. A three-year-old stays in the first group until the fourth birthday. One account can hold passes for two age groups, for families with children of different ages.' },
       { q: 'How much screen time is this?', a: 'The activity happens away from the screen, and the book is made to be read together. The films, once they are ready, will be short and stop at the end; nothing will start playing by itself. The World Health Organization advises no more than one hour of screen time a day for children aged 2 to 4, and less is better.' },

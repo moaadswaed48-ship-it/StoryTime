@@ -47,14 +47,34 @@ for (const [lang, d] of Object.entries(DICTS) as [keyof typeof DICTS, (typeof DI
     }
     await expect(page.getByRole('link', { name: t.hero.primary }).first()).toBeVisible()
     await expect(page.getByRole('main').getByRole('link', { name: d.commerce.cancel.homeLink })).toBeVisible() // and the footer keeps its own
-    // The graph: an image with a text alternative that says it is an illustration, and the visible fixed label.
+    // "Why stories like these matter" is a tap-to-open part: closed, it still shows its summary and the honest label.
+    const evidence = page.getByTestId('evidence-fold')
+    const evBtn = evidence.getByRole('button', { name: t.evidence.title })
+    await expect(evBtn).toHaveAttribute('aria-expanded', 'false')
+    await expect(evidence.getByText(t.evidence.summary)).toBeVisible()
+    await expect(page.getByTestId('impact-label')).toHaveText(t.evidence.chart.label)
+    await expect(page.getByTestId('impact-label')).toBeVisible()
+    await expect(page.getByRole('img', { name: t.evidence.chart.title })).toBeHidden()
+    await evBtn.click()
+    await expect(evBtn).toHaveAttribute('aria-expanded', 'true')
+    // The graph: an image with a text alternative that says it is an illustration.
     const graph = page.getByRole('img', { name: t.evidence.chart.title })
     await expect(graph).toBeVisible()
     await expect(graph).toHaveAccessibleDescription(`${t.evidence.chart.label} ${t.evidence.chart.alt}`)
-    await expect(page.getByTestId('impact-label')).toHaveText(t.evidence.chart.label)
-    // FAQ answers open with a tap.
-    await page.getByText(t.faq.items[8].q).click()
+    await expect(page.getByRole('link', { name: t.evidence.who.source })).toBeVisible()
+    // Questions and answers: a tap-to-open part, then one answer open at a time.
+    const faq = page.getByTestId('faq-fold')
+    await expect(faq.getByText(t.faq.summary)).toBeVisible()
+    await expect(faq.getByRole('button', { name: t.faq.items[0].q })).toBeHidden()
+    await faq.getByRole('button', { name: t.faq.title }).click()
+    await expect(faq.getByRole('button', { name: t.faq.title })).toHaveAttribute('aria-expanded', 'true')
+    for (const item of t.faq.items) await expect(faq.getByRole('button', { name: item.q })).toBeVisible()
+    await faq.getByRole('button', { name: t.faq.items[8].q }).click()
     await expect(page.getByText(t.faq.items[8].a)).toBeVisible()
+    await faq.getByRole('button', { name: t.faq.items[0].q }).click()
+    await expect(page.getByText(t.faq.items[0].a)).toBeVisible()
+    await expect(page.getByText(t.faq.items[8].a)).toBeHidden()
+    await expect(faq.getByRole('button', { name: t.faq.items[8].q })).toHaveAttribute('aria-expanded', 'false')
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false)
     // Let the line finish drawing before the picture is taken.
     await page.getByTestId('impact-chart').scrollIntoViewIfNeeded()
@@ -70,6 +90,7 @@ test('the graph draws itself in when it scrolls into view', async ({ page }) => 
   await page.goto('en/')
   const fig = page.getByTestId('impact-chart')
   await expect(fig).toHaveAttribute('data-armed', '')
+  await page.getByRole('button', { name: DICTS.en.landing.evidence.title }).click()
   await fig.scrollIntoViewIfNeeded()
   await expect(fig).toHaveAttribute('data-play', '')
   await expect.poll(() => fig.locator('.impact-line').evaluate((el) => getComputedStyle(el).strokeDashoffset), { timeout: 5000 }).toMatch(/^0(px)?$/)
@@ -79,6 +100,7 @@ test('with reduced motion the graph is static and complete', async ({ page }, in
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('he/')
   const fig = page.getByTestId('impact-chart')
+  await page.getByRole('button', { name: DICTS.he.landing.evidence.title }).click()
   await fig.scrollIntoViewIfNeeded()
   await page.waitForTimeout(500)
   expect(await fig.getAttribute('data-armed')).toBeNull()
@@ -173,4 +195,51 @@ test('with reduced motion nothing is pinned or hidden: every part and its words 
     flapping: document.querySelector('.lp-bf__wings')!.getAnimations().length,
   }))
   expect(state).toEqual({ hero: 'relative', hidden: 0, flapping: 0 })
+})
+
+/* ── Tap-to-open parts (owner's choice B, 5 Dec 2026): keyboard, the turning chevron, height motion, right-to-left ── */
+
+for (const lang of ['en', 'ar'] as const) {
+  test(`/${lang}/ tap-to-open parts work by keyboard, ease open, and mirror in right-to-left`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    const t = DICTS[lang].landing
+    await page.goto(`${lang}/`)
+    const btn = page.getByTestId('evidence-fold').getByRole('button', { name: t.evidence.title })
+    // a big target: the whole heading row, at least 44 px tall
+    const box = (await btn.boundingBox())!
+    expect(box.height).toBeGreaterThanOrEqual(44)
+    // the panel eases its height in about 250 ms
+    const panel = page.locator(`#${await btn.getAttribute('aria-controls')}`)
+    expect(await panel.evaluate((el) => getComputedStyle(el).transitionDuration)).toMatch(/^0\.25s/)
+    // closed: nothing inside can take the keyboard
+    expect(await panel.evaluate((el) => (el as HTMLElement).inert)).toBe(true)
+    await btn.focus()
+    await page.keyboard.press('Enter')
+    await expect(btn).toHaveAttribute('aria-expanded', 'true')
+    expect(await panel.evaluate((el) => (el as HTMLElement).inert)).toBe(false)
+    // the chevron has turned
+    await expect.poll(() => btn.locator('.lp-fold__chev svg').evaluate((el) => getComputedStyle(el).transform)).not.toBe('none')
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: t.evidence.who.source })).toBeFocused()
+    await btn.focus()
+    await page.keyboard.press('Space')
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+    // the chevron ends the row: on the right in English, on the left in Arabic (the layout mirrors)
+    const chev = (await btn.locator('.lp-fold__chev').boundingBox())!
+    const words = (await btn.locator('span').first().boundingBox())!
+    if (lang === 'ar') expect(chev.x).toBeLessThan(words.x)
+    else expect(chev.x).toBeGreaterThan(words.x)
+  })
+}
+
+test('with reduced motion the tap-to-open parts open at once, without moving', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const t = DICTS.he.landing
+  await page.goto('he/')
+  const faq = page.getByTestId('faq-fold')
+  const btn = faq.getByRole('button', { name: t.faq.title })
+  const panel = page.locator(`#${await btn.getAttribute('aria-controls')}`)
+  expect(await panel.evaluate((el) => getComputedStyle(el).transitionDuration)).toMatch(/^0s/)
+  await btn.click()
+  await expect(faq.getByRole('button', { name: t.faq.items[4].q })).toBeVisible()
 })

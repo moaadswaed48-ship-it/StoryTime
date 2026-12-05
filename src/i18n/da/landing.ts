@@ -21,7 +21,6 @@ export default {
     listen: { name: 'Lyt', text: 'En fortæller kommer til at læse hver side højt, og så kan siden vende af sig selv. Stemmen er ikke indtalt endnu.', picture: 'Bedstefar Nabil fortæller en historie, og Lulu lytter med lukkede øjne.' },
     watch: { name: 'Se', text: 'En kort film om den samme historie, som bliver lavet nu: Samis løb og bedstefars skridt, indtil de går i samme tempo.', picture: 'Mor Hala, Sari og Amir ser en film sammen i sofaen.' },
     do: { name: 'Gør', text: 'Kiggerammen: Riv midten ud af en papirtallerken, gå langsomt udenfor hånd i hånd, og sig navnet på det, der er inde i rammen.', picture: 'Maja ser på en sommerfugl gennem en ramme af en paptallerken, hånd i hånd med Bedste Widad.' },
-    status: 'Under arbejde: De første historier er skrevet på alle fire sprog. Én bog, »Kridtsolen«, har alle sine billeder; de andre billeder, film og indtalt stemme er stadig under produktion.',
   },
   friends: {
     title: 'Venner, man møder igen og igen',
@@ -80,6 +79,7 @@ export default {
   },
   evidence: {
     title: 'Derfor betyder sådanne historier noget',
+    summary: 'Tre offentliggjorte kilder om at læse sammen og om sociale færdigheder, med links.',
     chart: {
       title: 'Eksempelgraf: positiv adfærd over tid',
       label: 'Illustration med eksempeltal. Ikke resultater fra en undersøgelse.',
@@ -113,12 +113,13 @@ export default {
   },
   plans: {
     title: 'Pakker',
-    lead: 'Én pakke pr. aldersgruppe, til 1, 3 eller 12 måneder. Alle pakker har alle funktioner.',
+    lead: 'Én pakke pr. aldersgruppe. Alle pakker har alle funktioner.',
     noRenew: 'En pakke betales én gang og fornyes aldrig af sig selv.',
     cta: 'Se pakkerne',
   },
   faq: {
     title: 'Spørgsmål og svar',
+    summary: 'Aldersgrupper, skærmtid, gratis prøveperiode, fortrydelse, privatliv og mere.',
     items: [
       { q: 'Hvilken aldersgruppe passer til mit barn?', a: 'Vælg efter alder: 2–3, 4–5 eller 6–8 år. En treårig hører til den første gruppe indtil sin fireårs fødselsdag. Én konto kan have pakker til to aldersgrupper, til familier med børn i forskellige aldre.' },
       { q: 'Hvor meget skærmtid er det?', a: 'Aktiviteten foregår væk fra skærmen, og bogen er lavet til at blive læst sammen. Når filmene er klar, bliver de korte og stopper, når de er slut; intet starter af sig selv. WHO anbefaler højst én times skærmtid om dagen for børn på 2 til 4 år, og mindre er bedre.' },

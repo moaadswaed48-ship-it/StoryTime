@@ -726,15 +726,6 @@
   line-height: 1.5;
   font-weight: 500;
 }
-.lp-status {
-  margin-block-start: 1.75rem;
-  border-radius: 1rem;
-  border: 1.5px dashed #c9a85a;
-  background: var(--lp-card);
-  padding: 0.75rem 1rem;
-  font-size: 0.9rem;
-  color: var(--lp-muted);
-}
 /* with motion: one pinned screen, the cards dealt by the scroll */
 .lp-inside.is-live .lp-inside__track {
   height: 330svh;
@@ -823,9 +814,15 @@
   transition-delay: 0.12s;
 }
 @media (max-width: 899px) {
-  /* the last card's words are short: the note below tucks up into the pin's empty foot */
+  /* phone: about half a screen of scrolling per card (owner's choice B, 5 Dec: a shorter page); the last card's
+     words are short, so the next section tucks up into the pin's empty foot */
   .lp-inside.is-live .lp-inside__track {
+    height: 250svh;
     margin-block-end: -9svh;
+  }
+  /* phone: a shorter walk into the hero picture */
+  .lp-live .lp-hero {
+    height: 130svh;
   }
   .lp-inside.is-live .lp-part__card {
     height: min(44svh, 106vw);
@@ -945,8 +942,18 @@
   margin-inline: 0.5rem;
   padding-block: 3rem;
 }
-.lp-evidence .lp-h2 {
-  margin-block-end: 1.75rem;
+/* the honest label, visible while the part is closed and right above the graph when open */
+.lp-evidence__label {
+  align-self: flex-start;
+  border-radius: 0.75rem;
+  border: 2px dashed #ffd98a;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lp-cream);
+}
+.lp-evidence__grid {
+  padding-block-start: 1.75rem;
 }
 .lp-evidence__grid {
   display: grid;
@@ -1173,16 +1180,128 @@
 .lp-faq .lp-wrap {
   max-width: 52rem;
 }
-.lp-faq details {
-  border-radius: 1.25rem;
-  border-color: var(--lp-line);
+/* the questions: one row each, one answer open at a time */
+.lp-qs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block-start: 1.5rem;
 }
-.lp-faq details[open] {
+.lp-q {
+  border-radius: 1.25rem;
+  border: 1px solid var(--lp-line);
+  background: var(--lp-card);
+  transition: box-shadow 250ms ease-out;
+}
+.lp-q:has([aria-expanded='true']) {
   box-shadow: 0 18px 36px -28px rgb(18 49 58 / 0.5);
 }
-.lp-faq summary > span:last-child {
+.lp-q__btn {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: inherit;
+  text-align: start;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.lp-q__a {
+  padding: 0 1rem 1rem;
+  line-height: 1.55;
+}
+.lp-q .lp-fold__chev {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ── tap-to-open parts (evidence, questions) ───────────────────────────── */
+.lp-fold {
+  padding-block: 3.25rem;
+}
+.lp-fold__h {
+  margin-inline: -0.5rem;
+}
+.lp-fold__btn {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  text-align: start;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lp-fold__btn:focus-visible,
+.lp-q__btn:focus-visible {
+  outline: 3px solid var(--lp-sun);
+  outline-offset: 2px;
+}
+.lp-fold__peek {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+.lp-fold__chev {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 99px;
   background: var(--lp-sun-soft);
-  border-color: transparent;
+  color: var(--lp-ink);
+}
+.lp-night .lp-fold__chev {
+  background: var(--lp-sun);
+}
+.lp-fold__chev svg {
+  width: 60%;
+  height: 60%;
+  transition: transform 250ms ease-out;
+}
+[aria-expanded='true'] > .lp-fold__chev svg {
+  transform: rotate(180deg);
+}
+/* height eases open: grid rows 0fr to 1fr; while closed the panel is also inert (Fold.tsx) */
+.lp-fold__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 250ms ease-out, visibility 0s linear 250ms;
+}
+.lp-fold__panel[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 250ms ease-out, visibility 0s;
+}
+.lp-fold__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-fold__panel,
+  .lp-fold__panel[data-open],
+  .lp-fold__chev svg,
+  .lp-q {
+    transition: none;
+  }
+}
+@media (min-width: 900px) {
+  .lp-fold {
+    padding-block: 4.5rem;
+  }
 }
 
 /* ── 11. the way in ───────────────────────────────────────────────────── */
@@ -1225,10 +1344,10 @@
 .lp .lp-inside.is-live .lp-part__txt .lp-h3:lang(ar) {
   font-weight: 600;
 }
-.lp :is(.lp-cta, .lp-chip, .lp-hero__trial, .lp-faces li, .lp-sari__acts button, .lp-tabs li, .lp-evidence__own):lang(ar) {
+.lp :is(.lp-cta, .lp-chip, .lp-hero__trial, .lp-faces li, .lp-sari__acts button, .lp-tabs li, .lp-evidence__own, .lp-evidence__label):lang(ar) {
   font-weight: 500;
 }
-.lp :is(.lp-lead, .lp-hero__lead, .lp-card, .lp-evidence__txt, .lp-steplist li, .lp-ticks li, .lp-excerpt blockquote):lang(ar),
+.lp :is(.lp-lead, .lp-hero__lead, .lp-card, .lp-evidence__txt, .lp-steplist li, .lp-ticks li, .lp-excerpt blockquote, .lp-q__a):lang(ar),
 .lp .lp-inside.is-live .lp-part__txt:lang(ar) {
   line-height: 1.8;
 }
@@ -1238,4 +1357,12 @@
 .lp .lp-close__title:lang(ar) {
   font-weight: 600;
   line-height: 1.45;
+}
+
+/* phone: a little less air between sections (after every section's own padding, so it wins) */
+@media (max-width: 899px) {
+  .lp-block,
+  .lp-fold {
+    padding-block: 2.75rem;
+  }
 }

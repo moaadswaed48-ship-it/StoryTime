@@ -41,7 +41,8 @@ const POINTS = SAMPLE.map((v, i) => [px(i), py(v)] as [number, number])
 const LINE = curve(POINTS)
 const AREA = `${LINE} L${PLOT.x1},${PLOT.y1} L${PLOT.x0},${PLOT.y1} Z`
 
-export function ImpactChart({ words: t }: { words: LandingDict['evidence']['chart'] }) {
+/** `showLabel` false: the page shows the same label right above the graph instead (the landing's tap-to-open part). */
+export function ImpactChart({ words: t, showLabel = true }: { words: LandingDict['evidence']['chart']; showLabel?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const titleId = useId()
   const descId = useId()
@@ -69,9 +70,9 @@ export function ImpactChart({ words: t }: { words: LandingDict['evidence']['char
       <figcaption className="flex flex-col gap-2">
         <span className="font-semibold">{t.title}</span>
         {/* Fixed, always visible, never part of the animation. */}
-        <span role="note" className="self-start rounded-control border-2 border-dashed border-ink px-3 py-1.5 text-sm font-semibold" data-testid="impact-label">
+        {showLabel && <span role="note" className="self-start rounded-control border-2 border-dashed border-ink px-3 py-1.5 text-sm font-semibold" data-testid="impact-label">
           {t.label}
-        </span>
+        </span>}
       </figcaption>
       {/* Time runs left to right in every language, as in Arabic and Hebrew newspaper charts; the words are not mirrored art. */}
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={titleId} aria-describedby={descId} direction="ltr" className="h-auto w-full max-w-xl text-ink">

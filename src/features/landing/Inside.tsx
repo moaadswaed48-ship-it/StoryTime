@@ -125,9 +125,6 @@ export function Inside({ t, lang, motion }: { t: LandingDict['inside']; lang: La
           </ol>
         </div>
       </div>
-      <div className="lp-wrap">
-        <p role="note" className="lp-status">{t.status}</p>
-      </div>
     </section>
   )
 }
