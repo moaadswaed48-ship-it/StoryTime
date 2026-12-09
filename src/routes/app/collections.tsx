@@ -149,8 +149,8 @@ export default function Collections() {
                   {open && kind === 'activities' && (
                     <Button onClick={() => toggle(s)} aria-expanded={expanded} data-testid="open-here" className="flex-1 sm:flex-none">{expanded ? t.close : t.openHere}</Button>
                   )}
-                  {!open && !room && <ButtonLink to={localPath(lang, 'plans')} variant="secondary" className="flex-1 sm:flex-none">{dict.commerce.access.seePasses}</ButtonLink>}
-                  <Link to={storyPath(s)} data-testid="to-storybook" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-control px-4 font-medium underline underline-offset-4 sm:flex-none">
+                  {!open && !room && <ButtonLink to={localPath(lang, 'plans')} variant="secondary" className="flex-1 whitespace-nowrap sm:flex-none">{dict.commerce.access.seePasses}</ButtonLink>}
+                  <Link to={storyPath(s)} data-testid="to-storybook" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-control px-4 font-medium whitespace-nowrap underline underline-offset-4 sm:flex-none">
                     {t.toStorybook}
                     <IconArrow className="size-5 rtl:-scale-x-100" />
                   </Link>

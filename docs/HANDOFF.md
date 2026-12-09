@@ -1661,6 +1661,12 @@ Full table: `docs/reviews/panel-9dec.md`, section "Fixes". In short, what change
 - **Landing**: the "Ready today" note is now at the end of the page (`lp-ready`); phone hero walk 112 svh. **Sari: no
   Run button** (owner's wish). The "And more friends" code figures are unchanged on purpose: the owner keeps them until
   the new 3D family replaces them (finding 13).
+- **Films collection**: lists only films that exist; the planned ones are one line under the list (`film-soon`); with
+  no film at all it is one card (`films-soon`).
+- **Choice cards and tests**: the radio input lies over its card, so tests use `getByLabel(...).check()`; clicking the
+  card's text with `getByText(...).click()` is intercepted.
+- **Other helpers' files**: the working folder often holds the 3D helper's staged files. Commit with explicit paths
+  (`git commit -- <paths>`), and build and test from a clean worktree of the commit.
 - **Reader**: title once (cover), "Voice coming soon" once (cover), warm end page (`read-again`, `end-activity`).
 - **Not done here**: finding 21 (B03 pages 4 and 11 and the cover need new pictures: no picture calls in this job);
   finding 23 is the owner's call (the A04 teaser line on the landing); 25 to 32 need the owner, money or a device.

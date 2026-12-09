@@ -85,7 +85,7 @@ for (const lang of ['en', 'ar'] as const) {
     await page.getByTestId('message').first().getByTestId('toggle-handled').click()
     await expect(page.getByTestId('unhandled-count')).toHaveText(fmt(od.messages.unhandledCount, { n: 1 }))
     await expect(page.getByTestId('message')).toHaveCount(1)
-    await page.getByText(`${od.messages.filterAll} (2)`).click()
+    await page.getByLabel(`${od.messages.filterAll} (2)`).check()
     await expect(page.getByTestId('message')).toHaveCount(2)
     await expect(page.getByTestId('message').first()).toHaveAttribute('data-handled', 'yes')
     await expect(page.getByTestId('message').first().getByRole('link', { name: od.messages.reply })).toHaveAttribute('href', 'mailto:dana@example.test')
