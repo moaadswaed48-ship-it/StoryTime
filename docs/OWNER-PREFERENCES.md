@@ -76,3 +76,8 @@ Every session and helper reads this before building or drawing. His own words ar
 - Arabic font: Noto Naskh Arabic (chosen 4 Dec). He saw it on the landing page and a book page at weight 400 for
   text and 600 for headings, and hated the old bold system font. Buttons and labels 500; never 700 to 900 in Arabic;
   Western digits (123).
+- 9 Dec 2026 standing order: "you do work / work must be free / keep do good work / i don't give a F what you use /
+  make everything look good and high end / i will accept anything you give me and will allow it." Meaning: free tools
+  only (no spending, no paid credits); choose tools yourself; do not wait for his picks; keep messages very short (he
+  often does not read them). Accounts and money still need his explicit yes (rule 9), so stay on routes that need
+  neither.
