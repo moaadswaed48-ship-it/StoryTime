@@ -42,6 +42,11 @@ DEFAULTS = {
     'hand_z': 0.30, 'hand_x': 0.215,
     'pony_root': [0.0, 0.10, 0.90], 'pony_mid': [0.0, 0.21, 0.80], 'pony_tip': [0.0, 0.24, 0.62],  # x, y(back), z
     'neck_cut_z': 0.63,  # above this the back is hair (side view); below it clothes (front view seen through)
+    'ponytail': True,  # two extra bones for a ponytail (Maya); the rest of the family has none
+    'arm_top_z': 0.7,  # the arms are looked for below this height
+    'torso_from_z': 0.3, 'torso_half': 0.11,  # the back of the clothes: from this height up, this half-width
+    'side_skin': False,  # True: the side picture also paints skin, ears and caps on the sides of the head, not hair only
+    'back_spread': 0.45,  # how much of the front picture's width the back of the clothes reads (1 = all of it)
 }
 
 
@@ -138,8 +143,9 @@ def joints(cfg):
         j[side + 'Leg'] = (sg * cfg['leg_x'] * H, 0.0, cfg['knee_z'] * H)
         j[side + 'Foot'] = (sg * cfg['leg_x'] * H, 0.0, cfg['ankle_z'] * H)
         j[side + 'Toe'] = (sg * cfg['leg_x'] * H, -0.07 * H, 0.012 * H)
-    for k in ('pony_root', 'pony_mid', 'pony_tip'):
-        j[k] = tuple(c * H for c in cfg[k])
+    if cfg['ponytail']:
+        for k in ('pony_root', 'pony_mid', 'pony_tip'):
+            j[k] = tuple(c * H for c in cfg[k])
     return j
 
 
@@ -185,7 +191,7 @@ def centre_joints(ob, j, cfg):
         mid(S + 'UpLeg', 0.07, axes=(1,))
         mid(S + 'Arm', 0.07, axes=(1,))
         # the arm, wherever it points: from the shoulder to the fingertips (the outermost points on that side)
-        side = co[(co[:, 0] * sg > cfg['shoulder_x'] * H) & (co[:, 2] < 0.7 * H)]
+        side = co[(co[:, 0] * sg > cfg['shoulder_x'] * H) & (co[:, 2] < cfg['arm_top_z'] * H)]
         tip = side[np.argsort(-side[:, 0] * sg)[:40]].mean(0)
         sh = np.array(j[S + 'Arm'])
         for n, t in (('ForeArm', 0.47), ('Hand', 0.80)):
@@ -198,7 +204,7 @@ def centre_joints(ob, j, cfg):
     mid('Head', 0.12, axes=(1,))
     j['HeadTop'] = (0, j['Head'][1], j['HeadTop'][2])
     # the ponytail: everything that hangs behind the back of the body, above the waist
-    pony = pony_mask(co, cfg)
+    pony = pony_mask(co, cfg) if cfg['ponytail'] else np.zeros(len(co), bool)
     if pony.sum() > 50:
         pc = co[pony]
         zs = np.sort(pc[:, 2])
@@ -247,12 +253,13 @@ def bind_ponytail(ob, j, cfg):
 
 
 def build_rig(ob, j):
+    bones = [b for b in BONES if b[1] in j and b[2] in j]
     arm = bpy.data.armatures.new('rig')
     rig = bpy.data.objects.new('rig', arm)
     bpy.context.scene.collection.objects.link(rig)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode='EDIT')
-    for name, h, t, parent in BONES:
+    for name, h, t, parent in bones:
         b = arm.edit_bones.new(name)
         b.head, b.tail = Vector(j[h]), Vector(j[t])
         if parent:
@@ -484,10 +491,20 @@ def paint(ob, front_path, side_path, cfg, out_png):
     back = np.clip(Nn[:, 1], 0, 1)
     # on the back of the dress the front picture is read nearer its edges, so the pocket and buttons stay in front
     x = P[:, 0].copy()
-    torso = (prt == 0) & (P[:, 2] > 0.3 * H)
-    hw = 0.11 * H
+    torso = (prt == 0) & (P[:, 2] > cfg['torso_from_z'] * H)
+    hw = cfg['torso_half'] * H
+    spread = cfg['back_spread']
+    if cfg.get('back_edge'):
+        # the family: the half-width is the body's own outline at each height, so the back reads the plain cloth
+        # along the sides of the front picture and never the apron, the pocket or the buttons in the middle
+        body = co[vpart == 0]
+        edges = np.linspace(lo[2], hi[2], 97)
+        wz = np.array([np.percentile(np.abs(body[(body[:, 2] >= a) & (body[:, 2] < b)][:, 0]), 96) if ((body[:, 2] >= a) & (body[:, 2] < b)).sum() > 5 else 0.0 for a, b in zip(edges[:-1], edges[1:])])
+        wz = np.convolve(np.pad(wz, 2, mode='edge'), np.ones(5) / 5, mode='valid')
+        hw = np.interp(P[:, 2], (edges[:-1] + edges[1:]) / 2, wz) * cfg['back_edge']
     push = np.clip(back * 3, 0, 1) * torso
-    x = np.where(push > 0, np.sign(x) * ((0.55 * hw + 0.45 * np.abs(x)) * push + np.abs(x) * (1 - push)), x)
+    if not cfg.get('back_edge'):
+        x = np.where(push > 0, np.sign(x) * (((1 - spread) * hw + spread * np.abs(x)) * push + np.abs(x) * (1 - push)), x)
     fu = qf[0] * (x - lo[0]) / span[0] + qf[1]
     fv = qf[2] * down + qf[3]
     # round the back of the head the side picture is slid forward a little, so hair strands wrap instead of smearing
@@ -495,6 +512,24 @@ def paint(ob, front_path, side_path, cfg, out_png):
     su = qs[0] * (hi[1] - P[:, 1] + wrap) / span[1] + qs[1]
     sv = qs[2] * down + qs[3]
     cf, cs = sample(f_rgb, fu, fv), sample(s_rgb, su, sv)
+    if cfg.get('back_edge'):
+        # the back of the clothes: the cloth seen at the two sides of the front picture at that height, blended across
+        k = np.clip((P[:, 0] / np.maximum(hw, 1e-6) + 0.7) / 1.4, 0, 1)
+        k = (k * k * (3 - 2 * k))[:, None]
+        if cfg.get('back_side'):  # one side of the front is covered (a braid): both halves read the other side
+            k = np.full_like(k, 1.0 if cfg['back_side'] > 0 else 0.0)
+        wob = spread * P[:, 0]  # a little of the real width, so knit and dots do not turn into plain stripes
+        left = sample(f_rgb, qf[0] * (-hw + wob - lo[0]) / span[0] + qf[1], fv)
+        right = sample(f_rgb, qf[0] * (hw + wob - lo[0]) / span[0] + qf[1], fv)
+        cf = cf * (1 - push[:, None]) + (left * (1 - k) + right * k) * push[:, None]
+    # is the spot really on the figure in that picture? (a little way off the rim still counts: the fit is not exact)
+    def on_figure(px, u, v, grow=14):
+        a = px[..., 3] > 0.5
+        for _ in range(grow):
+            a = a | np.roll(a, 1, 0) | np.roll(a, -1, 0) | np.roll(a, 1, 1) | np.roll(a, -1, 1)
+        h_, w_ = a.shape
+        return a[np.clip(v.astype(int), 0, h_ - 1), np.clip(u.astype(int), 0, w_ - 1)]
+    in_f, in_s = on_figure(front, fu, fv), on_figure(side, su, sv)
     head = prt == 3
     head_y = co[vpart == 3][:, 1].mean()
 
@@ -513,19 +548,38 @@ def paint(ob, front_path, side_path, cfg, out_png):
     #    up with this shape, so skin and ears away from the front are filled in step 4 from the skin beside them.
     r_, g_, b_ = cs[:, 0], cs[:, 1], cs[:, 2]
     hairlike = ((r_ < 0.62) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.5)) | ((g_ > r_ * 1.15) & (b_ > r_))
-    ws = ws * hairlike
+    if cfg['side_skin']:  # trust the side picture for the whole side of the head (ear, cheek, cap), where it is seen square-on
+        ws = np.where(hairlike, ws, head * vis_s * np.clip((np.abs(Nn[:, 0]) - 0.45) / 0.3, 0, 1) ** 2)
+    else:
+        ws = ws * hairlike
     wt = (~head) * same * (1 - facing * vis_f)
+    if cfg['side_skin']:
+        # the sheet's cream paper clings to the rim of a cut-out (between curls, along a profile): never paint a head with it
+        def paper(c):
+            return (np.linalg.norm(c - np.array([0.98, 0.925, 0.79]), axis=1) < 0.16) & (c[:, 0] - c[:, 2] > 0.1)
+        wf = np.where(head & (paper(cf) | ~in_f), 0, wf)
+        ws = np.where(paper(cs) | ~in_s, 0, ws)
     wsum = wf + ws + wt
     col = (cf * (wf + wt)[:, None] + cs * ws[:, None]) / np.maximum(wsum, 1e-9)[:, None]
     known = wsum > 0.03
     # 4. hidden in every picture (under an arm, between the legs): the nearest painted texel of the same body part
     DEPTH = np.array([1, 3, 1])  # depth counts triple: skin behind the glasses takes skin beside it, not the frame
-    for pid in np.unique(prt):
-        ok = known & (prt == pid)
+    jobs = [(pid, known & (prt == pid), ~known & (prt == pid)) for pid in np.unique(prt)]
+    if cfg.get('brow_z'):
+        # Above the eyebrows, whatever no picture saw is hair (the underside of a curl, the top of the head): fill it
+        # from hair, never from the forehead beside it. Hair is told by the colour of the back of the head.
+        back_head = known & head & (P[:, 1] > head_y + 0.03 * H) & (P[:, 2] > cfg['brow_z'] * H)
+        if back_head.sum() > 200:
+            ref = np.median(col[back_head], axis=0)
+            hairy = known & head & (np.linalg.norm(col - ref, axis=1) < 0.24)
+            up = head & (P[:, 2] > cfg['brow_z'] * H)
+            jobs = [(pid, ok, todo & ~up) if pid == 3 else (pid, ok, todo) for pid, ok, todo in jobs] + [(3.5, hairy, ~known & up)]
+            print('hair colour', ref.round(2), 'hair texels', int(hairy.sum()), 'to fill above the brows', int((~known & up).sum()))
+    for pid, ok, todo in jobs:
         if pid == 3:  # never spread the shine of the lenses or the whites of the eyes over skin
-            ok &= col.mean(1) < 0.72
+            ok = ok & (col.mean(1) < 0.72)
         src = np.nonzero(ok)[0]
-        dst = np.nonzero(~known & (prt == pid))[0]
+        dst = np.nonzero(todo)[0]
         if not len(dst):
             continue
         if not len(src):
@@ -622,7 +676,8 @@ def main():
     j = centre_joints(ob, joints(cfg), cfg)
     json.dump(j, open(os.path.join(out_dir, 'joints.json'), 'w'), indent=1)
     rig, ok = build_rig(ob, j)
-    bind_ponytail(ob, j, cfg)
+    if cfg['ponytail']:
+        bind_ponytail(ob, j, cfg)
     paint(ob, front, side, cfg, os.path.join(out_dir, cfg['name'] + '-colour.png'))
     renders(out_dir, cfg)
     bpy.ops.object.select_all(action='SELECT')

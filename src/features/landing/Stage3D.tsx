@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType, type PointerEvent as ReactPointerEvent } from 'react'
-import type { Sheet } from '@/cast/sheet'
-import type { HeroStageProps } from '@/hero3d/HeroStage'
+import { hasModel, type FamilyId } from '@/family3d/cast'
+import type { FamilyStageProps } from '@/family3d/FamilyStage'
 import type { Lang } from '@/i18n/config'
 import { dirOf } from '@/i18n/config'
 import type { LandingDict } from '@/i18n/landing-schema'
+import amir from './assets/face-amir.webp?url'
+import baba from './assets/face-baba.webp?url'
+import jiddo from './assets/face-jiddo.webp?url'
+import layla from './assets/face-layla.webp?url'
+import lulu from './assets/face-lulu.webp?url'
+import mama from './assets/face-mama.webp?url'
+import maya from './assets/face-maya.webp?url'
+import sari from './assets/face-sari.webp?url'
+import teta from './assets/face-teta.webp?url'
 import sariStill from './assets/sari-still.webp?url'
 import { DRAG, WAVE_MS, newRuntime, type Runtime, type SariAction } from './sari/runtime'
 
@@ -188,28 +197,36 @@ function SariStage({ lang, t }: { lang: Lang; t: LandingDict['stage'] }) {
   )
 }
 
-/** The code-built figures (src/hero3d): loaded only when the stage comes near the screen, so three.js never slows the first paint. */
-function Figures({ lang, sheets, labels }: { lang: Lang; sheets: Sheet[]; labels: LandingDict['stage']['labels'] }) {
+const FACES: Record<FamilyId, string> = { sari, maya, amir, lulu, mama, baba, teta, jiddo, layla }
+/** The friends beside Sari, who stands on his own stage as the model of the first build. */
+const FRIENDS = (['maya', 'amir', 'lulu', 'mama', 'baba', 'teta', 'jiddo', 'layla'] as FamilyId[]).filter(hasModel)
+
+/**
+ * The 3D family (src/family3d): models made from the approved cast sheets. The stage and three.js are loaded only
+ * when the panel comes near the screen, and each model only when its character is chosen, so nothing here slows
+ * the first paint.
+ */
+function Figures({ lang, names, labels }: { lang: Lang; names: Record<FamilyId, string>; labels: LandingDict['stage']['labels'] }) {
   const box = useRef<HTMLDivElement>(null)
   const near = useNear(box, '45% 0px')
-  const [Stage, setStage] = useState<ComponentType<HeroStageProps> | null>(null)
+  const [Stage, setStage] = useState<ComponentType<FamilyStageProps> | null>(null)
   useEffect(() => {
     if (!near) return
     let alive = true
-    import('@/hero3d/HeroStage').then((m) => alive && setStage(() => m.HeroStage), () => {})
+    import('@/family3d/FamilyStage').then((m) => alive && setStage(() => m.FamilyStage), () => {})
     return () => void (alive = false)
   }, [near])
   return (
     <div ref={box} className="lp-figures">
-      {Stage && <Stage sheets={sheets} lang={lang} labels={labels} />}
+      {Stage && <Stage ids={FRIENDS} names={names} faces={FACES} labels={labels} rtl={dirOf(lang) === 'rtl'} />}
     </div>
   )
 }
 
 /**
- * The 3D section: Sari (the model of the first build) beside the code-built friends, who stay (owner, 30 Nov 2026).
+ * The 3D section: Sari (the model of the first build) beside the family in 3D (owner, 9 Dec 2026: go ahead).
  */
-export function Stage3D({ lang, t, sheets }: { lang: Lang; t: LandingDict['stage']; sheets: Sheet[] }) {
+export function Stage3D({ lang, t, names }: { lang: Lang; t: LandingDict['stage']; names: Record<FamilyId, string> }) {
   return (
     <section aria-labelledby="lp-stage-title" className="lp-stage lp-night">
       <div className="lp-wrap lp-stage__in">
@@ -221,7 +238,7 @@ export function Stage3D({ lang, t, sheets }: { lang: Lang; t: LandingDict['stage
         <div className="lp-stage__others" data-reveal>
           <h3 className="lp-h3">{t.othersTitle}</h3>
           <p className="lp-lead">{t.othersLead}</p>
-          <Figures lang={lang} sheets={sheets} labels={t.labels} />
+          <Figures lang={lang} names={names} labels={t.labels} />
         </div>
       </div>
     </section>

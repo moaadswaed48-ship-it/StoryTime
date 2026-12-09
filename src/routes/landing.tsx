@@ -3,7 +3,6 @@ import { data, useLoaderData } from 'react-router'
 import { lengthPriced, PRICES } from '@/data/prices'
 import { usePublicPrices } from '@/features/commerce/usePrices'
 import { PASS_MONTHS } from '@/data/types'
-import { castById } from '@/cast/cast'
 import { Ranges } from '@/features/landing/Faq'
 import { FoldSection, Questions } from '@/features/landing/Fold'
 import { Friends } from '@/features/landing/Friends'
@@ -49,9 +48,6 @@ const SOURCES = {
   jones: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4605168',
 } as const
 
-/** The code-built 3D friends on the stage (src/hero3d): cast members with a sheet in src/cast/cast.ts. Sari stands beside them as the model of the first build. */
-const STAGE_FRIENDS = ['maya', 'lulu', 'hala', 'karim', 'widad', 'nabil', 'salma'].map((id) => castById(id))
-
 /**
  * The public landing page. Its look is its own (features/landing/landing.css, everything under `.lp`): a golden,
  * picture-led page that does not look like the app, with no shelf (the shelf lives inside the app).
@@ -96,8 +92,8 @@ export default function Landing() {
         {/* 2. The friends children meet again and again. */}
         <Friends t={t.friends} />
 
-        {/* 3. The 3D stage: Sari (the model of the first build) and the code-built friends. */}
-        <Stage3D lang={lang} t={t.stage} sheets={STAGE_FRIENDS} />
+        {/* 3. The 3D stage: Sari (the model of the first build) and the family in 3D (src/family3d). */}
+        <Stage3D lang={lang} t={t.stage} names={t.friends.names} />
 
         {/* 4. What is inside every story, shown through one real story (A04). */}
         <Inside t={t.inside} lang={lang} motion={motion} />

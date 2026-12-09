@@ -11,6 +11,10 @@ Usage: apose.py front-rgba.png out-rgba.png arms.json
 arms.json: {"centre_x": 512, "angle": 32, "grow": 4, "arm": [[x, y], ...], "shoulder": [x, y], "cloth_edge": [[x, y], [x, y]]}
   arm         outline of the arm on the picture's left side, in pixels of the 1024 px view
   cloth_edge  two points on the edge of the clothes under that arm, top then bottom; right of that line is cloth
+  right       optional {"arm", "shoulder", "cloth_edge"} for the arm on the picture's right, when it is not the mirror
+              image of the left one (a braid over one shoulder, a hand on a walking stick)
+  erase       optional list of outlines to rub out first (the walking stick)
+  paper, drop_like [[x, y, tolerance], ...], edge_unbounded, one_piece: clean-ups used for the family (see arms/)
 """
 import json
 import sys
@@ -21,13 +25,18 @@ src, out, cfg_path = sys.argv[1:4]
 cfg = json.load(open(cfg_path))
 im = cv2.imread(src, cv2.IMREAD_UNCHANGED)
 h, w = im.shape[:2]
+for outline in cfg.get('erase', []):
+    cv2.fillPoly(im, [np.array(outline, np.int32)], (0, 0, 0, 0))
 base = im.copy()
 layers = []
 for mirror in (False, True):
     flip = (lambda p: [2 * cfg['centre_x'] - p[0], p[1]]) if mirror else (lambda p: p)
-    arm = np.array([flip(p) for p in cfg['arm']], np.int32)
-    sx, sy = flip(cfg['shoulder'])
-    (ax, ay), (bx, by) = (flip(p) for p in cfg['cloth_edge'])
+    part = cfg
+    if mirror and 'right' in cfg:  # drawn for this side: nothing to mirror
+        part, flip = cfg['right'], (lambda p: p)
+    arm = np.array([flip(p) for p in part['arm']], np.int32)
+    sx, sy = flip(part['shoulder'])
+    (ax, ay), (bx, by) = (flip(p) for p in part['cloth_edge'])
     mask = np.zeros((h, w), np.uint8)
     cv2.fillPoly(mask, [arm], 255)
     tight = mask.copy()
@@ -42,6 +51,12 @@ for mirror in (False, True):
     if cfg.get('cloth_is_purple'):  # the rim of the dress that the outline caught stays on the body
         b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
         layer[(b > g * 1.05) & (r > g * 1.25) & (r < 190)] = 0
+    if cfg.get('paper'):  # the sheet's paper showing between arm and body: by colour, away from pale clothes
+        b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
+        layer[(np.sqrt((r - 250) ** 2 + (g - 236) ** 2 + (b - 201) ** 2) < 22) & (b < g - 18)] = 0
+    for (px, py, tol) in cfg.get('drop_like', []):  # cloth caught between the fingers: by its colour at a sample point
+        ref = np.median(im[py - 3:py + 4, px - 3:px + 4, :3].reshape(-1, 3), axis=0)
+        layer[np.sqrt(((layer[..., :3].astype(np.float32) - ref) ** 2).sum(-1)) < tol] = 0
     if cfg.get('paper_below_y'):  # scraps of the sheet's paper caught between hand and dress
         b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
         paper = np.sqrt((r - 250) ** 2 + (g - 236) ** 2 + (b - 201) ** 2) < 30
@@ -57,7 +72,9 @@ for mirror in (False, True):
     layers.append(cv2.warpAffine(layer, M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)))
     # under the arm: cloth on the body side of the edge line (mended), nothing on the other side
     side = (bx - ax) * (yy - ay) - (by - ay) * (xx - ax)
-    cloth = lift & ((side < 0) if not mirror else (side > 0)) & (yy > ay) & (yy < by)
+    cloth = lift & ((side < 0) if not mirror else (side > 0))
+    if not cfg.get('edge_unbounded'):
+        cloth &= (yy > ay) & (yy < by)
     base[lift] = 0
     mend = cv2.inpaint(np.ascontiguousarray(base[..., :3]), (lift & (base[..., 3] == 0)).astype(np.uint8) * 255, 6, cv2.INPAINT_TELEA)
     base[cloth, :3] = mend[cloth]
@@ -66,4 +83,7 @@ for layer in layers:
     a = layer[..., 3:4].astype(np.float32) / 255
     base[..., :3] = (layer[..., :3] * a + base[..., :3] * (1 - a)).astype(np.uint8)
     base[..., 3] = np.maximum(base[..., 3], layer[..., 3])
+if cfg.get('one_piece'):  # stray slivers left behind would become crumbs on the shape
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((base[..., 3] > 128).astype(np.uint8))
+    base[lab != 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))] = 0
 cv2.imwrite(out, base)
