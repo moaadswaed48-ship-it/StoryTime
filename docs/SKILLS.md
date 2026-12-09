@@ -211,3 +211,11 @@ Read from their public pages on 4 Dec 2026 (no code downloaded, nothing installe
   reuse. Interactive React micro-interactions (slide to confirm, one-time code, toasts, rolling counter). **What we
   would take:** patterns only, or at most a free MIT block copied by hand with its copyright notice kept, after a code
   read for network calls; no Pro (it costs money: owner's yes needed), no Bencho MCP, no sounds.
+- **3D pilot tools (5 Dec 2026, scratch folder only, nothing added to `package.json`; details in
+  `scripts/3d-pilot/README.md`).** `gradio_client` 1.14.0: code read, no commands run or secrets read; it sends
+  usage telemetry unless switched off, so it was run with `HF_HUB_DISABLE_TELEMETRY=1` and analytics off; no token
+  used. `hy3dgen.shapegen` from Tencent-Hunyuan/Hunyuan3D-2 (commit f8db630): read; one `os.system` call sits in an
+  optional mesh simplifier that is not used; weights fetched anonymously; **licence excludes the EU, UK and South
+  Korea** (pilot only). `rembg` 2.0.69: read; only network call is its model download from GitHub.
+  `@gltf-transform/cli` 4.5.1: installed with `--ignore-scripts`; its one `child_process` use is for the optional
+  KTX tool, not used.
