@@ -238,3 +238,16 @@ Findings 1 to 24, the ones fixable in code. Checks and the live walk are named u
 | 22 | No retry when a language file fails | Fixed | The language file is asked for up to three times; if it still fails, a calm card in the page's language says so with "Try again". |
 | 23 | A04 line in the public landing | Not changed | The owner's call (one teaser line, rule 6). Left as it is; listed for him. |
 | 24 | Sari hero rest state not stated | Fixed | Two new browser tests: without WebGL his still picture shows, described, with no buttons; with reduced motion he stands still and no animation runs on the page. |
+
+## Checks (9 Dec, evening; a clean copy of commit 8a8b3be, without the 3D helper's unfinished files)
+- Typecheck clean; 596 unit tests passed (52 files).
+- Full browser suite on a private build: 329 passed, 29 skipped (WebKit is not installed), 4 failed (the owner's
+  messages test clicked a choice card's text; the test now ticks the card by its label). Re-run of the owner, stage 4C,
+  panel, accessibility and classroom files after that fix: 110 passed, 0 failed. The two older Arabic classroom
+  failures (B02 type size, film height) pass.
+- Published to the preview (gh-pages 1fa80e7) and walked live at 390 px in English and Arabic with
+  `scripts/qa/panel-walk.mjs`: 26 screens per language in `qa/out/panel-fix/` (`NN-name-<lang>-390.png`, contact sheets
+  `sheet-<lang>-N.jpg`), every one looked at. Measured on each: header 85 to 90 px, no sideways scroll, right language
+  and direction, no text under 14 px except the receipt's row of decorative stars, no page errors. The library lists
+  15 books per age group and no "Sample" book.
+- Not checked: Hebrew and Danish by eye on the live site (measured by the test suite only); a real iPhone (finding 30).

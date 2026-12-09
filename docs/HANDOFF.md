@@ -1668,5 +1668,8 @@ Full table: `docs/reviews/panel-9dec.md`, section "Fixes". In short, what change
 - **Other helpers' files**: the working folder often holds the 3D helper's staged files. Commit with explicit paths
   (`git commit -- <paths>`), and build and test from a clean worktree of the commit.
 - **Reader**: title once (cover), "Voice coming soon" once (cover), warm end page (`read-again`, `end-activity`).
+- **Checked and live (9 Dec evening)**: typecheck, 596 unit tests, full browser suite green (details under the Fixes
+  table in `docs/reviews/panel-9dec.md`); preview republished from 8a8b3be (gh-pages 1fa80e7) and walked live in en and
+  ar at 390 px, screenshots in `qa/out/panel-fix/`. The preview does not yet carry the 3D helper's new family stage.
 - **Not done here**: finding 21 (B03 pages 4 and 11 and the cover need new pictures: no picture calls in this job);
   finding 23 is the owner's call (the A04 teaser line on the landing); 25 to 32 need the owner, money or a device.
