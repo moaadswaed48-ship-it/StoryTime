@@ -1,0 +1,1 @@
+import{t as e}from"./helpers-4FVnQ9rY.js";var t={ar:`ar`,he:`he`,en:`en`,da:`da`},n=new Map;function r(r,i,a){let o=n.get(r);return o||n.set(r,o=new Intl.PluralRules(t[r])),(a[o.select(i)]??a.other).replace(/\{n\}/g,e(i))}export{r as t};

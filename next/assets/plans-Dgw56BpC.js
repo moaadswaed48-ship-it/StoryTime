@@ -1,0 +1,1 @@
+import{L as e,n as t,s as n,t as r}from"./jsx-runtime-CA00C-Gu.js";import{t as i}from"./use-dict-BZtW23IW.js";import{r as a}from"./meta-DynzHG2J.js";import{a as o}from"./paths-C-FsCrus.js";var s=r(),c=()=>a(`StoryTime`),l=n(function(){let{lang:n}=i(),{search:r}=e();return(0,s.jsx)(t,{to:`${o(n,`plans`)}${r}`,replace:!0})});export{l as default,c as meta};
