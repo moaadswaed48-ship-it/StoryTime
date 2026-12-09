@@ -62,7 +62,6 @@ export type LandingDict = {
     hint: string
     stand: string
     wave: string
-    run: string
     othersTitle: string
     othersLead: string
     labels: {

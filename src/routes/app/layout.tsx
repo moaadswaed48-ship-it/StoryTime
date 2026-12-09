@@ -27,7 +27,7 @@ export default function AppLayout() {
   }
   if (session.status === 'loading' || !session.account) {
     return (
-      <Shell>
+      <Shell app>
         <Spinner label={dict.account.states.loading} />
       </Shell>
     )
@@ -44,9 +44,10 @@ export default function AppLayout() {
     )
   }
 
-  // One menu for the whole site: the header's (Library, Collections, Settings, Plans, and the owner's area).
+  // The app's own menu (Library, Collections, Settings, and the owner's area): in the header from 640 px, a bar
+  // under the thumb on a phone (panel 9 Dec, finding 2).
   return (
-    <Shell>
+    <Shell app>
       <Outlet />
     </Shell>
   )

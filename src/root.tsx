@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
 import { dirOf, FALLBACK, isLang, type Lang } from '@/i18n/config'
+import { BOOT } from '@/i18n/boot'
 import { NoLanguageNotFound } from '@/ui/NotFound'
 import type { Route } from './+types/root'
 import './app.css'
@@ -57,11 +58,20 @@ export function HydrateFallback() {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const status = isRouteErrorResponse(error) ? error.status : 500
+  const { pathname } = useLocation()
   if (import.meta.env.DEV && !isRouteErrorResponse(error)) console.error(error)
   if (status === 404) return <NoLanguageNotFound />
+  // Anything else (most often a part of the page that did not arrive): a calm card in the page's language with one
+  // button that loads the page again, never a bare number (panel 9 Dec, finding 22).
+  const lang = langOf(pathname)
+  const t = BOOT[lang]
   return (
-    <main className="grid min-h-dvh place-items-center p-6 text-center">
-      <p className="text-6xl font-semibold tabular-nums text-ink-muted">{status}</p>
+    <main id="main" className="grid min-h-dvh place-items-center bg-paper p-6" lang={lang} dir={dirOf(lang)} data-testid="load-error">
+      <div className="flex max-w-md flex-col items-center gap-4 rounded-card bg-surface p-8 text-center shadow-soft">
+        <h1 className="text-2xl font-semibold text-balance">{t.title}</h1>
+        <p className="text-ink-muted">{t.lead}</p>
+        <button type="button" onClick={() => location.reload()} className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium text-paper">{t.retry}</button>
+      </div>
     </main>
   )
 }

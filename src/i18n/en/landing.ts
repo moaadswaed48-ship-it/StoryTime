@@ -46,7 +46,6 @@ export default {
     hint: 'Drag to turn him',
     stand: 'Stand',
     wave: 'Wave',
-    run: 'Run',
     othersTitle: 'And more friends',
     othersLead: 'Choose a friend and a movement.',
     labels: {

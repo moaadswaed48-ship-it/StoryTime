@@ -39,8 +39,8 @@ function useNear(ref: React.RefObject<Element | null>, margin: string, once = tr
 }
 
 /**
- * Sari in 3D: the model of the first build on a golden stage. Drag turns him, a tap makes him wave, three big
- * buttons make him stand, wave or run. Without WebGL (or before the model has arrived) his picture stands there;
+ * Sari in 3D: the model of the first build on a golden stage. Drag turns him, a tap makes him wave, two big
+ * buttons make him stand or wave (no running: the owner's wish). Without WebGL (or before the model has arrived) his picture stands there;
  * with reduced motion he stands still and only moves when a button is pressed.
  */
 function SariStage({ lang, t }: { lang: Lang; t: LandingDict['stage'] }) {
@@ -150,7 +150,8 @@ function SariStage({ lang, t }: { lang: Lang; t: LandingDict['stage'] }) {
     poke()
   }
 
-  const acts: [SariAction, string][] = [['idle', t.stand], ['wave', t.wave], ['run', t.run]]
+  // Stand and Wave only: the owner asked for no running (22-25 Nov; panel 9 Dec, finding 13).
+  const acts: [SariAction, string][] = [['idle', t.stand], ['wave', t.wave]]
   return (
     <div className="lp-sari">
       <div

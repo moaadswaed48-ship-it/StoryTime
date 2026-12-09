@@ -9,6 +9,7 @@ import { useStory } from '@/features/family/useStory'
 import { Reader } from '@/features/reader/Reader'
 import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
+import { NotFoundContent } from '@/ui/NotFound'
 import { localPath } from '@/seo/paths'
 import { Button, ButtonLink, Notice, Spinner } from '@/ui/controls'
 
@@ -44,6 +45,8 @@ export default function Read() {
   }, [access, summary, id])
 
   if (loading) return <Spinner label={dict.stories.reader.loading} />
+  // A story that does not exist: the app's not-found (panel 9 Dec, finding 4).
+  if (!loading && !summary && error === 'not_found') return <NotFoundContent />
   if (error || !content) {
     // On the class screen no button leads to the passes (for grown-ups, outside classroom mode).
     return error === 'locked'

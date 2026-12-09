@@ -9,7 +9,7 @@
 //  - sitemap.xml and robots.txt from the list of public pages (src/seo/sitemap.ts): preview builds (NOINDEX=1), and any
 //    build without a real SITE_ORIGIN (site.config.ts), disallow
 //    all crawling; launch builds allow the public pages and name the sitemap.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { basePath, noIndex, siteOrigin } from '../site.config.ts'
 import { robotsTxt, sitemapXml } from '../src/seo/sitemap.ts'
@@ -29,7 +29,11 @@ if (basePath !== '/') {
 const fallback = resolve(site, '__spa-fallback.html')
 if (!existsSync(fallback)) throw new Error('postbuild: no __spa-fallback.html (is "/" still pre-rendered?)')
 if (!/"isSpaMode":true/.test(readFileSync(fallback, 'utf8'))) throw new Error('postbuild: __spa-fallback.html is not the SPA fallback')
-copyFileSync(fallback, resolve(site, '404.html'))
+// 404.html: the SPA fallback, plus one line that puts back an address a host's not-found page sent here as ?p=
+// (the preview's GitHub Pages shim, scripts/deploy/preview.mjs), so the app opens on the address that was asked for
+// and shows its own not-found page in the visitor's language (panel 9 Dec, finding 4). Without ?p= it does nothing.
+const restore = `<script>(function(){try{var q=new URLSearchParams(location.search).get('p');if(q&&q.indexOf(${JSON.stringify(basePath)})===0&&q.indexOf('//')<0)history.replaceState(null,'',q)}catch(e){}})()</script>`
+writeFileSync(resolve(site, '404.html'), readFileSync(fallback, 'utf8').replace('<head>', `<head>${restore}`))
 writeFileSync(resolve(site, '.nojekyll'), '')
 writeFileSync(resolve(site, 'sitemap.xml'), sitemapXml(siteOrigin, basePath))
 writeFileSync(resolve(site, 'robots.txt'), robotsTxt(siteOrigin, basePath, noIndex))

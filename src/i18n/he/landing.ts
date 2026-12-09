@@ -46,7 +46,6 @@ export default {
     hint: 'גרירה מסובבת אותו',
     stand: 'עמידה',
     wave: 'נפנוף',
-    run: 'ריצה',
     othersTitle: 'ועוד חברים',
     othersLead: 'בוחרים דמות ותנועה.',
     labels: {

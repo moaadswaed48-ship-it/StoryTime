@@ -7,20 +7,31 @@
 @import '@fontsource/noto-naskh-arabic/arabic-600.css';
 
 /*
- * Neutral tokens only. The brand (colour, type, shape) is decided in Stage 2; nothing here is a design choice.
- * Fonts are the platform's own until then, except Arabic: Noto Naskh Arabic, the owner's choice (4 Dec).
+ * One warm palette for the whole site (panel 9 Dec, finding 7): the landing's approved-look colours (warm paper,
+ * golden light, the deep teal of Sari's jeans for ink) carried into the app, so the two read as one calm product.
+ * The landing (`.lp`, features/landing/landing.css) keeps its own names for the same values.
+ * Fonts are the platform's own, except Arabic: Noto Naskh Arabic, the owner's choice (4 Dec).
  */
 @theme {
-  --color-paper: oklch(0.985 0 0);
-  --color-surface: oklch(1 0 0);
-  --color-ink: oklch(0.21 0 0);
-  --color-ink-muted: oklch(0.46 0 0);
-  --color-line: oklch(0.87 0 0);
+  --color-paper: #fff6e6;
+  --color-surface: #fffdf8;
+  --color-ink: #12313a;
+  --color-ink-muted: #4a6068;
+  --color-line: #ecdcbc;
+  --color-sun: #f5b63f;
+  --color-sun-soft: #fde9bd;
+  --color-cream: #fff3d9;
+  --color-leaf: #4f8a3c;
+  --color-teal: #1f6f78;
+  --color-poppy: #d9482f;
   --color-focus: oklch(0.55 0.14 255);
+  /* A soft lift instead of a hard 1 px border (panel 9 Dec, finding 7). */
+  --shadow-soft: 0 1px 2px rgb(18 49 58 / 0.05), 0 10px 28px -14px rgb(18 49 58 / 0.22);
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'DejaVu Sans', sans-serif;
   /* Keep in step with ARABIC_FONT in src/ui/fonts.ts (the reader paints with it). */
   --font-arabic: 'Noto Naskh Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'DejaVu Sans', sans-serif;
-  --radius-control: 0.75rem;
+  --radius-control: 1rem;
+  --radius-card: 1.5rem;
 }
 
 @layer base {
@@ -33,6 +44,9 @@
   }
   body {
     min-height: 100dvh;
+    /* Body text never below 16 px (panel 9 Dec, finding 12); labels and badges use 14 px at the smallest. */
+    font-size: 1rem;
+    line-height: 1.55;
   }
   /* Arabic in Noto Naskh Arabic (owner, 4 Dec): body 400, labels and buttons 500, headings 600, never heavier.
      Tailwind's bold, extrabold and black step down to 600 in Arabic; a weight above 600 asked for anywhere else

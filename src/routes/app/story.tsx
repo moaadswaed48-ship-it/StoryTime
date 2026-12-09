@@ -15,6 +15,7 @@ import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
 import { localPath } from '@/seo/paths'
 import { Button, ButtonLink, Notice, PlaceholderTag, Spinner } from '@/ui/controls'
+import { NotFoundContent } from '@/ui/NotFound'
 
 export const meta = () => privateMeta('StoryTime')
 
@@ -41,6 +42,8 @@ export default function Storybook() {
   const { access } = useAccess()
 
   if (loading && !summary) return <Spinner label={dict.account.states.loading} />
+  // A story that does not exist (an old link, a typo): the app's not-found, not an error to retry (panel 9 Dec, 4).
+  if (!summary && error === 'not_found') return <NotFoundContent />
   if (!summary) {
     return (
       <Notice tone="error" title={errorText(dict, error ?? 'not_found')} action={<><Button onClick={reload}>{dict.account.errors.retry}</Button><ButtonLink to={localPath(lang, 'app/library')} variant="secondary">{t.backToLibrary}</ButtonLink></>} />

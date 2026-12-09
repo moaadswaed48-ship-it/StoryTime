@@ -507,6 +507,14 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   }, [mode, pos])
   useEffect(() => () => clearTimeout(autoTimer.current), [])
 
+  // While the book is open the site's header, footer and menu bar sit behind it: make them inert, so a screen
+  // reader or the Tab key meets the book first and only (panel 9 Dec, finding 16). Restored when the book closes.
+  useEffect(() => {
+    const chrome = [...document.querySelectorAll<HTMLElement>('[data-site-chrome]')].filter((el) => !el.inert)
+    chrome.forEach((el) => (el.inert = true))
+    return () => chrome.forEach((el) => (el.inert = false))
+  }, [])
+
   // ---- layout of the DOM pages over the stage ----------------------------------------------------------------
   const boxes = useMemo(() => {
     if (!stage) return [] as { index: number; left: number; top: number; width: number; height: number }[]

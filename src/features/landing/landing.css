@@ -820,9 +820,9 @@
     height: 250svh;
     margin-block-end: -9svh;
   }
-  /* phone: a shorter walk into the hero picture */
+  /* phone: a shorter walk into the hero picture (panel 9 Dec, finding 6: the long empty stretch after the hero) */
   .lp-live .lp-hero {
-    height: 130svh;
+    height: 112svh;
   }
   .lp-inside.is-live .lp-part__card {
     height: min(44svh, 106vw);
@@ -1328,6 +1328,15 @@
 .lp-close__lead {
   color: var(--lp-muted);
   font-size: 1.1rem;
+}
+/* What is ready today: a quiet line under the last button (panel 9 Dec, finding 6). */
+.lp-ready {
+  max-width: 34rem;
+  margin-block-start: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--lp-muted);
+  text-wrap: pretty;
 }
 @media (min-width: 900px) {
   .lp-close {

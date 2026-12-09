@@ -8,6 +8,7 @@ import { useLearners, useProgress } from '@/features/family/useFamily'
 import { useStory } from '@/features/family/useStory'
 import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
+import { NotFoundContent } from '@/ui/NotFound'
 import { localPath } from '@/seo/paths'
 import { Button, ButtonLink, Notice, Spinner } from '@/ui/controls'
 
@@ -25,6 +26,8 @@ export default function Do() {
   const session = useSession()
   const teacher = session.status === 'signed-in' && session.account?.role === 'teacher'
   const room = useClassroom().on
+  // A story that does not exist: the app's not-found (panel 9 Dec, finding 4).
+  if (!loading && !summary && error === 'not_found') return <NotFoundContent />
 
   return (
     <div className="flex flex-col gap-6">

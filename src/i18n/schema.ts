@@ -24,6 +24,11 @@ export type CommonDict = {
     settings: string
     /** The owner's area: shown only to the owner account. */
     owner: string
+    /** The slim public header (panel 9 Dec, finding 2): short words that fit one row on a 390 px phone. */
+    signInShort: string
+    startTrial: string
+    /** A signed-in visitor on a public page: the way back into the app. */
+    myLibrary: string
   }
   /** Shown on every page that is still a placeholder (rule: placeholders are visibly marked). */
   placeholder: string
@@ -34,6 +39,8 @@ export type CommonDict = {
   loading: string
   footer: {
     label: string
+    /** The footer's tap-to-open list of the rest of the links (plans and the legal pages). */
+    more: string
     cancelPurchase: string
     help: string
     contact: string

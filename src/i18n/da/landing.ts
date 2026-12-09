@@ -2,7 +2,7 @@ import type { LandingDict } from '../landing-schema'
 
 export default {
   hero: {
-    title: 'Én historie. Læs, se og leg sammen',
+    title: 'Læs den, se den, leg den sammen',
     lead: 'Historier til børn på 2 til 8 år om respekt og venlighed. Hver historie får en billedbog, en kort film og en aktivitet, I laver sammen.',
     note: 'Klar i dag: ordene og aktiviteten i hver historie, på alle fire sprog, og alle billeder i én bog, »Kridtsolen«. Bliver stadig lavet: billederne til de andre bøger, filmene og fortællerens stemme.',
     primary: 'Start den gratis prøveperiode',
@@ -46,7 +46,6 @@ export default {
     hint: 'Træk for at dreje ham',
     stand: 'Stå',
     wave: 'Vink',
-    run: 'Løb',
     othersTitle: 'Og flere venner',
     othersLead: 'Vælg en ven og en bevægelse.',
     labels: {

@@ -9,6 +9,7 @@ import { useLearners, useProgress } from '@/features/family/useFamily'
 import { useStory } from '@/features/family/useStory'
 import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
+import { NotFoundContent } from '@/ui/NotFound'
 import { localPath } from '@/seo/paths'
 import { Button, ButtonLink, Notice, Spinner } from '@/ui/controls'
 
@@ -34,6 +35,8 @@ export default function Watch() {
   const onPosition = useCallback((at: number | null) => void save(id, { filmPositionS: at }), [save, id])
   const title = content?.title ?? summary?.title ?? ''
   const room = useClassroom().on
+  // A story that does not exist: the app's not-found (panel 9 Dec, finding 4).
+  if (!loading && !summary && error === 'not_found') return <NotFoundContent />
 
   return (
     <div className={`mx-auto flex w-full flex-col ${room ? 'watch-room max-w-[max(28rem,calc((100dvh-22rem)*16/9))] min-w-0 gap-3' : 'max-w-4xl gap-5'}`}

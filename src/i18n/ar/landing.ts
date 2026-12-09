@@ -46,7 +46,6 @@ export default {
     hint: 'يدور بالسحب',
     stand: 'وقوف',
     wave: 'تلويح',
-    run: 'ركض',
     othersTitle: 'وأصدقاء آخرون',
     othersLead: 'شخصية وحركة، والاختيار لكم.',
     labels: {

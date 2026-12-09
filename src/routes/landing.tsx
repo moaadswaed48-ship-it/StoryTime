@@ -76,9 +76,9 @@ export default function Landing() {
   return (
     <div ref={root} className="lp">
       <OfflineBanner />
-      <SiteHeader compact />
+      <SiteHeader />
       <main id="main">
-        {/* 1. Hero: one main action, one secondary, and the honest line about what is ready. */}
+        {/* 1. Hero: the promise, one main action and one secondary (the "what is ready" line is at the end of the page). */}
         <Hero t={t.hero} motion={motion}>
           <div className="lp-actions lp-in">
             <ButtonLink to={signUp} className="lp-cta">
@@ -91,7 +91,6 @@ export default function Landing() {
             <Icon name="check" />
             {c.plans.trialLead}
           </p>
-          <p role="note" data-testid="hero-note" className="lp-hero__note lp-in">{t.hero.note}</p>
         </Hero>
 
         {/* 2. The friends children meet again and again. */}
@@ -229,6 +228,9 @@ export default function Landing() {
               {t.hero.primary}
               <Icon name="arrow" className="lp-cta__arrow" />
             </ButtonLink>
+            {/* The honest line about what is ready today and what is still being made (CLAUDE.md rule 4). It used to
+                sit under the hero buttons and push the picture off the first phone screen (panel 9 Dec, finding 6). */}
+            <p role="note" data-testid="hero-note" className="lp-ready">{t.hero.note}</p>
           </div>
         </section>
       </main>

@@ -147,15 +147,16 @@ test('the hero shows the book-mountain picture, and the page has the friends and
   await family.scrollIntoViewIfNeeded()
   await expect(family).toBeVisible()
   for (const name of Object.values(t.friends.names)) await expect(page.locator('.lp-faces').getByText(name, { exact: true })).toBeVisible()
-  // Sari's stage: his three big buttons, and either the 3D model or his picture (never an empty box).
+  // Sari's stage: his two big buttons (Stand, Wave; no Run: the owner's wish), and the 3D model or his picture.
   await expect(page.getByText(t.stage.lead)).toBeVisible()
   await page.getByRole('heading', { level: 2, name: t.stage.title }).scrollIntoViewIfNeeded()
   const sari = page.locator('.lp-sari__stage')
   await expect(sari).toHaveAttribute('data-sari', /ready|flat/, { timeout: 30_000 })
   if ((await sari.getAttribute('data-sari')) === 'ready') {
-    for (const b of [t.stage.stand, t.stage.wave, t.stage.run]) await expect(page.locator('.lp-sari__acts').getByRole('button', { name: b })).toBeVisible()
-    await page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.run }).click()
-    await expect(page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.run })).toHaveAttribute('aria-pressed', 'true')
+    for (const b of [t.stage.stand, t.stage.wave]) await expect(page.locator('.lp-sari__acts').getByRole('button', { name: b })).toBeVisible()
+    await expect(page.locator('.lp-sari__acts').getByRole('button')).toHaveCount(2)
+    await page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.stand }).click()
+    await expect(page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.stand })).toHaveAttribute('aria-pressed', 'true')
   } else await expect(page.getByRole('img', { name: t.stage.stillAlt })).toBeVisible()
   // The code-built friends, with their labels in the page's language.
   await expect(page.getByRole('region', { name: t.stage.labels.stage })).toBeVisible({ timeout: 30_000 })
@@ -243,4 +244,45 @@ test('with reduced motion the tap-to-open parts open at once, without moving', a
   expect(await panel.evaluate((el) => getComputedStyle(el).transitionDuration)).toMatch(/^0s/)
   await btn.click()
   await expect(faq.getByRole('button', { name: t.faq.items[4].q })).toBeVisible()
+})
+
+/* ── Rest states of the 3D hero "Say hello to Sari" (rule 8; panel 9 Dec, finding 24) ── */
+
+test('Sari without WebGL: his still picture, described, and no buttons that do nothing', async ({ page }) => {
+  const errors = watchErrors(page)
+  const t = DICTS.en.landing
+  // A browser with no WebGL at all: every 3D context is refused.
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return /webgl/i.test(kind) ? null : (get as (...a: unknown[]) => unknown).call(this, kind, ...rest)
+    } as typeof get
+  })
+  await page.goto('en/')
+  await page.getByRole('heading', { level: 2, name: t.stage.title }).scrollIntoViewIfNeeded()
+  const sari = page.locator('.lp-sari__stage')
+  await expect(sari).toHaveAttribute('data-sari', 'flat', { timeout: 20_000 })
+  const still = page.getByRole('img', { name: t.stage.stillAlt })
+  await expect(still).toBeVisible()
+  expect(await still.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
+  await expect(page.locator('.lp-sari__acts')).toHaveCount(0)
+  await expect(page.locator('.lp-sari__stage canvas')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('Sari with reduced motion: he stands still until asked, and the page keeps no moving loop', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const t = DICTS.en.landing
+  await page.goto('en/')
+  await page.getByRole('heading', { level: 2, name: t.stage.title }).scrollIntoViewIfNeeded()
+  const sari = page.locator('.lp-sari__stage')
+  await expect(sari).toHaveAttribute('data-sari', /ready|flat/, { timeout: 30_000 })
+  if ((await sari.getAttribute('data-sari')) === 'ready') {
+    // He never waves by himself with reduced motion: Stand stays the pressed one.
+    await page.waitForTimeout(2500)
+    await expect(page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.stand })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.lp-sari__acts').getByRole('button', { name: t.stage.wave })).toHaveAttribute('aria-pressed', 'false')
+  } else await expect(page.getByRole('img', { name: t.stage.stillAlt })).toBeVisible()
+  // No CSS animation runs anywhere on the page (the butterflies rest too).
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0)
 })
