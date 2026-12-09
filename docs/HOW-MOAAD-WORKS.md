@@ -47,3 +47,7 @@ not want to teach them again. They add to `CLAUDE.md`, `docs/OWNER-PREFERENCES.m
 ## Models
 - Fable 5.2: mastermind/advisor and website 3D/animation. Opus 5.5: coding. Sonnet 5.5: research and reviews.
   Haiku 5.5: tiny checks. Never max effort.
+
+## The link (9 Dec 2026)
+- End every reply to him with the site link, so he never scrolls to find it:
+  https://moaadswaed48-ship-it.github.io/StoryTime/next/
