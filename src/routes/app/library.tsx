@@ -228,7 +228,6 @@ export default function Library() {
           ))}
         </ul>
       )}
-      {stories?.some((s) => s.isSample) && <p role="note" className="text-sm text-ink-muted">{t.samplesNote}</p>}
     </div>
   )
 }

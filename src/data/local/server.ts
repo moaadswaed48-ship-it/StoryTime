@@ -163,13 +163,14 @@ type CatalogueRow = {
   source: 'content' | 'seed'
 }
 
-export function buildCatalogue(stories: ContentStory[] = CONTENT_STORIES, picks: Record<AgeGroup, readonly string[]> = TRIAL_PICKS): CatalogueRow[] {
+export function buildCatalogue(stories: ContentStory[] = CONTENT_STORIES, picks: Record<AgeGroup, readonly string[]> = TRIAL_PICKS, samples: boolean = __SAMPLE_STORIES__): CatalogueRow[] {
   const rows: (CatalogueRow & { eligible: Set<AgeGroup> })[] = []
   stories.forEach((c, i) => {
     const position = (c.isSample ? -50 : -100) + i
     rows.push({ id: c.id, slug: c.id, status: 'published', source: 'content', groups: c.story.ageGroups.map((group) => ({ group, trial: false, position })), eligible: new Set(c.story.ageGroups) })
   })
-  for (const s of SEED_STORIES) {
+  // The seed samples (text-only test stories) only where the test stories are on (vite.config.ts, panel 9 Dec, 1).
+  for (const s of samples ? SEED_STORIES : []) {
     rows.push({ id: s.id, slug: s.slug, status: s.status, source: 'seed', groups: s.groups.map((g) => ({ ...g, trial: false })), eligible: new Set(s.groups.filter((g) => g.trial).map((g) => g.group)) })
   }
   for (const group of ['2-3', '4-5', '6-8'] as const) {

@@ -1,3 +1,4 @@
+import type { PluralForms } from './plural'
 /**
  * Words of the family side after sign-in: library, collections, storybook page, reader, film player, activity.
  * Part of the typed dictionaries (src/i18n/schema.ts → Dict.stories): a missing key in any language fails the
@@ -25,7 +26,6 @@ export type StoriesDict = {
     bookOf: string
     lockedBy: string
     emptyGroup: string
-    samplesNote: string
     myShelf: string
     myShelfEmpty: string
     addFavourite: string
@@ -132,7 +132,8 @@ export type StoriesDict = {
     need: string
     steps: string
     step: string
-    minutes: string
+    /** "About 10 minutes": one form per plural category of the language (src/i18n/plural.ts). */
+    minutes: PluralForms
     safety: string
     forAdult: string
     inClass: string

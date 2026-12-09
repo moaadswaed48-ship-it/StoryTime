@@ -122,7 +122,7 @@ export default {
     title: 'Questions and answers',
     summary: 'Age groups, screen time, the free trial, cancelling, privacy and more.',
     items: [
-      { q: 'Which age group fits my child?', a: 'Choose by age: 2–3, 4–5 or 6–8. A three-year-old stays in the first group until the fourth birthday. One account can hold passes for two age groups, for families with children of different ages.' },
+      { q: 'Which age group fits my child?', a: 'Choose by age: 2–3, 4–5 or 6–8. A three-year-old stays in the first group until the fourth birthday. One account can hold a pass for each age group, for families with children of different ages.' },
       { q: 'How much screen time is this?', a: 'The activity happens away from the screen, and the book is made to be read together. The films, once they are ready, will be short and stop at the end; nothing will start playing by itself. The World Health Organization advises no more than one hour of screen time a day for children aged 2 to 4, and less is better.' },
       { q: 'Which languages are there?', a: 'Arabic, Hebrew, English and Danish, for the site, the stories and, once the films are ready, their captions. The language of the site and the language of the stories are set separately, so a child’s stories can be in one language while the grown-up uses the site in another.' },
       { q: 'What does the free trial include?', a: '3 stories of the age group you choose, for 3 days, fully open. No card is needed, and the trial never turns into a payment.' },

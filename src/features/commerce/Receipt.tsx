@@ -1,7 +1,7 @@
 import { Fragment, useId, type ReactNode } from 'react'
 import { orderRef } from '@/data/rules'
 import type { Order, Pass } from '@/data/types'
-import { formatShekels } from '@/i18n/format'
+import { formatDate, formatShekels } from '@/i18n/format'
 import { useLang } from '@/i18n/use-dict'
 import { localPath } from '@/seo/paths'
 import { Button, ButtonLink } from '@/ui/controls'
@@ -46,8 +46,8 @@ export function Receipt({ order, pass, play = true, onPrint }: { order: Order; p
             <dl className="rcpt__rows">
               <Row label={t.groupLabel}>{ltrDigits(dict.commerce.groups[order.ageGroup])}</Row>
               <Row label={t.lengthLabel}>{ltrDigits(dict.commerce.months[order.months])}</Row>
-              {pass && <Row label={t.startsLabel}>{money(slipDate(pass.startsAt))}</Row>}
-              {pass && <Row label={t.endsLabel}>{money(slipDate(pass.endsAt))}</Row>}
+              {pass && <Row label={t.startsLabel}><bdi>{formatDate(pass.startsAt, lang)}</bdi></Row>}
+              {pass && <Row label={t.endsLabel}><bdi>{formatDate(pass.endsAt, lang)}</bdi></Row>}
             </dl>
             <hr className="rcpt__rule" />
             <dl className="rcpt__rows">
@@ -62,7 +62,8 @@ export function Receipt({ order, pass, play = true, onPrint }: { order: Order; p
             <dl className="rcpt__rows">
               {isTest && <Row label={t.methodLabel}>{t.testCard}</Row>}
               <Row label={t.refLabel} testId="receipt-ref">{money(orderRef(order.id))}</Row>
-              <Row label={t.dateLabel} testId="receipt-date">{money(`${slipDate(when)}  ${slipTime(when)}`)}</Row>
+              {/* One date style across the site and the slip, each in its language (panel 9 Dec, finding 14). */}
+              <Row label={t.dateLabel} testId="receipt-date"><bdi>{formatDate(when, lang, true)}</bdi></Row>
             </dl>
             <p className="rcpt__stars" aria-hidden="true" lang="en" dir="ltr">* * * * * * *</p>
             <div className="rcpt__foot">
@@ -92,16 +93,6 @@ function Row({ label, children, className = '', testId }: { label: string; child
   )
 }
 
-const pad = (n: number) => String(n).padStart(2, '0')
-/** A receipt-style date, 05.12.2026, in the family's own time zone; the same in every language. */
-export const slipDate = (iso: string) => {
-  const d = new Date(iso)
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`
-}
-export const slipTime = (iso: string) => {
-  const d = new Date(iso)
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
 
 /**
  * Keeps number runs such as "4–5" left to right inside an Arabic or Hebrew phrase: an en dash between two numbers

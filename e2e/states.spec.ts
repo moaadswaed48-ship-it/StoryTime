@@ -12,15 +12,12 @@ const t = en.account
 async function passGate(page: Page) {
   const input = page.getByTestId('gate-answer')
   await expect(input).toBeVisible()
-  const a = Number(await input.getAttribute('data-a'))
-  const b = Number(await input.getAttribute('data-b'))
-  await input.fill('1') // a wrong answer first: calm retry with a new question
+  // A child's year first (a 5-year-old's): a calm "try again", the field emptied. Then a grown-up's year.
+  await input.fill(String(new Date().getFullYear() - 5))
   await input.press('Enter')
   await expect(page.getByText(t.gate.wrong)).toBeVisible()
-  const a2 = Number(await input.getAttribute('data-a'))
-  const b2 = Number(await input.getAttribute('data-b'))
-  expect([a2, b2]).not.toEqual([a, b]) // a new question each time
-  await input.fill(String(a2 * b2))
+  await expect(input).toHaveValue('')
+  await input.fill('1985')
   await input.press('Enter')
 }
 

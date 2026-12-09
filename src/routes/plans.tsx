@@ -1,3 +1,6 @@
+import { useSearchParams } from 'react-router'
+import { isAgeGroup } from '@/data/types'
+import { useSession } from '@/features/account/session'
 import { PlanCards, PlanFacts } from '@/features/commerce/PlanCards'
 import { usePublicPrices } from '@/features/commerce/usePrices'
 import { useLang } from '@/i18n/use-dict'
@@ -19,17 +22,23 @@ export default function Plans() {
   // The pre-rendered page shows the static list (src/data/prices.ts: "Price not set yet"); once the page runs, the
   // prices the owner set in the owner's area replace it, read without the data backend. On a failed load the static list stays.
   const { prices } = usePublicPrices()
+  // The one Plans page (panel 9 Dec, finding 11): a link from inside the app may name the age group to show first.
+  const [params] = useSearchParams()
+  const asked = params.get('group')
+  const signedIn = useSession().status === 'signed-in'
   return (
     <Shell>
       <PageTitle title={dict.pages.plans.title} lead={t.lead} />
       <div className="flex flex-col gap-8">
-        <PlanCards prices={prices ?? undefined} />
+        <PlanCards key={asked ?? ''} initialGroup={isAgeGroup(asked) ? asked : undefined} prices={prices ?? undefined} />
         <PlanFacts prices={prices ?? undefined} />
-        <section className="flex flex-col items-start gap-3 rounded-control border border-dashed border-ink/40 p-5">
-          <h2 className="text-xl font-semibold">{t.trialTitle}</h2>
-          <p className="text-ink-muted">{t.trialLead}</p>
-          <ButtonLink to={localPath(lang, 'sign-up')}>{t.trialCta}</ButtonLink>
-        </section>
+        {!signedIn && (
+          <section className="flex flex-col items-start gap-3 rounded-[1.25rem] bg-[var(--color-sun-soft)] p-5 sm:p-6">
+            <h2 className="text-xl font-semibold">{t.trialTitle}</h2>
+            <p className="text-ink-muted">{t.trialLead}</p>
+            <ButtonLink to={localPath(lang, 'sign-up')}>{t.trialCta}</ButtonLink>
+          </section>
+        )}
       </div>
     </Shell>
   )

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { backendKind } from '@/data'
+import { DEMO_EMAIL } from '@/data/demo-login'
 import { useSession } from '@/features/account/session'
 import { OwnerContext, useOwnerDict } from '@/features/owner/context'
 import { getOwnerApi, type OwnerApi } from '@/features/owner/data'
@@ -22,7 +23,10 @@ export default function OwnerLayout() {
   const [api, setApi] = useState<OwnerApi | null>(null)
   const [apiFailed, setApiFailed] = useState(false)
   const { pathname } = useLocation()
-  const isOwner = session.status === 'signed-in' && session.account?.role === 'owner'
+  // The hidden preview's demo account may look at the owner's tools, read only (panel 9 Dec, finding 15). The data
+  // layer refuses its every change; a launch build has no demo account (`__DEMO_ACCOUNT__` is false there).
+  const demoOwner = __DEMO_ACCOUNT__ && session.status === 'signed-in' && session.account?.email === DEMO_EMAIL
+  const isOwner = (session.status === 'signed-in' && session.account?.role === 'owner') || demoOwner
 
   useEffect(() => {
     if (!isOwner) return
@@ -66,6 +70,7 @@ export default function OwnerLayout() {
             </Link>
           ))}
         </nav>
+        {demoOwner && <Notice tone="info" title={od.area.demoOwnerNote} />}
         {backendKind === 'local' && <p className="text-sm text-ink-muted">{od.area.testModeNote}</p>}
         <Outlet />
       </div>

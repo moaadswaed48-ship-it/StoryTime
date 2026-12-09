@@ -81,7 +81,7 @@ export default {
             list: [
               'You pay once. A pass never renews by itself, and we never charge you again without a new purchase.',
               'Access starts online right after payment, and the pass ends on the end date shown before you pay and in your purchase confirmation.',
-              'One account can hold passes for two age groups at the same time.',
+              'One account can hold passes for more than one age group at the same time.',
               'If you buy a pass while another pass for the same age group is still running, the new one starts when the running one ends.',
               'We email you before a pass ends. That email gives the facts and a link to your account, never an offer.',
             ],

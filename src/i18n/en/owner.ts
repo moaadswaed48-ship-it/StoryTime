@@ -9,6 +9,7 @@ export default {
     notOwnerLead: 'Your account cannot open it. Your own stories are in the library.',
     backToLibrary: 'Go to the library',
     testModeNote: 'Test mode: everything here is kept only in this browser, and only what was done in this browser shows here.',
+    demoOwnerNote: "Preview as owner: you are looking at the owner's tools with the demo account. Nothing can be changed here.",
   },
   list: {
     title: 'Stories',
@@ -306,6 +307,7 @@ export default {
     },
   },
   errors: {
+    demoReadOnly: 'This is the read-only preview: changes are not saved.',
     generic: 'Something went wrong. Nothing was lost: try again.',
     network: 'No connection. Your changes are still on this screen: try again when you are back online.',
     storageFull: 'This browser has no room left for more files. Remove a large film or use a smaller file.',

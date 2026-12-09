@@ -79,6 +79,8 @@ export type OwnerErrorCode =
   | 'order_not_matching'
   | 'pass_not_active'
   | 'cancel_window_closed'
+  /** The hidden preview's demo owner may look, not change (panel 9 Dec, finding 15). */
+  | 'demo_read_only'
   | 'network'
   | 'unknown'
 

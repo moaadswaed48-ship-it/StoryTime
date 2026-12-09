@@ -35,6 +35,8 @@ export class LocalOwnerServer {
   constructor(
     private readonly kv: KeyValue,
     private readonly blobs: BlobStore,
+    /** The hidden preview's demo account, let in to look (never to change: LocalOwnerApi refuses every write). */
+    private readonly demoReaderId: string | null = null,
   ) {}
 
   now(): Iso {
@@ -73,7 +75,7 @@ export class LocalOwnerServer {
     if (!uid) throw new OwnerError('not_signed_in')
     const acc = this.accounts()
     if (!acc.users?.some((u) => u.id === uid)) throw new OwnerError('not_signed_in')
-    if (acc.profiles?.[uid]?.role !== 'owner') throw new OwnerError('not_owner')
+    if (acc.profiles?.[uid]?.role !== 'owner' && uid !== this.demoReaderId) throw new OwnerError('not_owner')
     return uid
   }
 
@@ -522,7 +524,17 @@ export class LocalOwnerApi implements OwnerApi {
     readonly server: LocalOwnerServer,
     private readonly uid: () => Promise<string | null>,
     private readonly latencyMs = 80,
+    /** The hidden preview's demo account: it may open every screen, and every change is refused. */
+    private readonly readOnlyFor: string | null = null,
   ) {}
+
+  /** A change: refused for the preview's read-only demo owner before anything is touched. */
+  private async write<T>(fn: (uid: string | null) => T | Promise<T>): Promise<T> {
+    return this.run(async (u) => {
+      if (this.readOnlyFor && u === this.readOnlyFor) throw new OwnerError('demo_read_only')
+      return fn(u)
+    })
+  }
 
   private async run<T>(fn: (uid: string | null) => T | Promise<T>): Promise<T> {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new OwnerError('network')
@@ -538,25 +550,25 @@ export class LocalOwnerApi implements OwnerApi {
 
   listStories() { return this.run((u) => this.server.listStories(u)) }
   getStory(id: string) { return this.run((u) => this.server.getStory(u, id)) }
-  createStory() { return this.run((u) => this.server.createStory(u)) }
-  saveStory(id: string, draft: StoryDraft) { return this.run((u) => this.server.saveStory(u, id, draft)) }
-  upload(file: File, meta: UploadMeta) { return this.run((u) => this.server.upload(u, file, meta)) }
+  createStory() { return this.write((u) => this.server.createStory(u)) }
+  saveStory(id: string, draft: StoryDraft) { return this.write((u) => this.server.saveStory(u, id, draft)) }
+  upload(file: File, meta: UploadMeta) { return this.write((u) => this.server.upload(u, file, meta)) }
   getMedia(ids: string[]) { return this.run((u) => this.server.getMedia(u, ids)) }
-  signOff(id: string, lang: Lang) { return this.run((u) => this.server.signOff(u, id, lang)) }
-  withdrawSignOff(id: string, lang: Lang) { return this.run((u) => this.server.withdrawSignOff(u, id, lang)) }
-  publish(id: string, only: Lang[] | null) { return this.run((u) => this.server.publish(u, id, only)) }
-  unpublish(id: string) { return this.run((u) => this.server.unpublish(u, id)) }
+  signOff(id: string, lang: Lang) { return this.write((u) => this.server.signOff(u, id, lang)) }
+  withdrawSignOff(id: string, lang: Lang) { return this.write((u) => this.server.withdrawSignOff(u, id, lang)) }
+  publish(id: string, only: Lang[] | null) { return this.write((u) => this.server.publish(u, id, only)) }
+  unpublish(id: string) { return this.write((u) => this.server.unpublish(u, id)) }
   listAudit(storyId?: string) { return this.run((u) => this.server.listAudit(u, storyId)) }
   dashboard() { return this.run((u) => this.server.dashboard(u)) }
   listMessages() { return this.run((u) => this.server.listMessages(u)) }
-  setMessageHandled(id: string, handled: boolean) { return this.run((u) => this.server.setMessageHandled(u, id, handled)) }
+  setMessageHandled(id: string, handled: boolean) { return this.write((u) => this.server.setMessageHandled(u, id, handled)) }
   listRefunds() { return this.run((u) => this.server.listRefunds(u)) }
-  setRefundFee(id: string, feeAgorot: number | null) { return this.run((u) => this.server.setRefundFee(u, id, feeAgorot)) }
-  markRefunded(id: string, note: string) { return this.run((u) => this.server.markRefunded(u, id, note)) }
-  setCancellationHandled(id: string, handled: boolean) { return this.run((u) => this.server.setCancellationHandled(u, id, handled)) }
-  async cancelForRequest(requestId: string, orderId: string) { await this.run((u) => this.server.cancelForRequest(u, requestId, orderId)) }
+  setRefundFee(id: string, feeAgorot: number | null) { return this.write((u) => this.server.setRefundFee(u, id, feeAgorot)) }
+  markRefunded(id: string, note: string) { return this.write((u) => this.server.markRefunded(u, id, note)) }
+  setCancellationHandled(id: string, handled: boolean) { return this.write((u) => this.server.setCancellationHandled(u, id, handled)) }
+  async cancelForRequest(requestId: string, orderId: string) { await this.write((u) => this.server.cancelForRequest(u, requestId, orderId)) }
   listPrices() { return this.run((u) => this.server.listPrices(u)) }
-  setPrice(ageGroup: AgeGroup, months: PassMonths, priceAgorot: number | null) { return this.run((u) => this.server.setPrice(u, ageGroup, months, priceAgorot)) }
+  setPrice(ageGroup: AgeGroup, months: PassMonths, priceAgorot: number | null) { return this.write((u) => this.server.setPrice(u, ageGroup, months, priceAgorot)) }
 
   async mediaUrl(id: string) {
     const hit = this.urls.get(id)

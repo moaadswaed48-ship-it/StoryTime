@@ -95,11 +95,11 @@ export default {
   },
   gate: {
     title: 'For voksne',
-    lead: 'Denne del er for voksne. Svar for at fortsætte.',
-    question: 'Hvor meget er {a} × {b}?',
-    answer: 'Svar',
+    lead: 'Indstillinger og køb er for voksne.',
+    question: 'Skriv det år, du er født',
+    answer: 'Fire cifre. Det gemmes ikke.',
     submit: 'Fortsæt',
-    wrong: 'Ikke helt. Her er et nyt spørgsmål.',
+    wrong: 'Det år passer ikke til en voksen. Prøv igen.',
     back: 'Gå tilbage',
   },
   onboarding: {

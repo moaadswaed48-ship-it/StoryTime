@@ -76,7 +76,7 @@ export default {
             list: [
               'Du betaler én gang. En pakke fornyes aldrig af sig selv, og vi trækker aldrig penge igen uden et nyt køb.',
               'Adgangen starter online lige efter betalingen, og pakken slutter på den slutdato, der vises før betalingen og i din købsbekræftelse.',
-              'Én konto kan have pakker til to aldersgrupper på samme tid.',
+              'Én konto kan have pakker til flere aldersgrupper på samme tid.',
               'Køber du en pakke, mens en anden pakke til samme aldersgruppe stadig løber, starter den nye, når den løbende slutter.',
               'Vi sender dig en e-mail, før en pakke slutter. Den indeholder fakta og et link til din konto, aldrig et tilbud.',
             ],

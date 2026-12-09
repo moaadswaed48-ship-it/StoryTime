@@ -13,7 +13,19 @@ import { useLang } from '@/i18n/use-dict'
  */
 const activeKey = (accountId: string) => `storytime.activeLearner.${accountId}`
 
+/**
+ * The default profile name ("Reader") in any of the four languages, as onboarding and the preview's demo account
+ * store it. Shown in the language being read, never "القارئ: Reader" (panel 9 Dec, finding 17). Kept equal to
+ * `account.onboarding.childDefault` in each dictionary (tests/default-name.test.ts).
+ */
+export const DEFAULT_CHILD_NAMES = ['Reader', 'Læser', 'פרופיל קריאה', 'ملف القراءة'] as const
+export function shownName(name: string, childDefault: string): string {
+  return (DEFAULT_CHILD_NAMES as readonly string[]).includes(name.trim()) ? childDefault : name
+}
+
 export function useLearners() {
+  const { dict } = useLang()
+  const childDefault = dict.account.onboarding.childDefault
   const session = useSession()
   const accountId = session.status === 'signed-in' ? session.session.userId : null
   const [learners, setLearners] = useState<Learner[] | null>(null)
@@ -24,7 +36,7 @@ export function useLearners() {
     if (!accountId) return
     setError(null)
     try {
-      const list = await (await getApi()).listLearners()
+      const list = (await (await getApi()).listLearners()).map((l) => ({ ...l, name: shownName(l.name, childDefault) }))
       let stored: string | null = null
       try { stored = localStorage.getItem(activeKey(accountId)) } catch { /* private mode */ }
       setLearners(list)
@@ -32,7 +44,7 @@ export function useLearners() {
     } catch (e) {
       setError(codeOf(e))
     }
-  }, [accountId])
+  }, [accountId, childDefault])
   useEffect(() => void load(), [load])
 
   const choose = useCallback((id: string | null) => {

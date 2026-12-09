@@ -14,6 +14,7 @@ export default defineConfig({
     __TEST_BACKEND__: 'true',
     __TEST_HOOKS__: 'true',
     __DEMO_ACCOUNT__: 'false',
+    __SAMPLE_STORIES__: 'true',
   },
   test: {
     include: ['tests/**/*.test.ts'],

@@ -1,3 +1,4 @@
+import type { PluralForms } from './plural'
 import type { LegalDoc } from '../seo/paths'
 import type { StoriesDict } from './stories-schema'
 
@@ -378,6 +379,8 @@ export type CommerceDict = {
     processing: string
     confirming: string
     successTitle: string
+    /** The pass starts later (it waits for the current one): "booked", never "active" (panel 9 Dec, finding 14). */
+    successTitleQueued: string
     successLead: string
     successQueued: string
     failedTitle: string
@@ -474,6 +477,11 @@ export type CommerceDict = {
     interimStory: string
     page: string
     activePass: string
+    /** "3 passes active": the library's one line for a family with more than one pass (panel 9 Dec, finding 19). */
+    passesActive: PluralForms
+    passDetails: string
+    /** The hidden preview's shared demo account holds every age group: said so, so the two-group example is not read as a limit. */
+    demoNote: string
     keptNote: string
   }
 }

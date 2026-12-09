@@ -9,6 +9,7 @@ export default {
     notOwnerLead: 'Din konto kan ikke åbne det. Dine historier ligger i biblioteket.',
     backToLibrary: 'Gå til biblioteket',
     testModeNote: 'Testtilstand: alt her gemmes kun i denne browser, og kun det, der er gjort i denne browser, vises her.',
+    demoOwnerNote: 'Forhåndsvisning som ejer: du ser ejerens værktøjer med demokontoen. Intet kan ændres her.',
   },
   list: {
     title: 'Historier',
@@ -306,6 +307,7 @@ export default {
     },
   },
   errors: {
+    demoReadOnly: 'Dette er den skrivebeskyttede forhåndsvisning: ændringer gemmes ikke.',
     generic: 'Noget gik galt. Intet er tabt: prøv igen.',
     network: 'Ingen forbindelse. Dine ændringer er stadig på skærmen: prøv igen, når du er online.',
     storageFull: 'Der er ikke mere plads til filer i denne browser. Fjern en stor film, eller brug en mindre fil.',

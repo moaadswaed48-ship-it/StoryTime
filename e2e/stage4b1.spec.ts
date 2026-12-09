@@ -397,7 +397,8 @@ test('a launch build publishes no story text and no test-mode backend, in any fi
     expect(mediaHits(root, media)).toEqual([])
     // The test-mode backend's own keys (its accounts store and its test clock) are nowhere in the output.
     // Nor the hidden preview's shared demo account (src/data/demo-login.ts): its address and its password.
-    for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session', 'demo@storytime.test', 'storytime2026']) {
+    // Nor the preview's read-only demo owner (panel 9 Dec, finding 15): its account id and its refusal code.
+    for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session', 'demo@storytime.test', 'storytime2026', '00000000-0000-4000-8000-00000000de01', 'demo_read_only']) {
       expect(files.filter((f) => f.text.includes(marker)).map((f) => f.path), marker).toEqual([])
     }
     // The reader's test hook (window.__reader: jump, hold, slow motion) is not in a launch build (review 30 Nov, 8).

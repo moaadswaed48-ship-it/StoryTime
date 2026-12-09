@@ -122,7 +122,7 @@ export default {
     title: 'Spørgsmål og svar',
     summary: 'Aldersgrupper, skærmtid, gratis prøveperiode, fortrydelse, privatliv og mere.',
     items: [
-      { q: 'Hvilken aldersgruppe passer til mit barn?', a: 'Vælg efter alder: 2–3, 4–5 eller 6–8 år. En treårig hører til den første gruppe indtil sin fireårs fødselsdag. Én konto kan have pakker til to aldersgrupper, til familier med børn i forskellige aldre.' },
+      { q: 'Hvilken aldersgruppe passer til mit barn?', a: 'Vælg efter alder: 2–3, 4–5 eller 6–8 år. En treårig hører til den første gruppe indtil sin fireårs fødselsdag. Én konto kan have en pakke til hver aldersgruppe, til familier med børn i forskellige aldre.' },
       { q: 'Hvor meget skærmtid er det?', a: 'Aktiviteten foregår væk fra skærmen, og bogen er lavet til at blive læst sammen. Når filmene er klar, bliver de korte og stopper, når de er slut; intet starter af sig selv. WHO anbefaler højst én times skærmtid om dagen for børn på 2 til 4 år, og mindre er bedre.' },
       { q: 'Hvilke sprog findes der?', a: 'Arabisk, hebraisk, engelsk og dansk, på siden, i historierne og, når filmene er klar, i underteksterne. Sidens sprog og historiernes sprog vælges hver for sig, så et barns historier kan være på ét sprog, mens den voksne bruger siden på et andet.' },
       { q: 'Hvad indeholder den gratis prøveperiode?', a: '3 historier fra den aldersgruppe, du vælger, i 3 dage, helt åbne. Der skal ikke bruges kort, og prøveperioden bliver aldrig til en betaling.' },

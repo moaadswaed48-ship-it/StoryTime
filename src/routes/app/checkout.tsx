@@ -50,7 +50,7 @@ function Summary() {
   const noPriceId = useId()
 
   if (!isAgeGroup(group) || !isPassMonths(months)) {
-    return <Notice tone="error" action={<ButtonLink to={localPath(lang, 'app/plans')}>{dict.commerce.access.seePasses}</ButtonLink>}>{dict.account.errors.notFound}</Notice>
+    return <Notice tone="error" action={<ButtonLink to={localPath(lang, 'plans')}>{dict.commerce.access.seePasses}</ButtonLink>}>{dict.account.errors.notFound}</Notice>
   }
   if (accessError) return <Notice tone="error" action={<Button onClick={reload}>{dict.account.errors.retry}</Button>}>{errorText(dict, accessError)}</Notice>
   if (pricesError) return <Notice tone="error" action={<Button onClick={reloadPrices}>{dict.account.errors.retry}</Button>}>{errorText(dict, pricesError)}</Notice>
@@ -112,7 +112,7 @@ function Summary() {
       {noPrice && (
         <div id={noPriceId} data-testid="checkout-no-price">
           <Notice tone="warning" title={t.noPriceTitle} action={otherPriced
-            ? <ButtonLink to={localPath(lang, 'app/plans')} variant="secondary">{dict.commerce.access.seePasses}</ButtonLink>
+            ? <ButtonLink to={localPath(lang, 'plans')} variant="secondary">{dict.commerce.access.seePasses}</ButtonLink>
             : <ButtonLink to={localPath(lang, 'app/library')} variant="secondary">{t.toLibrary}</ButtonLink>}>
             <p>{otherPriced ? t.noPriceLead : t.noPriceNoneLead}</p>
           </Notice>

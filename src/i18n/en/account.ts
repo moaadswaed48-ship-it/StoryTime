@@ -94,12 +94,12 @@ export default {
     testModeShort: 'Test mode: nothing is charged, no email is sent.',
   },
   gate: {
-    title: 'For adults',
-    lead: 'This part is for grown-ups. Answer to continue.',
-    question: 'How much is {a} × {b}?',
-    answer: 'Answer',
+    title: 'For grown-ups',
+    lead: 'Settings and buying are for grown-ups.',
+    question: 'Type the year you were born',
+    answer: 'Four digits. It is not saved.',
     submit: 'Continue',
-    wrong: 'Not quite. Here is a new question.',
+    wrong: "That year is not a grown-up's. Please try again.",
     back: 'Go back',
   },
   onboarding: {

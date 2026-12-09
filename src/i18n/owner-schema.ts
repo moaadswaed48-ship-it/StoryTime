@@ -13,6 +13,8 @@ export type OwnerDict = {
     notOwnerLead: string
     backToLibrary: string
     testModeNote: string
+    /** The hidden preview only: the demo account looks at the owner's area, read only (panel 9 Dec, finding 15). */
+    demoOwnerNote: string
   }
   list: {
     title: string
@@ -301,6 +303,7 @@ export type OwnerDict = {
     }
   }
   errors: {
+    demoReadOnly: string
     generic: string
     network: string
     storageFull: string

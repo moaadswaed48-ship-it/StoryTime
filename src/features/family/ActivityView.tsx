@@ -3,6 +3,7 @@ import type { ActivityContent } from '@/data/types'
 import { dirOf, type Lang } from '@/i18n/config'
 import { num } from '@/i18n/helpers'
 import { fmt } from '@/i18n/format'
+import { plural } from '@/i18n/plural'
 import { useLang } from '@/i18n/use-dict'
 import { Button } from '@/ui/controls'
 import { IconCheck } from './icons'
@@ -50,7 +51,7 @@ export function ActivityView({ activity, lang, done, onDone, learnerName, headin
       <header className="flex flex-col gap-2">
         <p className="text-sm font-medium tracking-wide text-ink-muted uppercase rtl:tracking-normal rtl:normal-case">{t.label}</p>
         <H className="text-3xl font-semibold" lang={lang} dir={dirOf(lang)}>{activity.title}</H>
-        {activity.minutes && <p className="text-ink-muted">{fmt(t.minutes, { n: num(activity.minutes) })}</p>}
+        {activity.minutes && <p className="text-ink-muted">{plural(lang, activity.minutes, t.minutes)}</p>}
         {printable && (
           <div className="flex flex-wrap items-center gap-3" data-no-print>
             <Button variant="secondary" onClick={() => window.print()} data-testid="activity-print">

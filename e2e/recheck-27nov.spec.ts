@@ -171,7 +171,7 @@ for (const lang of ['en', 'he'] as const) {
       expect(await page.getByTestId(id).evaluate((el) => el.tagName)).not.toBe('A')
     }
     await expect(page.getByTestId('doors').getByRole('link')).toHaveCount(0)
-    await expect(page.locator('a[href*="app/plans"]')).toHaveCount(0)
+    await expect(page.locator('a[href*="/plans"]')).toHaveCount(0)
     await expect(page.getByRole('link', { name: d.commerce.access.seePasses })).toHaveCount(0)
     // A child taps a door: nothing happens, the page stays.
     const here = page.url()
@@ -187,7 +187,7 @@ for (const lang of ['en', 'he'] as const) {
     await expect(page.getByTestId('storybook')).toHaveAttribute('data-state', 'locked')
     await expect(page.getByText(c.lockedLead)).toBeVisible()
     await expect(page.getByTestId('doors').getByRole('link')).toHaveCount(0)
-    await expect(page.locator('a[href*="app/plans"]')).toHaveCount(0)
+    await expect(page.locator('a[href*="/plans"]')).toHaveCount(0)
 
     // A family (not the class screen) keeps the way to the passes from a locked story.
     await seed(page, lang, 'family-e2e')
@@ -207,7 +207,7 @@ for (const lang of ['en', 'he'] as const) {
     const input = page.getByTestId('gate-answer')
     await expect(input.or(page.getByTestId('checkout-summary')).first()).toBeVisible()
     if (await input.isVisible()) {
-      await input.fill(String(Number(await input.getAttribute('data-a')) * Number(await input.getAttribute('data-b'))))
+      await input.fill('1985')
       await input.press('Enter')
     }
     await expect(page.getByTestId('checkout-summary')).toContainText('49.90')

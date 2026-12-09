@@ -60,6 +60,8 @@ export default function CheckoutDone() {
   }, [orderId])
 
   if (error) return <Notice tone="error">{errorText(dict, error)}</Notice>
+  // A pass that waits for the current one to end is booked, not active yet.
+  const queued = !!pass && !!now && new Date(pass.startsAt).getTime() > new Date(now).getTime() + 60_000
   return (
     <div className="mx-auto flex max-w-lg flex-col gap-5" data-testid="checkout-done" data-status={order?.status ?? 'loading'}>
       {(!order || order.status === 'pending') && (
@@ -70,10 +72,10 @@ export default function CheckoutDone() {
       {order?.status === 'paid' && (
         <>
           <div className="flex flex-col gap-2 text-center" data-testid="checkout-success">
-            <h1 className="text-3xl font-semibold">{t.successTitle}</h1>
+            <h1 className="text-3xl font-semibold">{queued ? t.successTitleQueued : t.successTitle}</h1>
             {pass && (
               <p className="text-ink-muted">
-                {new Date(pass.startsAt).getTime() > new Date(now).getTime() + 60_000
+                {queued
                   ? fmt(t.successQueued, { group: dict.commerce.groups[pass.ageGroup], start: formatDate(pass.startsAt, lang), date: formatDate(pass.endsAt, lang) })
                   : fmt(t.successLead, { group: dict.commerce.groups[pass.ageGroup], date: formatDate(pass.endsAt, lang) })}
               </p>

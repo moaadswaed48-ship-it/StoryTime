@@ -49,7 +49,7 @@ export default function Storybook() {
   const locked = error === 'locked'
   const base = localPath(lang, `app/story/${id}`)
   // A locked door leads to the passes for a family; on the class screen it does not open at all.
-  const plans = room.on ? null : localPath(lang, 'app/plans')
+  const plans = room.on ? null : localPath(lang, 'plans')
   const f = summary.features
   const hasListen = content ? content.pages.some((x) => x.readAlong) : f?.listen ?? true
   const hasFilm = content ? !!content.film?.videoUrl : f?.film ?? true

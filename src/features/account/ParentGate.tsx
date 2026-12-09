@@ -1,6 +1,5 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { fmt } from '@/i18n/format'
 import { useLang } from '@/i18n/use-dict'
 import { Button, Notice, TextField } from '@/ui/controls'
 
@@ -16,23 +15,24 @@ function passedRecently(): boolean {
   }
 }
 
-/** Two numbers whose product a small child cannot work out: 6-9 times 11-19. Never the same as `not`. */
-function question(not?: { a: number; b: number }): { a: number; b: number } {
-  const a = 6 + Math.floor(Math.random() * 4)
-  const b = 11 + Math.floor(Math.random() * 9)
-  return not && a === not.a && b === not.b ? question(not) : { a, b }
+/** A birth year that makes the person 18 to 110 years old this year. */
+export function isGrownUpYear(typed: string, now = new Date()): boolean {
+  if (!/^\d{4}$/.test(typed)) return false
+  const age = now.getFullYear() - Number(typed)
+  return age >= 18 && age <= 110
 }
 
 /**
- * The parent gate (product checklist 17): before settings, passes and purchases. A multiplication a small child
- * cannot do, typed as digits, so it works the same in all four languages. Passing it holds for 10 minutes in this tab.
+ * The grown-up check (product checklist 17; panel 9 Dec, finding 11): before settings and before buying, the same on
+ * every path. "Type the year you were born": easy for any adult on a phone, out of reach for a 5-year-old (who cannot
+ * yet write a four-digit year that makes someone 18 or older). Typed as digits, so it works the same in all four
+ * languages. Nothing is stored but the moment it was passed, which holds for 10 minutes in this tab.
  */
 export function ParentGate({ children, inline }: { children: ReactNode; inline?: boolean }) {
   const { dict } = useLang()
   const t = dict.account.gate
   const navigate = useNavigate()
   const [ok, setOk] = useState<boolean | null>(null)
-  const [q, setQ] = useState(() => question())
   const [answer, setAnswer] = useState('')
   const [wrong, setWrong] = useState(false)
   const headingId = useId()
@@ -44,13 +44,12 @@ export function ParentGate({ children, inline }: { children: ReactNode; inline?:
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    if (Number(answer.trim()) === q.a * q.b) {
+    if (isGrownUpYear(answer.trim())) {
       try { sessionStorage.setItem(KEY, String(Date.now())) } catch { /* a private tab: the gate simply asks again next time */ }
       setOk(true)
     } else {
       setWrong(true)
       setAnswer('')
-      setQ(question(q))
     }
   }
 
@@ -60,16 +59,16 @@ export function ParentGate({ children, inline }: { children: ReactNode; inline?:
       <p className="text-ink-muted">{t.lead}</p>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <TextField
-          label={fmt(t.question, { a: q.a, b: q.b })}
+          label={t.question}
+          hint={t.answer}
           inputMode="numeric"
           autoComplete="off"
           dir="ltr"
+          maxLength={4}
           value={answer}
-          onChange={(e) => setAnswer(e.target.value.replace(/[^\d]/g, ''))}
+          onChange={(e) => setAnswer(e.target.value.replace(/[^\d]/g, '').slice(0, 4))}
           required
           data-testid="gate-answer"
-          data-a={q.a}
-          data-b={q.b}
         />
         {wrong && <Notice tone="warning">{t.wrong}</Notice>}
         <div className="flex flex-wrap gap-3">

@@ -11,6 +11,7 @@ import { ParentGate } from '@/features/account/ParentGate'
 import { justDeleted, TestEmailPanel } from '@/features/account/parts'
 import { useSession } from '@/features/account/session'
 import { usePrefs } from '@/features/family/prefs'
+import { shownName } from '@/features/family/useFamily'
 import { ClassroomSwitch } from '@/features/classroom/Classroom'
 import { CancelPass } from '@/features/commerce/CancelPass'
 import { Receipt } from '@/features/commerce/Receipt'
@@ -152,7 +153,7 @@ function ProfilesSection() {
   const load = async () => {
     setError(null)
     try {
-      setList(await (await getApi()).listLearners())
+      setList((await (await getApi()).listLearners()).map((l) => ({ ...l, name: shownName(l.name, dict.account.onboarding.childDefault) })))
     } catch (e) {
       setError(codeOf(e))
     }

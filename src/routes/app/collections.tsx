@@ -46,7 +46,10 @@ export default function Collections() {
   const [contents, setContents] = useState<Record<string, StoryContent | ErrorCode>>({})
 
   const list = useMemo(() => {
+    // Grouped by age, youngest first (2-3, then 4-5, then 6-8), in shelf order inside each (panel 9 Dec, finding 20).
+    const age = (s: StorySummary) => Math.min(...s.ageGroups.map((g) => AGE_GROUPS.indexOf(g)))
     const inGroup = (stories ?? []).filter((s) => group === 'all' || s.ageGroups.includes(group))
+      .map((s, i) => ({ s, i })).sort((a, b) => age(a.s) - age(b.s) || a.i - b.i).map(({ s }) => s)
     // Every story with a film, made or planned: a planned one says "Film coming soon" and has no player.
     if (kind === 'films') return inGroup.filter((s) => (s.features?.film || s.features?.filmSoon) ?? true)
     if (kind === 'activities') return inGroup.filter((s) => s.features?.activity ?? true)
@@ -133,7 +136,7 @@ export default function Collections() {
                   {open && kind === 'activities' && (
                     <Button onClick={() => toggle(s)} aria-expanded={expanded} data-testid="open-here" className="flex-1 sm:flex-none">{expanded ? t.close : t.openHere}</Button>
                   )}
-                  {!open && !room && <ButtonLink to={localPath(lang, 'app/plans')} variant="secondary" className="flex-1 sm:flex-none">{dict.commerce.access.seePasses}</ButtonLink>}
+                  {!open && !room && <ButtonLink to={localPath(lang, 'plans')} variant="secondary" className="flex-1 sm:flex-none">{dict.commerce.access.seePasses}</ButtonLink>}
                   <Link to={storyPath(s)} data-testid="to-storybook" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-control px-4 font-medium underline underline-offset-4 sm:flex-none">
                     {t.toStorybook}
                     <IconArrow className="size-5 rtl:-scale-x-100" />

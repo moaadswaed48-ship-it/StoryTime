@@ -39,6 +39,8 @@ export function useOwner(): OwnerCtx {
 
 /** A plain message for any failure, in the owner's language. */
 export function ownerError(od: OwnerDict, e: unknown): string {
+  // The preview's read-only demo owner (never in a launch build: `__DEMO_ACCOUNT__` is false there).
+  if (__DEMO_ACCOUNT__ && ownerCodeOf(e) === 'demo_read_only') return od.errors.demoReadOnly
   switch (ownerCodeOf(e)) {
     case 'network': return od.errors.network
     case 'storage_full': return od.errors.storageFull

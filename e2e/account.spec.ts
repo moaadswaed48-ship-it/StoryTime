@@ -43,9 +43,7 @@ async function passGate(page: Page, behind: Locator) {
   const input = page.getByTestId('gate-answer')
   await expect(input.or(behind).first()).toBeVisible()
   if (!(await input.isVisible())) return
-  const a = Number(await input.getAttribute('data-a'))
-  const b = Number(await input.getAttribute('data-b'))
-  await input.fill(String(a * b))
+  await input.fill('1985') // a grown-up's birth year (panel 9 Dec, finding 11)
   await input.press('Enter')
 }
 

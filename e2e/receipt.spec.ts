@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
-import { formatShekels } from '../src/i18n/format.ts'
+import { formatDate, formatShekels } from '../src/i18n/format.ts'
 import ar from '../src/i18n/ar/index.ts'
 import da from '../src/i18n/da/index.ts'
 import en from '../src/i18n/en/index.ts'
@@ -26,8 +26,8 @@ function watchErrors(page: Page) {
   return errors
 }
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false)
-const pad = (n: number) => String(n).padStart(2, '0')
-const today = () => { const d = new Date(); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}` }
+/** Today in the site's one date style for that language (panel 9 Dec, finding 14: the slip writes dates like every page). */
+const today = (lang: L) => formatDate(new Date().toISOString(), lang)
 
 /** A signed-in family with a 4-5 child, no pass, and the given prices (test data in this browser only). */
 async function seed(page: Page, lang: L, prices: { ageGroup: string; months: number; priceAgorot: number }[]) {
@@ -51,7 +51,7 @@ async function passGate(page: Page) {
   const input = page.getByTestId('gate-answer')
   await expect(input.or(page.getByTestId('checkout-summary')).or(page.getByTestId('passes')).or(page.getByTestId('payment')).first()).toBeVisible()
   if (await input.isVisible()) {
-    await input.fill(String(Number(await input.getAttribute('data-a')) * Number(await input.getAttribute('data-b'))))
+    await input.fill('1985')
     await input.press('Enter')
   }
 }
@@ -95,7 +95,7 @@ for (const lang of ['en', 'ar', 'he', 'da'] as const) {
     await expect(slip.getByTestId('receipt-price')).toContainText(r.testNote)
     await expect(slip.getByTestId('receipt-total')).toContainText(price)
     await expect(slip.getByTestId('receipt-ref')).toContainText(ref)
-    await expect(slip.getByTestId('receipt-date')).toContainText(today())
+    await expect(slip.getByTestId('receipt-date')).toContainText(today(lang))
     await expect(slip.getByTestId('receipt-vat')).toContainText(d.commerce.plans.placeholderBadge)
     await expect(slip.getByTestId('receipt-seller')).toContainText(d.commerce.plans.placeholderBadge)
     await expect(slip).toContainText(r.testCard)
@@ -115,7 +115,7 @@ for (const lang of ['en', 'ar', 'he', 'da'] as const) {
     await pay.getByTestId('receipt-toggle').click()
     await expect(pay.getByTestId('receipt-ref')).toContainText(ref)
     await expect(pay.getByTestId('receipt-price')).toContainText(price)
-    await expect(pay.getByTestId('receipt-date')).toContainText(today())
+    await expect(pay.getByTestId('receipt-date')).toContainText(today(lang))
     await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()))
     await noSideScroll(page)
     if (lang === 'en' || lang === 'ar') await pay.screenshot({ path: `${SHOTS}/settings-${lang}-${info.project.name}.png` })

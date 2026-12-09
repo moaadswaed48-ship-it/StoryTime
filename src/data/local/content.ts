@@ -48,10 +48,12 @@ const has = (path: string) => path in mediaUrl
 const firstExisting = (base: string, exts: string[]) => exts.map((e) => `${base}.${e}`).find(has) ?? null
 const url = async (path: string | null) => (path && mediaUrl[path] ? await mediaUrl[path]() : null)
 
-function readStories(): ContentStory[] {
+function readStories(samples: boolean): ContentStory[] {
   const out: ContentStory[] = []
   for (const [path, raw] of Object.entries(storyRaw)) {
     const folder = path.slice(ROOT.length).split('/')[0]!
+    // The test stories stay out of the customer library (the preview, launch): only the tests' builds carry them.
+    if (!samples && folder.startsWith('sample-')) continue
     const story = parse<StoryJson>(raw, path)
     if (!story) continue
     const problems: string[] = []
@@ -80,8 +82,10 @@ function readStories(): ContentStory[] {
   return out.sort((a, b) => Number(a.isSample) - Number(b.isSample) || a.id.localeCompare(b.id))
 }
 
-/** Every well-formed story folder, real stories first, then the samples. */
-export const CONTENT_STORIES: ContentStory[] = readStories()
+/** Every well-formed story folder, real stories first, then the samples (only where `__SAMPLE_STORIES__` is on). */
+export const CONTENT_STORIES: ContentStory[] = readStories(__SAMPLE_STORIES__)
+/** The story folders with or without the test stories, whatever the build (tests/samples-flag.test.ts). */
+export const readContentStories = readStories
 
 const langCache = new Map<string, Promise<LangJson | null>>()
 function loadLang(folder: string, lang: Lang): Promise<LangJson | null> {

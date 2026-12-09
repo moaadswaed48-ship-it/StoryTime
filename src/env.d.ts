@@ -7,3 +7,5 @@ declare const __TEST_BACKEND__: boolean
 declare const __TEST_HOOKS__: boolean
 /** The preview's shared demo login (src/data/demo-login.ts): on only for scripts/deploy/preview.mjs. */
 declare const __DEMO_ACCOUNT__: boolean
+/** The test stories ("Sample …"): on in the tests' builds and the dev server, off in the preview and at launch (vite.config.ts). */
+declare const __SAMPLE_STORIES__: boolean

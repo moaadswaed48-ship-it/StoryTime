@@ -65,6 +65,10 @@ export default defineConfig(({ mode }) => {
       // The preview's shared demo login (src/data/demo-login.ts): only when scripts/deploy/preview.mjs asks
       // (DEMO_ACCOUNT=1), never in a launch build, and off in the tests' builds.
       __DEMO_ACCOUNT__: JSON.stringify(!launch && process.env.DEMO_ACCOUNT === '1'),
+      // The test stories ("Sample …", content/stories/sample-* and the seed samples in src/data/local/seed.ts) exist only
+      // for the tests' builds and the dev server: never in the customer library of the preview (DEMO_ACCOUNT=1) or of a
+      // launch build (panel 9 Dec, finding 1). SAMPLE_STORIES=0 turns them off in any other build too.
+      __SAMPLE_STORIES__: JSON.stringify(!launch && process.env.DEMO_ACCOUNT !== '1' && process.env.SAMPLE_STORIES !== '0'),
     },
   }
 })

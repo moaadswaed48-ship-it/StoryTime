@@ -37,8 +37,8 @@ const fallback = readFileSync(join(out, '__spa-fallback.html'), 'utf8')
 // 2. robots.txt and the client-only route folders.
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n')
 const storyIds = new Set()
-for (const d of readdirSync(resolve(repo, 'content/stories'))) if (existsSync(resolve(repo, 'content/stories', d, 'story.json'))) storyIds.add(d)
-for (const m of readFileSync(resolve(repo, 'src/data/local/seed.ts'), 'utf8').matchAll(/make\('(\d-\d)', (\d+)/g)) storyIds.add(`story-sample-${m[1].replace('-', '')}-${m[2]}`)
+// The preview has no test stories (DEMO_ACCOUNT=1 turns __SAMPLE_STORIES__ off, vite.config.ts): real stories only.
+for (const d of readdirSync(resolve(repo, 'content/stories'))) if (!d.startsWith('sample-') && existsSync(resolve(repo, 'content/stories', d, 'story.json'))) storyIds.add(d)
 const appRoutes = ['', 'welcome', 'library', 'collections', 'collections/stories', 'collections/films', 'collections/activities',
   'settings', 'owner', 'owner/dashboard', 'owner/changes', 'plans', 'checkout', 'checkout/done', 'test-pay']
 for (const id of storyIds) for (const sub of ['', '/read', '/watch', '/do']) appRoutes.push(`story/${id}${sub}`)
