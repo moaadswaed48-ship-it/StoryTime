@@ -219,3 +219,9 @@ Read from their public pages on 4 Dec 2026 (no code downloaded, nothing installe
   Korea** (pilot only). `rembg` 2.0.69: read; only network call is its model download from GitHub.
   `@gltf-transform/cli` 4.5.1: installed with `--ignore-scripts`; its one `child_process` use is for the optional
   KTX tool, not used.
+- **3D family (9 Dec 2026): no new package.** The eight other characters were made with the same scratch tools as the
+  pilot (above), already read and pinned; the site side uses only what `package.json` already had (three 0.187.0 with
+  its own meshopt decoder, @react-three/fiber, @react-three/drei). **Licence warning, must be acted on: the nine
+  models in `src/family3d/models/` are shaped by Hunyuan3D-2mv (Tencent Hunyuan 3D 2.0 Community License), which
+  does not cover the EU, the UK or South Korea. They must be swapped for clean-licence models before any Danish or
+  EU launch.**

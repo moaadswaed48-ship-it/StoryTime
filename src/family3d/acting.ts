@@ -190,7 +190,7 @@ export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
     const gap = Math.pow(Math.abs(Math.sin((Math.PI * (t - 0.56)) / 0.32)), 0.75)
     const open = (1 - live) * 0.45 + live * 0.34 * gap
     const hit = (1 - gap) * live
-    for (const [s, sg] of SIDES) arm(T, s, sg, g, 0.62, 0.06 + 0.1 * open, 0.86 - open, 1.32)
+    for (const [s, sg] of SIDES) arm(T, s, sg, g, 0.7, 0.04 + 0.1 * open, 1.2 - 1.3 * open, 1.4)
     T.Spine01 = [0.05 * g + 0.03 * hit, 0, 0]
     T.Head = [-0.04 * g + 0.05 * hit, 0, 0.08 * Math.sin((Math.PI * (t - 0.56)) / 0.64) * live]
     T.Ponytail = [0.08 * hit, 0, 0]
@@ -204,7 +204,7 @@ export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
     const rock = Math.sin((t - 1.1) * TAU * 0.9) * win(t, 1.2, 2.7, 0.3, 0.3)
     for (const [s, sg] of SIDES) {
       arm(T, s, sg, wide, 0.3, 1.35, 0, 0.1)
-      arm(T, s, sg, hold, 0.95, 0.1, 1.2, 1.15)
+      arm(T, s, sg, hold, 1.0, 0.08, 1.35, 1.3)
     }
     T.Spine = [0, 0, 0.07 * rock]
     T.Spine01 = [-0.1 * wide * (1 - hold) + 0.1 * hold, 0, 0.06 * rock]
@@ -232,7 +232,7 @@ export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
     T.Ponytail = [0.5 * air - 0.3 * land, 0, 0]
     T.Ponytail01 = [0.6 * air - 0.4 * land, 0, 0]
     drop += 0.075 * c + 0.06 * land
-    lift = 0.2 * air
+    lift = 0.14 * air
   }
 
   if (act === 'peek') {
@@ -241,7 +241,7 @@ export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
     const look = win(t, 1.1, 1.6, 0.18, 0.18)
     const boo = win(t, 1.9, 2.85, 0.14, 0.45)
     for (const [s, sg] of SIDES) {
-      arm(T, s, sg, hide, 1.02, 0.1 + 0.3 * look * (sg > 0 ? 1 : 0), 0.52 - 0.3 * look * (sg > 0 ? 1 : 0), 2.05)
+      arm(T, s, sg, hide, 1.25, 0.05 + 0.3 * look * (sg > 0 ? 1 : 0), 1.1 - 0.5 * look * (sg > 0 ? 1 : 0), 2.15)
       arm(T, s, sg, boo, 0.5, 1.15, 0, 0, 1.3)
     }
     T.Spine01 = [0.1 * hide - 0.08 * boo, 0, 0]
@@ -276,7 +276,7 @@ export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
     const g = win(t, 0.15, 2.5, 0.5, 0.3)
     const idea = win(t, 2.3, 3.25, 0.16, 0.4)
     const hum = Math.sin(t * TAU * 0.7) * g
-    arm(T, 'Right', -1, g, 0.72, 0.05, 0.62, 2.2)
+    arm(T, 'Right', -1, g, 1.0, 0.02, 1.05, 2.35)
     arm(T, 'Left', 1, g, 0.3, 0.02, 1.05, 1.45)
     arm(T, 'Right', -1, idea, 0.45, 1.5, 0, 0, 1.45)
     arm(T, 'Left', 1, idea * (1 - g), 0, 0.3, 0, 0.2)

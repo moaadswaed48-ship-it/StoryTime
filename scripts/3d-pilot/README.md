@@ -1,4 +1,4 @@
-# Free 3D character pilot (Maya, 5 Dec 2026)
+# Free 3D characters: the pilot (Maya, 5 Dec 2026) and the family (9 Dec 2026)
 
 One approved cast sheet in, one rigged, textured, web-sized 3D character out. No money, no accounts, no online AI
 service, no Google call: everything runs on this machine.
@@ -13,6 +13,26 @@ service, no Google call: everything runs on this machine.
 | 6. Show and record | `src/lab/pilot3d*`, `capture.mjs` | the site's three.js stage, Playwright, ffmpeg |
 
 Results: `qa/out/3d-pilot/` (comparison picture, stills, clip). Lab page: `/lab/pilot3d` in the dev server.
+
+## The family (9 Dec 2026): the other eight
+Same route, run for Sari, Amir, Lulu, Teacher Layla, Mama Hala, Baba Karim, Teta Widad and Jiddo Nabil:
+1. `arms/prep.py` finds the front, three-quarter and side figures on each sheet and cuts them out (`crop_views.py`).
+2. `arms/arms.py` holds the arm outlines, read off gridded and zoomed views (`arms/grid.py`, `arms/zoom.py`), writes
+   `arms/<name>-arms.json` and lifts the arms (`apose.py`). Jiddo's walking stick is rubbed out here (it fought the rig).
+3. `shape_local.py` once per character (about 5 minutes of CPU each, 7 GB).
+4. `family_config.py` writes each build config (body proportions measured on the sheet + the shoulder points of
+   step 2); `build_character.py` rigs and paints. New for the family: the side picture also paints ears, caps and
+   skin on the sides of the head; hidden hair is filled from hair, not from the forehead; the back of the clothes
+   takes the plain cloth at the sides of the front picture (no apron or buttons on the back); paper-coloured rims
+   and off-figure samples never reach a head.
+5. glTF Transform as before. Models: `src/family3d/models/<name>.glb`.
+6. Gestures (`src/family3d/acting.ts`): idle, wave, dance, bow, cheer, clap, hug, jump, peek, spin, think, written once
+   by bone name and replayed on all nine. No run (owner's wish).
+7. `capture.mjs`: turn-rounds, gesture sheets, clip frames, and the still pictures in `src/family3d/stills/`
+   (shown without WebGL). Run `capture.mjs <dev url> stills` again after a model or gesture changes.
+
+**LICENCE: these nine models must be swapped for clean-licence ones before any Danish or EU launch.** The shapes come
+from Hunyuan3D-2mv, whose licence excludes the EU, the UK and South Korea.
 
 ## What did not work
 - Public Hugging Face Spaces (TRELLIS.2, Hunyuan3D-2.1) used anonymously through `gradio_client`: refused at once

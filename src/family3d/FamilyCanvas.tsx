@@ -133,7 +133,7 @@ function Figure({ who, state, air, onReady }: { who: FamilyId; state: FamilyStat
     const { camera, size } = three
     const aspect = size.width / Math.max(1, size.height)
     const dist = Math.max(VIEW / (2 * TAN), 1.05 / (2 * TAN * aspect))
-    const cy = 2 * dist * TAN * (0.5 - FLOOR) + air.lift * 0.6
+    const cy = 2 * dist * TAN * (0.5 - FLOOR) + air.lift * 0.9
     camera.position.set(0, cy + 0.42, dist)
     camera.lookAt(0, cy, 0)
   })

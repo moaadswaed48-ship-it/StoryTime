@@ -518,9 +518,24 @@ def paint(ob, front_path, side_path, cfg, out_png):
         k = (k * k * (3 - 2 * k))[:, None]
         if cfg.get('back_side'):  # one side of the front is covered (a braid): both halves read the other side
             k = np.full_like(k, 1.0 if cfg['back_side'] > 0 else 0.0)
-        wob = spread * P[:, 0]  # a little of the real width, so knit and dots do not turn into plain stripes
+        wob = spread * P[:, 0]
         left = sample(f_rgb, qf[0] * (-hw + wob - lo[0]) / span[0] + qf[1], fv)
         right = sample(f_rgb, qf[0] * (hw + wob - lo[0]) / span[0] + qf[1], fv)
+    if cfg.get('back_zones'):
+        # The back of the clothes, plainly: each garment takes its own cloth colour, picked at a point of the front
+        # picture (the middle value of a small patch). zones: [[from this share of the height up, x, y], ...], top first.
+        zshare = (P[:, 2] - lo[2]) / span[2]
+        flat = cf.copy()
+        done = np.zeros(len(P), bool)
+        for z_from, px_, py_, *gain in cfg['back_zones']:
+            patch = np.median(front[py_ - 10:py_ + 11, px_ - 10:px_ + 11, :3].reshape(-1, 3), axis=0) * (gain[0] if gain else 1)
+            pick = ~done & (zshare >= z_from)
+            flat[pick] = patch
+            done |= pick
+        shade = np.clip(0.9 + 0.1 * Nn[:, 2:3] + 0.06 * np.sin(P[:, 2:3] * 900) * 0, 0.8, 1.05)  # a touch darker under folds
+        left = right = flat * shade
+        k = np.zeros((len(P), 1))
+    if cfg.get('back_edge') or cfg.get('back_zones'):
         cf = cf * (1 - push[:, None]) + (left * (1 - k) + right * k) * push[:, None]
     # is the spot really on the figure in that picture? (a little way off the rim still counts: the fit is not exact)
     def on_figure(px, u, v, grow=14):
@@ -547,9 +562,14 @@ def paint(ob, front_path, side_path, cfg, out_png):
     #    On the head the side picture is trusted for hair only (dark, or the teal hair tie): its face does not line
     #    up with this shape, so skin and ears away from the front are filled in step 4 from the skin beside them.
     r_, g_, b_ = cs[:, 0], cs[:, 1], cs[:, 2]
-    hairlike = ((r_ < 0.62) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.5)) | ((g_ > r_ * 1.15) & (b_ > r_))
+    if cfg['side_skin']:  # the family: dark hair only, so brown skin in shadow is not taken for hair
+        hairlike = ((r_ < 0.5) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.33)) | ((g_ > r_ * 1.15) & (b_ > r_))
+    else:
+        hairlike = ((r_ < 0.62) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.5)) | ((g_ > r_ * 1.15) & (b_ > r_))
     if cfg['side_skin']:  # trust the side picture for the whole side of the head (ear, cheek, cap), where it is seen square-on
-        ws = np.where(hairlike, ws, head * vis_s * np.clip((np.abs(Nn[:, 0]) - 0.45) / 0.3, 0, 1) ** 2)
+        # only from the middle of the head backward and not round the back: further forward the two pictures disagree
+        # (an eye lands on the temple), and round the back an ear would be painted twice
+        ws = np.where(hairlike, ws, head * vis_s * np.clip((np.abs(Nn[:, 0]) - 0.45) / 0.3, 0, 1) ** 2 * (P[:, 1] > head_y - 0.02 * H) * np.clip(1 - back * 3, 0, 1))
     else:
         ws = ws * hairlike
     wt = (~head) * same * (1 - facing * vis_f)
@@ -568,13 +588,24 @@ def paint(ob, front_path, side_path, cfg, out_png):
     if cfg.get('brow_z'):
         # Above the eyebrows, whatever no picture saw is hair (the underside of a curl, the top of the head): fill it
         # from hair, never from the forehead beside it. Hair is told by the colour of the back of the head.
-        back_head = known & head & (P[:, 1] > head_y + 0.03 * H) & (P[:, 2] > cfg['brow_z'] * H)
+        behind_ = P[:, 1] > head_y + 0.04 * H
+        back_head = known & head & behind_ & (P[:, 2] > cfg['brow_z'] * H)
         if back_head.sum() > 200:
             ref = np.median(col[back_head], axis=0)
+            if cfg.get('nape_point'):  # hair below a cap: its colour is picked on the front picture
+                nx_, ny_ = cfg['nape_point']
+                nape = head & behind_ & ((P[:, 2] <= cfg['brow_z'] * H) | bool(cfg.get('nape_all'))) & (P[:, 2] > (cfg['neck_cut_z'] + 0.02) * H) & (back > 0.2)
+                col[nape] = np.median(front[ny_ - 4:ny_ + 5, nx_ - 4:nx_ + 5, :3].reshape(-1, 3), axis=0)
+                if cfg.get('nape_all'):
+                    ref = col[nape][0]
+                known = known | nape
+            else:  # round the back of the head only hair is believed: an ear or a cheek painted there is rubbed out
+                known = known & ~(head & behind_ & (back > 0.25) & (np.linalg.norm(col - ref, axis=1) > 0.3))
             hairy = known & head & (np.linalg.norm(col - ref, axis=1) < 0.24)
-            up = head & (P[:, 2] > cfg['brow_z'] * H)
+            up = head & ((P[:, 2] > cfg['brow_z'] * H) | (behind_ & (P[:, 2] > (cfg['neck_cut_z'] + 0.02) * H)))
+            jobs = [(pid, known & (prt == pid), ~known & (prt == pid)) for pid in np.unique(prt)]
             jobs = [(pid, ok, todo & ~up) if pid == 3 else (pid, ok, todo) for pid, ok, todo in jobs] + [(3.5, hairy, ~known & up)]
-            print('hair colour', ref.round(2), 'hair texels', int(hairy.sum()), 'to fill above the brows', int((~known & up).sum()))
+            print('face colour', ref.round(2), 'hair texels', int(hairy.sum()), 'to fill above the brows', int((~known & up).sum()))
     for pid, ok, todo in jobs:
         if pid == 3:  # never spread the shine of the lenses or the whites of the eyes over skin
             ok = ok & (col.mean(1) < 0.72)

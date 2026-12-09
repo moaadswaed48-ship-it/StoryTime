@@ -54,10 +54,16 @@ cfg['elbow_x'] = cfg['shoulder_x'] + 0.08
 cfg['wrist_x'] = cfg['shoulder_x'] + 0.15
 cfg['hand_x'] = cfg['shoulder_x'] + 0.18
 cfg['side_skin'] = True
-cfg['back_edge'] = 0.86
-cfg['back_spread'] = 0.12
-if name == 'mama':
-    cfg['back_side'] = -1  # her braid lies over her left shoulder (picture right)
+# the back of each garment: [from this share of the height up, x, y of a plain patch of that cloth on the front view]
+cfg['back_zones'] = {
+    'sari': [[0.34, 450, 480], [0.0, 450, 720]], 'amir': [[0.338, 450, 520], [0.0, 450, 740]], 'lulu': [[0.0, 470, 610]],
+    'teta': [[0.0, 372, 825, 1.22]], 'layla': [[0.519, 450, 400], [0.0, 470, 600]], 'mama': [[0.568, 470, 400], [0.0, 470, 560]],
+    'baba': [[0.48, 470, 420], [0.0, 450, 620]], 'jiddo': [[0.442, 450, 450], [0.0, 460, 640]],
+}[name]
+if name == 'teta':
+    cfg['nape_point'], cfg['nape_all'] = [512, 150], True  # her white hair, all round the back
+if name == 'jiddo':
+    cfg['nape_point'] = [444, 128]  # his white hair below the cap
 for kv in sys.argv[4:]:
     k, v = kv.split('=')
     cfg[k] = json.loads(v)
