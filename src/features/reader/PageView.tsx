@@ -3,7 +3,7 @@ import { dirOf, type Lang } from '@/i18n/config'
 import type { ZoneLayout } from '@/reader/zone'
 import { ArtPlaceholder } from '@/features/family/Placeholder'
 import { IconArrow } from '@/features/family/icons'
-import { INK, PAPER, textWeight, washStyle } from './paint'
+import { INK, PAPER, TITLE_BAND, textWeight, titleSize, washStyle } from './paint'
 
 /**
  * One page as real DOM: the picture filling the page, the paper wash, and the words over it as selectable text that
@@ -12,7 +12,7 @@ import { INK, PAPER, textWeight, washStyle } from './paint'
  */
 export type PageModel =
   | { kind: 'story'; pageNo: number; text: string; picture: string | null; layout: ZoneLayout }
-  | { kind: 'title'; title: string; credit: string; picture: string | null }
+  | { kind: 'title'; title: string; credit: string; picture: string | null; note?: string }
   | { kind: 'end' }
   | { kind: 'blank' }
 
@@ -55,18 +55,23 @@ export const PageView = memo(function PageView({ page, box, lang, activeWord, en
   if (page.kind === 'blank') return <div className={common} style={style} aria-hidden="true" />
   if (page.kind === 'end') {
     return (
-      <div className={`${common} pointer-events-auto flex flex-col items-center justify-start gap-6 px-6 pt-[22%] text-center`} style={style} dir={dir} data-testid="end-page">
+      <div className={`${common} pointer-events-auto flex flex-col items-center justify-center gap-5 overflow-y-auto px-6 py-6 text-center`} style={style} dir={dir} data-testid="end-page">
         {end}
       </div>
     )
   }
   if (page.kind === 'title') {
+    // The cover (panel 9 Dec, findings 9 and 21): the picture at full strength, the title once, on a soft band of
+    // paper at the foot, with "A StoryTime story" and, while there is no recording, the one "Voice coming soon" note.
+    const size = titleSize(box.width)
     return (
       <div className={common} style={style} dir={dir} data-testid="title-page">
-        {page.picture && <img src={page.picture} alt="" draggable={false} className="absolute inset-0 size-full object-cover opacity-[0.22]" />}
-        <div className="absolute inset-x-[10%] top-[42%] flex -translate-y-1/2 flex-col items-center gap-3 text-center">
-          <h2 className="leading-tight font-semibold" lang={lang} style={{ fontSize: Math.round(Math.min(44, Math.max(26, box.width * 0.075))) }}>{page.title}</h2>
-          <p className="text-ink/70">{page.credit}</p>
+        {page.picture && <img src={page.picture} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0" style={{ top: `${TITLE_BAND * 100}%`, background: `linear-gradient(to bottom, color-mix(in srgb, ${PAPER} 0%, transparent), ${PAPER} 30%)` }} />
+        <div className="absolute inset-x-[8%] flex flex-col items-center gap-2 text-center" style={{ top: `${(TITLE_BAND + 0.1) * 100}%` }}>
+          <h2 className="leading-tight font-semibold text-balance" lang={lang} style={{ fontSize: size }}>{page.title}</h2>
+          <p className="text-ink/75">{page.credit}</p>
+          {page.note && <p className="mt-1 rounded-full bg-[#fde9bd] px-3 py-1 text-sm font-medium text-ink" data-testid="listen-soon">{page.note}</p>}
         </div>
       </div>
     )

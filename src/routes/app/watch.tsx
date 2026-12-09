@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router'
 import { errorText } from '@/features/account/messages'
 import { useClassroom } from '@/features/classroom/useClassroom'
 import { Film } from '@/features/film/Film'
-import { IconArrow } from '@/features/family/icons'
+import { ComingSoon } from '@/features/family/ComingSoon'
+import { DoorDo, DoorRead, DoorWatch, IconArrow } from '@/features/family/icons'
 import { usePrefs } from '@/features/family/prefs'
 import { useLearners, useProgress } from '@/features/family/useFamily'
 import { useStory } from '@/features/family/useStory'
@@ -53,8 +54,27 @@ export default function Watch() {
         ? <Notice title={dict.stories.doors.lockedTitle}><p>{dict.stories.classroom.lockedLead}</p></Notice>
         : <Notice title={dict.stories.doors.lockedTitle} action={<ButtonLink to={localPath(lang, 'plans')}>{dict.commerce.access.seePasses}</ButtonLink>}><p>{dict.stories.doors.lockedLead}</p></Notice>)}
       {error && error !== 'locked' && <Notice tone="error" action={<Button onClick={reload}>{dict.account.errors.retry}</Button>}>{errorText(dict, error)}</Notice>}
-      {/* No film file yet: an honest note and no player (a player without a file would only show an error). */}
-      {content && !content.film?.videoUrl && <Notice title={dict.stories.film.notReady} />}
+      {/* No film file yet: no player (it would only show an error) and no dead end: one warm card, then the two
+          things the family can do now, as big pictures (panel 9 Dec, finding 3). */}
+      {content && !content.film?.videoUrl && (
+        <div className="flex flex-col gap-4" data-testid="film-not-ready">
+          <ComingSoon doors={[{ picture: DoorWatch, word: dict.stories.doors.watch, testId: 'door-watch', tint: '#f3dfe6' }]} lead={dict.stories.film.notReady} />
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {[
+              { to: `${localPath(lang, `app/story/${id}`)}read`, Picture: DoorRead, word: dict.stories.doors.read, hint: dict.stories.doors.readHint, tint: '#f6e7c8' },
+              ...(content.activity ? [{ to: `${localPath(lang, `app/story/${id}`)}do`, Picture: DoorDo, word: dict.stories.doors.do, hint: dict.stories.doors.doHint, tint: '#e2eed8' }] : []),
+            ].map(({ to, Picture, word, hint, tint }) => (
+              <li key={to}>
+                <Link to={to} className="flex h-full min-h-48 flex-col items-center justify-center gap-2 rounded-card bg-surface p-4 text-center shadow-soft active:scale-[0.98] motion-reduce:active:scale-100">
+                  <span className="grid size-24 place-items-center rounded-full" style={{ background: tint }}><Picture className="size-16" style={{ ['--door-tint' as string]: '#fffdf8' }} /></span>
+                  <span className="text-2xl font-semibold">{word}</span>
+                  <span className="text-ink-muted">{hint}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {content?.film?.videoUrl && (
         <Film film={content.film} title={title} lang={content.film.captionsLang} memoryKey={`storytime.film.${active?.id ?? 'account'}.${id}`}
           captions={prefs.captions} onCaptions={onCaptions} onWatched={onWatched} autoStart

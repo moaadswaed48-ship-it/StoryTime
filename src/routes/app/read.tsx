@@ -1,9 +1,10 @@
 import { useCallback, useMemo } from 'react'
-import { useSearchParams, useParams } from 'react-router'
+import { Link, useSearchParams, useParams } from 'react-router'
 import { isPassCurrent, isTrialActive } from '@/data/rules'
 import { useAccess } from '@/features/access/useAccess'
 import { errorText } from '@/features/account/messages'
 import { useClassroom } from '@/features/classroom/useClassroom'
+import { DoorDo } from '@/features/family/icons'
 import { useLearners, useProgress } from '@/features/family/useFamily'
 import { useStory } from '@/features/family/useStory'
 import { Reader } from '@/features/reader/Reader'
@@ -68,9 +69,14 @@ export default function Read() {
       classroom={classroom.on}
       endActions={
         <>
+          {/* The door to the activity, as a picture and plain words a parent understands (panel 9 Dec, finding 9). */}
+          {content.activity && (
+            <Link to={`${back}/do`} data-testid="end-activity" className="flex min-h-16 items-center gap-3 rounded-[1.25rem] bg-white/80 p-2 pe-4 text-start font-medium shadow-[0_8px_20px_-14px_rgb(18_49_58/0.6)] ring-1 ring-black/5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#e2eed8]"><DoorDo className="size-9" style={{ ['--door-tint' as string]: '#fffdf8' }} /></span>
+              {dict.stories.reader.tryActivity}
+            </Link>
+          )}
           {content.film?.videoUrl && <ButtonLink to={`${back}/watch`} variant="secondary">{dict.stories.doors.watch}</ButtonLink>}
-          {content.activity && <ButtonLink to={`${back}/do`} variant="secondary">{dict.stories.doors.do}</ButtonLink>}
-          <ButtonLink to={back} variant="quiet">{dict.stories.reader.close}</ButtonLink>
         </>
       }
       accessEnded={

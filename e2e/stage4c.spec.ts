@@ -106,7 +106,7 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(items.first()).toBeVisible()
     await expect(items.and(page.locator('[data-state="open"]'))).toHaveCount(3)
     for (const [i, id] of ['b02', 'b01', 'b09'].entries()) await expect(items.nth(i)).toHaveAttribute('href', new RegExp(`/story/${id}/$`))
-    await expect(items.filter({ has: page.getByTestId('cover-placeholder') })).not.toHaveCount(0)
+    await expect(items.filter({ has: page.getByTestId('cover-designed') })).not.toHaveCount(0)
     await expect(page.getByTestId('trial-opened')).toContainText(lang === 'en' ? '0 of 3' : '0')
     await noSideScroll(page)
     await shot(page, info, `library-4-5-${lang}`)

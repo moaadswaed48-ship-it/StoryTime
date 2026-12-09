@@ -11,6 +11,9 @@ import { ARABIC_FONT } from '@/ui/fonts'
 export const PAPER = '#fbf8f1'
 export const PAPER_RGB: [number, number, number] = [0xfb / 255, 0xf8 / 255, 0xf1 / 255]
 export const INK = '#26221d'
+/** The cover: where its paper band begins (share of the page height), and the title's size for a page width. */
+export const TITLE_BAND = 0.58
+export const titleSize = (pageW: number) => Math.round(Math.min(40, Math.max(24, pageW * 0.07)))
 export const WASH_ALPHA = 0.9
 /** Page text weight: 500 in Latin and Hebrew; Arabic in Noto Naskh Arabic at its regular 400 (owner, 4 Dec). */
 export const TEXT_WEIGHT = 500
@@ -193,30 +196,30 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
     const x = spec.rtl ? l.box.x + l.box.w - l.padX : l.box.x + l.padX
     if (!l.rows) l.lines.forEach((line, i) => g.fillText(line, x, l.box.y + l.padY + i * l.lineHeight + l.lineHeight / 2))
   } else if (spec.kind === 'title') {
-    if (spec.img?.complete && spec.img.naturalWidth) {
-      g.globalAlpha = 0.22
-      drawCover(g, spec.img, cw, ch)
-      g.globalAlpha = 1
-    }
+    // The same cover as PageView's: the picture at full strength, a soft paper band at the foot, the title on it.
+    if (spec.img?.complete && spec.img.naturalWidth) drawCover(g, spec.img, cw, ch)
+    const top = ch * TITLE_BAND
+    const band = g.createLinearGradient(0, top, 0, ch)
+    band.addColorStop(0, `rgba(${PAPER_RGB.map((v) => Math.round(v * 255)).join(',')},0)`)
+    band.addColorStop(0.3, PAPER)
+    band.addColorStop(1, PAPER)
+    g.fillStyle = band
+    g.fillRect(0, top, cw, ch - top)
     g.fillStyle = INK
     g.textAlign = 'center'
-    g.textBaseline = 'middle'
+    g.textBaseline = 'top'
     g.direction = spec.rtl ? 'rtl' : 'ltr'
-    const size = Math.round(Math.min(44, Math.max(26, cw * 0.075)))
+    const size = titleSize(cw)
     g.font = `600 ${size}px ${family}`
-    const lines = wrapTitle(g, spec.title, cw * 0.8)
-    const top = ch * 0.42 - ((lines.length - 1) * size * 1.25) / 2
-    lines.forEach((line, i) => g.fillText(line, cw / 2, top + i * size * 1.25))
-    g.font = `400 ${Math.round(size * 0.45)}px ${family}`
-    g.fillStyle = 'rgba(38,34,29,0.7)'
-    g.fillText(spec.credit, cw / 2, top + lines.length * size * 1.25 + size * 0.4)
+    const lines = wrapTitle(g, spec.title, cw * 0.84)
+    const y0 = ch * (TITLE_BAND + 0.1)
+    lines.forEach((line, i) => g.fillText(line, cw / 2, y0 + i * size * 1.25))
+    g.font = `400 ${Math.max(14, Math.round(size * 0.45))}px ${family}`
+    g.fillStyle = 'rgba(38,34,29,0.75)'
+    g.fillText(spec.credit, cw / 2, y0 + lines.length * size * 1.25 + size * 0.3)
   } else if (spec.kind === 'end') {
-    g.fillStyle = INK
-    g.textAlign = 'center'
-    g.textBaseline = 'middle'
-    g.direction = spec.rtl ? 'rtl' : 'ltr'
-    g.font = `600 ${Math.round(Math.min(40, Math.max(26, cw * 0.07)))}px ${family}`
-    g.fillText(spec.text, cw / 2, ch * 0.3)
+    // The end page is plain paper while it turns; its picture, words and buttons are real DOM once it lands
+    // (PageView), so nothing jumps between the painted and the live page.
   }
   return c
 }

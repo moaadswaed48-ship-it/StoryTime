@@ -16,6 +16,7 @@ import { privateMeta } from '@/seo/meta'
 import { localPath } from '@/seo/paths'
 import { Button, ButtonLink, Notice, PlaceholderTag, Spinner } from '@/ui/controls'
 import { NotFoundContent } from '@/ui/NotFound'
+import { ComingSoon, type DoorProps } from '@/features/family/ComingSoon'
 
 export const meta = () => privateMeta('StoryTime')
 
@@ -58,6 +59,18 @@ export default function Storybook() {
   const hasFilm = content ? !!content.film?.videoUrl : f?.film ?? true
   const hasActivity = content ? !!content.activity : f?.activity ?? true
   const credit = (content?.credit ?? summary.credit) === 'author' ? t.authorCredit : t.storyCredit
+  const doors: DoorProps[] = [
+    { picture: DoorRead, word: t.read, hint: t.readHint, to: locked ? plans : `${base}/read`, locked, testId: 'door-read', tint: '#f6e7c8' },
+    { picture: DoorListen, word: t.listen, hint: t.listenHint, to: locked ? plans : hasListen ? `${base}/read?listen=1` : null, locked, testId: 'door-listen', tint: '#dcebef',
+      note: !locked && hasListen && summary.isSample ? t.testRecording : undefined },
+    { picture: DoorWatch, word: t.watch, hint: t.watchHint, to: locked ? plans : hasFilm ? `${base}/watch` : null, locked, testId: 'door-watch', tint: '#f3dfe6' },
+    { picture: DoorDo, word: t.do, hint: t.doHint, to: locked ? plans : hasActivity ? `${base}/do` : null, locked, testId: 'door-do', tint: '#e2eed8',
+      note: !locked && !hasActivity ? t.noActivity : undefined },
+  ]
+  // Not yet made (not locked, no file): the voice and the film wait in the "on the way" card.
+  const isSoon = (d: DoorProps) => !locked && !d.to && (d.testId === 'door-listen' || d.testId === 'door-watch')
+  const ready = doors.filter((d) => !isSoon(d))
+  const soon = doors.filter(isSoon)
 
   return (
     <article className="flex flex-col gap-8" data-testid="storybook" data-state={locked ? 'locked' : content ? 'open' : 'error'}>
@@ -81,14 +94,14 @@ export default function Storybook() {
             const on = favourites.ids.includes(id)
             return (
               <button type="button" data-state={on ? 'on' : 'off'} onClick={() => void favourites.toggle(id)} data-testid="favourite"
-                className="inline-flex min-h-12 items-center gap-2 self-center rounded-full border-2 border-ink/20 bg-surface px-4 font-medium data-[state=on]:border-ink sm:self-start">
+                className="inline-flex min-h-12 items-center gap-2 self-center rounded-full bg-surface px-4 font-medium shadow-soft ring-1 ring-ink/10 data-[state=on]:bg-sun-soft data-[state=on]:ring-ink/40 sm:self-start">
                 <IconHeart filled={on} className={`size-6 ${on ? 'text-[#b3261e]' : ''}`} />
                 {on ? dict.stories.library.removeFavourite : dict.stories.library.addFavourite}
               </button>
             )
           })()}
           {p && !locked && (
-            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-ink-muted sm:justify-start" data-testid="story-progress">
+            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-ink-muted sm:justify-start" data-testid="story-progress">
               {p.lastPage && <li className="inline-flex items-center gap-1"><IconCheck className="size-4" />{fmt(t.progressRead, { n: p.lastPage })}</li>}
               {p.filmWatched && <li className="inline-flex items-center gap-1"><IconCheck className="size-4" />{t.progressWatched}</li>}
               {p.activityDone && <li className="inline-flex items-center gap-1"><IconCheck className="size-4" />{t.progressDone}</li>}
@@ -112,7 +125,7 @@ export default function Storybook() {
       {room.available && !room.on && !locked && <ClassroomSwitch className="w-full sm:w-auto sm:self-start" />}
 
       {!locked && content && !prefs.hintSeen && !room.on && (
-        <div role="note" className="flex flex-col gap-3 rounded-control border border-ink/20 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between" data-testid="doors-hint">
+        <div role="note" className="flex flex-col gap-3 rounded-card bg-cream p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5" data-testid="doors-hint">
           <div>
             <p className="font-semibold">{t.hintTitle}</p>
             <p className="text-ink-muted">{t.hintLead}</p>
@@ -122,55 +135,45 @@ export default function Storybook() {
       )}
 
       <nav aria-label={t.legend}>
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-testid="doors">
-          <Door picture={DoorRead} word={t.read} hint={t.readHint} to={locked ? plans : `${base}/read`} locked={locked} testId="door-read" tint="#f3ead8" />
-          <Door picture={DoorListen} word={t.listen} hint={t.listenHint} to={locked ? plans : hasListen ? `${base}/read?listen=1` : null} locked={locked} testId="door-listen" tint="#dfe9f3"
-            note={!locked && !hasListen ? t.noRecording : !locked && summary.isSample ? t.testRecording : undefined} />
-          <Door picture={DoorWatch} word={t.watch} hint={t.watchHint} to={locked ? plans : hasFilm ? `${base}/watch` : null} locked={locked} testId="door-watch" tint="#e8e1f0"
-            note={!locked && !hasFilm ? t.noFilm : undefined} />
-          <Door picture={DoorDo} word={t.do} hint={t.doHint} to={locked ? plans : hasActivity ? `${base}/do` : null} locked={locked} testId="door-do" tint="#e4efdc"
-            note={!locked && !hasActivity ? t.noActivity : undefined} />
+        {/* Open (or locked) doors are big pictures. Doors that cannot open yet (no voice, no film) do not stand there
+            as dead boxes: they wait together in one warm "on the way" card below, still shown, still named, and the
+            family reads and plays meanwhile (panel 9 Dec, finding 3). */}
+        <ul className={`grid grid-cols-2 gap-3 sm:gap-4 ${ready.length > 2 ? 'lg:grid-cols-4' : 'lg:grid-cols-2'}`} data-testid="doors">
+          {ready.map((d) => <Door key={d.testId} {...d} />)}
         </ul>
+        {!!soon.length && <ComingSoon doors={soon} lead={soon.length === 2 ? t.soonBoth : soon[0]!.testId === 'door-listen' ? t.soonListen : t.soonWatch} />}
       </nav>
     </article>
   )
 }
 
-function Door({ picture: Picture, word, hint, to, locked, note, testId, tint }: {
-  picture: ComponentType<SVGProps<SVGSVGElement>>
-  word: string
-  hint: string
-  /** null: the door cannot open yet (it stays visible with its note), or it is locked on the class screen. */
-  to: string | null
-  locked: boolean
-  note?: string
-  testId: string
-  tint: string
-}) {
+
+function Door({ picture: Picture, word, hint, to, locked, note, testId, tint }: DoorProps) {
   const body = (extra?: ReactNode) => (
     <>
-      <span className="relative grid place-items-center">
-        <Picture className="size-20 sm:size-24" style={{ ['--door-tint' as string]: tint }} />
-        {locked && <span className="absolute -end-2 -top-1 grid size-9 place-items-center rounded-full bg-ink text-paper"><IconLock className="size-5" /></span>}
+      <span className="relative grid size-24 place-items-center rounded-full sm:size-28" style={{ background: tint }}>
+        <Picture className="size-16 sm:size-20" style={{ ['--door-tint' as string]: '#fffdf8' }} />
+        {locked && <span className="absolute -end-1 -top-1 grid size-9 place-items-center rounded-full bg-ink text-paper"><IconLock className="size-5" /></span>}
       </span>
       <span className="text-2xl font-semibold">{word}</span>
-      <span className="text-sm text-ink-muted">{hint}</span>
+      <span className="text-base text-ink-muted">{hint}</span>
       {extra}
     </>
   )
-  const cls = 'flex h-full min-h-48 flex-col items-center justify-center gap-2 rounded-[1.25rem] border-2 p-4 text-center'
+  const cls = 'flex h-full min-h-52 flex-col items-center justify-center gap-2 rounded-card p-4 text-center'
   return (
     <li>
       {to ? (
-        <Link to={to} data-testid={testId} data-state={locked ? 'locked' : 'open'} className={`${cls} border-ink/15 bg-surface transition-[border-color,transform] hover:border-ink active:scale-[0.98] motion-reduce:transition-none`}>
-          {body(note && <span className="mt-1 rounded-full border border-dashed border-ink-muted px-2.5 py-0.5 text-xs text-ink-muted">{note}</span>)}
+        <Link to={to} data-testid={testId} data-state={locked ? 'locked' : 'open'} className={`${cls} bg-surface shadow-soft transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_2px_4px_rgb(18_49_58/0.06),0_18px_36px_-16px_rgb(18_49_58/0.35)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100`}>
+          {body(note && <span className="mt-1 rounded-full bg-sun-soft px-3 py-0.5 text-sm font-medium">{note}</span>)}
         </Link>
       ) : (
-        // Cannot open yet (with its note), or locked on the class screen (with its lock, no link to the passes).
-        <div data-testid={testId} data-state={locked ? 'locked' : 'unavailable'} aria-disabled="true" className={`${cls} border-dashed border-ink/25 bg-paper text-ink/70`}>
+        // Locked on the class screen (with its lock, no link to the passes), or a story without an activity.
+        <div data-testid={testId} data-state={locked ? 'locked' : 'unavailable'} aria-disabled="true" className={`${cls} bg-surface/70`}>
           {body(note && <span className="mt-1 text-sm font-medium text-ink">{note}</span>)}
         </div>
       )}
     </li>
   )
 }
+

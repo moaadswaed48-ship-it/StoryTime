@@ -56,6 +56,8 @@ export default function Collections() {
     return inGroup
   }, [stories, group, kind])
 
+  // Films: until one film really exists, the collection is one calm card.
+  const noFilmsYet = kind === 'films' && !!stories && !stories.some((s) => s.features?.film)
   const toggle = useCallback(async (s: StorySummary) => {
     if (openId === s.id) return setOpenId(null)
     setOpenId(s.id)
@@ -83,7 +85,7 @@ export default function Collections() {
           {tabs.map(({ kind: k, label, Picture }) => (
             <li key={k}>
               <NavLink to={localPath(lang, `app/collections/${k}`)} aria-current={k === kind ? 'page' : undefined} data-testid={`tab-${k}`}
-                className="flex min-h-24 flex-col items-center justify-center gap-1 rounded-[1rem] border-2 border-ink/15 bg-surface p-2 text-center font-semibold aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper">
+                className="flex min-h-24 flex-col items-center justify-center gap-1 rounded-card bg-surface p-2 text-center font-semibold shadow-soft aria-[current=page]:bg-ink aria-[current=page]:text-paper">
                 <Picture className="size-10 sm:size-12" />
                 <span className="text-sm sm:text-base">{label}</span>
               </NavLink>
@@ -92,30 +94,43 @@ export default function Collections() {
         </ul>
       </nav>
 
-      <fieldset>
+      {!noFilmsYet && <fieldset>
         <legend className="mb-2 font-medium">{t.legend}</legend>
         <div className="flex flex-wrap gap-2">
           {(['all', ...AGE_GROUPS] as const).map((g) => (
             <button key={g} type="button" aria-pressed={group === g} onClick={() => setGroup(g)} data-testid={`filter-${g}`}
-              className="min-h-11 rounded-full border border-ink/30 bg-surface px-4 font-medium aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">
+              className="min-h-11 rounded-full bg-surface px-4 font-medium shadow-soft ring-1 ring-ink/10 aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:ring-ink">
               {g === 'all' ? t.allAges : keepTogether(dict.commerce.groups[g])}
             </button>
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
 
       {error && <Notice tone="error" action={<Button onClick={reload}>{dict.account.errors.retry}</Button>}>{errorText(dict, error)}</Notice>}
       {!stories && !error && <Spinner label={dict.account.states.loading} />}
-      {stories && !list.length && <Notice title={t.empty} />}
+      {/* No film made yet: one calm card that sends the family to what is ready, not 45 rows of "coming soon"
+          (panel 9 Dec, finding 3). The tab stays, so nothing is hidden; the list returns with the first real film. */}
+      {noFilmsYet && (
+        <section className="flex flex-col items-center gap-4 rounded-card bg-cream p-6 text-center sm:p-10" data-testid="films-soon">
+          <span className="grid size-24 place-items-center rounded-full bg-[#f3dfe6]"><DoorWatch className="size-16" style={{ ['--door-tint' as string]: '#fffdf8' }} /></span>
+          <h2 className="text-2xl font-semibold text-balance">{t.filmsSoonTitle}</h2>
+          <p className="max-w-prose text-ink-muted">{t.filmsSoonLead}</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <ButtonLink to={localPath(lang, 'app/collections/stories')}>{t.toStories}</ButtonLink>
+            <ButtonLink to={localPath(lang, 'app/collections/activities')} variant="secondary">{t.toActivities}</ButtonLink>
+          </div>
+        </section>
+      )}
+      {stories && !list.length && !noFilmsYet && <Notice title={t.empty} />}
 
-      <ul className="flex flex-col gap-3" data-testid="collection-list">
+      {!noFilmsYet && <ul className="flex flex-col gap-3" data-testid="collection-list">
         {list.map((s) => {
           const open = isOpen(s)
           const expanded = openId === s.id
           const c = contents[s.id]
           const groups = s.ageGroups.map((g) => dict.commerce.groups[g]).join(' · ')
           return (
-            <li key={s.id} className="rounded-control border border-line bg-surface" data-testid="collection-item" data-state={open ? 'open' : 'locked'}>
+            <li key={s.id} className="rounded-card bg-surface shadow-soft" data-testid="collection-item" data-state={open ? 'open' : 'locked'}>
               <div className="flex flex-wrap items-center gap-4 p-3">
                 <Cover story={s} locked={!open} className="h-24 w-[4.6rem] shrink-0" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -128,7 +143,7 @@ export default function Collections() {
                 </div>
                 <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                   {kind === 'films' && s.features && !s.features.film && (
-                    <span className="inline-flex min-h-11 items-center rounded-full border border-dashed border-ink-muted px-3 text-sm text-ink-muted" data-testid="film-soon">{dict.stories.doors.noFilm}</span>
+                    <span className="inline-flex min-h-11 items-center rounded-full bg-sun-soft px-3 text-sm font-medium" data-testid="film-soon">{dict.stories.doors.noFilm}</span>
                   )}
                   {open && kind === 'films' && (s.features?.film ?? true) && (
                     <Button onClick={() => toggle(s)} aria-expanded={expanded} data-testid="play-here" className="flex-1 sm:flex-none">{expanded ? t.close : t.playHere}</Button>
@@ -144,7 +159,7 @@ export default function Collections() {
                 </div>
               </div>
               {expanded && (
-                <div className="border-t border-line p-3 sm:p-5" data-testid="in-place">
+                <div className="border-t border-ink/8 p-3 sm:p-5" data-testid="in-place">
                   {!c && <Spinner label={dict.account.states.loading} />}
                   {typeof c === 'string' && <Notice tone="error" action={<Button onClick={() => { setContents((m) => { const n = { ...m }; delete n[s.id]; return n }); setOpenId(null) }}>{dict.account.errors.retry}</Button>}>{errorText(dict, c)}</Notice>}
                   {c && typeof c !== 'string' && kind === 'films' && (c.film?.videoUrl
@@ -161,7 +176,7 @@ export default function Collections() {
             </li>
           )
         })}
-      </ul>
+      </ul>}
     </div>
   )
 }

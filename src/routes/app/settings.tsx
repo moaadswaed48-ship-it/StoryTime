@@ -20,7 +20,7 @@ import { fmt, formatDate, formatShekels } from '@/i18n/format'
 import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
 import { localPath } from '@/seo/paths'
-import { Button, Checkbox, ChoiceGroup, Notice, PasswordField, PlaceholderTag, Section, Spinner, TextField } from '@/ui/controls'
+import { Button, ButtonLink, Checkbox, ChoiceGroup, Notice, PasswordField, PlaceholderTag, Section, Spinner, TextField } from '@/ui/controls'
 import { PageTitle } from '@/ui/Shell'
 
 export const meta = () => privateMeta('StoryTime')
@@ -101,7 +101,7 @@ function EmailChange() {
   }
   if (!open) return <Button variant="secondary" className="self-start" onClick={() => setOpen(true)} data-testid="change-email">{t.changeEmail}</Button>
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 rounded-control border border-line p-4" data-testid="email-change-form">
+    <form onSubmit={submit} className="flex flex-col gap-3 rounded-control bg-paper p-4" data-testid="email-change-form">
       <TextField label={t.newEmail} hint={t.emailChangeNote} type="email" inputMode="email" autoComplete="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} />
       {error && <Notice tone="error">{errorText(dict, error)}</Notice>}
       {sentTo && <Notice tone="success" title={fmt(t.emailLinkSent, { email: `\u2068${sentTo}\u2069` })} />}
@@ -185,7 +185,7 @@ function LearnerRow({ learner, last, onChange }: { learner: Learner; last: boole
   const { busy, error, run } = useAction()
   if (mode === 'edit') return <li><LearnerForm learner={learner} onCancel={() => setMode('view')} onSaved={() => { setMode('view'); onChange() }} /></li>
   return (
-    <li className="flex flex-col gap-3 rounded-control border border-line p-4">
+    <li className="flex flex-col gap-3 rounded-control bg-paper p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p><span className="font-medium"><bdi>{learner.name}</bdi></span> <span className="text-ink-muted">· {dict.commerce.groups[learner.ageGroup]}</span></p>
         {mode === 'view' && (
@@ -228,7 +228,7 @@ function LearnerForm({ learner, onCancel, onSaved }: { learner?: Learner; onCanc
     })
   }
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-control border border-ink/30 p-4">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-control bg-paper p-4">
       <TextField label={teacher ? o.className : o.childName} hint={teacher ? o.classNameHint : o.childNameHint} value={name} maxLength={40} autoComplete="off" onChange={(e) => setName(e.target.value)} error={nameError} />
       <ChoiceGroup legend={dict.commerce.plans.groupLegend} name={`group-${learner?.id ?? 'new'}`} value={group} onChange={setGroup} columns={3} compact
         options={AGE_GROUPS.map((g) => ({ value: g, label: dict.commerce.groups[g] }))} />
@@ -263,10 +263,10 @@ function PassesSection() {
             {[...access.passes].reverse().map((p) => {
               const view = passView(p, access.now)
               return (
-                <li key={p.id} className="flex flex-col gap-2 rounded-control border border-line p-4" data-status={view}>
+                <li key={p.id} className="flex flex-col gap-2 rounded-control bg-paper p-4" data-status={view}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-medium">{dict.commerce.groups[p.ageGroup]} · {dict.commerce.months[p.months]}</p>
-                    <span className="rounded-full border border-ink/40 px-3 py-0.5 text-sm">{t.passStatus[view]}</span>
+                    <span className="rounded-full bg-sun-soft px-3 py-0.5 text-sm font-medium">{t.passStatus[view]}</span>
                   </div>
                   <p className="text-sm text-ink-muted">
                     {fmt(t.passFrom, { date: formatDate(p.startsAt, lang) })} · {fmt(t.passUntil, { date: formatDate(p.endsAt, lang) })}
@@ -278,12 +278,13 @@ function PassesSection() {
             })}
           </ul>
         )}
+        <ButtonLink to={localPath(lang, 'plans')} variant="secondary" className="self-start" data-testid="settings-plans">{dict.commerce.access.seePasses}</ButtonLink>
       </Section>
       <Section title={t.paymentsTitle}>
         {!orders && <Spinner label={dict.account.states.loading} />}
         {orders && !orders.length && <p className="text-ink-muted">{t.noPayments}</p>}
         {orders && !!orders.length && (
-          <ul className="flex flex-col divide-y divide-line">
+          <ul className="flex flex-col divide-y divide-ink/8">
             {orders.map((o) => (
               <li key={o.id} className="flex flex-col gap-2 py-3" data-testid="payment">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -325,7 +326,7 @@ function RefundLines({ refund: r }: { refund: OrderRefund }) {
   const money = (a: number) => `\u2068${formatShekels(a, lang)}\u2069`
   const issued = r.status === 'issued'
   return (
-    <div className="flex flex-col gap-1 rounded-control border border-line bg-paper p-3 text-sm" data-testid="refund-lines" data-status={r.status}>
+    <div className="flex flex-col gap-1 rounded-control bg-cream p-3" data-testid="refund-lines" data-status={r.status}>
       <p className="font-medium">{issued && r.issuedAt ? fmt(t.refundIssued, { date: formatDate(r.issuedAt, lang) }) : fmt(t.refundRequested, { date: formatDate(r.requestedAt, lang) })}</p>
       {r.status !== 'declined' && (r.feeAgorot !== null || issued) && (
         <p data-testid="refund-returned">{fmt(issued ? t.refundReturned : t.refundToReturn, { amount: money(r.amountAgorot) })}</p>

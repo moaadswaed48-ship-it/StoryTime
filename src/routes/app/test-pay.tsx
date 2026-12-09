@@ -47,7 +47,7 @@ export default function TestPay() {
   }
 
   return (
-    <div className="mx-auto flex max-w-md flex-col gap-5 rounded-control border-2 border-dashed border-ink/60 p-5" data-testid="test-pay">
+    <div className="mx-auto flex max-w-md flex-col gap-5 rounded-card bg-surface p-6 shadow-soft" data-testid="test-pay">
       <h1 className="text-2xl font-semibold">{t.testPayTitle}</h1>
       <p className="text-ink-muted">{t.testPayLead}</p>
       {error && <Notice tone="error">{errorText(dict, error)}</Notice>}

@@ -59,10 +59,10 @@ export default function OwnerStories() {
               <li key={s.id} className="rounded-control border border-line bg-surface">
                 <Link to={localPath(lang, `app/owner/story/${s.id}`)} className="flex flex-col gap-3 p-4 hover:bg-line/30">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.status === 'published' ? 'bg-green-100 text-green-950' : 'border border-ink/40 text-ink'}`}>
+                    <span className={`rounded-full px-2.5 py-0.5 text-sm font-semibold ${s.status === 'published' ? 'bg-green-100 text-green-950' : 'border border-ink/40 text-ink'}`}>
                       {s.status === 'published' ? od.list.published : od.list.draft}
                     </span>
-                    {s.credit === 'author' && <span className="rounded-full border border-ink/40 px-2.5 py-0.5 text-xs">{od.list.authorBadge}</span>}
+                    {s.credit === 'author' && <span className="rounded-full border border-ink/40 px-2.5 py-0.5 text-sm">{od.list.authorBadge}</span>}
                     <span className="text-lg font-semibold" lang={titleLang}>{title}</span>
                   </div>
                   <p className="text-sm text-ink-muted">
@@ -82,7 +82,7 @@ export default function OwnerStories() {
                       )
                     })}
                   </ul>
-                  <p className="text-xs text-ink-muted">{fmt(od.list.updated, { date: formatDate(s.updatedAt, lang, true) })}</p>
+                  <p className="text-sm text-ink-muted">{fmt(od.list.updated, { date: formatDate(s.updatedAt, lang, true) })}</p>
                 </Link>
               </li>
             )

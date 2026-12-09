@@ -219,7 +219,7 @@ export default function OwnerEditor() {
           {draft.activity.steps.map((st, i) => (
             <li key={st.key} className="flex flex-col gap-3 rounded-control border border-ink/20 p-3" data-testid={`step-${i + 1}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="font-semibold">{fmt(e.stepN, { n: i + 1 })} {st.loop && <span className="ms-2 rounded-full border border-ink/40 px-2 py-0.5 text-xs">{e.loopBadge}</span>}</h4>
+                <h4 className="font-semibold">{fmt(e.stepN, { n: i + 1 })} {st.loop && <span className="ms-2 rounded-full border border-ink/40 px-2 py-0.5 text-sm">{e.loopBadge}</span>}</h4>
                 <Button variant="quiet" onClick={() => edit((d) => void d.activity.steps.splice(i, 1))}>{e.removeStep}</Button>
               </div>
               <FileField purpose="step" label={e.stepMedia} hint={e.stepMediaHint} currentId={st.mediaId} onUploaded={(rec) => edit((d) => void (d.activity.steps[i] = { ...d.activity.steps[i]!, mediaId: rec.id, loop: rec.kind === 'video' }))} />

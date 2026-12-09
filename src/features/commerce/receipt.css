@@ -78,14 +78,14 @@
   letter-spacing: 0.14em;
 }
 .rcpt__heading { margin: 0.15rem 0 0; text-align: center; font-weight: 600; }
-.rcpt__seller { margin: 0.5rem 0 0; text-align: center; font-size: 0.8rem; color: var(--rcpt-muted); }
+.rcpt__seller { margin: 0.5rem 0 0; text-align: center; font-size: 0.875rem; color: var(--rcpt-muted); }
 .rcpt__tag {
   display: inline-block;
   margin-inline-end: 0.35rem;
   padding: 0 0.45rem;
   border: 1px dashed currentColor;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .rcpt__rule { margin: 0.8rem 0; border: 0; border-top: 1.5px dashed var(--rcpt-rule); }
@@ -95,7 +95,7 @@
 .rcpt__row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.12rem 0; }
 .rcpt__row dt { color: var(--rcpt-muted); }
 .rcpt__row dd { margin: 0; text-align: end; font-weight: 500; }
-.rcpt__note { display: block; font-size: 0.75rem; font-weight: 500; color: var(--rcpt-muted); }
+.rcpt__note { display: block; font-size: 0.875rem; font-weight: 500; color: var(--rcpt-muted); }
 .rcpt__total {
   margin: 0.35rem -0.4rem 0;
   padding: 0.45rem 0.4rem;
@@ -109,7 +109,7 @@
 .rcpt__foot { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.9rem; }
 .rcpt__qr { flex: none; width: 4.25rem; height: 4.25rem; color: var(--rcpt-ink); }
 .rcpt__thanks { margin: 0; font-weight: 600; }
-.rcpt__nottax { margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--rcpt-muted); }
+.rcpt__nottax { margin: 0.2rem 0 0; font-size: 0.875rem; color: var(--rcpt-muted); }
 
 .rcpt__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.25rem; }
 

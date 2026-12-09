@@ -34,7 +34,6 @@ export type StoriesDict = {
   }
   placeholder: {
     picture: string
-    cover: string
   }
   doors: {
     legend: string
@@ -50,6 +49,11 @@ export type StoriesDict = {
     noRecording: string
     noFilm: string
     noActivity: string
+    /** The one "on the way" card of a storybook page (panel 9 Dec, finding 3). */
+    soonTitle: string
+    soonBoth: string
+    soonListen: string
+    soonWatch: string
     hintTitle: string
     hintLead: string
     hintDismiss: string
@@ -79,6 +83,9 @@ export type StoriesDict = {
     off: string
     theEnd: string
     readAgain: string
+    /** The end page's warm close (panel 9 Dec, finding 9). */
+    tryActivity: string
+    theEndLead: string
     tapToListen: string
     loading: string
     pageError: string
@@ -144,6 +151,10 @@ export type StoriesDict = {
     still: string
     print: string
     printNote: string
+    /** One gentle line while an activity's pictures are not drawn (panel 9 Dec, finding 8). */
+    picturesSoon: string
+    readMore: string
+    readLess: string
   }
   collections: {
     stories: string
@@ -156,6 +167,11 @@ export type StoriesDict = {
     close: string
     toStorybook: string
     empty: string
+    /** While no film exists: one calm card instead of a wall of "coming soon" rows. */
+    filmsSoonTitle: string
+    filmsSoonLead: string
+    toStories: string
+    toActivities: string
   }
   settings: {
     title: string

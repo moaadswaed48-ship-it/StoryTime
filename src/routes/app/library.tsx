@@ -91,6 +91,50 @@ export default function Library() {
   if (mustChoose) return <ProfilePicker learners={learners} title={t.whoIsReading} lead={t.whoIsReadingLead} onChoose={choose} />
 
   const centred = items[index]
+  const continueSection = (
+      <section aria-labelledby="continue-h" className="flex flex-col gap-3">
+        <h2 id="continue-h" className="text-xl font-semibold">{t.continueTitle}</h2>
+        {continueRow ? (
+          <Link to={`${localPath(lang, `app/story/${continueRow.story.id}/read`)}?page=${continueRow.p.lastPage}`} data-testid="continue" className="flex min-h-20 items-center gap-4 rounded-card bg-surface p-3 shadow-soft">
+            <Cover story={continueRow.story} locked={!isOpen(continueRow.story)} className="h-20 w-16 shrink-0" />
+            <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="font-medium" lang={storyLang}><bdi>{continueRow.story.title}</bdi></span>
+              <span className="text-sm text-ink-muted">{fmt(t.continuePage, { n: continueRow.p.lastPage! })}</span>
+            </span>
+            <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 font-medium text-paper">
+              {t.continueAction}
+              <IconArrow className="size-5 rtl:-scale-x-100" />
+            </span>
+          </Link>
+        ) : (
+          progress.loaded && <p className="text-ink-muted" data-testid="nothing-started">{t.nothingStarted}</p>
+        )}
+      </section>
+  )
+  const myShelf = (
+      active && (
+        <section aria-labelledby="my-shelf-h" className="flex flex-col gap-3" data-testid="my-shelf">
+          <h2 id="my-shelf-h" className="text-xl font-semibold">{t.myShelf}</h2>
+          {favourites.ids && !favourites.ids.length && <p className="text-ink-muted" data-testid="my-shelf-empty">{t.myShelfEmpty}</p>}
+          {!!favourites.ids?.length && (
+            <ul className="flex gap-3 overflow-x-auto pb-2">
+              {favourites.ids.map((fid) => {
+                const s = all.stories?.find((x) => x.id === fid)
+                if (!s) return null
+                return (
+                  <li key={fid} className="shrink-0">
+                    <Link to={storyPath(s)} className="flex w-28 flex-col gap-2 rounded-control p-1 hover:bg-surface" data-testid="my-shelf-book">
+                      <Cover story={s} locked={!isOpen(s)} className="h-36 w-28" />
+                      <span className="line-clamp-2 text-sm font-medium" lang={storyLang}><bdi>{s.title}</bdi></span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+      )
+  )
   // Classroom mode with no trial or pass open: a short note for the grown-up (and the trial button when the trial
   // was never used) instead of a wall of locked books. No button to the passes on the class screen (review 26 Nov, 6).
   if (room.on && access && nothingOpenForClass(access)) {
@@ -120,48 +164,9 @@ export default function Library() {
       {room.available && !room.on && <ClassroomSwitch className="w-full sm:w-auto sm:self-start" />}
       {access && !room.on && <AccessPanel access={access} onStartTrial={startTrial} />}
 
-      <section aria-labelledby="continue-h" className="flex flex-col gap-3">
-        <h2 id="continue-h" className="text-xl font-semibold">{t.continueTitle}</h2>
-        {continueRow ? (
-          <Link to={`${localPath(lang, `app/story/${continueRow.story.id}/read`)}?page=${continueRow.p.lastPage}`} data-testid="continue" className="flex min-h-20 items-center gap-4 rounded-control border border-line bg-surface p-3 hover:border-ink">
-            <Cover story={continueRow.story} locked={!isOpen(continueRow.story)} className="h-20 w-16 shrink-0" />
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="font-medium" lang={storyLang}><bdi>{continueRow.story.title}</bdi></span>
-              <span className="text-sm text-ink-muted">{fmt(t.continuePage, { n: continueRow.p.lastPage! })}</span>
-            </span>
-            <span className="inline-flex min-h-11 items-center gap-2 rounded-control bg-ink px-4 font-medium text-paper">
-              {t.continueAction}
-              <IconArrow className="size-5 rtl:-scale-x-100" />
-            </span>
-          </Link>
-        ) : (
-          progress.loaded && <p className="text-ink-muted" data-testid="nothing-started">{t.nothingStarted}</p>
-        )}
-      </section>
-
-      {active && (
-        <section aria-labelledby="my-shelf-h" className="flex flex-col gap-3" data-testid="my-shelf">
-          <h2 id="my-shelf-h" className="text-xl font-semibold">{t.myShelf}</h2>
-          {favourites.ids && !favourites.ids.length && <p className="text-ink-muted" data-testid="my-shelf-empty">{t.myShelfEmpty}</p>}
-          {!!favourites.ids?.length && (
-            <ul className="flex gap-3 overflow-x-auto pb-2">
-              {favourites.ids.map((fid) => {
-                const s = all.stories?.find((x) => x.id === fid)
-                if (!s) return null
-                return (
-                  <li key={fid} className="shrink-0">
-                    <Link to={storyPath(s)} className="flex w-28 flex-col gap-2 rounded-control p-1 hover:bg-surface" data-testid="my-shelf-book">
-                      <Cover story={s} locked={!isOpen(s)} className="h-36 w-28" />
-                      <span className="line-clamp-2 text-sm font-medium" lang={storyLang}><bdi>{s.title}</bdi></span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </section>
-      )}
-
+      {/* The books come first (panel 9 Dec, finding 2): "Continue" leads only when there is something to continue;
+          the empty notes and "My shelf" follow the shelf. */}
+      {continueRow && continueSection}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         {group && (
           <div className="sm:max-w-md sm:flex-1">
@@ -171,10 +176,10 @@ export default function Library() {
         )}
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 font-medium">{t.viewLegend}</legend>
-          <div className="inline-flex rounded-control border border-ink/30 bg-surface p-1">
+          <div className="inline-flex rounded-full bg-surface p-1 shadow-soft ring-1 ring-ink/10">
             {(['shelf', 'list'] as const).map((v) => (
               <button key={v} type="button" aria-pressed={view === v} onClick={() => setPrefs({ view: v })} data-testid={`view-${v}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[0.55rem] px-4 font-medium aria-pressed:bg-ink aria-pressed:text-paper">
+                className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-medium aria-pressed:bg-ink aria-pressed:text-paper">
                 {v === 'shelf' ? <IconShelf className="size-5" /> : <IconList className="size-5" />}
                 {v === 'shelf' ? t.viewShelf : t.viewList}
               </button>
@@ -191,7 +196,7 @@ export default function Library() {
         <section aria-label={t.shelfLabel} className="flex flex-col gap-4">
           <Shelf items={items} index={index} onIndex={setIndex} onOpen={(i) => navigate(storyPath(items[i]!.story))} rtl={isRtl(lang)} reduced={reduced} label={t.shelfLabel} />
           <div className="flex flex-col items-center gap-3 text-center" aria-live="polite" data-testid="shelf-focus">
-            <p className="text-sm text-ink-muted">{fmt(t.bookOf, { n: index + 1, total: items.length })}</p>
+            <p className="text-ink-muted">{fmt(t.bookOf, { n: index + 1, total: items.length })}</p>
             <p className="flex flex-wrap items-center justify-center gap-2 text-xl font-semibold" lang={storyLang}>
               <bdi>{centred.story.title}</bdi>
               {centred.story.isSample && <PlaceholderTag>{a.sample}</PlaceholderTag>}
@@ -214,7 +219,7 @@ export default function Library() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="story-list">
           {items.map(({ story: s, open }) => (
             <li key={s.id}>
-              <Link to={storyPath(s)} data-state={open ? 'open' : 'locked'} className="flex min-h-28 items-center gap-4 rounded-control border border-line bg-surface p-3 hover:border-ink">
+              <Link to={storyPath(s)} data-state={open ? 'open' : 'locked'} className="flex min-h-28 items-center gap-4 rounded-card bg-surface p-3 shadow-soft">
                 <Cover story={s} locked={!open} className="h-24 w-[4.6rem] shrink-0" />
                 <span className="flex min-w-0 flex-col gap-1.5">
                   <span className="font-medium" lang={storyLang}><bdi>{s.title}</bdi></span>
@@ -228,6 +233,8 @@ export default function Library() {
           ))}
         </ul>
       )}
+      {!continueRow && continueSection}
+      {myShelf}
     </div>
   )
 }
@@ -245,7 +252,7 @@ function StateLine({ open, story, small }: { open: boolean; story: StorySummary;
 
 function ShelfSkeleton({ label }: { label: string }) {
   return (
-    <div role="status" aria-label={label} className="flex h-64 items-end justify-center gap-3 rounded-control bg-line/30 p-6">
+    <div role="status" aria-label={label} className="flex h-64 items-end justify-center gap-3 rounded-card bg-cream p-6">
       {[0, 1, 2, 3, 4].map((i) => <span key={i} className="h-40 w-9 animate-pulse rounded-[3px] bg-line motion-reduce:animate-none" style={{ height: `${8 + (i % 3)}rem` }} />)}
     </div>
   )

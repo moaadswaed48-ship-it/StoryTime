@@ -29,7 +29,6 @@ export default {
   },
   placeholder: {
     picture: 'Placeholder: this picture is not drawn yet',
-    cover: 'No cover yet',
   },
   doors: {
     legend: 'What would you like to do?',
@@ -45,6 +44,10 @@ export default {
     noRecording: 'Voice coming soon',
     noFilm: 'Film coming soon',
     noActivity: 'This story has no activity.',
+    soonTitle: 'On the way',
+    soonBoth: 'The voice and the film of this story are being made. Until then, read it together and try the activity.',
+    soonListen: 'The voice of this story is being made. Until then, read it together.',
+    soonWatch: 'The film of this story is being made. Until then, read it together and try the activity.',
     hintTitle: 'Four ways into every story',
     hintLead: 'Read it, listen to it, watch its film, or do its activity. All four are always shown; any that is not ready yet is clearly marked.',
     hintDismiss: 'Got it',
@@ -74,6 +77,8 @@ export default {
     off: 'Off',
     theEnd: 'The end',
     readAgain: 'Read again',
+    tryActivity: 'Try the activity together',
+    theEndLead: 'Well read! What next?',
     tapToListen: 'Tap Listen to start the voice.',
     loading: 'Opening the book…',
     pageError: 'A picture did not load.',
@@ -136,6 +141,9 @@ export default {
     still: 'Picture',
     print: 'Print',
     printNote: 'Prints the activity on paper, with still pictures.',
+    picturesSoon: 'The pictures for this activity are being drawn. Every step is here in words.',
+    readMore: 'Read more',
+    readLess: 'Show less',
   },
   collections: {
     stories: 'All stories',
@@ -148,6 +156,10 @@ export default {
     close: 'Close',
     toStorybook: 'Go to the storybook',
     empty: 'Nothing here yet.',
+    filmsSoonTitle: 'The films are being made',
+    filmsSoonLead: 'Every story will have its own short film. Until the first one is ready, the stories and their activities are all here.',
+    toStories: 'Read the stories',
+    toActivities: 'See the activities',
   },
   settings: {
     title: 'Reading and films',

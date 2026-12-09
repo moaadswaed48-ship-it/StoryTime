@@ -98,8 +98,15 @@ function Summary() {
   return (
     <div className="mx-auto flex max-w-lg flex-col gap-6">
       <PageTitle title={t.title} />
-      {activeProvider.isTest && <Notice tone="warning">{t.testBadge}</Notice>}
-      <dl className="flex flex-col divide-y divide-line rounded-control border border-line bg-surface" data-testid="checkout-summary">
+      {/* One calm note for everything to know before paying (panel 9 Dec, finding 7: three boxes stacked before). */}
+      {(activeProvider.isTest || queued || (price === null && !noPrice && !priceChanged)) && (
+        <Notice tone="info">
+          {activeProvider.isTest && <p className="font-medium">{t.testBadge}</p>}
+          {price === null && !noPrice && !priceChanged && <p data-testid="checkout-no-price-test">{t.noPriceTestNote}</p>}
+          {queued && <p data-testid="checkout-queued">{t.queuedNote}</p>}
+        </Notice>
+      )}
+      <dl className="flex flex-col divide-y divide-ink/8 rounded-card bg-surface shadow-soft" data-testid="checkout-summary">
         {rows.map(([k, v]) => (
           <div key={k} className="flex flex-wrap justify-between gap-x-4 gap-y-1 p-4">
             <dt className="text-ink-muted">{k}</dt>
@@ -118,10 +125,8 @@ function Summary() {
           </Notice>
         </div>
       )}
-      {price === null && !noPrice && !priceChanged && <Notice tone="info"><p data-testid="checkout-no-price-test">{t.noPriceTestNote}</p></Notice>}
       <p className="font-medium">{dict.commerce.plans.paidOnce}</p>
-      {queued && <Notice tone="info">{t.queuedNote}</Notice>}
-      <ul className="flex list-disc flex-col gap-1 ps-6 text-sm text-ink-muted">
+      <ul className="flex list-disc flex-col gap-1 ps-6 text-ink-muted marker:text-sun">
         <li>{dict.commerce.plans.factCancel}</li>
         <li>{dict.commerce.plans.israelOnly}</li>
         <li>{dict.commerce.plans.sellerTitle}: <PlaceholderTag>{dict.commerce.plans.placeholderBadge}</PlaceholderTag> {dict.commerce.plans.sellerPlaceholder}</li>

@@ -40,7 +40,7 @@ export function LangText({ lang, label, value, onChange, multiline, rows = 3, re
       <label htmlFor={id} className="flex flex-wrap items-center gap-2 font-medium">
         <span lang={lang}>{ENDONYM[lang]}</span>
         <span className="text-sm font-normal text-ink-muted">{label}</span>
-        {missing && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-950" data-testid="missing-mark">{od.editor.missing}</span>}
+        {missing && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-sm font-semibold text-amber-950" data-testid="missing-mark">{od.editor.missing}</span>}
       </label>
       {note && <p className="text-sm text-ink-muted">{note}</p>}
       {multiline ? (
@@ -223,7 +223,7 @@ export function MailLink({ to, children, testId }: { to: string; children: React
 export function StateBadge({ done, children, testId }: { done: boolean; children: ReactNode; testId?: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${done ? 'bg-green-100 text-green-950' : 'border border-dashed border-amber-700 text-amber-950'}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold ${done ? 'bg-green-100 text-green-950' : 'border border-dashed border-amber-700 text-amber-950'}`}
       data-testid={testId}
     >
       {children}

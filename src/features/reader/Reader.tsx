@@ -115,14 +115,17 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   }, [stage, content.pages, rtl, group, prefs.textScale, lang, classroom, fontsLoaded])
 
   const credit = content.credit === 'author' ? dict.stories.doors.authorCredit : dict.stories.doors.storyCredit
+  const lastPicture = [...content.pages].reverse().find((p) => p.pictureUrl)?.pictureUrl ?? null
+  // No recording yet: said once, on the cover, never as a pill under every page (panel 9 Dec, finding 9).
+  const voiceSoonNote = !content.pages.some((p) => p.readAlong) && !import.meta.env.DEV ? dict.stories.doors.noRecording : undefined
   const models: PageModel[] = useMemo(() => pages.map((p): PageModel => {
     if (p.kind === 'story') {
       const sp = content.pages[p.i]!
       return { kind: 'story', pageNo: sp.pageNo, text: sp.display, picture: sp.pictureUrl, layout: layouts[p.i]! }
     }
-    if (p.kind === 'title') return { kind: 'title', title: content.title, credit, picture: content.pages[0]?.pictureUrl ?? null }
+    if (p.kind === 'title') return { kind: 'title', title: content.title, credit, picture: content.pages[0]?.pictureUrl ?? null, note: voiceSoonNote }
     return p
-  }), [pages, content, layouts, credit])
+  }), [pages, content, layouts, credit, voiceSoonNote])
 
   // ---- pictures: decoded once, for the painted pages --------------------------------------------------------
   const images = useRef(new Map<string, HTMLImageElement>())
@@ -525,7 +528,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
     })
   }, [stage, shown.join(','), rtl]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const indicator = atEnd && !firstStory ? t.theEnd : pageNo ? fmt(t.pageOf, { n: num(pageNo), total: num(content.pages.length) }) : content.title
+  const indicator = atEnd && !firstStory ? t.theEnd : pageNo ? fmt(t.pageOf, { n: num(pageNo), total: num(content.pages.length) }) : ''
   const hasAudio = content.pages.some((p) => p.readAlong)
   const recordingIsTest = content.isSample && hasAudio
   const voiceSoon = !hasAudio && !import.meta.env.DEV
@@ -543,7 +546,8 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
           <span className="max-sm:sr-only">{t.close}</span>
         </Link>
         <div className="min-w-0 flex-1 text-center">
-          <p className={`truncate font-semibold ${classroom ? 'text-base sm:text-xl' : 'text-sm'}`} lang={lang}><bdi>{content.title}</bdi></p>
+          {/* The title is on the cover (shown once); here it is for screen readers only. */}
+          <p className="sr-only" lang={lang}><bdi>{content.title}</bdi></p>
           <p className={`text-ink-muted tabular-nums ${classroom ? 'text-base sm:text-lg' : 'text-sm'}`} aria-live="polite" data-testid="reader-indicator">{indicator}</p>
         </div>
         <div role="group" aria-label={t.textSize} className="flex items-center gap-1">
@@ -580,11 +584,17 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
               placeholderLabel={dict.stories.placeholder.picture} moreLabel={t.moreText}
               onImageError={(u) => setFailedImages((s) => new Set(s).add(u))}
               end={models[b.index]?.kind === 'end' ? (
+                // A warm close (panel 9 Dec, finding 9): the last picture in a round frame, "The end", one line, a
+                // clear "Read again", and the door to the activity. The X above is the one way to close the book.
                 <>
-                  <p className="text-3xl font-semibold">{t.theEnd}</p>
+                  {lastPicture && <img src={lastPicture} alt="" draggable={false} className="size-28 shrink-0 rounded-full object-cover shadow-[0_10px_24px_-12px_rgb(18_49_58/0.6)] ring-4 ring-white sm:size-36" />}
+                  <div className="flex flex-col items-center gap-1">
+                    <p className="text-3xl font-semibold sm:text-4xl">{t.theEnd}</p>
+                    <p className="text-lg text-ink/75">{t.theEndLead}</p>
+                  </div>
                   <div className="flex w-full max-w-xs flex-col gap-3">
-                    <button type="button" onClick={() => { dispatchRef.current({ type: 'pause' }); autoTurn.current = false; engine.current ? engine.current.jump(0, !reduced) : setPos(0) }}
-                      className="inline-flex min-h-12 items-center justify-center rounded-control border border-ink/60 px-5 font-medium">{t.readAgain}</button>
+                    <button type="button" data-testid="read-again" onClick={() => { dispatchRef.current({ type: 'pause' }); autoTurn.current = false; engine.current ? engine.current.jump(0, !reduced) : setPos(0) }}
+                      className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#12313a] px-6 font-medium text-white">{t.readAgain}</button>
                     {endActions}
                   </div>
                 </>
@@ -620,10 +630,9 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
           <div className="order-first flex w-full min-w-0 items-center justify-center gap-2 sm:order-none sm:w-auto sm:flex-1 sm:gap-4">
             {voiceSoon ? (
               // No recording yet: no Listen button that does nothing and no auto-flip switch that waits for a voice
-              // (product checklist: Listen is never shown as a dead button). A calm note instead.
-              <p className="inline-flex min-h-14 items-center rounded-full px-4 text-base font-semibold text-ink-muted border border-dashed border-ink/30" data-testid="listen-soon">
-                {dict.stories.doors.noRecording}
-              </p>
+              // (product checklist: Listen is never shown as a dead button). The arrow bar stays clean: the cover says
+              // "Voice coming soon" once (panel 9 Dec, finding 9).
+              null
             ) : (
               <>
               <button type="button" onClick={play} disabled={!hasAudio && !import.meta.env.DEV} aria-pressed={playing} data-testid="listen"
@@ -636,7 +645,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
                 <IconAutoFlip className="size-6 shrink-0" />
                 <span className="flex min-w-0 flex-1 flex-col leading-tight">
                   <span className="text-sm font-semibold">{t.autoFlip}</span>
-                  <span className="text-xs text-ink-muted max-sm:hidden">{t.autoFlipHint}</span>
+                  <span className="text-sm text-ink-muted max-sm:hidden">{t.autoFlipHint}</span>
                 </span>
                 <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors motion-reduce:transition-none ${prefs.autoFlip ? 'bg-green-800' : 'bg-ink/25'}`}>
                   <span className={`absolute top-0.5 size-6 rounded-full bg-white shadow transition-[inset-inline-start] motion-reduce:transition-none ${prefs.autoFlip ? 'start-[1.375rem]' : 'start-0.5'}`} />

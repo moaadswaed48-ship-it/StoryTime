@@ -108,7 +108,7 @@ export default function SignUp() {
           strength={strength ? t.strength[strength] : null}
           required
         />
-        <div className="flex flex-col gap-1 border-t border-line pt-4">
+        <div className="flex flex-col gap-1 border-t border-ink/8 pt-4">
           <p className="text-sm text-ink-muted">{t.adultsOnly}</p>
           <Checkbox label={t.adultCheck} checked={adult} onChange={(v) => { setAdult(v.target.checked); clear('adult') }} error={errors.adult} />
           <Checkbox label={t.termsCheck} checked={terms} onChange={(v) => { setTerms(v.target.checked); clear('terms') }} error={errors.terms}>

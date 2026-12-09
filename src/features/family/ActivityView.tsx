@@ -8,6 +8,7 @@ import { useLang } from '@/i18n/use-dict'
 import { Button } from '@/ui/controls'
 import { IconCheck } from './icons'
 import { ArtPlaceholder } from './Placeholder'
+import { ForGrownUp } from './ForGrownUp'
 import { useReducedMotion } from './prefs'
 import { ClassroomActivity } from '@/features/classroom/ClassroomActivity'
 
@@ -39,9 +40,12 @@ export function ActivityView({ activity, lang, done, onDone, learnerName, headin
   const t = dict.stories.activity
   const H = headingLevel === 1 ? 'h1' : 'h2'
   const S = headingLevel === 1 ? 'h2' : 'h3'
+  // Missing pictures are not shown as stand-ins: one gentle line says they are being drawn (panel 9 Dec, finding 8).
+  const stepPictures = activity.steps.some((x) => x.pictureUrl || x.loopUrl)
+  const picturesSoon = activity.materials.some((m) => !m.pictureUrl) || activity.steps.some((x) => !x.pictureUrl && !x.loopUrl)
   // The class note: empty in a story that has none (then nothing is shown).
   const inClass = activity.inClass.trim() ? (
-    <section className="flex flex-col gap-2 rounded-control bg-surface p-5 ring-1 ring-line" data-testid="activity-in-class">
+    <section className="flex flex-col gap-2 rounded-card bg-surface p-5 shadow-soft" data-testid="activity-in-class">
       <S className="text-xl font-semibold">{t.inClass}</S>
       <p className="max-w-prose leading-relaxed" lang={lang} dir={dirOf(lang)}>{activity.inClass}</p>
     </section>
@@ -49,7 +53,7 @@ export function ActivityView({ activity, lang, done, onDone, learnerName, headin
   return (
     <div className="flex flex-col gap-8" data-testid="activity" {...(printable ? { 'data-print-root': '' } : {})}>
       <header className="flex flex-col gap-2">
-        <p className="text-sm font-medium tracking-wide text-ink-muted uppercase rtl:tracking-normal rtl:normal-case">{t.label}</p>
+        <p className="text-sm font-medium text-ink-muted">{t.label}</p>
         <H className="text-3xl font-semibold" lang={lang} dir={dirOf(lang)}>{activity.title}</H>
         {activity.minutes && <p className="text-ink-muted">{plural(lang, activity.minutes, t.minutes)}</p>}
         {printable && (
@@ -63,15 +67,17 @@ export function ActivityView({ activity, lang, done, onDone, learnerName, headin
         )}
       </header>
 
-      <section className="flex flex-col gap-2 rounded-control bg-surface p-5 ring-1 ring-line">
+      {picturesSoon && <p role="note" className="rounded-full bg-cream px-4 py-2 text-ink-muted" data-testid="activity-pictures-soon">{t.picturesSoon}</p>}
+
+      <section className="flex flex-col gap-2 rounded-card bg-sun-soft/70 p-5 sm:p-6">
         <S className="text-sm font-semibold text-ink-muted">{t.goal}</S>
         <p className="text-xl font-medium" lang={lang} dir={dirOf(lang)}>{activity.goal}</p>
       </section>
 
       {teacher && inClass}
 
-      <section className="flex gap-3 rounded-control border-s-4 border-amber-700 bg-amber-50 p-4 text-amber-950" data-testid="activity-safety">
-        <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-amber-700 text-sm font-bold text-white">!</span>
+      <section className="flex gap-3 rounded-card bg-[#fde8cf] p-4 text-[#5a3206] sm:p-5" data-testid="activity-safety">
+        <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#b45309] text-sm font-bold text-white">!</span>
         <div>
           <S className="font-semibold">{t.safety}</S>
           <p lang={lang} dir={dirOf(lang)}>{activity.safety}</p>
@@ -80,37 +86,43 @@ export function ActivityView({ activity, lang, done, onDone, learnerName, headin
 
       <section className="flex flex-col gap-3">
         <S className="text-xl font-semibold">{t.need}</S>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="activity-materials">
-          {activity.materials.map((m) => (
-            <li key={m.id} className="flex flex-col items-center gap-2 rounded-control bg-surface p-3 text-center ring-1 ring-line">
-              {m.pictureUrl
-                ? <img src={m.pictureUrl} alt="" className="aspect-square w-full max-w-28 rounded-[0.6rem] object-cover" loading="lazy" />
-                : <span className="relative block aspect-square w-full max-w-28 overflow-hidden rounded-[0.6rem]"><ArtPlaceholder compact /></span>}
-              <span className="font-medium" lang={lang} dir={dirOf(lang)}>{m.label}</span>
-            </li>
-          ))}
-        </ul>
+        {/* Pictures where they exist; otherwise the things as a calm list of words, never striped stand-ins. */}
+        {activity.materials.some((m) => m.pictureUrl) ? (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="activity-materials">
+            {activity.materials.map((m) => (
+              <li key={m.id} className="flex flex-col items-center gap-2 rounded-card bg-surface p-3 text-center shadow-soft">
+                {m.pictureUrl && <img src={m.pictureUrl} alt="" className="aspect-square w-full max-w-28 rounded-[0.8rem] object-cover" loading="lazy" />}
+                <span className="font-medium" lang={lang} dir={dirOf(lang)}>{m.label}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="flex flex-wrap gap-2" data-testid="activity-materials">
+            {activity.materials.map((m) => (
+              <li key={m.id} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 font-medium shadow-soft" lang={lang} dir={dirOf(lang)}>
+                <span aria-hidden="true" className="size-2 rounded-full bg-sun" />{m.label}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="flex flex-col gap-3">
         <S className="text-xl font-semibold">{t.steps}</S>
-        <ol className="grid gap-4 sm:grid-cols-3" data-testid="activity-steps">
+        <ol className={`grid gap-4 ${stepPictures ? 'sm:grid-cols-3' : ''}`} data-testid="activity-steps">
           {activity.steps.map((s) => (
             <li key={s.n} className="flex flex-col gap-3">
-              <StepPicture still={s.pictureUrl} loop={s.loopUrl} label={fmt(t.step, { n: num(s.n) })} placeholder={dict.stories.placeholder.picture} />
+              {(s.pictureUrl || s.loopUrl) && <StepPicture still={s.pictureUrl} loop={s.loopUrl} label={fmt(t.step, { n: num(s.n) })} placeholder={dict.stories.placeholder.picture} />}
               <p className="flex items-start gap-3 text-lg font-medium" lang={lang} dir={dirOf(lang)}>
-                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-base text-paper">{num(s.n)}</span>
-                <span><span className="sr-only">{fmt(t.step, { n: num(s.n) })}: </span>{s.caption}</span>
+                <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-base text-paper">{num(s.n)}</span>
+                <span className="pt-1"><span className="sr-only">{fmt(t.step, { n: num(s.n) })}: </span>{s.caption}</span>
               </p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="flex flex-col gap-2 rounded-control bg-surface p-5 ring-1 ring-line">
-        <S className="text-xl font-semibold">{t.forAdult}</S>
-        <p className="max-w-prose leading-relaxed" lang={lang} dir={dirOf(lang)}>{activity.forAdult}</p>
-      </section>
+      <ForGrownUp title={t.forAdult} text={activity.forAdult} lang={lang} more={t.readMore} less={t.readLess} H={S} />
       {!teacher && inClass}
 
       {onDone && (
@@ -160,7 +172,7 @@ export function StepPicture({ still, loop, label, placeholder }: { still: string
         <span className="relative block aspect-[4/3] w-full"><ArtPlaceholder label={placeholder} /></span>
       )}
       {loop && (
-        <figcaption className="absolute start-2 top-2 rounded-full bg-black/55 px-2.5 py-0.5 text-xs font-medium text-white">
+        <figcaption className="absolute start-2 top-2 rounded-full bg-black/55 px-2.5 py-0.5 text-sm font-medium text-white">
           {moving ? dict.stories.activity.moving : dict.stories.activity.still}
         </figcaption>
       )}

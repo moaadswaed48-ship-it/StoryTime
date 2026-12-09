@@ -179,7 +179,7 @@ export default function FilmPlayer({ film, title, lang, memoryKey, captions, onC
     return () => clearTimeout(id)
   }, [])
 
-  if (!film.videoUrl) return <p className="rounded-control border border-dashed border-ink-muted p-6 text-center text-ink-muted">{t.notReady}</p>
+  if (!film.videoUrl) return <p className="rounded-card bg-cream p-6 text-center text-ink-muted">{t.notReady}</p>
   return (
     <div className="film-wrap flex flex-col gap-2">
       <div id={frameId} className="film-frame" data-entering={entering || undefined} data-testid="film" dir={dirOf(siteLang)}>
@@ -217,7 +217,7 @@ export default function FilmPlayer({ film, title, lang, memoryKey, captions, onC
       </div>
       {track && <p className="text-sm text-ink-muted">{t.captionsNote}</p>}
       {error && (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-control border-s-4 border border-red-800 bg-red-50 p-3 text-red-950">
+        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-control bg-[#fbe1db] p-3 text-[#6b1a10]">
           <span>{t.error}</span>
           <Button variant="secondary" onClick={() => { setError(false); setAttempt((n) => n + 1) }}>{dict.account.errors.retry}</Button>
         </div>

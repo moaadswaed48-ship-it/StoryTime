@@ -41,7 +41,7 @@ export function PlanCards({ initialGroup = '4-5', prices = PRICES }: { initialGr
           // Signed out: create an account first. While the session is still loading, go to checkout: the app asks to sign in if needed.
           const href = session.status === 'signed-out' ? `${localPath(lang, 'sign-up')}?next=${encodeURIComponent(to)}` : to
           return (
-            <li key={months} className="flex flex-col gap-4 rounded-control border border-line bg-surface p-5" data-testid={`plan-${months}`}>
+            <li key={months} className="flex flex-col gap-4 rounded-card bg-surface p-5 shadow-soft sm:p-6" data-testid={`plan-${months}`}>
               <h2 className="text-xl font-semibold">{t.months[months]}</h2>
               <div className="flex flex-col gap-1">
                 {total ? (
@@ -80,7 +80,7 @@ export function PlanFacts({ prices = PRICES }: { prices?: readonly Price[] }) {
   const priced = allPriced(prices)
   const validity = priced === 'none' ? t.factValidity : priced === 'some' ? t.factValidityPartial : t.factValiditySet
   return (
-    <section aria-labelledby="facts" className="flex flex-col gap-3 rounded-control border border-line bg-surface p-5">
+    <section aria-labelledby="facts" className="flex flex-col gap-3 rounded-card bg-surface p-5 shadow-soft sm:p-6">
       <h2 id="facts" className="text-xl font-semibold">{t.factsTitle}</h2>
       <ul className="flex list-disc flex-col gap-2 ps-6">
         {[t.factInstant, t.factEnds, t.factTwoGroups, t.factQueue, t.factCancel, validity].map((f) => <li key={f}>{f}</li>)}
@@ -89,7 +89,7 @@ export function PlanFacts({ prices = PRICES }: { prices?: readonly Price[] }) {
       <p>
         <TextLink to={localPath(lang, 'cancel-purchase')} className="font-medium">{t.cancelLink}</TextLink>
       </p>
-      <div className="flex flex-col gap-1 border-t border-line pt-3">
+      <div className="flex flex-col gap-1 border-t border-ink/8 pt-3">
         <h3 className="font-semibold">{t.sellerTitle}</h3>
         <p className="flex flex-wrap items-center gap-2 text-ink-muted"><PlaceholderTag>{t.placeholderBadge}</PlaceholderTag> {t.sellerPlaceholder}</p>
       </div>

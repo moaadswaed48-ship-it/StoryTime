@@ -146,8 +146,8 @@ export function Shelf({ items, index, onIndex, onOpen, rtl, reduced, label }: {
       onPointerCancel={() => (drag.current = null)}
     >
       <div className="absolute inset-0 [transform-style:preserve-3d]" aria-hidden="true">
-        <div className="absolute left-1/2" style={{ top: m.floorY, width: m.plankW, height: m.plankFront + m.plankBack, marginLeft: -m.plankW / 2, transformOrigin: '50% 0', transform: `translateZ(${-m.plankBack}px) rotateX(90deg)`, background: 'linear-gradient(#d9d5cd, #cbc6bc)' }} />
-        <div className="absolute left-1/2" style={{ top: m.floorY, width: m.plankW, height: m.lip, marginLeft: -m.plankW / 2, transform: `translateZ(${m.plankFront}px)`, background: '#bdb8ae' }} />
+        <div className="absolute left-1/2" style={{ top: m.floorY, width: m.plankW, height: m.plankFront + m.plankBack, marginLeft: -m.plankW / 2, transformOrigin: '50% 0', transform: `translateZ(${-m.plankBack}px) rotateX(90deg)`, background: 'linear-gradient(#f1e2c2, #e4cfa6)' }} />
+        <div className="absolute left-1/2" style={{ top: m.floorY, width: m.plankW, height: m.lip, marginLeft: -m.plankW / 2, transform: `translateZ(${m.plankFront}px)`, background: '#d6bf93' }} />
         {items.map((it, i) => (
           <BookBox key={it.story.id} item={it} g={geoms[i]!} dir={dir} setRef={(el) => void (nodes.current[i] = el)} />
         ))}

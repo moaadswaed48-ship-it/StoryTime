@@ -29,7 +29,6 @@ export default {
   },
   placeholder: {
     picture: 'Pladsholder: billedet er ikke tegnet endnu',
-    cover: 'Intet omslag endnu',
   },
   doors: {
     legend: 'Hvad vil I gøre?',
@@ -45,6 +44,10 @@ export default {
     noRecording: 'Stemmen kommer snart',
     noFilm: 'Filmen kommer snart',
     noActivity: 'Denne historie har ingen aktivitet.',
+    soonTitle: 'På vej',
+    soonBoth: 'Stemmen og filmen til denne historie bliver lavet. Indtil da kan I læse den sammen og prøve aktiviteten.',
+    soonListen: 'Stemmen til denne historie bliver lavet. Indtil da kan I læse den sammen.',
+    soonWatch: 'Filmen til denne historie bliver lavet. Indtil da kan I læse den sammen og prøve aktiviteten.',
     hintTitle: 'Fire veje ind i hver historie',
     hintLead: 'Læs den, lyt til den, se filmen, eller lav aktiviteten. Alle fire vises altid her, og det, der ikke er klar endnu, er tydeligt markeret.',
     hintDismiss: 'Forstået',
@@ -74,6 +77,8 @@ export default {
     off: 'Fra',
     theEnd: 'Slut',
     readAgain: 'Læs igen',
+    tryActivity: 'Prøv aktiviteten sammen',
+    theEndLead: 'Godt læst! Hvad nu?',
     tapToListen: 'Tryk på Lyt for at starte stemmen.',
     loading: 'Åbner bogen…',
     pageError: 'Et billede blev ikke hentet.',
@@ -136,6 +141,9 @@ export default {
     still: 'Billede',
     print: 'Udskriv',
     printNote: 'Udskriver aktiviteten på papir med stillbilleder.',
+    picturesSoon: 'Billederne til denne aktivitet bliver tegnet. Alle trin står her i ord.',
+    readMore: 'Læs mere',
+    readLess: 'Vis mindre',
   },
   collections: {
     stories: 'Alle historier',
@@ -148,6 +156,10 @@ export default {
     close: 'Luk',
     toStorybook: 'Gå til bogens side',
     empty: 'Her er intet endnu.',
+    filmsSoonTitle: 'Filmene bliver lavet',
+    filmsSoonLead: 'Hver historie får sin egen korte film. Indtil den første er klar, er alle historierne og deres aktiviteter her.',
+    toStories: 'Læs historierne',
+    toActivities: 'Se aktiviteterne',
   },
   settings: {
     title: 'Læsning og film',

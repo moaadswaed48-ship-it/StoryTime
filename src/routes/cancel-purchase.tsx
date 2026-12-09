@@ -76,7 +76,7 @@ function SignedInPasses() {
       {done && <Notice tone="success">{t.cancel.done}</Notice>}
       {!open.length && !done && <p>{t.cancel.signedInNone}</p>}
       {open.map((p) => (
-        <div key={p.id} className="flex flex-col gap-2 border-t border-line pt-4 first:border-0 first:pt-0">
+        <div key={p.id} className="flex flex-col gap-2 border-t border-ink/8 pt-4 first:border-0 first:pt-0">
           <p className="font-medium">{t.groups[p.ageGroup]} · {t.months[p.months]}</p>
           <p className="text-sm text-ink-muted">{fmt(dict.account.settings.passUntil, { date: formatDate(p.endsAt, lang) })}</p>
           <CancelPass pass={p} now={access!.now} onDone={() => { setDone(true); void reload() }} />

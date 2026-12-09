@@ -91,7 +91,7 @@ function FamilyView({ content, labels: p }: { content: StoryContent; labels: Ret
                 <p className="text-lg leading-snug">{pg.display || <span className="text-sm text-ink-muted">{p.noWords}</span>}</p>
               </div>
             </div>
-            <figcaption className="text-xs text-ink-muted">{fmt(p.page, { n: pg.pageNo, total: content.pages.length })}</figcaption>
+            <figcaption className="text-sm text-ink-muted">{fmt(p.page, { n: pg.pageNo, total: content.pages.length })}</figcaption>
           </figure>
         ))}
       </section>

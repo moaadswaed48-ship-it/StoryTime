@@ -41,7 +41,7 @@ export default function Legal({ loaderData: v }: Route.ComponentProps) {
         <header className="flex flex-col gap-4">
           <h1 id="top" className="text-3xl font-semibold text-balance sm:text-4xl">{v.title}</h1>
           <p className="max-w-prose text-ink-muted">{v.summary}</p>
-          <div role="note" aria-labelledby="draft-title" className="flex flex-col gap-2 rounded-control border-2 border-dashed border-ink bg-surface p-4 text-base">
+          <div role="note" aria-labelledby="draft-title" className="flex flex-col gap-2 rounded-card bg-[#fde8cf] p-4 text-base text-[#5a3206] sm:p-5">
             <p id="draft-title" className="text-lg font-bold">{c.draftTitle}</p>
             <p>{c.draftBody}</p>
             <p className="text-sm text-ink-muted" aria-hidden="true">
@@ -63,7 +63,7 @@ export default function Legal({ loaderData: v }: Route.ComponentProps) {
           </div>
         </header>
 
-        <nav aria-labelledby="contents-title" className="rounded-control border border-line bg-surface p-4">
+        <nav aria-labelledby="contents-title" className="rounded-card bg-surface p-4 shadow-soft sm:p-5">
           <h2 id="contents-title" className="text-base font-semibold">{c.contents}</h2>
           <ol className="mt-2 flex list-decimal flex-col ps-6 text-base">
             {v.sections.map((s) => (
@@ -88,7 +88,7 @@ export default function Legal({ loaderData: v }: Route.ComponentProps) {
           <a href="#top" className="inline-flex min-h-11 items-center underline underline-offset-4">{c.backToTop}</a>
         </p>
 
-        <nav aria-labelledby="other-legal" className="border-t border-line pt-6">
+        <nav aria-labelledby="other-legal" className="border-t border-ink/8 pt-6">
           <h2 id="other-legal" className="text-base font-semibold">{c.otherPages}</h2>
           <ul className="mt-2 flex flex-wrap gap-x-2">
             {LEGAL_DOCS.filter((d) => d !== v.doc).map((d) => (

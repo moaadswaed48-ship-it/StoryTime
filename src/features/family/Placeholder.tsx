@@ -31,7 +31,7 @@ export function ArtPlaceholder({ label, tagAt = 'bottom', compact = false, class
       <PictureSign className={compact ? 'w-[38%] max-w-14' : 'w-[22%] max-w-24 min-w-10'} />
       {label && (
         <span className={`absolute inset-x-3 ${tagAt === 'top' ? 'top-3' : 'bottom-3'} flex justify-center`}>
-          <span className="max-w-full rounded-full border border-dashed border-ink/50 bg-paper/90 px-3 py-1 text-center text-xs font-medium text-ink/80">{label}</span>
+          <span className="max-w-full rounded-full bg-paper/90 px-3 py-1 text-center text-sm font-medium text-ink/80">{label}</span>
         </span>
       )}
     </span>
