@@ -109,11 +109,14 @@ export function poseAt(rig: Rig, act: PilotAct, t: number): PoseOut {
     T.Spine = [0, -0.12 * sx * g, 0.1 * sx * g]
     T.Spine01 = [0.03 * bob * g, -0.2 * sx * g, 0.05 * sx * g]
     T.Head = [0.06 * bob * g, 0.14 * sx * g, -0.1 * sx * g]
-    // the arms pump in turn: elbows out, fists up by the shoulders
-    T.RightArm = [(-0.55 - 0.5 * r) * g, 0, (-0.55 - 0.25 * r) * g]
-    T.RightForeArm = [(-1.2 - 0.5 * r) * g, 0, 0.25 * g]
-    T.LeftArm = [(-0.55 - 0.5 * (1 - r)) * g, 0, (0.55 + 0.25 * (1 - r)) * g]
-    T.LeftForeArm = [(-1.2 - 0.5 * (1 - r)) * g, 0, -0.25 * g]
+    // the arms pump in turn: elbows out to the sides, hands up by her head
+    const l = 1 - r
+    T.RightArm = [-0.3 * g, 0, (-0.85 - 0.4 * r) * g]
+    T.RightForeArm = [-0.25 * g, 0, (-1.25 - 0.25 * r) * g]
+    T.RightHand = [0, 0, -0.2 * sx * g]
+    T.LeftArm = [-0.3 * g, 0, (0.85 + 0.4 * l) * g]
+    T.LeftForeArm = [-0.25 * g, 0, (1.25 + 0.25 * l) * g]
+    T.LeftHand = [0, 0, -0.2 * sx * g]
     const lag = Math.sin(Math.PI * (beat - 0.35))
     T.Ponytail = [0.1 * bob * g, 0, -0.3 * lag * g]
     T.Ponytail01 = [0.08 * bob * g, 0, -0.3 * Math.sin(Math.PI * (beat - 0.6)) * g]

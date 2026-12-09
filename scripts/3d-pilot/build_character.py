@@ -281,7 +281,7 @@ def load_rgba(path):
 def bleed(px, rounds=40):
     """Spreads the edge colours outward into the transparent area, so a sample just off the figure is still paint."""
     rgb, a = px[..., :3].copy(), (px[..., 3] > 0.5)
-    for _ in range(3):  # the outermost pixels are a mix of figure and paper: do not paint with them
+    for _ in range(5):  # the outermost pixels are a mix of figure and paper: do not paint with them
         a = a & np.roll(a, 1, 0) & np.roll(a, -1, 0) & np.roll(a, 1, 1) & np.roll(a, -1, 1)
     rgb[~a] = 0
     for _ in range(rounds):
@@ -398,14 +398,15 @@ def paint(ob, front_path, side_path, cfg, out_png):
     part_of = {}
     for g in ob.vertex_groups:
         n = g.name
-        part_of[g.index] = (1 if 'Arm' in n or 'Hand' in n else 2 if 'Leg' in n or 'Foot' in n else 3 if n in ('Head', 'Neck') or 'Pony' in n else 0) \
+        part_of[g.index] = (4 if 'Hand' in n else 1 if 'Arm' in n else 2 if 'Leg' in n or 'Foot' in n else 3 if n in ('Head', 'Neck') or 'Pony' in n else 0) \
             + (10 if n.startswith('Left') else 20 if n.startswith('Right') else 0)
     vpart = np.zeros(len(me.vertices), int)
     for v in me.vertices:
         if v.groups:
             vpart[v.index] = part_of[max(v.groups, key=lambda g: g.weight).group]
-    # coarse parts for painting: 0 body (trunk, skirt, legs, shoes), 3 head and hair, 11 / 21 her left / right arm
-    vpart = np.where(vpart % 10 == 1, vpart, np.where(vpart == 3, 3, 0))
+    # coarse parts for painting: 0 body (trunk, skirt, legs, shoes), 3 head and hair, 11 / 21 her left / right arm,
+    # 14 / 24 her hands (apart from the sleeves, so a hidden palm is filled with skin, not with the pale cuff)
+    vpart = np.where((vpart % 10 == 1) | (vpart % 10 == 4), vpart, np.where(vpart == 3, 3, 0))
 
     # rasterise every triangle into texture space: position, normal and body part per texel
     pos = np.zeros((N, N, 3), np.float32)

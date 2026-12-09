@@ -41,7 +41,17 @@ for mirror in (False, True):
     layer[tight == 0] = 0
     if cfg.get('cloth_is_purple'):  # the rim of the dress that the outline caught stays on the body
         b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
-        layer[(b > g * 1.2) & (r > g * 1.3) & (r < 180)] = 0
+        layer[(b > g * 1.05) & (r > g * 1.25) & (r < 190)] = 0
+    if cfg.get('paper_below_y'):  # scraps of the sheet's paper caught between hand and dress
+        b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
+        paper = np.sqrt((r - 250) ** 2 + (g - 236) ** 2 + (b - 201) ** 2) < 30
+        layer[paper & (np.mgrid[0:h, 0:w][0] > cfg['paper_below_y'])] = 0
+    # thin slivers (a hem line, a strip of paper along the cuff) would become flaps on the 3D shape: keep only
+    # the solid arm, as one piece
+    solid = cv2.morphologyEx((layer[..., 3] > 128).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(solid)
+    solid = cv2.dilate((lab == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))).astype(np.uint8), np.ones((3, 3), np.uint8))
+    layer[solid == 0] = 0
     angle = cfg['angle'] * (1 if mirror else -1)
     M = cv2.getRotationMatrix2D((float(sx), float(sy)), angle, 1.0)
     layers.append(cv2.warpAffine(layer, M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)))
