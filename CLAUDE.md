@@ -12,7 +12,8 @@ age-group pass. Each story has a book, read-along audio, a film and an activity.
    written into project files. The approved look is `docs/film/reference/approved-look-30nov/` ("perfect… save this
    for any future reference", 30 Nov). The old build's AI art comes back (owner, 30 Nov): his original hero picture,
    the old 3D Sari model and the author's story paintings, restyled to the approved look where needed. The landing
-   page keeps the code-built 3D figures.
+   page's friends panel shows the free 3D family (owner, 9 Dec: go ahead; `src/family3d/`, licence note in
+   `docs/SKILLS.md`: swap before any Danish or EU launch).
 2. **The site is a home for many stories.** No single story's season, look or character becomes the brand.
    Nothing from the old autumn look (maple, brown, leaves) is reused.
 3. **The author's Arabic story text is hers.** Never edit, shorten, translate or add vowel marks to it without her

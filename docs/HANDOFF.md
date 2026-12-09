@@ -1673,3 +1673,43 @@ Full table: `docs/reviews/panel-9dec.md`, section "Fixes". In short, what change
   ar at 390 px, screenshots in `qa/out/panel-fix/`. The preview does not yet carry the 3D helper's new family stage.
 - **Not done here**: finding 21 (B03 pages 4 and 11 and the cover need new pictures: no picture calls in this job);
   finding 23 is the owner's call (the A04 teaser line on the landing); 25 to 32 need the owner, money or a device.
+
+## 9 Dec 2026: the 3D family on the landing page (free route, owner said go ahead)
+**What changed for a visitor:** the "And more friends" panel now shows the approved family as real 3D models (Maya,
+Amir, Lulu, Mama Hala, Baba Karim, Teta Widad, Jiddo Nabil, Teacher Layla) instead of the flat code-built figures.
+Same face chooser, arrows and ten gesture buttons; drag turns a figure, a tap waves. Sari stays the main figure as
+the old model on his own stage (a new Sari model exists too, lab only, so he is not on the page twice).
+
+- **LICENCE, must be acted on:** the nine models in `src/family3d/models/` are shaped by Hunyuan3D-2mv, whose
+  licence excludes the EU, the UK and South Korea. **Swap them for clean-licence models before any Danish or EU
+  launch** (also in `docs/SKILLS.md`, `scripts/3d-pilot/README.md`, `src/family3d/cast.ts`).
+- **Code:** `src/family3d/` (`cast.ts` ids, sizes, model and still addresses; `acting.ts` the eleven gestures by bone
+  name: idle, wave, dance, bow, cheer, clap, hug, jump, peek, spin, think, no run; `FamilyCanvas.tsx` three.js part;
+  `FamilyStage.tsx` + `family.css` chooser and buttons). `src/features/landing/Stage3D.tsx` loads the stage only when
+  the panel nears the screen; each model (0.54 to 0.90 MB) is fetched only when its character is chosen.
+  Rest states (rule 8): no WebGL shows `src/family3d/stills/<id>-<gesture>.webp` (99 pictures); reduced motion shows
+  the 3D model in still poses; a lost WebGL context falls back to the pictures.
+- **The old code-built figures** (`src/hero3d/`) are no longer on the landing page; `/lab/hero` still shows them and
+  the gesture button pictures still come from `src/hero3d/icons.tsx`. Lab page for the family: `/lab/pilot3d`
+  (`?qa=1` exposes `window.__family`).
+- **How the models were made:** `scripts/3d-pilot/README.md`, section "The family". The scratch tools (Python venv,
+  weights, shapes, build folders) live in the session scratch folder and are not in the repository; the README lists
+  the pinned versions to rebuild them. After a model or gesture changes, run
+  `node scripts/3d-pilot/capture.mjs <dev url> stills` again.
+- **Checks (9 Dec, commit 4a2fb6a in a clean worktree):** typecheck clean; `npm test` 596 passed; e2e landing + a11y
+  93 passed, 1 skipped. Panel screenshots en and ar at 390, 768 and 1440 px, looked at:
+  `qa/out/3d-family/{en,ar}-{390,768,1440}-friends*.jpg` (`scripts/3d-pilot/panel-shots.mjs` also proves the figure
+  moves). Family comparison `qa/out/3d-family/family-compare.jpg`; clip `qa/out/3d-family/three-waving.mp4`.
+  Preview republished (gh-pages 2eeb324, built from 4a2fb6a); on the LIVE landing at 390 px, en and ar, the figures
+  show, switch and move (`qa/out/3d-family/live/`). Lighthouse mobile on the live preview: en 98 / 100 / 100,
+  ar 96 / 100 / 100 (performance / accessibility / best practices; SEO reads 66 only because the preview is hidden
+  from search on purpose): `qa/out/3d-family/lighthouse-live.json`.
+- **Honest quality (my scores against the sheets):** Teta 7.5, Maya 7, Amir 7, Sari 6.5, Lulu 6.5, Baba 6.5,
+  Jiddo 6.5, Layla 6.5, Mama 6. Fronts are close to the sheets. Weak everywhere: mitten hands; backs of clothes are
+  one plain cloth colour (no pattern); sides of some heads are patchy (Mama, Jiddo, Sari). Baba's shirt and Lulu's
+  dress have small flaps under the arms. Jiddo has no walking stick (it fought the rig); his right hand is a fist.
+- **Not done:** no fresh-context reviewer looked at this; the launch-mode build (`BASE_PATH=/`) failed in prerender
+  with an "Internal Server Error" page, so Lighthouse was run on the live preview instead (cause not looked into,
+  not in the 3D files); Hebrew and Danish panels were covered by the tests only, not by screenshots; iPhone Safari
+  not tried (no WebKit here).
+
