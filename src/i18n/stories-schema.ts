@@ -172,6 +172,8 @@ export type StoriesDict = {
     filmsSoonLead: string
     toStories: string
     toActivities: string
+    /** Under the list of made films, once at least one exists: the rest are on the way (one line, not a wall). */
+    filmsMoreSoon: string
   }
   settings: {
     title: string

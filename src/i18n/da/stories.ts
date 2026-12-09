@@ -160,6 +160,7 @@ export default {
     filmsSoonLead: 'Hver historie får sin egen korte film. Indtil den første er klar, er alle historierne og deres aktiviteter her.',
     toStories: 'Læs historierne',
     toActivities: 'Se aktiviteterne',
+    filmsMoreSoon: 'De andre film er på vej. Hver historie får sin egen.',
   },
   settings: {
     title: 'Læsning og film',

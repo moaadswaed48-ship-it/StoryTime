@@ -8,6 +8,9 @@ describe('grown-up check', () => {
     expect(isGrownUpYear('1985', now)).toBe(true)
     expect(isGrownUpYear('2008', now)).toBe(true)
     expect(isGrownUpYear('1920', now)).toBe(true)
+    // An Arabic or Persian keyboard's digits are the same numbers.
+    expect(isGrownUpYear('١٩٦٠', now)).toBe(true)
+    expect(isGrownUpYear('۱۹۶۰', now)).toBe(true)
   })
   it("refuses a child's year, nonsense and short input", () => {
     expect(isGrownUpYear('2021', now)).toBe(false)

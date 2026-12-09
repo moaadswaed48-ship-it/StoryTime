@@ -50,8 +50,9 @@ export default function Collections() {
     const age = (s: StorySummary) => Math.min(...s.ageGroups.map((g) => AGE_GROUPS.indexOf(g)))
     const inGroup = (stories ?? []).filter((s) => group === 'all' || s.ageGroups.includes(group))
       .map((s, i) => ({ s, i })).sort((a, b) => age(a.s) - age(b.s) || a.i - b.i).map(({ s }) => s)
-    // Every story with a film, made or planned: a planned one says "Film coming soon" and has no player.
-    if (kind === 'films') return inGroup.filter((s) => (s.features?.film || s.features?.filmSoon) ?? true)
+    // Only the films that exist. The planned ones are one quiet line under the list, never a wall of "coming soon"
+    // cards (panel 9 Dec, finding 3).
+    if (kind === 'films') return inGroup.filter((s) => s.features?.film ?? true)
     if (kind === 'activities') return inGroup.filter((s) => s.features?.activity ?? true)
     return inGroup
   }, [stories, group, kind])
@@ -142,9 +143,6 @@ export default function Collections() {
                   {!open && <span className="text-sm font-medium text-ink-muted">{dict.commerce.access.locked} · {fmt(dict.stories.library.lockedBy, { group: groups })}</span>}
                 </div>
                 <div className="flex w-full flex-wrap gap-2 sm:w-auto">
-                  {kind === 'films' && s.features && !s.features.film && (
-                    <span className="inline-flex min-h-11 items-center rounded-full bg-sun-soft px-3 text-sm font-medium" data-testid="film-soon">{dict.stories.doors.noFilm}</span>
-                  )}
                   {open && kind === 'films' && (s.features?.film ?? true) && (
                     <Button onClick={() => toggle(s)} aria-expanded={expanded} data-testid="play-here" className="flex-1 sm:flex-none">{expanded ? t.close : t.playHere}</Button>
                   )}
@@ -177,6 +175,9 @@ export default function Collections() {
           )
         })}
       </ul>}
+      {kind === 'films' && !noFilmsYet && stories?.some((s) => s.features && !s.features.film && s.features.filmSoon) && (
+        <p className="rounded-card bg-cream p-4 text-center text-ink-muted" data-testid="film-soon">{t.filmsMoreSoon}</p>
+      )}
     </div>
   )
 }

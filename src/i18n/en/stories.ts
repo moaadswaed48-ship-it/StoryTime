@@ -160,6 +160,7 @@ export default {
     filmsSoonLead: 'Every story will have its own short film. Until the first one is ready, the stories and their activities are all here.',
     toStories: 'Read the stories',
     toActivities: 'See the activities',
+    filmsMoreSoon: 'The other films are being made. Every story will have its own.',
   },
   settings: {
     title: 'Reading and films',

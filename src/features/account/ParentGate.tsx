@@ -15,8 +15,14 @@ function passedRecently(): boolean {
   }
 }
 
+/** Digits typed on an Arabic or Persian keyboard (٠-٩, ۰-۹) count as the same numbers. */
+export function westernDigits(s: string): string {
+  return s.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - 0x6f0))
+}
+
 /** A birth year that makes the person 18 to 110 years old this year. */
 export function isGrownUpYear(typed: string, now = new Date()): boolean {
+  typed = westernDigits(typed)
   if (!/^\d{4}$/.test(typed)) return false
   const age = now.getFullYear() - Number(typed)
   return age >= 18 && age <= 110
@@ -66,7 +72,7 @@ export function ParentGate({ children, inline }: { children: ReactNode; inline?:
           dir="ltr"
           maxLength={4}
           value={answer}
-          onChange={(e) => setAnswer(e.target.value.replace(/[^\d]/g, '').slice(0, 4))}
+          onChange={(e) => setAnswer(westernDigits(e.target.value).replace(/[^\d]/g, '').slice(0, 4))}
           required
           data-testid="gate-answer"
         />
