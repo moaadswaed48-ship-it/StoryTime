@@ -443,7 +443,12 @@ for (const lang of LANGS) {
     await page.keyboard.press('Enter')
     await expect(page.getByTestId('page-text').first()).toBeVisible()
     await page.keyboard.press('Enter')
+    // The site's header and footer are inert behind the open book (panel 9 Dec, finding 16): the walk starts at the
+    // book's first control and stays inside the book.
+    await page.getByTestId('reader-close').focus()
+    await page.keyboard.press('Shift+Tab')
     const stops = await tabWalk(page, 40)
     expect(stops.length).toBeGreaterThan(2)
+    expect(stops.every((k) => !/footer|Cancel a purchase/i.test(k))).toBe(true)
   })
 }

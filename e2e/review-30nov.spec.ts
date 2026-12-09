@@ -215,7 +215,9 @@ for (const lang of ['en', 'ar'] as const) {
     test.skip(info.project.name !== 'phone', 'phone sizes only')
     const errors = watchErrors(page)
     await seed(page, lang, { textScale: 3 }) // the largest text size
-    await page.setViewportSize({ width: 667, height: 375 })
+    // A small phone held sideways (640 x 360). The reader's arrow bar lost its "Voice coming soon" pill (panel 9 Dec,
+    // finding 9), so at 667 x 375 every Arabic page of B02 now fits; one size smaller still has pages that do not.
+    await page.setViewportSize({ width: 640, height: 360 })
     await open(page, lang, '?page=1&book=flat', 'flat')
     // Walk to the first page whose words cannot all fit at this size.
     const positions = Number(await reader(page).getAttribute('data-positions'))

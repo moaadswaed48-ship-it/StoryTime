@@ -241,7 +241,7 @@ export default function OwnerEditor() {
         {audit ? <AuditList rows={audit.slice(0, 15)} empty={e.historyEmpty} /> : <Spinner small />}
       </Section>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface/95 px-4 py-3 shadow-[0_-4px_12px_rgb(0_0_0/0.06)] backdrop-blur-sm">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface/95 max-sm:bottom-[calc(4rem+env(safe-area-inset-bottom))] px-4 py-3 shadow-[0_-4px_12px_rgb(0_0_0/0.06)] backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
           <p role="status" className={`text-sm ${message?.tone === 'error' ? 'font-medium text-red-800' : message ? 'text-green-900' : 'text-ink-muted'}`} data-testid="save-state">
             {message?.text ?? (dirty ? e.unsaved : '')}

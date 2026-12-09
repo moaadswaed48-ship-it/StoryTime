@@ -151,7 +151,7 @@ export function ChoiceGroup<T extends string>({ legend, name, value, options, on
       <div className={`grid gap-2 ${cols}`}>
         {options.map((o) => (
           <label key={o.value} className={`relative flex min-h-14 cursor-pointer items-center rounded-control bg-surface shadow-soft ring-1 ring-ink/10 transition-[background-color,box-shadow] duration-200 ease-out motion-reduce:transition-none ${compact ? 'min-w-0 justify-center px-2 py-3 text-center' : 'gap-3 p-4 pe-12'} has-[:checked]:bg-sun-soft has-[:checked]:ring-2 has-[:checked]:ring-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus`}>
-            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none rounded-control opacity-0" />
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="peer pointer-events-none absolute inset-0 m-0 size-full appearance-none rounded-control opacity-0" />
             <span className="flex min-w-0 flex-col gap-0.5" lang={o.lang}>
               <span className="font-medium">{o.label}</span>
               {o.hint && <span className="text-sm text-ink-muted">{o.hint}</span>}

@@ -193,7 +193,7 @@ for (const lang of ['en', 'he'] as const) {
     await seed(page, lang, 'family-e2e')
     await page.goto(`${lang}/app/story/b02/`)
     await expect(page.getByTestId('storybook')).toHaveAttribute('data-state', 'locked')
-    await expect(page.getByTestId('door-read')).toHaveAttribute('href', /app\/plans/)
+    await expect(page.getByTestId('door-read')).toHaveAttribute('href', /\/plans\//)
     await expect(page.getByRole('link', { name: d.commerce.access.seePasses })).toBeVisible()
     expect(errors).toEqual([])
   })

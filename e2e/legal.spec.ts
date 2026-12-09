@@ -66,6 +66,7 @@ test('every link inside the legal pages and the footer answers (English and Arab
   // The footer names all six pages and the cancellation page.
   await page.goto('en/')
   const footer = page.locator('footer')
+  await footer.getByText(en.common.footer.more, { exact: true }).click() // the legal pages sit under "More"
   await expect(footer.getByRole('link', { name: en.common.footer.cancelPurchase })).toHaveAttribute('href', /\/en\/cancel-purchase\/$/)
   for (const doc of DOCS) await expect(footer.getByRole('link', { name: en.pages.legal[doc], exact: true })).toHaveAttribute('href', new RegExp(`/en/legal/${doc}/$`))
   // The cancellation page leads to the full refund rules.

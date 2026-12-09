@@ -98,9 +98,11 @@ async function onboard(page: Page, lang: L, role: 'parent' | 'teacher', info: Te
   await noSideScroll(page)
   await shot(page, info, `onboarding-trial-${lang}-${role}`)
   await page.getByRole('button', { name: o.trialStart }).click()
-  // Onboarding ends on the storybook page of the first trial story: its four doors, open.
+  // Onboarding ends on the storybook page of the first trial story: Read and Do open, the voice and the film named in
+  // the one "on the way" card (panel 9 Dec, finding 3).
   await expect(page.getByTestId('storybook')).toHaveAttribute('data-state', 'open')
-  await expect(page.getByTestId('doors').locator('li')).toHaveCount(4)
+  await expect(page.getByTestId('doors').locator('li')).toHaveCount(2)
+  await expect(page.getByTestId('coming-soon').locator('li')).toHaveCount(2)
 }
 
 async function library(page: Page, lang: L) {

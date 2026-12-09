@@ -111,7 +111,10 @@ for (const lang of ['en', 'ar'] as const) {
     await page.getByTestId('page-forward').click()
     await expect(page.getByTestId('listen-soon')).toHaveCount(0)
     const positions = Number(await reader.getAttribute('data-positions'))
-    for (let i = 1; i < positions - 1; i++) await page.keyboard.press('ArrowRight')
+    for (let i = 1; i < positions - 1; i++) {
+      await page.getByTestId('page-forward').click()
+      await expect(reader).toHaveAttribute('data-position', String(i + 1))
+    }
     const end = page.getByTestId('end-page')
     await expect(end).toBeVisible()
     await expect(end.getByText(d.stories.reader.theEnd, { exact: true })).toBeVisible()
@@ -119,7 +122,7 @@ for (const lang of ['en', 'ar'] as const) {
     await expect(end.getByTestId('end-activity')).toHaveText(d.stories.reader.tryActivity)
     await expect(end.getByRole('link', { name: d.stories.reader.close })).toHaveCount(0)
     await page.getByTestId('reader-close').click()
-    expect(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-site-chrome]')].some((el) => el.inert))).toBe(false)
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-site-chrome]')].some((el) => el.inert))).toBe(false)
     expect(errors).toEqual([])
   })
 
