@@ -115,9 +115,12 @@ No fresh-context reviewer has looked yet: none could be started from this helper
 - NOT proven: anything against a real Supabase project (none approved): GoTrue sign-up, email confirmation and
   reset links, its error codes as mapped in `src/data/supabase/index.ts`, PostgREST embedding, the edge function,
   and whether `delete_my_account()` may delete from `auth.users` there (if not, move it to an edge function).
-- NOT built: emails (no sending service yet; test mode shows the link on screen), receipts, change of email address,
-  owner area, storage and short-lived media links, the real payment provider, rate limiting of the public
-  cancellation form, Safari/WebKit runs (not installed here).
+- NOT built when part A ended (22 Nov): emails, receipts, change of email address, owner area, storage and short-lived
+  media links, the real payment provider, rate limiting of the public cancellation form, Safari/WebKit runs.
+  **Since built (status 9 Dec):** emails (built on Resend, proven with stand-ins; no real sending account connected yet), the purchase slip
+  (5 Dec, "printing receipt"; a purchase confirmation, not a tax receipt: tax receipts come from the payment company),
+  change of email address, the owner's area (parts B2). Still open: storage and short-lived media links, the real
+  payment provider, rate limiting of the cancellation form, Safari/WebKit runs.
 
 ### Notes for part B
 - The library list (`routes/app/library.tsx`) and story view (`routes/app/story.tsx`) are interim, marked on
@@ -1631,3 +1634,33 @@ the preview did not pick up the other helpers' unfinished files. Remove it with 
   "no h1" timing; a page not touched here). Unit tests: 1 failure and 2 type errors belong to the book-layouts work
   in progress (d430c7b), not the landing. Preview republished from 36cbadf (clean worktree); live at 390 px:
   `qa/out/landing-12/live-preview-{ar,en}-390-sari.jpg`.
+
+## 9 Dec 2026: fixes for the "fake customers" panel (findings 1 to 24)
+Full table: `docs/reviews/panel-9dec.md`, section "Fixes". In short, what changed for the next builder:
+- **Test stories only in the tests' builds.** `__SAMPLE_STORIES__` (`vite.config.ts`) is on in the tests' builds and the
+  dev server, off in the preview (`DEMO_ACCOUNT=1`) and at launch. `SAMPLE_STORIES=0` turns it off anywhere.
+  `preview.mjs` no longer writes app folders for sample ids. Unit test `tests/samples-flag.test.ts`.
+- **Two headers** (`src/ui/SiteHeader.tsx`): `public` (name, one `LanguageMenu`, Sign in / Free trial, or My library)
+  and `app` (`Shell app`: name and the app menu; on a phone `AppTabBar` at the bottom). No language switch in the app
+  header: the language lives in Settings. Footer (`SiteFooter`): Cancel a purchase, Help, Contact, then "More"
+  (Plans, legal pages); no language picker. Header, footer and tab bar carry `data-site-chrome`; the reader makes them
+  `inert` while open.
+- **Warm global tokens** (`src/app.css`): the landing's colours are the site's; new tokens `sun`, `sun-soft`, `cream`,
+  `leaf`, `teal`, `poppy`, `shadow-soft`, `rounded-card`. Controls (`src/ui/controls.tsx`): pill buttons, `ChoiceGroup`
+  as tappable cards (the radio covers the whole card, still a real radio), one `Notice` style (tinted card).
+- **One Plans page**: `/app/plans/` redirects to `/plans/` (keeps `?group=`). The grown-up check is "Type the year you
+  were born" (`ParentGate`, `isGrownUpYear`), on Settings and checkout. Tests answer `1985`.
+- **Not-found**: `NotFoundContent` (`src/ui/NotFound.tsx`) for unknown app addresses and unknown story ids.
+  `postbuild.mjs` adds a `?p=` restore line to `404.html`; `preview.mjs` writes a small root `404.html` on gh-pages that
+  sends unknown `next/` addresses there (it refuses to replace a root 404.html that is not its own).
+- **Numbers with nouns**: `plural(lang, n, forms)` in `src/i18n/plural.ts`; a dictionary entry with a number is a
+  `PluralForms` object with the five keys `one, two, few, many, other` in every language (the dictionaries test needs
+  the same keys).
+- **Preview demo owner**: the demo account opens `/app/owner/` read only (`LocalOwnerApi` refuses writes with
+  `demo_read_only`). Launch-build scan extended (`e2e/stage4b1.spec.ts`).
+- **Landing**: the "Ready today" note is now at the end of the page (`lp-ready`); phone hero walk 112 svh. **Sari: no
+  Run button** (owner's wish). The "And more friends" code figures are unchanged on purpose: the owner keeps them until
+  the new 3D family replaces them (finding 13).
+- **Reader**: title once (cover), "Voice coming soon" once (cover), warm end page (`read-again`, `end-activity`).
+- **Not done here**: finding 21 (B03 pages 4 and 11 and the cover need new pictures: no picture calls in this job);
+  finding 23 is the owner's call (the A04 teaser line on the landing); 25 to 32 need the owner, money or a device.

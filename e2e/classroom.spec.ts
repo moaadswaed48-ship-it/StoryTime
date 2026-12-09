@@ -66,6 +66,7 @@ async function grantPass(page: Page, email: string) {
 /** Nothing about the account on screen: no email, no menu, no footer, no trial or pass panel. */
 async function nothingPersonal(page: Page, email: string) {
   await expect(page.getByTestId('main-menu')).toHaveCount(0)
+  await expect(page.getByTestId('tab-bar')).toHaveCount(0)
   await expect(page.locator('footer')).toHaveCount(0)
   await expect(page.getByTestId('trial-opened')).toHaveCount(0)
   expect(await page.locator('body').innerText()).not.toContain(email)
@@ -217,7 +218,7 @@ for (const lang of ['en', 'ar'] as const) {
     await page.goto(`${lang}/app/library/`)
     await page.getByTestId('classroom-leave').click()
     await expect(page.getByTestId('classroom-bar')).toHaveCount(0)
-    await expect(page.getByTestId('main-menu')).toBeVisible()
+    await expect(page.getByTestId('main-menu').or(page.getByTestId('tab-bar')).filter({ visible: true })).toHaveCount(1)
     await expect(page.getByTestId('trial-opened')).toBeVisible()
     await expect(page.getByTestId('classroom-switch')).toHaveAttribute('aria-checked', 'false')
     expect(errors).toEqual([])

@@ -130,7 +130,7 @@ export default {
     need: 'מה צריך',
     steps: 'איך עושים',
     step: 'שלב {n}',
-    minutes: { one: 'כדקה אחת', two: 'כ־{n} דקות', other: 'כ־{n} דקות' },
+    minutes: { one: 'כדקה אחת', two: 'כ־{n} דקות', few: 'כ־{n} דקות', many: 'כ־{n} דקות', other: 'כ־{n} דקות' },
     safety: 'קודם כול בטיחות',
     forAdult: 'למבוגרים',
     inClass: 'בגן או בכיתה',

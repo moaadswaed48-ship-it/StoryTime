@@ -25,7 +25,7 @@ const noSideScroll = async (page: Page) => expect(await page.evaluate(() => docu
 for (const lang of ['en', 'ar'] as const) {
   const { d, landing } = DICTS[lang]
 
-  test(`footer on public pages has Help, Contact, Cancel, legal links, a language picker and the business placeholder (${lang})`, async ({ page }) => {
+  test(`footer on public pages has Help, Contact, Cancel, the rest under More, and the business placeholder; one language menu (${lang})`, async ({ page }) => {
     const errors = watchErrors(page)
     for (const path of ['', 'plans/', 'legal/terms/', 'help/', 'contact/', 'sign-in/']) {
       await page.goto(`${lang}/${path}`)
@@ -33,14 +33,20 @@ for (const lang of ['en', 'ar'] as const) {
       await expect(footer.getByRole('link', { name: d.common.footer.cancelPurchase })).toHaveAttribute('href', new RegExp(`/${lang}/cancel-purchase/$`))
       await expect(footer.getByRole('link', { name: d.common.footer.help, exact: true })).toHaveAttribute('href', new RegExp(`/${lang}/help/$`))
       await expect(footer.getByRole('link', { name: d.common.footer.contact, exact: true })).toHaveAttribute('href', new RegExp(`/${lang}/contact/$`))
+      // The rest (plans and the legal pages) behind one tap on "More" (panel 9 Dec, finding 2).
+      await expect(footer.getByRole('link', { name: d.pages.legal.privacy, exact: true })).toBeHidden()
+      await footer.getByText(d.common.footer.more, { exact: true }).click()
       await expect(footer.getByRole('link', { name: d.pages.legal.privacy, exact: true })).toBeVisible()
-      const langs = footer.getByRole('navigation', { name: d.common.footer.languages }).getByRole('link')
-      await expect(langs).toHaveCount(4)
+      await expect(footer.getByRole('link', { name: d.common.nav.plans, exact: true })).toBeVisible()
+      await expect(footer.getByRole('link', { name: 'Dansk' })).toHaveCount(0) // no language picker in the footer
       await expect(footer.getByText(d.common.footer.business)).toBeVisible()
+      // One language control on the screen: the header's menu.
+      await expect(page.getByTestId('language-menu')).toHaveCount(1)
     }
-    // The footer's language picker keeps the page.
+    // The header's language menu keeps the page.
     await page.goto(`${lang}/help/`)
-    await page.locator('footer').getByRole('link', { name: 'Dansk' }).click()
+    await page.getByTestId('language-menu').getByRole('button').click()
+    await page.getByTestId('language-menu').getByRole('link', { name: 'Dansk' }).click()
     await expect(page).toHaveURL(/\/da\/help\/$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'da')
     expect(errors).toEqual([])

@@ -147,7 +147,7 @@ export default {
     interimStory: 'Enkel visning indtil videre: historiesiden kommer i næste trin.',
     page: 'Side {n}',
     activePass: 'Pakke til {group}, til {date}',
-    passesActive: { one: '1 aktiv pakke', other: '{n} aktive pakker' },
+    passesActive: { one: '1 aktiv pakke', two: '{n} aktive pakker', few: '{n} aktive pakker', many: '{n} aktive pakker', other: '{n} aktive pakker' },
     passDetails: 'Detaljer',
     demoNote: 'Demokonto: alle aldersgrupper er åbne, så du kan se dig omkring.',
     keptNote: 'Profiler og fremskridt bevares altid.',

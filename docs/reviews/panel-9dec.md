@@ -205,3 +205,37 @@ Need him or money:
 - Real iPhone and Safari (W14): never done (30).
 - Original hero picture, old 3D Sari, author's paintings (P11, P12): hero looks present (32); the other two are not on the site.
 - Impeccable, Emil Kowalski, MotionSites, Lightswind, bencho (L7 to L9): no trace in the app screens.
+
+---
+
+# Fixes (9 Dec 2026, same day)
+
+Findings 1 to 24, the ones fixable in code. Checks named at the end of the table; screenshots of the live preview in
+`qa/out/panel-fix/`.
+
+| # | Finding | Status | What changed |
+|---|---|---|---|
+| 1 | Sample books among the real stories | Fixed | The test stories exist only in the tests' builds and the dev server (`__SAMPLE_STORIES__`, `vite.config.ts`): off in the preview (`DEMO_ACCOUNT=1`) and at launch. Library and Collections read the same 45 stories, 15 per age group, so "Book N of 15". The "test books for building the site" note is gone. `tests/samples-flag.test.ts`. |
+| 2 | Landing and app mixed; header a third of a phone | Fixed | Two headers. Public pages: one slim row (name, one language menu, "Sign in", "Free trial", or "My library" once signed in), no app menu. App: name and its own menu; on a phone the menu is a bar under the thumb. One language control per screen (the header's menu on public pages, Settings in the app). Test-mode notice one quiet line. Footer: Cancel a purchase, Help, Contact, then "More". App header at 390 px about 86 px (was about 280); landing header about 86 px. The Danish menu no longer wraps (no menu row). |
+| 3 | Doors and collections that lead nowhere | Fixed | A storybook page shows Read and Do as big doors and one warm "On the way" card for the voice and the film (named, with their pictures, one sentence). The Watch page without a film offers Read and Do as big pictures. "All films" is one calm card while no film exists, with buttons to the stories and activities; the list returns with the first real film. |
+| 4 | GitHub's English 404 | Fixed | In-site not-found page in the page's language with "My library", "Go to the home page" and Help; unknown app addresses and unknown story ids show it inside the app. On the preview, a tiny root `404.html` (written by `preview.mjs`, the only file outside `next/` it may touch, and only while it is ours) sends unknown `next/` addresses to `next/404.html`, which reopens the app at that address. |
+| 5 | "No cover yet" tiles, 10 px label | Fixed (code part) | A designed cover: warm ground in a cast colour, a large soft emblem, the title in the site's type at 14 px or more where the board is big enough; small boards show the emblem and the title beside them. B03 uses its picture. Real covers still need pictures (finding 27). |
+| 6 | Status box in the hero; empty stretches | Fixed | The "Ready today / Still being made" line moved to a quiet line under the last button of the page; the hero picture shows on the first phone screen. The phone's walk into the hero picture is shorter (130 to 112 svh). |
+| 7 | App pages read as generic forms | Fixed | One warm palette for the whole site (the landing's colours as the global tokens), pill buttons, cards lifted by a soft shadow instead of 1 px borders, one notice style (a soft tinted card), choices as tappable cards (still real radio buttons), checkout's three notes merged into one, no dashed borders. |
+| 8 | Activity page of striped placeholders | Fixed | Missing pictures are not shown; one gentle line says they are being drawn; the things needed are a calm list of words; steps are large numbered lines. "For the grown-up" shows the first two sentences and the rest behind "Read more" (prints in full). |
+| 9 | Reader repeats itself | Fixed | "Voice coming soon" once, on the cover; the arrow bar is clean. The title appears once, on the cover (the top bar keeps it for screen readers only). Cover picture at full strength with the title on a soft band. End page: the last picture in a round frame, "The end", one warm line, "Read again", and a door "Try the activity together"; the duplicate "Close the book" link is gone (the X stays). |
+| 10 | "نحو 10 دقيقة" | Fixed | A plural helper (`src/i18n/plural.ts`, the platform's plural rules): 3 to 10 take the plural, 11 and up the singular, 1 and 2 their own forms, in all four languages. Used for the activity time and the new "3 passes active". Other Arabic numbers with nouns were read: fixed strings were already correct. `tests/plural.test.ts`. |
+| 11 | Two-digit multiplication gate; two Plans pages | Fixed | The grown-up check asks "Type the year you were born" (an age of 18 to 110 passes; nothing is stored but the moment), on Settings and before buying, the same everywhere. One Plans page: the in-app address leads to it, keeping `?group=`. `tests/gate.test.ts`. |
+| 12 | Text too small | Fixed | Body text 16 px; labels, badges, the test-mode line, the receipt's small print and the owner's badges 14 px at the smallest. The new browser check measures every visible word on the library page (none under 14 px). |
+| 13 | Friends picker and the "Run" gesture | Partly, as asked | "Run" removed from Sari (Stand and Wave remain). The code-built figures stay until the new 3D family replaces them (owner's standing rule); recorded in HANDOFF. |
+| 14 | Checkout and receipt wording | Fixed | A pass that starts later says "Your pass is booked". The slip writes dates like every page, in its language ("9 December 2027", "9 ديسمبر 2027"). "Test payment" instead of a card number. The age-group sentence now matches the build ("a pass for each age group"; no limit exists) and the demo account is labelled "Demo account: every age group is open". |
+| 15 | Owner area closed on the preview | Fixed | On the preview only, the demo account opens the owner's area read only, with a note at the top; every change is refused by the data layer. Never in a launch build: the launch-build scan now also looks for the demo account's id and the refusal code. `tests/demo-owner.test.ts`. |
+| 16 | Reader chrome behind the overlay | Fixed (code part) | The site header, footer and menu bar are `inert` while a book is open. Weight and a real older phone still need a device check (finding 30). |
+| 17 | Default name "Reader" in every language | Fixed | The default profile name shows in the language being read ("ملف القراءة", "פרופיל קריאה", "Læser"). |
+| 18 | Danish headline differs | Fixed | "Læs den, se den, leg den sammen", the same message as the others; the menu wrap is gone with the new header. |
+| 19 | Three green pass bars | Fixed | One line, "3 passes active · until …" with "Details" (Settings); one pass shows its own line. |
+| 20 | Collections interleave ages | Fixed | "All stories" is grouped by age, youngest first. |
+| 21 | Picture details in B03 | Not fixed | Needs new pictures (pages 4 and 11, cover); no picture calls were allowed in this job. The cover now shows its picture at full strength (finding 9). |
+| 22 | No retry when a language file fails | Fixed | The language file is asked for up to three times; if it still fails, a calm card in the page's language says so with "Try again". |
+| 23 | A04 line in the public landing | Not changed | The owner's call (one teaser line, rule 6). Left as it is; listed for him. |
+| 24 | Sari hero rest state not stated | Fixed | Two new browser tests: without WebGL his still picture shows, described, with no buttons; with reduced motion he stands still and no animation runs on the page. |

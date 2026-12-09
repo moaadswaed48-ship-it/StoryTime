@@ -134,24 +134,31 @@ for (const lang of ['en', 'ar'] as const) {
     const doors = page.getByTestId('doors')
     await expect(doors.getByTestId('door-read')).toHaveAttribute('data-state', 'open')
     await expect(doors.getByTestId('door-do')).toHaveAttribute('data-state', 'open')
-    await expect(doors.getByTestId('door-listen')).toHaveAttribute('data-state', 'unavailable')
-    await expect(doors.getByTestId('door-listen')).toContainText(d.stories.doors.noRecording)
-    await expect(doors.getByTestId('door-watch')).toHaveAttribute('data-state', 'unavailable')
-    await expect(doors.getByTestId('door-watch')).toContainText(d.stories.doors.noFilm)
+    // Not dead doors: one warm "on the way" card names both and sends the family to Read and Do (panel 9 Dec, 3).
+    const soon = page.getByTestId('coming-soon')
+    await expect(soon).toContainText(d.stories.doors.soonBoth)
+    await expect(soon.getByTestId('door-listen')).toHaveAttribute('data-state', 'unavailable')
+    await expect(soon.getByTestId('door-listen')).toContainText(d.stories.doors.noRecording)
+    await expect(soon.getByTestId('door-watch')).toHaveAttribute('data-state', 'unavailable')
+    await expect(soon.getByTestId('door-watch')).toContainText(d.stories.doors.noFilm)
     await shot(page, info, `storybook-b02-${lang}`)
     await page.goto(`${lang}/app/story/b02/watch`)
     await expect(page.getByText(d.stories.film.notReady)).toBeVisible()
     await expect(page.getByTestId('film-video')).toHaveCount(0)
+    await expect(page.getByTestId('film-not-ready').getByRole('link', { name: new RegExp(d.stories.doors.read) })).toBeVisible()
 
-    // The films collection lists planned films as "coming soon", with no player.
+    // The films collection: while the test build has a film (the 4-5 sample), the list with planned films marked; on a
+    // build without any film it is one calm card (e2e/panel-9dec.spec.ts).
     await page.goto(`${lang}/app/collections/films`)
-    await expect(page.getByTestId('film-soon').first()).toBeVisible()
+    await expect(page.getByTestId('film-soon').first().or(page.getByTestId('films-soon'))).toBeVisible()
 
     // Activity: text steps with marked placeholder pictures, and a print view of the activity alone.
     await page.goto(`${lang}/app/story/b02/do`)
     const steps = page.getByTestId('activity-steps').locator('li')
     await expect(steps).not.toHaveCount(0)
-    await expect(steps.first().getByTestId('art-placeholder')).toContainText(d.stories.placeholder.picture)
+    // No striped stand-ins: one gentle line says the pictures are being drawn (panel 9 Dec, finding 8).
+    await expect(steps.first().getByTestId('art-placeholder')).toHaveCount(0)
+    await expect(page.getByTestId('activity-pictures-soon')).toHaveText(d.stories.activity.picturesSoon)
     await expect(page.getByTestId('activity-print')).toBeVisible()
     await noSideScroll(page)
     await shot(page, info, `activity-b02-${lang}`)
@@ -215,13 +222,14 @@ test('fast page flips: the last page reached is saved when the book closes (en)'
   const errors = watchErrors(page)
   const email = `flip-${info.project.name}@example.test`
   await newFamily(page, 'en', email)
-  // One menu on signed-in pages: the header's, with every part of the app in it (no second bar).
+  // The app's own menu (panel 9 Dec, finding 2): in the header from 640 px, a bar under the thumb on a phone; one
+  // of the two is shown, with Library, Collections and Settings, and the page you are on is marked.
   await page.goto('en/app/library/')
-  const menus = page.getByRole('navigation', { name: en.common.menu })
-  await expect(menus).toHaveCount(1)
-  for (const name of [en.common.nav.library, en.common.nav.collections, en.common.nav.settings, en.common.nav.plans]) await expect(menus.getByRole('link', { name, exact: true })).toBeVisible()
-  await expect(menus.getByRole('link', { name: en.common.nav.library, exact: true })).toHaveAttribute('aria-current', 'page')
-  await expect(page.getByRole('link', { name: en.common.nav.collections, exact: true })).toHaveCount(1)
+  const menu = page.getByRole('navigation', { name: en.common.menu }).filter({ visible: true })
+  await expect(menu).toHaveCount(1)
+  for (const name of [en.common.nav.library, en.common.nav.collections, en.common.nav.settings]) await expect(menu.getByRole('link', { name, exact: true })).toBeVisible()
+  await expect(menu.getByRole('link', { name: en.common.nav.library, exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('language-menu')).toHaveCount(0) // the language is a setting inside the app
   await shot(page, info, 'one-menu-library-en')
   await page.goto('en/app/story/b02/read?book=flat')
   const reader = page.getByTestId('reader')

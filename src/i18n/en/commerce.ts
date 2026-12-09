@@ -147,7 +147,7 @@ export default {
     interimStory: 'Simple view for now: the storybook page comes in the next step.',
     page: 'Page {n}',
     activePass: '{group} pass, until {date}',
-    passesActive: { one: '1 pass active', other: '{n} passes active' },
+    passesActive: { one: '1 pass active', two: '{n} passes active', few: '{n} passes active', many: '{n} passes active', other: '{n} passes active' },
     passDetails: 'Details',
     demoNote: 'Demo account: every age group is open, so you can look around.',
     keptNote: 'Profiles and progress are always kept.',

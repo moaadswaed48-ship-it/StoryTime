@@ -130,7 +130,7 @@ export default {
     need: 'Det skal I bruge',
     steps: 'Sådan gør I',
     step: 'Trin {n}',
-    minutes: { one: 'Cirka {n} minut', other: 'Cirka {n} minutter' },
+    minutes: { one: 'Cirka {n} minut', two: 'Cirka {n} minutter', few: 'Cirka {n} minutter', many: 'Cirka {n} minutter', other: 'Cirka {n} minutter' },
     safety: 'Sikkerhed først',
     forAdult: 'Til den voksne',
     inClass: 'I en gruppe',

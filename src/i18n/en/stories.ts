@@ -130,7 +130,7 @@ export default {
     need: 'What you need',
     steps: 'How to do it',
     step: 'Step {n}',
-    minutes: { one: 'About {n} minute', other: 'About {n} minutes' },
+    minutes: { one: 'About {n} minute', two: 'About {n} minutes', few: 'About {n} minutes', many: 'About {n} minutes', other: 'About {n} minutes' },
     safety: 'Safety first',
     forAdult: 'For the grown-up',
     inClass: 'In a class',
