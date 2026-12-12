@@ -1,0 +1,1 @@
+import{s as e,t}from"./jsx-runtime-CA00C-Gu.js";import{r as n}from"./meta-C2ffR94T.js";import{n as r}from"./NotFound-QPDiW9Z1.js";var i=t(),a=()=>n(`StoryTime`),o=e(function(){return(0,i.jsx)(r,{})});export{o as default,a as meta};
