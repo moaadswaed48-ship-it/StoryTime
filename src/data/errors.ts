@@ -18,6 +18,8 @@ export const ERROR_CODES = [
   'price_not_set',
   'price_changed',
   'seller_not_set',
+  'test_payments_off',
+  'provider_not_connected',
   'cancel_window_closed',
   'pass_not_active',
   'terms_required',

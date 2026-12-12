@@ -176,7 +176,8 @@ export function FamilyStage({ ids, names, faces, labels: L, rtl = false, initial
   const arrivedRef = useRef<FamilyId | null>(null)
   arrivedRef.current = arrived
   useEffect(() => {
-    if (!debug || mode === null || mode === 'flat') return
+    // __TEST_HOOKS__ is off in a launch build, so the hook's code is left out of it (launch check 12 Dec).
+    if (!__TEST_HOOKS__ || !debug || mode === null || mode === 'flat') return
     const frame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
     window.__family = {
       ready: () => arrivedRef.current !== null,

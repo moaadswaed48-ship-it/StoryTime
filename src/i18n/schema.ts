@@ -117,6 +117,8 @@ export type AccountDict = {
   auth: {
     signUpTitle: string
     signUpLead: string
+    /** The sign-in page's description for search results and share previews (its own, not the sign-up page's). */
+    signInMeta: string
     email: string
     password: string
     showPassword: string
@@ -195,6 +197,8 @@ export type AccountDict = {
     passNotActive: string
     /** create_order refused a real payment company: the seller's business name and number are not recorded yet (seller_not_set). */
     sellerNotSet: string
+    /** create_order refused: test payments are off and no payment company is connected yet (test_payments_off, provider_not_connected). */
+    paymentsNotConnected: string
     /** create_order refused: this pass has no price yet (price_not_set). */
     priceNotSet: string
     notFound: string

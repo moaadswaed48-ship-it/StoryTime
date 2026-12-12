@@ -1,9 +1,7 @@
-import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
+import { builtFiles, hits, mediaHits, storyLines, storyMediaHashes } from './story-scan.ts'
 import ar from '../src/i18n/ar/index.ts'
 import en from '../src/i18n/en/index.ts'
 
@@ -277,137 +275,7 @@ test('the built public pages carry no story text', async ({}, info) => {
   for (const page of html) for (const n of needles) expect(page.includes(n), n).toBe(false)
 })
 
-/**
- * Hard rule 6 (review 26 Nov, finding 2): a launch build (Supabase configured) publishes no story words in ANY file,
- * scripts included, and does not carry the test-mode backend at all. Every string of 20 characters or more in the
- * stories' language files (pages, film words, activities) and in the author's story is looked for in every file the
- * build writes, with JavaScript's \u escapes decoded first. The one excerpt the plan allows in public (page 5 of A04,
- * on the landing page) and any line contained in it are not looked for.
- */
-function storyLines(): string[] {
-  const out = new Set<string>()
-  const allowed: Record<string, string> = {}
-  const stories = 'content/stories'
-  const strings = (v: unknown, acc: string[]) => {
-    if (typeof v === 'string') acc.push(v)
-    else if (Array.isArray(v)) v.forEach((x) => strings(x, acc))
-    else if (v && typeof v === 'object') Object.values(v).forEach((x) => strings(x, acc))
-    return acc
-  }
-  for (const id of readdirSync(stories)) {
-    for (const lang of ['ar', 'he', 'en', 'da']) {
-      let j: { title?: string; names?: unknown; pages?: { text: string }[] }
-      try {
-        j = JSON.parse(readFileSync(`${stories}/${id}/${lang}.json`, 'utf8'))
-      } catch {
-        continue // a folder still being written
-      }
-      if (id === 'a04') allowed[lang] = j.pages?.[4]?.text ?? ''
-      const { title: _t, names: _n, ...rest } = j
-      for (const s of strings(rest, [])) if (s.trim().length >= 20) out.add(s.trim())
-    }
-  }
-  // The author's story (content/author/*.ts): every quoted string of 20 characters or more.
-  for (const f of readdirSync('content/author')) {
-    const src = readFileSync(`content/author/${f}`, 'utf8')
-    for (const m of src.matchAll(/'((?:[^'\\\n]|\\.){20,})'|"((?:[^"\\\n]|\\.){20,})"/g)) out.add((m[1] ?? m[2])!.replace(/\\(.)/g, '$1'))
-  }
-  const excerpts = Object.values(allowed)
-  return [...out].filter((s) => !excerpts.some((e) => e.includes(s)))
-}
-
-function builtFiles(root: string): { path: string; text: string }[] {
-  const files: { path: string; text: string }[] = []
-  const walk = (dir: string) => {
-    for (const f of readdirSync(dir)) {
-      const p = join(dir, f)
-      if (statSync(p).isDirectory()) walk(p)
-      else if (!/\.(webp|png|jpe?g|gif|ico|mp3|m4a|mp4|webm|woff2?|ttf|glb|wasm)$/i.test(p)) {
-        const raw = readFileSync(p, 'utf8')
-        const text = raw.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g, (_, a: string | undefined, b: string | undefined) => String.fromCodePoint(parseInt(a ?? b!, 16)))
-        files.push({ path: p, text })
-      }
-    }
-  }
-  walk(root)
-  return files
-}
-
-/** Hash of every story picture, recording and film in content/stories (pages, cover, audio, film, activity). */
-function storyMediaHashes(): Map<string, string> {
-  const out = new Map<string, string>()
-  const walk = (dir: string) => {
-    for (const f of readdirSync(dir)) {
-      const p = join(dir, f)
-      if (statSync(p).isDirectory()) walk(p)
-      else if (/\.(webp|png|jpe?g|svg|mp3|m4a|mp4|webm)$/i.test(p)) out.set(createHash('sha256').update(readFileSync(p)).digest('hex'), p)
-    }
-  }
-  walk('content/stories')
-  return out
-}
-
-/** Built files whose bytes are a story's media file (rule 6: story pictures never ship in a launch build). */
-function mediaHits(root: string, media: Map<string, string>): string[] {
-  const found: string[] = []
-  const walk = (dir: string) => {
-    for (const f of readdirSync(dir)) {
-      const p = join(dir, f)
-      if (statSync(p).isDirectory()) walk(p)
-      else {
-        const src = media.get(createHash('sha256').update(readFileSync(p)).digest('hex'))
-        if (src) found.push(`${p.split(/[\\/]/).slice(-2).join('/')} = ${src}`)
-      }
-    }
-  }
-  walk(root)
-  return found
-}
-
-const hits = (files: { path: string; text: string }[], lines: string[]) =>
-  lines.flatMap((l) => files.filter((f) => f.text.includes(l)).map((f) => `${f.path.split(/[\\/]/).slice(-2).join('/')}: ${l.slice(0, 50)}`))
-
-test('a launch build publishes no story text and no test-mode backend, in any file', async ({}, info) => {
-  test.skip(info.project.name !== 'desktop', 'checks files once')
-  test.setTimeout(600_000)
-  // LAUNCH_BUILD_DIR: an existing launch build to check; otherwise one is built here, with a stand-in Supabase
-  // address and key (nothing is contacted: the build only needs them to be set).
-  let root = process.env.LAUNCH_BUILD_DIR ?? ''
-  let made = ''
-  if (!root) {
-    made = mkdtempSync(join(tmpdir(), 'storytime-launch-'))
-    symlinkSync(resolve('node_modules'), join(made, 'node_modules')) // the pre-render step imports React from here
-    root = join(made, 'build')
-    execFileSync('npm', ['run', 'build'], {
-      stdio: 'pipe',
-      timeout: 540_000,
-      // DEMO_ACCOUNT=1 as the preview sets it: a launch build must still leave the demo account out.
-      env: { ...process.env, VITE_SUPABASE_URL: 'https://example.invalid', VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_stand_in', NOINDEX: '1', BUILD_DIR: root, DEMO_ACCOUNT: '1' },
-    })
-  }
-  try {
-    const files = builtFiles(root)
-    expect(files.filter((f) => f.path.endsWith('.js')).length).toBeGreaterThan(20)
-    const lines = storyLines()
-    expect(lines.length).toBeGreaterThan(1000)
-    expect(hits(files, lines)).toEqual([])
-    // No story picture, recording or film either, under any name (compared by their bytes).
-    const media = storyMediaHashes()
-    expect(media.size).toBeGreaterThan(10)
-    expect(mediaHits(root, media)).toEqual([])
-    // The test-mode backend's own keys (its accounts store and its test clock) are nowhere in the output.
-    // Nor the hidden preview's shared demo account (src/data/demo-login.ts): its address and its password.
-    // Nor the preview's read-only demo owner (panel 9 Dec, finding 15): its account id and its refusal code.
-    for (const marker of ['storytime.dev.clockOffsetMs', 'storytime.local.content.v1', 'storytime.local.session', 'demo@storytime.test', 'storytime2026', '00000000-0000-4000-8000-00000000de01', 'demo_read_only']) {
-      expect(files.filter((f) => f.text.includes(marker)).map((f) => f.path), marker).toEqual([])
-    }
-    // The reader's test hook (window.__reader: jump, hold, slow motion) is not in a launch build (review 30 Nov, 8).
-    expect(files.filter((f) => f.text.includes('__reader')).map((f) => f.path), '__reader').toEqual([])
-  } finally {
-    if (made) rmSync(made, { recursive: true, force: true })
-  }
-})
-
+/** The launch-build scan itself (no story text, media, test backend or demo account in any file) is in e2e/launch-build.spec.ts. */
 test('the story-text scan is not blind: it finds the stories in the test-mode build being served', async ({}, info) => {
   test.skip(info.project.name !== 'desktop', 'checks files once')
   // The test-mode build carries the sample and pilot stories for the local backend (docs/HANDOFF.md, Preview).

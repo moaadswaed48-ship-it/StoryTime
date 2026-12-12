@@ -14,7 +14,7 @@ import type { Route } from './+types/sign-in'
 export const meta: Route.MetaFunction = ({ matches }) => {
   const d = langData(matches)
   const p = d?.dict.pages.signIn
-  return d && p ? pageMeta({ lang: d.lang, page: 'sign-in', title: p.title, description: d.dict.account.auth.signUpLead, siteName: d.dict.common.siteName }) : []
+  return d && p ? pageMeta({ lang: d.lang, page: 'sign-in', title: p.title, description: d.dict.account.auth.signInMeta, siteName: d.dict.common.siteName }) : []
 }
 
 export default function SignIn() {

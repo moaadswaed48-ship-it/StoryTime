@@ -9,10 +9,15 @@
 //  - sitemap.xml and robots.txt from the list of public pages (src/seo/sitemap.ts): preview builds (NOINDEX=1), and any
 //    build without a real SITE_ORIGIN (site.config.ts), disallow
 //    all crawling; launch builds allow the public pages and name the sitemap.
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+//  - Every page gets its content policy (<meta http-equiv="Content-Security-Policy">, with the hashes of its own inline
+//    scripts); a build served from "/" (the launch host, Cloudflare) also gets _headers and _redirects
+//    (scripts/security.ts, launch check 12 Dec 2026).
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { loadEnv } from 'vite'
 import { basePath, noIndex, siteOrigin } from '../site.config.ts'
 import { robotsTxt, sitemapXml } from '../src/seo/sitemap.ts'
+import { headersFile, redirectsFile, withContentPolicy } from './security.ts'
 
 const client = resolve(import.meta.dirname, '..', process.env.BUILD_DIR || 'build', 'client')
 const site = resolve(client, '.' + basePath)
@@ -33,9 +38,30 @@ if (!/"isSpaMode":true/.test(readFileSync(fallback, 'utf8'))) throw new Error('p
 // (the preview's GitHub Pages shim, scripts/deploy/preview.mjs), so the app opens on the address that was asked for
 // and shows its own not-found page in the visitor's language (panel 9 Dec, finding 4). Without ?p= it does nothing.
 const restore = `<script>(function(){try{var q=new URLSearchParams(location.search).get('p');if(q&&q.indexOf(${JSON.stringify(basePath)})===0&&q.indexOf('//')<0)history.replaceState(null,'',q)}catch(e){}})()</script>`
-writeFileSync(resolve(site, '404.html'), readFileSync(fallback, 'utf8').replace('<head>', `<head>${restore}`))
+// Placed after <meta charset> (not first in <head>), so the content policy added below comes before it.
+writeFileSync(resolve(site, '404.html'), readFileSync(fallback, 'utf8').replace(/<meta charset[^>]*>/i, (m) => `${m}${restore}`))
 writeFileSync(resolve(site, '.nojekyll'), '')
 writeFileSync(resolve(site, 'sitemap.xml'), sitemapXml(siteOrigin, basePath))
 writeFileSync(resolve(site, 'robots.txt'), robotsTxt(siteOrigin, basePath, noIndex))
+// The Supabase address, read the way vite.config.ts reads it: a launch build's pages may talk to it, nothing else.
+const env = loadEnv('production', resolve(import.meta.dirname, '..'), 'VITE_')
+const launch = !!(env.VITE_SUPABASE_URL && (env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY))
+const backend = launch ? env.VITE_SUPABASE_URL : undefined
+let pages = 0
+const walk = (dir) => {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f)
+    if (statSync(p).isDirectory()) walk(p)
+    else if (p.endsWith('.html')) {
+      writeFileSync(p, withContentPolicy(readFileSync(p, 'utf8'), backend))
+      pages++
+    }
+  }
+}
+walk(site)
+if (basePath === '/') {
+  writeFileSync(resolve(site, '_headers'), headersFile(basePath))
+  writeFileSync(resolve(site, '_redirects'), redirectsFile(basePath))
+}
 if (existsSync(resolve(site, 'lab'))) throw new Error('postbuild: lab pages must not be in a production build')
-console.log(`postbuild: site laid out at ${site} (base ${basePath})`)
+console.log(`postbuild: site laid out at ${site} (base ${basePath}); content policy on ${pages} pages${basePath === '/' ? ', _headers and _redirects written' : ''}`)

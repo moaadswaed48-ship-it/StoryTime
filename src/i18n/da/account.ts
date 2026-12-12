@@ -4,6 +4,7 @@ export default {
   auth: {
     signUpTitle: 'Opret en konto',
     signUpLead: 'Gratis prøveperiode: 3 historier i 3 dage, med alle funktioner. Intet betalingskort.',
+    signInMeta: 'Log ind på din StoryTime-konto for at åbne historier, pakker og indstillinger.',
     email: 'E-mail',
     password: 'Adgangskode',
     showPassword: 'Vis adgangskode',
@@ -81,6 +82,7 @@ export default {
     cancelWindowClosed: 'De 14 dage til at fortryde dette køb er gået.',
     passNotActive: 'Denne pakke er ikke længere aktiv.',
     sellerNotSet: "Det er endnu ikke muligt at købe: sælgerens virksomhedsoplysninger mangler. Intet er trukket.",
+    paymentsNotConnected: 'Det er endnu ikke muligt at købe: betalingsfirmaet er ikke koblet på. Intet er trukket.',
     priceNotSet: "Denne pakke kan ikke købes endnu: prisen er ikke fastsat. Intet er trukket.",
     notFound: 'Vi kunne ikke finde det.',
     locked: 'Denne historie er låst.',

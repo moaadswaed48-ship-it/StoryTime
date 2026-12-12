@@ -26,6 +26,8 @@ export function errorText(dict: Dict, code: ErrorCode): string {
     price_changed: dict.commerce.checkout.priceChangedTitle,
     seller_not_set: e.sellerNotSet,
     price_not_set: e.priceNotSet,
+    test_payments_off: e.paymentsNotConnected,
+    provider_not_connected: e.paymentsNotConnected,
   }
   return map[code] ?? e.unknown
 }

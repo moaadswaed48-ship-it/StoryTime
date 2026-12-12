@@ -12,6 +12,7 @@ import { useLang } from '@/i18n/use-dict'
 import { privateMeta } from '@/seo/meta'
 import { localPath } from '@/seo/paths'
 import { Button, Notice, Spinner } from '@/ui/controls'
+import { NotFoundContent } from '@/ui/NotFound'
 
 export const meta = () => privateMeta('StoryTime')
 
@@ -21,6 +22,13 @@ export const meta = () => privateMeta('StoryTime')
  * browser to our confirmation page, exactly like a real provider.
  */
 export default function TestPay() {
+  // A launch build has no test checkout: this address is an ordinary not-found page there (launch check 12 Dec).
+  // __TEST_BACKEND__ is a build-time constant, so the test page's code below is left out of a launch build.
+  if (!__TEST_BACKEND__) return <NotFoundContent />
+  return <TestPayPage />
+}
+
+function TestPayPage() {
   const { lang, dict } = useLang()
   const t = dict.commerce.checkout
   const navigate = useNavigate()

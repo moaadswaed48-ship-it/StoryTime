@@ -4,6 +4,7 @@ export default {
   auth: {
     signUpTitle: 'Create an account',
     signUpLead: 'Start the free trial: 3 stories for 3 days, with every feature. No card needed.',
+    signInMeta: 'Sign in to your StoryTime account to open your stories, passes and settings.',
     email: 'Email',
     password: 'Password',
     showPassword: 'Show password',
@@ -81,6 +82,7 @@ export default {
     cancelWindowClosed: 'The 14 days for cancelling this purchase have passed.',
     passNotActive: 'This pass is no longer active.',
     sellerNotSet: "Buying is not open yet: the seller's business details have not been added. Nothing was charged.",
+    paymentsNotConnected: 'Buying is not open yet: the payment company is not connected. Nothing was charged.',
     priceNotSet: "This pass cannot be bought yet: its price has not been set. Nothing was charged.",
     notFound: 'We could not find this.',
     locked: 'This story is locked.',
