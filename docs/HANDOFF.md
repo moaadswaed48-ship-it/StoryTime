@@ -1713,3 +1713,71 @@ the old model on his own stage (a new Sari model exists too, lab only, so he is 
   not in the 3D files); Hebrew and Danish panels were covered by the tests only, not by screenshots; iPhone Safari
   not tried (no WebKit here).
 
+
+## 12 Dec 2026: brand mark, icons, type family, books without pictures, consistency pass (designer)
+**What changed for a visitor:** the site has a mark and a face. Every page carries the StoryTime mark; the browser
+tab, the home-screen icon and a shared link show it; the three scripts are set in one bookish family; the 44 books
+without pictures are a pleasure to read now, each with its own colour and motif.
+
+- **Brand mark, "Dawn book"** (an open book with the golden light rising out of it, beside "StoryTime" in Literata
+  600, as an outline). Shapes: `src/ui/brand-mark.ts`; components: `src/ui/Brand.tsx` (`BrandSymbol`, `BrandWordmark`,
+  `BrandLockup`). Symmetric, never mirrored; in a right-to-left header the symbol stands on the right and the Latin
+  word follows. Used in: public header, app header, classroom bar, language picker (`/`), both not-found pages, the
+  purchase slip, and every email (there as text and two coloured boxes: the email tests allow no pictures, email apps
+  block them, and there is no public address for one yet). The two directions not chosen and the one-page reasons:
+  `docs/previews/brand/` (`directions.png`, `README.md`).
+- **Icons and sharing:** `public/brand/` (new `public/` folder; `scripts/postbuild.mjs` moves `brand/` under the base
+  path and refuses a build without it). `favicon.svg` (light on a dark tab bar), `favicon-32/48.png`,
+  `apple-touch-icon.png`, `icon-192/512.png`, `maskable-192/512.png`, one web manifest per language
+  (`manifest-<lang>.webmanifest`: name StoryTime, the language's own description, `lang`, `dir`, start page
+  `<lang>/app/library/`, paper and surface colours; all addresses relative, so the same file works under any base
+  path), and one share picture per language (`share-<lang>.jpg`, 1200 × 630: the existing family picture fading into
+  paper, the mark, the landing headline in that language; mirrored layout for Arabic and Hebrew, the picture never
+  flipped). `src/root.tsx` links the icons and the language's manifest; `src/seo/meta.ts` adds `og:image` (+ size,
+  type, alt), `og:locale:alternate` and the Twitter large-picture card to every public page. **Redraw all of it with**
+  `flock /tmp/claude-0/heavy.lock node scripts/brand/build-icons.mjs` (after the mark, the landing words or the
+  family picture change). No AI picture calls were made.
+- **Type family:** Literata (English, Danish, and Western digits everywhere), Noto Serif Hebrew, Noto Naskh Arabic
+  (unchanged, owner's choice). `@fontsource/literata` 5.3.0 and `@fontsource/noto-serif-hebrew` 5.3.0, pinned, read
+  first (`docs/SKILLS.md`), OFL-1.1, only each script's own subset at 400, 500, 600, `font-display: swap`. Tokens in
+  `src/app.css` (`--font-sans` is now the book face, `--font-hebrew`, `--font-arabic`), mirrored in `src/ui/fonts.ts`
+  for the reader's canvas (`fontFor`, `bookFontReady`). `font-synthesis-weight: none` on the whole site and Tailwind's
+  bold steps set to 600: no heading in any script is heavier than 600. Each language preloads one file, the 600
+  weight of its own script. The reader now re-measures a book once its face has loaded in every language (it did so
+  only for Arabic). Landing titles (`landing.css`) are 600 with a little more line height.
+- **Books without pictures** (44 of 45). A page with no picture is a typographic page: `src/reader/typeset.ts`
+  (`layoutTypeset`, `typeOrnaments`; pure maths, tests in `tests/typeset.test.ts`), drawn by
+  `src/features/reader/TypePage.tsx` and, for the page-turn texture, by `paint.ts` from the same numbers; the look
+  (colours, motif) is `typelook.ts`. Warm paper with a breath of the story's colour, wide margins, type 18 % larger
+  than over a picture and more line height, the story's motif above the words (on page 1 larger, between two rules:
+  the opening flourish), a page number between two short rules, and the motif large and faint in the far bottom
+  corner (left in Arabic and Hebrew). No drop cap: Arabic letters must never be split, and no language gets a
+  treatment the others cannot have. The same type-size floor as picture pages; a long page on a small phone falls
+  back to tighter margins before anything scrolls (all 45 stories × 4 languages × 4 screens fit without scrolling at
+  the normal size: unit-tested). The cover is the book's designed cover (colour, fine frame, motif on a disc of
+  light) and carries the one note, **"Pictures on the way"** (`stories.doors.noPictures`, four languages), shown only
+  while no page of the book has a picture. The end page shows the motif where a picture book shows its last picture.
+  Pages turn exactly as in the illustrated book (same reader, same engine). B03, the illustrated book, is unchanged.
+- **One motif system:** `src/library/motifs.ts` gives every story a hand-picked motif and colour from its title and
+  lesson (12 new emblems in `src/library/emblems.ts`: bird, heart, cloud, star, hand, ball, house, kite, note, wave,
+  fruit, boat). The shelf spine, the cover tile (`features/family/Cover.tsx`, now the same design as the reader's
+  cover), the storybook page and the typographic pages all read from it. Neighbours on a shelf never share a motif
+  or a colour (tested).
+- **Consistency pass** (walked at 390 and 1440 px, ar and en: landing, library, story, reader, plans, checkout,
+  receipt, settings, help, contact, legal, sign-in, both not-found pages):
+  the visitor's phone header was cut off at 390 px in English and Danish and at 360 px in all four languages ("Free
+  trial" ran off the screen): now it fits down to 320 px (`scripts/qa/header-check.mjs` measures it; on a phone the
+  language button is its globe alone, the name still read out); one pressed state for every button and pill link
+  (`src/app.css`: scale 0.975, 150 ms, ease-out, none under reduced motion) and no grey tap flash; the shelf no
+  longer leaves a 140 px gap above the books on a phone; notices share the cards' radius; "Show password" is a pill
+  like the other controls; the purchase-done page without an order offers the way to the library; the "Got it"
+  button no longer breaks in two; the reader's desk is warm instead of grey; emails use the warm palette, pill
+  button and the name in the book face.
+- **Tests changed:** `e2e/stage4c.spec.ts` (a text-only page is a typographic page, no stand-in; the cover says
+  "Pictures on the way" once), `e2e/launch.spec.ts` (share picture and large card on every public page).
+- **Scripts added:** `scripts/brand/` (`build-icons.mjs`, `wordmark.py`, `directions-sheet.mjs`), `scripts/qa/`
+  (`brand-walk.mjs` walks every page; `book-shots.mjs` photographs a book; `header-check.mjs`; `long-shots.mjs`).
+- **Working copy:** this work was done in its own git worktree, `/home/user/StoryTime-brand` (branch `brand-work`,
+  pushed to `claude/friendly-hamilton-dsakt5`), because the launch helper was editing the main folder at the same
+  time. Its `node_modules` is a hard-link copy. Remove both with `git worktree remove` when done. After pulling this
+  work, run `npm ci` in the main folder (two new font packages).

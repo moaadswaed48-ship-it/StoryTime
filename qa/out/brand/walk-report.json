@@ -1,0 +1,812 @@
+[
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "landing",
+  "url": "http://localhost:4893/StoryTime/next/ar/",
+  "sideways": 0,
+  "title": "StoryTime · حكايات للأطفال من 2 إلى 8 سنوات",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "plans",
+  "url": "http://localhost:4893/StoryTime/next/ar/plans/",
+  "sideways": 0,
+  "title": "الباقات حسب الفئة العمرية · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "help",
+  "url": "http://localhost:4893/StoryTime/next/ar/help/",
+  "sideways": 0,
+  "title": "مساعدة · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "contact",
+  "url": "http://localhost:4893/StoryTime/next/ar/contact/",
+  "sideways": 0,
+  "title": "تواصل معنا · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "legal",
+  "url": "http://localhost:4893/StoryTime/next/ar/legal/terms/",
+  "sideways": 0,
+  "title": "شروط الاستخدام · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "missing",
+  "url": "http://localhost:4893/StoryTime/next/ar/no-such-page/",
+  "sideways": 0,
+  "title": "الصفحة غير موجودة · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "sign-in",
+  "url": "http://localhost:4893/StoryTime/next/ar/sign-in/",
+  "sideways": 0,
+  "title": "تسجيل الدخول · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "library",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/library/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "story",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/story/b01/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "reader",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/story/b01/read/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "collections",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/collections/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "settings",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/settings/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "checkout",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/checkout/?group=4-5",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "done",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/checkout/done/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 390,
+  "name": "app-missing",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/nothing-here/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "landing",
+  "url": "http://localhost:4893/StoryTime/next/ar/",
+  "sideways": 0,
+  "title": "StoryTime · حكايات للأطفال من 2 إلى 8 سنوات",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "plans",
+  "url": "http://localhost:4893/StoryTime/next/ar/plans/",
+  "sideways": 0,
+  "title": "الباقات حسب الفئة العمرية · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "help",
+  "url": "http://localhost:4893/StoryTime/next/ar/help/",
+  "sideways": 0,
+  "title": "مساعدة · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "contact",
+  "url": "http://localhost:4893/StoryTime/next/ar/contact/",
+  "sideways": 0,
+  "title": "تواصل معنا · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "legal",
+  "url": "http://localhost:4893/StoryTime/next/ar/legal/terms/",
+  "sideways": 0,
+  "title": "شروط الاستخدام · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "missing",
+  "url": "http://localhost:4893/StoryTime/next/ar/no-such-page/",
+  "sideways": 0,
+  "title": "الصفحة غير موجودة · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "sign-in",
+  "url": "http://localhost:4893/StoryTime/next/ar/sign-in/",
+  "sideways": 0,
+  "title": "تسجيل الدخول · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "library",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/library/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "story",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/story/b01/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "reader",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/story/b01/read/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "collections",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/collections/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "settings",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/settings/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "checkout",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/checkout/?group=4-5",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "done",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/checkout/done/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 768,
+  "name": "app-missing",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/nothing-here/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "landing",
+  "url": "http://localhost:4893/StoryTime/next/ar/",
+  "sideways": 0,
+  "title": "StoryTime · حكايات للأطفال من 2 إلى 8 سنوات",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "plans",
+  "url": "http://localhost:4893/StoryTime/next/ar/plans/",
+  "sideways": 0,
+  "title": "الباقات حسب الفئة العمرية · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "help",
+  "url": "http://localhost:4893/StoryTime/next/ar/help/",
+  "sideways": 0,
+  "title": "مساعدة · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "contact",
+  "url": "http://localhost:4893/StoryTime/next/ar/contact/",
+  "sideways": 0,
+  "title": "تواصل معنا · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "legal",
+  "url": "http://localhost:4893/StoryTime/next/ar/legal/terms/",
+  "sideways": 0,
+  "title": "شروط الاستخدام · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "missing",
+  "url": "http://localhost:4893/StoryTime/next/ar/no-such-page/",
+  "sideways": 0,
+  "title": "الصفحة غير موجودة · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "sign-in",
+  "url": "http://localhost:4893/StoryTime/next/ar/sign-in/",
+  "sideways": 0,
+  "title": "تسجيل الدخول · StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "library",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/library/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "story",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/story/b01/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "reader",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/story/b01/read/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "collections",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/collections/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "settings",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/settings/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "checkout",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/checkout/?group=4-5",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "done",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/checkout/done/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "ar",
+  "width": 1440,
+  "name": "app-missing",
+  "url": "http://localhost:4893/StoryTime/next/ar/app/nothing-here/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "\"Noto Naskh Arabic\", Literata, \"Geeza Pr"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "landing",
+  "url": "http://localhost:4893/StoryTime/next/en/",
+  "sideways": 0,
+  "title": "StoryTime · Stories for children aged 2 to 8",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "plans",
+  "url": "http://localhost:4893/StoryTime/next/en/plans/",
+  "sideways": 0,
+  "title": "Plans by age group · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "help",
+  "url": "http://localhost:4893/StoryTime/next/en/help/",
+  "sideways": 0,
+  "title": "Help · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "contact",
+  "url": "http://localhost:4893/StoryTime/next/en/contact/",
+  "sideways": 0,
+  "title": "Contact · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "legal",
+  "url": "http://localhost:4893/StoryTime/next/en/legal/terms/",
+  "sideways": 0,
+  "title": "Terms of use · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "missing",
+  "url": "http://localhost:4893/StoryTime/next/en/no-such-page/",
+  "sideways": 0,
+  "title": "Page not found · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "sign-in",
+  "url": "http://localhost:4893/StoryTime/next/en/sign-in/",
+  "sideways": 0,
+  "title": "Sign in · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "library",
+  "url": "http://localhost:4893/StoryTime/next/en/app/library/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "story",
+  "url": "http://localhost:4893/StoryTime/next/en/app/story/b01/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "reader",
+  "url": "http://localhost:4893/StoryTime/next/en/app/story/b01/read/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "collections",
+  "url": "http://localhost:4893/StoryTime/next/en/app/collections/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "settings",
+  "url": "http://localhost:4893/StoryTime/next/en/app/settings/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "checkout",
+  "url": "http://localhost:4893/StoryTime/next/en/app/checkout/?group=4-5",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "done",
+  "url": "http://localhost:4893/StoryTime/next/en/app/checkout/done/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "name": "app-missing",
+  "url": "http://localhost:4893/StoryTime/next/en/app/nothing-here/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "landing",
+  "url": "http://localhost:4893/StoryTime/next/en/",
+  "sideways": 0,
+  "title": "StoryTime · Stories for children aged 2 to 8",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "plans",
+  "url": "http://localhost:4893/StoryTime/next/en/plans/",
+  "sideways": 0,
+  "title": "Plans by age group · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "help",
+  "url": "http://localhost:4893/StoryTime/next/en/help/",
+  "sideways": 0,
+  "title": "Help · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "contact",
+  "url": "http://localhost:4893/StoryTime/next/en/contact/",
+  "sideways": 0,
+  "title": "Contact · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "legal",
+  "url": "http://localhost:4893/StoryTime/next/en/legal/terms/",
+  "sideways": 0,
+  "title": "Terms of use · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "missing",
+  "url": "http://localhost:4893/StoryTime/next/en/no-such-page/",
+  "sideways": 0,
+  "title": "Page not found · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "sign-in",
+  "url": "http://localhost:4893/StoryTime/next/en/sign-in/",
+  "sideways": 0,
+  "title": "Sign in · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "library",
+  "url": "http://localhost:4893/StoryTime/next/en/app/library/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "story",
+  "url": "http://localhost:4893/StoryTime/next/en/app/story/b01/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "reader",
+  "url": "http://localhost:4893/StoryTime/next/en/app/story/b01/read/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "collections",
+  "url": "http://localhost:4893/StoryTime/next/en/app/collections/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "settings",
+  "url": "http://localhost:4893/StoryTime/next/en/app/settings/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "checkout",
+  "url": "http://localhost:4893/StoryTime/next/en/app/checkout/?group=4-5",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "done",
+  "url": "http://localhost:4893/StoryTime/next/en/app/checkout/done/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 768,
+  "name": "app-missing",
+  "url": "http://localhost:4893/StoryTime/next/en/app/nothing-here/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "landing",
+  "url": "http://localhost:4893/StoryTime/next/en/",
+  "sideways": 0,
+  "title": "StoryTime · Stories for children aged 2 to 8",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "plans",
+  "url": "http://localhost:4893/StoryTime/next/en/plans/",
+  "sideways": 0,
+  "title": "Plans by age group · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "help",
+  "url": "http://localhost:4893/StoryTime/next/en/help/",
+  "sideways": 0,
+  "title": "Help · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "contact",
+  "url": "http://localhost:4893/StoryTime/next/en/contact/",
+  "sideways": 0,
+  "title": "Contact · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "legal",
+  "url": "http://localhost:4893/StoryTime/next/en/legal/terms/",
+  "sideways": 0,
+  "title": "Terms of use · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "missing",
+  "url": "http://localhost:4893/StoryTime/next/en/no-such-page/",
+  "sideways": 0,
+  "title": "Page not found · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "sign-in",
+  "url": "http://localhost:4893/StoryTime/next/en/sign-in/",
+  "sideways": 0,
+  "title": "Sign in · StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "library",
+  "url": "http://localhost:4893/StoryTime/next/en/app/library/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "story",
+  "url": "http://localhost:4893/StoryTime/next/en/app/story/b01/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "reader",
+  "url": "http://localhost:4893/StoryTime/next/en/app/story/b01/read/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "collections",
+  "url": "http://localhost:4893/StoryTime/next/en/app/collections/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "settings",
+  "url": "http://localhost:4893/StoryTime/next/en/app/settings/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "checkout",
+  "url": "http://localhost:4893/StoryTime/next/en/app/checkout/?group=4-5",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "done",
+  "url": "http://localhost:4893/StoryTime/next/en/app/checkout/done/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "name": "app-missing",
+  "url": "http://localhost:4893/StoryTime/next/en/app/nothing-here/",
+  "sideways": 0,
+  "title": "StoryTime",
+  "font": "Literata, \"Noto Serif Hebrew\", \"Noto Nas"
+ }
+]

@@ -81,3 +81,15 @@ Every session and helper reads this before building or drawing. His own words ar
   only (no spending, no paid credits); choose tools yourself; do not wait for his picks; keep messages very short (he
   often does not read them). Accounts and money still need his explicit yes (rule 9), so stay on routes that need
   neither.
+
+## Brand mark and type family (chosen by the designer, 12 Dec 2026, under the 9 Dec standing order; not yet seen by the owner)
+- **Brand mark: "Dawn book"**: an open book with the golden light rising out of it, beside the word "StoryTime" in
+  Literata 600. Ink `#12313a`, golden light `#f5b63f`, paper `#fff6e6`. Symmetric, so it is never mirrored in Arabic
+  or Hebrew; the name stays in Latin letters. The two directions not chosen ("Story clock", "Turned page") and the
+  reasons: `docs/previews/brand/`. If he rejects it, the other two are drawn and ready (`scripts/brand/`).
+- **Fonts**: Arabic stays Noto Naskh Arabic (his choice, 4 Dec). Hebrew: Noto Serif Hebrew. English and Danish:
+  Literata. All three self-hosted, OFL-1.1, weights 400, 500 and 600 only; no heading in any script is heavier than
+  600; digits stay Western.
+- **Books without pictures** are set as typographic pages (warm paper, large type, the story's own colour and motif),
+  and say "Pictures on the way" once, on the cover. Each of the 45 stories has its own motif and colour
+  (`src/library/motifs.ts`), the same on the shelf, the cover and the pages.
