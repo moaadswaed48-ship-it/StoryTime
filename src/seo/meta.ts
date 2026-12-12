@@ -1,5 +1,5 @@
 import type { MetaDescriptor } from 'react-router'
-import type { Lang } from '@/i18n/config'
+import { LANGS, type Lang } from '@/i18n/config'
 import type { LangData } from '@/i18n/use-dict'
 import { absoluteUrl, alternates, localPath } from './paths'
 
@@ -9,11 +9,13 @@ const base = import.meta.env.BASE_URL
 const OG_LOCALE: Record<Lang, string> = { ar: 'ar_AR', he: 'he_IL', en: 'en_GB', da: 'da_DK' }
 
 /**
- * Title, description, canonical and reciprocal hreflang for a pre-rendered public page, plus the words of a share
- * preview (Open Graph). No share picture yet: it comes with the brand (design stage), so the card is text only.
+ * Title, description, canonical and reciprocal hreflang for a pre-rendered public page, plus its share preview
+ * (Open Graph and Twitter): the page's own words, and the language's share picture (public/brand/share-<lang>.jpg,
+ * 1200 × 630: the family picture, the mark and the landing headline, drawn by scripts/brand/build-icons.mjs).
  */
-export function pageMeta(o: { lang: Lang; page: string; title: string; description: string; siteName: string }): MetaDescriptor[] {
+export function pageMeta(o: { lang: Lang; page: string; title: string; description: string; siteName: string; pictureAlt?: string }): MetaDescriptor[] {
   const canonical = absoluteUrl(__SITE_ORIGIN__, base, localPath(o.lang, o.page))
+  const picture = absoluteUrl(__SITE_ORIGIN__, base, `/brand/share-${o.lang}.jpg`)
   const title = o.page ? `${o.title} · ${o.siteName}` : `${o.siteName} · ${o.title}`
   return [
     { title },
@@ -26,7 +28,17 @@ export function pageMeta(o: { lang: Lang; page: string; title: string; descripti
     { property: 'og:description', content: o.description },
     { property: 'og:url', content: canonical },
     { property: 'og:locale', content: OG_LOCALE[o.lang] },
-    { name: 'twitter:card', content: 'summary' },
+    ...LANGS.filter((l) => l !== o.lang).map((l) => ({ property: 'og:locale:alternate', content: OG_LOCALE[l] })),
+    { property: 'og:image', content: picture },
+    { property: 'og:image:type', content: 'image/jpeg' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:alt', content: o.pictureAlt ?? o.siteName },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: title },
+    { name: 'twitter:description', content: o.description },
+    { name: 'twitter:image', content: picture },
+    { name: 'twitter:image:alt', content: o.pictureAlt ?? o.siteName },
   ]
 }
 

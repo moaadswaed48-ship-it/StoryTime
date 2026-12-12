@@ -1,3 +1,4 @@
+import { BrandLockup } from '@/ui/Brand'
 import type { ReactNode, SVGProps } from 'react'
 import { Link } from 'react-router'
 import type { AccessSnapshot } from '@/data/types'
@@ -110,7 +111,7 @@ export function ClassroomShell({ children }: { children: ReactNode }) {
         <div className="room-bar-row flex flex-wrap items-center gap-2 px-3 py-2 sm:px-6">
           <Link to={localPath(lang, 'app/library')} className="me-auto inline-flex min-h-14 items-center gap-2 rounded-control px-2 text-xl font-semibold">
             <IconClassroom className="size-7" />
-            <bdi>{dict.common.siteName}</bdi>
+            <BrandLockup name={dict.common.siteName} />
           </Link>
           <FullscreenButton />
           <button type="button" onClick={() => set(false)} data-testid="classroom-leave"

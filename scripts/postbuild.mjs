@@ -25,6 +25,12 @@ if (basePath !== '/') {
   if (existsSync(resolve(client, '__spa-fallback.html'))) renameSync(resolve(client, '__spa-fallback.html'), resolve(site, '__spa-fallback.html'))
   rmSync(resolve(site, 'assets'), { recursive: true, force: true })
   renameSync(resolve(client, 'assets'), resolve(site, 'assets'))
+  // The brand's static files (public/brand/: icons, web manifests, share pictures) are copied by Vite to
+  // build/client/brand/; they belong under the base path like everything else.
+  if (existsSync(resolve(client, 'brand'))) {
+    rmSync(resolve(site, 'brand'), { recursive: true, force: true })
+    renameSync(resolve(client, 'brand'), resolve(site, 'brand'))
+  }
 }
 const fallback = resolve(site, '__spa-fallback.html')
 if (!existsSync(fallback)) throw new Error('postbuild: no __spa-fallback.html (is "/" still pre-rendered?)')
@@ -37,5 +43,6 @@ writeFileSync(resolve(site, '404.html'), readFileSync(fallback, 'utf8').replace(
 writeFileSync(resolve(site, '.nojekyll'), '')
 writeFileSync(resolve(site, 'sitemap.xml'), sitemapXml(siteOrigin, basePath))
 writeFileSync(resolve(site, 'robots.txt'), robotsTxt(siteOrigin, basePath, noIndex))
+if (!existsSync(resolve(site, 'brand/favicon.svg'))) throw new Error('postbuild: the brand files (public/brand/) are missing from the build')
 if (existsSync(resolve(site, 'lab'))) throw new Error('postbuild: lab pages must not be in a production build')
 console.log(`postbuild: site laid out at ${site} (base ${basePath})`)

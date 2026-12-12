@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { dirOf, ENDONYM, FALLBACK, LANGS, pickLang } from '@/i18n/config'
 import { absoluteUrl, alternates } from '@/seo/paths'
+import { BrandLockup } from '@/ui/Brand'
 import type { Route } from './+types/pick-language'
 
 const base = import.meta.env.BASE_URL
@@ -26,12 +27,13 @@ export default function PickLanguage() {
     navigate(`/${pickLang(navigator.languages)}/`, { replace: true })
   }, [navigate])
   return (
-    <main className="grid min-h-dvh place-items-center p-6">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-8 p-6">
       <script dangerouslySetInnerHTML={{ __html: redirect }} />
-      <ul className="flex flex-col gap-3 text-center text-xl">
+      <BrandLockup name="StoryTime" size="lg" className="[--brand-gap:#fff6e6]" />
+      <ul className="flex w-full max-w-xs flex-col gap-3 text-center text-xl">
         {LANGS.map((l) => (
           <li key={l}>
-            <Link to={`/${l}/`} lang={l} dir={dirOf(l)} hrefLang={l} className="inline-flex min-h-12 items-center rounded-control px-6 underline-offset-4 hover:underline">
+            <Link to={`/${l}/`} lang={l} dir={dirOf(l)} hrefLang={l} className="flex min-h-14 items-center justify-center rounded-full bg-surface px-6 font-medium shadow-soft transition-transform duration-200 ease-out active:scale-[0.97] motion-reduce:transition-none">
               {ENDONYM[l]}
             </Link>
           </li>

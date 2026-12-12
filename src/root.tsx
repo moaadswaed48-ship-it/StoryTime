@@ -5,9 +5,14 @@ import { BOOT } from '@/i18n/boot'
 import { NoLanguageNotFound } from '@/ui/NotFound'
 import type { Route } from './+types/root'
 import './app.css'
-// The Arabic headline weight, preloaded on Arabic pages: without it the headline first draws in a fallback font on three
-// lines, then jumps to two when Naskh arrives (a layout shift Lighthouse counted, 5 Dec 2026). Same file app.css uses.
+// The headline weight of each script, preloaded on that language's pages. The same files app.css uses.
 import naskhHeading from '@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-600-normal.woff2?url'
+import hebrewHeading from '@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-600-normal.woff2?url'
+import latinHeading from '@fontsource/literata/files/literata-latin-600-normal.woff2?url'
+
+const HEADING_FONT: Record<Lang, string> = { ar: naskhHeading, he: hebrewHeading, en: latinHeading, da: latinHeading }
+/** Where the brand's static files are served from (public/brand/). */
+const BRAND = `${import.meta.env.BASE_URL}brand/`
 
 /** The language a URL is in: its first segment, English for the lab, the fallback otherwise. */
 function langOf(pathname: string): Lang {
@@ -31,10 +36,18 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         {/* Preview builds (NOINDEX=1): on every page, the SPA fallback included, so no URL of the preview is indexed. */}
         {__NOINDEX__ && <meta name="robots" content="noindex, nofollow" />}
-        {/* No icon until the brand exists (design stage): an empty one stops the browser asking for /favicon.ico,
-            which answered 404 and showed as a console error on every first visit. Replace with the real icons. */}
-        <link rel="icon" href="data:," />
-        {lang === 'ar' && <link rel="preload" href={naskhHeading} as="font" type="font/woff2" crossOrigin="anonymous" />}
+        {/* The brand's icons (public/brand/, drawn by scripts/brand/build-icons.mjs from the one mark): an SVG for
+            browsers that take one, PNGs for the rest, the home-screen icon, and the web manifest of this language. */}
+        <link rel="icon" href={`${BRAND}favicon.svg`} type="image/svg+xml" />
+        <link rel="icon" href={`${BRAND}favicon-32.png`} type="image/png" sizes="32x32" />
+        <link rel="apple-touch-icon" href={`${BRAND}apple-touch-icon.png`} sizes="180x180" />
+        <link rel="manifest" href={`${BRAND}manifest-${lang}.webmanifest`} />
+        <meta name="theme-color" content="#fffdf8" />
+        <meta name="apple-mobile-web-app-title" content="StoryTime" />
+        {/* Only what the first screen needs, per language: the headline weight of the page's own script. Without it
+            the headline first draws in a stand-in font and jumps when the real one arrives (a layout shift Lighthouse
+            counted, 5 Dec 2026). The other weights load when their text is first drawn (font-display: swap). */}
+        <link rel="preload" href={HEADING_FONT[lang]} as="font" type="font/woff2" crossOrigin="anonymous" />
         <Meta />
         <Links />
       </head>

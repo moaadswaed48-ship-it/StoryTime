@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { ZoneLayout } from '@/reader/zone'
 import type { Lang } from '@/i18n/config'
-import { ARABIC_FONT } from '@/ui/fonts'
+import { fontFor } from '@/ui/fonts'
 
 /**
  * The look of a book page, shared by the two ways it is shown: as real DOM text at rest (PageView) and painted into
@@ -19,12 +19,9 @@ export const WASH_ALPHA = 0.9
 export const TEXT_WEIGHT = 500
 export const textWeight = (lang: Lang): number => (lang === 'ar' ? 400 : TEXT_WEIGHT)
 
-let fontFamily = 'system-ui, sans-serif'
-/** The reader's font: the page's own font stack, and Noto Naskh Arabic for an Arabic book (whatever the site's language). */
+/** The reader's font: the book face of the book's own language (whatever the site's language): src/ui/fonts.ts. */
 export function readerFont(lang?: Lang): string {
-  if (lang === 'ar') return ARABIC_FONT
-  if (typeof document !== 'undefined') fontFamily = getComputedStyle(document.body).fontFamily || fontFamily
-  return fontFamily
+  return fontFor(lang)
 }
 
 let ctx: CanvasRenderingContext2D | null = null

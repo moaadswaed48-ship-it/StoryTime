@@ -4,6 +4,7 @@ import type { Order, Pass } from '@/data/types'
 import { formatDate, formatShekels } from '@/i18n/format'
 import { useLang } from '@/i18n/use-dict'
 import { localPath } from '@/seo/paths'
+import { BrandLockup } from '@/ui/Brand'
 import { Button, ButtonLink } from '@/ui/controls'
 import './receipt.css'
 
@@ -36,7 +37,7 @@ export function Receipt({ order, pass, play = true, onPrint }: { order: Order; p
       <div className="rcpt__out">
         <div className="rcpt__feed">
           <article className="rcpt__paper" aria-labelledby={headingId} aria-roledescription={t.slipLabel}>
-            <p className="rcpt__brand" lang="en" dir="ltr">StoryTime</p>
+            <p className="rcpt__brand" lang="en" dir="ltr"><BrandLockup name="StoryTime" /></p>
             <h2 id={headingId} className="rcpt__heading">{t.heading}</h2>
             <p className="rcpt__seller" data-testid="receipt-seller">
               {p.sellerTitle}: <span className="rcpt__tag">{p.placeholderBadge}</span>{p.sellerPlaceholder}
