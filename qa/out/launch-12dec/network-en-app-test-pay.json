@@ -1,0 +1,200 @@
+{
+ "page": "/en/app/test-pay/",
+ "requests": [
+  {
+   "url": "http://localhost:4392/en/app/test-pay/",
+   "type": "document",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/noto-naskh-arabic-arabic-600-normal-G5n5bgdQ.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/manifest-e178750e.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/entry.client-rZdCv-nL.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/rolldown-runtime-XKyaHtl9.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/jsx-runtime-CA00C-Gu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/scheduler-wLjwYBbT.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/react-dom-BBn0hpBg.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/root-BgSPVaRr.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/lib-C7HgmmBf.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/paths-C-FsCrus.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/NotFound-DXKooBt3.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/session-CPltnJ_r.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/use-dict-BZtW23IW.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Brand-tDGbTevd.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Shell-CRB7yG_N.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/preload-helper-7y9sWmk5.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Banners-BhzCdXr3.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/SiteHeader-Fts34tUq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/root-BXffXWmF.css",
+   "type": "stylesheet",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-600-normal-A9sHopYh.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/lang-grpI0uLa.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/layout-CIR6Yiwb.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/test-pay-BpYPmVWX.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/en-BgvD_sqw.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/parts-C9BJ0TMm.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/useClassroom-BdiSYHBT.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Classroom-DhTVH968.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/controls-DVwzVPcq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/test-provider-C9_p1sJ7.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/meta-raHuVGsu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/errors-CuWAz3ZU.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/messages-lkh3u5WX.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/types-BCEPvK2e.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/rules-Ch0-BDWq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-500-normal-Dbph1WrK.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-600-normal-A9sHopYh.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-400-normal-CLtNJ872.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/sign-in-BjobCJah.js",
+   "type": "script",
+   "status": 200
+  }
+ ]
+}

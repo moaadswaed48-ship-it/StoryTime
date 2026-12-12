@@ -1,0 +1,294 @@
+{
+ "page": "/en/",
+ "requests": [
+  {
+   "url": "http://localhost:4392/en/",
+   "type": "document",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/hero-sm-Csyvbfak.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/monarch-Dfx8bAdS.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-600-normal-A9sHopYh.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/manifest-e178750e.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/entry.client-rZdCv-nL.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/rolldown-runtime-XKyaHtl9.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/jsx-runtime-CA00C-Gu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/scheduler-wLjwYBbT.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/react-dom-BBn0hpBg.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/root-BgSPVaRr.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/lib-C7HgmmBf.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/paths-C-FsCrus.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/NotFound-DXKooBt3.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/session-CPltnJ_r.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/use-dict-BZtW23IW.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Brand-tDGbTevd.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Shell-CRB7yG_N.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/preload-helper-7y9sWmk5.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Banners-BhzCdXr3.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/SiteHeader-Fts34tUq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/lang-grpI0uLa.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/landing-BfUVAcRu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/prices-rZLzXjrh.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/usePrices-DOIndXTe.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/types-BCEPvK2e.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/landing-D8sVsWuJ.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/cast-DFBJ_O2B.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/runtime-B_Kqo6eJ.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/meta-raHuVGsu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/controls-DVwzVPcq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/errors-CuWAz3ZU.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/root-BXffXWmF.css",
+   "type": "stylesheet",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/landing-BR6UcIgp.css",
+   "type": "stylesheet",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-400-normal-CLtNJ872.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-500-normal-Dbph1WrK.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/family-sm-1wjI1gBF.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/face-sari-kcAtTsEh.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/face-lulu-DtpF_KB0.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/sari-still-CMs4meYW.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/part-read-DMBJbj9s.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/part-listen-MEnh2B8q.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "https://example.invalid/rest/v1/pass_prices?select=age_group,months,price_agorot",
+   "type": "fetch"
+  },
+  {
+   "url": "http://localhost:4392/assets/gsap-CRLmo7Np.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/ScrollTrigger-Dg2oAicK.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/part-watch-BY4fOD5U.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/part-do-DUZ7FVCU.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/SariCanvas-DXGrJgO5.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/SkeletonUtils-BFKkNGJ7.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/FamilyStage-BwGuJhqf.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/FamilyStage-mDDSicr8.css",
+   "type": "stylesheet",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/maya-idle-DmTSh-Z5.webp",
+   "type": "image",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/sari-BTBJiVDU.glb",
+   "type": "fetch",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/maya-Avf0ns29.glb",
+   "type": "fetch",
+   "status": 200
+  },
+  {
+   "url": "blob:http://localhost:4392/8e5b9f33-8a9e-4109-836c-0ec8e80533c0",
+   "type": "fetch",
+   "status": 200
+  },
+  {
+   "url": "blob:http://localhost:4392/f5838deb-303c-451c-94d8-f79da909fc50",
+   "type": "fetch",
+   "status": 200
+  },
+  {
+   "url": "blob:http://localhost:4392/1c93ca58-4b13-4630-928a-4b34f8e30600",
+   "type": "fetch",
+   "status": 200
+  },
+  {
+   "url": "blob:http://localhost:4392/624bd7c3-3787-4cff-a692-6b0515bcfd92",
+   "type": "fetch",
+   "status": 200
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "url": "en/",
+    "performance": 92,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100,
+    "lcpMs": 3378,
+    "fcpMs": 1052,
+    "tbtMs": 0,
+    "cls": 0.002,
+    "kb": 798,
+    "runs": [
+      {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "largest-contentful-paint",
+      "errors-in-console",
+      "unused-javascript",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "en/plans",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100,
+    "lcpMs": 901,
+    "fcpMs": 901,
+    "tbtMs": 0,
+    "cls": 0.004,
+    "kb": 259,
+    "runs": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "max-potential-fid",
+      "errors-in-console",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "en/legal/privacy",
+    "performance": 90,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 903,
+    "fcpMs": 903,
+    "tbtMs": 0,
+    "cls": 0.204,
+    "kb": 265,
+    "runs": [
+      {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "cumulative-layout-shift",
+      "layout-shifts",
+      "unused-javascript",
+      "cls-culprits-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "max-potential-fid"
+    ]
+  }
+]

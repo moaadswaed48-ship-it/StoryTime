@@ -1,0 +1,184 @@
+{
+ "page": "/he/plans/",
+ "requests": [
+  {
+   "url": "http://localhost:4392/he/plans/",
+   "type": "document",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/noto-serif-hebrew-hebrew-600-normal-5Q1AJcd_.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/manifest-e178750e.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/entry.client-rZdCv-nL.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/rolldown-runtime-XKyaHtl9.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/jsx-runtime-CA00C-Gu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/scheduler-wLjwYBbT.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/react-dom-BBn0hpBg.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/root-BgSPVaRr.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/lib-C7HgmmBf.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/paths-C-FsCrus.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/NotFound-DXKooBt3.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/session-CPltnJ_r.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/use-dict-BZtW23IW.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Brand-tDGbTevd.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Shell-CRB7yG_N.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/preload-helper-7y9sWmk5.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/Banners-BhzCdXr3.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/SiteHeader-Fts34tUq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/lang-grpI0uLa.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/plans-Dy9vs32X.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/types-BCEPvK2e.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/PlanCards-C8XLsR4B.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/usePrices-DOIndXTe.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/meta-raHuVGsu.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/controls-DVwzVPcq.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/prices-rZLzXjrh.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/format-6indiLwa.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/errors-CuWAz3ZU.js",
+   "type": "script",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/root-BXffXWmF.css",
+   "type": "stylesheet",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/noto-serif-hebrew-hebrew-400-normal-v_xU1ROG.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/noto-serif-hebrew-hebrew-500-normal-DZoR8OI6.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-600-normal-A9sHopYh.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-500-normal-Dbph1WrK.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "http://localhost:4392/assets/literata-latin-400-normal-CLtNJ872.woff2",
+   "type": "font",
+   "status": 200
+  },
+  {
+   "url": "https://example.invalid/rest/v1/pass_prices?select=age_group,months,price_agorot",
+   "type": "fetch"
+  }
+ ]
+}

@@ -1781,3 +1781,38 @@ without pictures are a pleasure to read now, each with its own colour and motif.
   pushed to `claude/friendly-hamilton-dsakt5`), because the launch helper was editing the main folder at the same
   time. Its `node_modules` is a hard-link copy. Remove both with `git worktree remove` when done. After pulling this
   work, run `npm ci` in the main folder (two new font packages).
+
+## 12 Dec 2026: launch build and launch checks (launch helper)
+Full report: `docs/reviews/launch-readiness-12dec.md`. What the next builder needs:
+- **The launch build failed** ("Internal Server Error" at pre-render) whenever `BUILD_DIR` was outside the project: the
+  server half of the build could not find React and the other packages. `scripts/build-dir.ts` now links the project's
+  `node_modules` into any such `BUILD_DIR` before the build (`react-router.config.ts`). No more manual link needed.
+- **`e2e/launch-build.spec.ts`** (phone project, runs in the full suite, about 2 minutes): builds the launch build in a
+  fresh temp folder (base `/`, `SITE_ORIGIN=https://storytime.example`, stand-in Supabase, `DEMO_ACCOUNT=1`), checks the
+  refusal, the files (story text and media, test backend, demo account, test hooks, test payment page, unmarked
+  placeholders), search tags, the Cloudflare layout, headers, content policy, and a network log of seven visits
+  (`qa/out/launch-12dec/`). `LAUNCH_BUILD_DIR=<dir>` checks an existing build. The old launch scan moved here from
+  `e2e/stage4b1.spec.ts`; the shared scan code is `e2e/story-scan.ts`.
+- **Content policy in every page** (`scripts/security.ts`, applied by `scripts/postbuild.mjs`), preview included: a
+  `<meta http-equiv="Content-Security-Policy">` with the hashes of the page's own inline scripts. If a page ever needs a
+  new outside address (a payment company's page in a frame, an analytics host), it must be added in `contentPolicy()`,
+  or the browser blocks it. Media and pictures are never inlined as `data:` any more (`vite.config.ts`
+  `assetsInlineLimit`), so the policy allows recordings and films only from files, `blob:` and Supabase.
+- **Cloudflare files** (`_headers`, `_redirects`) are written into builds served from `/` only. To see a build the way
+  Cloudflare serves it: `BUILD_DIR=<dir> node scripts/qa/serve-cloudflare.mjs --port=4391`.
+- **Test payment page**: a not-found page in a launch build (`src/routes/app/test-pay.tsx`). New plain message when the
+  database refuses test payments or no payment company is connected (`paymentsNotConnected`, four languages). Sign-in
+  has its own description (`signInMeta`).
+- **3D family test hook** (`window.__family`) is now behind `__TEST_HOOKS__`, so it is not in a launch build.
+- **For the brand helper:** the new fonts cost the landing 5 to 9 Lighthouse points and cause a 0.2 to 0.3 layout shift
+  on the legal pages (Arabic landing 88, Arabic privacy 85, English privacy 90): options in the review, section 5.
+- **Checks:** see the review and the "Checks" line below.
+- **Checks (12 Dec, clean worktree):** typecheck clean; `npm test` 610 passed; full browser suite on a private test
+  build: 327 passed, 6 failed; the 6 were the launch spec's build time limit and a `data:` test video blocked by the new
+  content policy (both fixed in bbbbb52, re-run: launch spec 16/16 and the reader walk-throughs pass) and
+  **`classroom.spec.ts` "classroom mode (en)" on desktop (classroom font 38.9 px, test wants more than 49.1 px)**: it
+  passes on 149970e and fails on the brand helper's 5111bde alone (consistency pass), so it is theirs to fix. Axe on the
+  launch build's public pages: 16/16, zero violations. Lighthouse: see the review. Main folder `node_modules` still
+  has the fonts at 5.3.1 while `package.json` pins 5.3.0: run `npm ci` when no test is running.
+- **Preview not republished:** my changes do not change what a visitor sees there (the content policy only), and the
+  branch now carries the brand helper's unchecked work with the failing classroom test; republish after their check.
