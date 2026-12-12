@@ -12,7 +12,7 @@
  * Nothing mirrors by hand: the lines start at the reading side, and the corner ornament sits at the far side.
  */
 import { wrap } from './layout'
-import { frameOf, type Rect, type Script, type ZoneInput, type ZoneLayout } from './zone'
+import { frameOf, lineHeightOf, type Rect, type Script, type ZoneInput, type ZoneLayout } from './zone'
 
 /** Line height as a multiple of the type size: more air than over a picture. */
 const LINE: Record<Script, number> = { arabic: 1.9, hebrew: 1.7, latin: 1.6 }
@@ -49,31 +49,42 @@ export function typeOrnaments(pageW: number, pageH: number, rtl: boolean, first:
 export function layoutTypeset(i: TypesetInput): ZoneLayout {
   const { start, floor } = frameOf(i)
   const orn = typeOrnaments(i.pageW, i.pageH, i.rtl, !!i.first)
-  const side = Math.round(clamp(i.pageW * 0.11, 20, 84))
-  const top = Math.round(orn.top.cy + orn.top.size / 2 + clamp(i.pageH * 0.03, 10, 28))
-  const bottom = Math.round(i.pageH - orn.foot.cy + orn.foot.font + clamp(i.pageH * 0.02, 8, 20))
-  const w = i.pageW - 2 * side
-  const room = i.pageH - top - bottom
-  const fit = (font: number) => {
-    const lineHeight = Math.round(font * LINE[i.script])
-    const lines = wrap(i.text, w, (s) => i.measure(s, font))
+  // Two settings: the generous one, and a tighter one (narrower margins, the line height of a picture page) that a
+  // long page on a small phone falls back to before any word would leave the page.
+  const settings = [
+    { side: Math.round(clamp(i.pageW * 0.11, 20, 84)), line: LINE[i.script], air: 1 },
+    { side: Math.round(clamp(i.pageW * 0.065, 14, 48)), line: lineHeightOf(i.script, 100) / 100, air: 0.35 },
+  ]
+  const frame = (set: (typeof settings)[number]) => {
+    const top = Math.round(orn.top.cy + orn.top.size / 2 + clamp(i.pageH * 0.03, 10, 28) * set.air)
+    const bottom = Math.round(i.pageH - orn.foot.cy + orn.foot.font + clamp(i.pageH * 0.02, 8, 20) * set.air)
+    return { ...set, top, w: i.pageW - 2 * set.side, room: i.pageH - top - bottom }
+  }
+  const fit = (f: ReturnType<typeof frame>, font: number) => {
+    const lineHeight = Math.round(font * f.line)
+    const lines = wrap(i.text, f.w, (s) => i.measure(s, font))
     const longest = Math.max(0, ...i.text.split(/\s+/).filter(Boolean).map((word) => i.measure(word, font)))
-    return { font, lineHeight, lines, h: lines.length * lineHeight, tooWide: longest > w + 0.5 }
+    return { f, font, lineHeight, lines, h: lines.length * lineHeight, tooWide: longest > f.w + 0.5 }
   }
   let chosen: ReturnType<typeof fit> | null = null
-  for (let font = Math.max(floor, start * GENEROUS); font >= floor - 0.01; font -= 0.5) {
-    const f = fit(Math.max(floor, font))
-    if (f.h <= room && !f.tooWide) {
-      chosen = f
-      break
+  for (const set of settings) {
+    const f = frame(set)
+    for (let font = Math.max(floor, start * GENEROUS); font >= floor - 0.01; font -= 0.5) {
+      const c = fit(f, Math.max(floor, font))
+      if (c.h <= f.room && !c.tooWide) {
+        chosen = c
+        break
+      }
     }
+    if (chosen) break
   }
   const overflow = !chosen
-  if (!chosen) chosen = fit(floor)
-  const h = Math.min(chosen.h, room)
+  if (!chosen) chosen = fit(frame(settings[1]!), floor)
+  const { f } = chosen
+  const h = Math.min(chosen.h, f.room)
   // A little above the middle, as a printed page sits: the eye reads the optical centre as the centre.
-  const y = Math.round(top + (room - h) * 0.42)
-  const box = { x: side, y, w, h }
+  const y = Math.round(f.top + (f.room - h) * 0.42)
+  const box = { x: f.side, y, w: f.w, h }
   return {
     box,
     padX: 0,

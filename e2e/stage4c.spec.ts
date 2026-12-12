@@ -65,13 +65,19 @@ async function grantPass(page: Page, email: string, group: string) {
   }, { email, group })
 }
 
-/** Opens a story in the flat book and turns every page to the end; each page shows words and a marked placeholder. */
+/**
+ * Opens a story in the flat book and turns every page to the end. A book without pictures is set as typographic
+ * pages (12 Dec 2026): each page shows its words on the story's own paper, never a "no picture" stand-in; the cover
+ * says once that the pictures are on the way.
+ */
 async function readToTheEnd(page: Page, lang: L, id: string, info: TestInfo) {
   await page.goto(`${lang}/app/story/${id}/read?book=flat`)
   const reader = page.getByTestId('reader')
   await expect(reader).toHaveAttribute('data-mode', 'flat')
   // No recording yet: a calm "Voice coming soon" note, never a Listen button or auto-flip switch that does nothing.
   await expect(page.getByTestId('listen-soon')).toContainText(DICTS[lang].stories.doors.noRecording)
+  // One honest note, on the cover only: the pictures are on the way.
+  await expect(page.getByTestId('title-page').getByTestId('pictures-soon')).toHaveText(DICTS[lang].stories.doors.noPictures)
   await expect(page.getByTestId('listen')).toHaveCount(0)
   await expect(page.getByTestId('autoflip')).toHaveCount(0)
   // The reader saves the page after half a second on it (progress, and the trial counter).
@@ -81,7 +87,11 @@ async function readToTheEnd(page: Page, lang: L, id: string, info: TestInfo) {
     if (turns > 0) {
       await expect(page.getByTestId('page-text').first()).toBeVisible()
       for (const t of await page.getByTestId('page-text').all()) expect((await t.innerText()).trim().length).toBeGreaterThan(0)
-      await expect(page.getByTestId('art-placeholder').first()).toContainText(DICTS[lang].stories.placeholder.picture)
+      await expect(page.getByTestId('type-paper').first()).toBeVisible()
+      await expect(page.getByTestId('page-text').first()).toHaveAttribute('data-layout', 'type')
+      await expect(page.getByTestId('page-text').first()).toHaveAttribute('data-overflow', 'false')
+      await expect(page.getByTestId('art-placeholder')).toHaveCount(0)
+      await expect(page.getByTestId('pictures-soon')).toHaveCount(0)
     }
     if (turns === 2) await shot(page, info, `read-${id}-${lang}`, false)
     await page.getByTestId('page-forward').click()
