@@ -53,7 +53,8 @@ export default defineConfig(({ mode }) => {
       // Pictures are never written into the page as text (Vite does that for files under 4 KB): the landing page carried
       // seven small face pictures that way, about 27 KB more HTML before the first paint, while as files they load
       // only when needed (loading="lazy"). Launch check, 12 Dec 2026: landing Lighthouse 88 -> see the review.
-      assetsInlineLimit: (file: string) => (/\.(webp|png|jpe?g|gif|avif)$/i.test(file) ? false : undefined),
+      // Sound and video too: the content policy (scripts/security.ts) lets recordings and films come only from files.
+      assetsInlineLimit: (file: string) => (/\.(webp|png|jpe?g|gif|avif|mp4|webm|mp3|m4a|ogg|wav|vtt)$/i.test(file) ? false : undefined),
     },
     plugins: [...(launch ? [testBackendOff()] : []), tailwindcss(), reactRouter()],
     resolve: {

@@ -39,6 +39,7 @@ function build(env: Record<string, string>, timeout = 540_000) {
 
 test.beforeAll(async ({}, info) => {
   if (info.project.name !== 'phone') return
+  test.setTimeout(600_000) // the build itself, while the rest of the suite runs beside it
   mkdirSync(OUT, { recursive: true })
   root = process.env.LAUNCH_BUILD_DIR ?? ''
   if (!root) {
