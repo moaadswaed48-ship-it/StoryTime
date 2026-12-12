@@ -4,6 +4,8 @@ import type { ZoneLayout } from '@/reader/zone'
 import { ArtPlaceholder } from '@/features/family/Placeholder'
 import { IconArrow } from '@/features/family/icons'
 import { INK, PAPER, TITLE_BAND, textWeight, titleSize, washStyle } from './paint'
+import { TypeCover, TypePaper } from './TypePage'
+import { coverLayout, type TypeLook } from './typelook'
 
 /**
  * One page as real DOM: the picture filling the page, the paper wash, and the words over it as selectable text that
@@ -11,10 +13,10 @@ import { INK, PAPER, TITLE_BAND, textWeight, titleSize, washStyle } from './pain
  * the ones the layout computed, so they match the painted page used while turning.
  */
 export type PageModel =
-  | { kind: 'story'; pageNo: number; text: string; picture: string | null; layout: ZoneLayout }
-  | { kind: 'title'; title: string; credit: string; picture: string | null; note?: string }
-  | { kind: 'end' }
-  | { kind: 'blank' }
+  | { kind: 'story'; pageNo: number; text: string; picture: string | null; layout: ZoneLayout; type?: TypeLook; first?: boolean }
+  | { kind: 'title'; title: string; credit: string; picture: string | null; note?: string; type?: TypeLook; picturesNote?: string }
+  | { kind: 'end'; paper?: string }
+  | { kind: 'blank'; paper?: string }
 
 type Box = { left: number; top: number; width: number; height: number }
 
@@ -51,7 +53,9 @@ export const PageView = memo(function PageView({ page, box, lang, activeWord, en
   }, [layout])
   const dir = dirOf(lang)
   const common = 'absolute overflow-hidden'
-  const style = { ...box, background: PAPER, color: INK, visibility: hidden ? 'hidden' : undefined } as CSSProperties
+  // The end and the closing blank of a book without pictures keep its warm paper.
+  const paper = (page.kind === 'end' || page.kind === 'blank') && page.paper ? page.paper : PAPER
+  const style = { ...box, background: paper, color: INK, visibility: hidden ? 'hidden' : undefined } as CSSProperties
   if (page.kind === 'blank') return <div className={common} style={style} aria-hidden="true" />
   if (page.kind === 'end') {
     return (
@@ -67,11 +71,18 @@ export const PageView = memo(function PageView({ page, box, lang, activeWord, en
     return (
       <div className={common} style={style} dir={dir} data-testid="title-page">
         {page.picture && <img src={page.picture} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0" style={{ top: `${TITLE_BAND * 100}%`, background: `linear-gradient(to bottom, color-mix(in srgb, ${PAPER} 0%, transparent), ${PAPER} 30%)` }} />
-        <div className="absolute inset-x-[8%] flex flex-col items-center gap-2 text-center" style={{ top: `${(TITLE_BAND + 0.1) * 100}%` }}>
+        {/* No pictures yet: the book's designed cover (its colour and motif), and one small honest note, here only. */}
+        {!page.picture && page.type && <TypeCover look={page.type} width={box.width} height={box.height} />}
+        {page.picture && <div aria-hidden="true" className="absolute inset-x-0 bottom-0" style={{ top: `${TITLE_BAND * 100}%`, background: `linear-gradient(to bottom, color-mix(in srgb, ${PAPER} 0%, transparent), ${PAPER} 30%)` }} />}
+        <div className="absolute inset-x-[9%] flex flex-col items-center gap-2 text-center" style={{ top: !page.picture && page.type ? coverLayout(box.width, box.height).titleTop : `${(TITLE_BAND + 0.1) * 100}%` }}>
           <h2 className="leading-tight font-semibold text-balance" lang={lang} style={{ fontSize: size }}>{page.title}</h2>
           <p className="text-ink/75">{page.credit}</p>
-          {page.note && <p className="mt-1 rounded-full bg-[#fde9bd] px-3 py-1 text-sm font-medium text-ink" data-testid="listen-soon">{page.note}</p>}
+          {(page.note || page.picturesNote) && (
+            <p className="mt-1 flex flex-wrap items-center justify-center gap-1.5 text-sm font-medium text-ink">
+              {page.note && <span className="rounded-full bg-[#fff9ec]/85 px-3 py-1" data-testid="listen-soon">{page.note}</span>}
+              {page.picturesNote && <span className="rounded-full bg-[#fff9ec]/85 px-3 py-1" data-testid="pictures-soon">{page.picturesNote}</span>}
+            </p>
+          )}
         </div>
       </div>
     )
@@ -87,8 +98,10 @@ export const PageView = memo(function PageView({ page, box, lang, activeWord, en
   return (
     <div className={common} style={style} data-page-no={page.pageNo}>
       {page.picture && <img src={page.picture} alt="" draggable={false} className="absolute inset-0 size-full object-cover" onError={() => onImageError?.(page.picture!)} />}
-      {!page.picture && <ArtPlaceholder label={placeholderLabel} tagAt={l.v === 'top' ? 'bottom' : 'top'} />}
-      {l.washes
+      {!page.picture && (page.type
+        ? <TypePaper look={page.type} width={box.width} height={box.height} rtl={dir === 'rtl'} first={!!page.first} pageNo={page.pageNo} />
+        : <ArtPlaceholder label={placeholderLabel} tagAt={l.v === 'top' ? 'bottom' : 'top'} />)}
+      {l.layout === 'type' ? null : l.washes
         ? l.washes.map((wash, wi) => (
             // A designed layout's paper: a soft-edged shape. It runs past the page's edges, so only the side toward
             // the picture is soft. Still, like the picture: nothing here moves.

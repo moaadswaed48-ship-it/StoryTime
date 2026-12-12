@@ -91,6 +91,48 @@ const DRAW: Record<Emblem, (p: Paint) => string> = {
   flame: ({ fg, ko }) =>
     `<path d="M32 4c3.5 12 18 18.5 18 37a18 18 0 0 1-36 0c0-8.5 4-13.5 8.5-16.5 0 6 2.6 9.5 6.5 10C25.5 24.5 27 13 32 4Z" fill="${fg}"/>` +
     `<path d="M32 34c4.5 4.2 7.5 7.4 7.5 12.2a7.5 7.5 0 0 1-15 0c0-4.8 3-8 7.5-12.2Z" fill="${ko}"/>`,
+  bird: ({ fg, ko }) =>
+    `<path d="M9 36c0-13 9.5-22 22-22 6.5 0 12 2.6 15.5 7L58 18.500l-7.5 9.300C50.8 30 51 32 51 34c0 11-9 19.5-21 19.500S9 46 9 36Z" fill="${fg}"/>` +
+    `<path d="M20 37.500c5.5 6.5 14.5 7 21-.5" fill="none" stroke="${ko}" stroke-width="2.2" stroke-linecap="round"/><circle cx="41" cy="25" r="2.3" fill="${ko}"/>` +
+    `<path d="M26 53v6M35 53v6" fill="none" stroke="${fg}" stroke-width="2.6" stroke-linecap="round"/>`,
+  heart: ({ fg, ko }) =>
+    `<path d="M32 56C15 44.5 6.5 35 6.5 24.5 6.5 15.5 13 9.5 20.5 9.500c4.7 0 8.8 2.3 11.5 6.3 2.7-4 6.8-6.3 11.5-6.300C51 9.5 57.5 15.5 57.5 24.5 57.5 35 49 44.5 32 56Z" fill="${fg}"/>` +
+    `<path d="M15 23.500c.4-3.8 2.8-6.3 6-6.9" fill="none" stroke="${ko}" stroke-width="2.4" stroke-linecap="round"/>`,
+  cloud: ({ fg }) =>
+    `<path d="M17 40a11 11 0 0 1 1.4-21.900A15 15 0 0 1 47 15.5 12.5 12.5 0 0 1 47.5 40Z" fill="${fg}"/>` +
+    `<path d="M20 47.500l-3 7M32 47.500l-3 7M44 47.500l-3 7" fill="none" stroke="${fg}" stroke-width="3.2" stroke-linecap="round"/>`,
+  star: ({ fg }) =>
+    `<path d="M32 6l7.3 16.2 17.7 2-13.2 12 3.7 17.400L32 44.8 16.5 53.600l3.7-17.400L7 24.200l17.7-2Z" fill="${fg}" stroke="${fg}" stroke-width="4" stroke-linejoin="round"/>`,
+  hand: ({ fg, ko }) =>
+    `<g fill="none" stroke="${fg}" stroke-width="7.6" stroke-linecap="round"><path d="M20.5 33V16M29 31V10.500M37.5 31V12.500M46 34V19"/></g>` +
+    `<path d="M16.7 30h33.100v9c0 10.5-7.3 18.5-17.3 18.5-6.5 0-10.8-2.8-14.5-8.500L8.5 34.500c-1.8-2.8 1.8-6 4.5-3.500l3.7 3.500Z" fill="${fg}"/>` +
+    `<path d="M26 43c3.8 3.3 9.8 3.3 13.6 0" fill="none" stroke="${ko}" stroke-width="2" stroke-linecap="round"/>`,
+  ball: ({ fg, ko }) =>
+    `<circle cx="32" cy="32" r="25" fill="${fg}"/>` +
+    `<g fill="none" stroke="${ko}" stroke-width="2.4" stroke-linecap="round"><path d="M11 20c12 5 30 5 42 0M11 44c12-5 30-5 42 0"/></g><circle cx="32" cy="32" r="4.6" fill="${ko}"/>`,
+  house: ({ fg, ko }) =>
+    `<path d="M32 6.5 58 28.500h-7V55H13V28.500H6Z" fill="${fg}" stroke="${fg}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="M26.5 55V41a5.5 5.5 0 0 1 11 0v14Z" fill="${ko}"/><circle cx="32" cy="26.5" r="4" fill="${ko}"/>`,
+  kite: ({ fg, ko }) =>
+    `<path d="M33 4.5 51 23 33 45 15 23Z" fill="${fg}" stroke="${fg}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="M33 6v37M16.5 23h33" fill="none" stroke="${ko}" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<path d="M33 46c-4 4 4 6.5 0 10.5-2 2-5.5 2.5-8 1.5" fill="none" stroke="${fg}" stroke-width="2.6" stroke-linecap="round"/>` +
+    `<path d="M25.5 49.500l7 1.500M27 56l6-2.5" fill="none" stroke="${fg}" stroke-width="2.2" stroke-linecap="round"/>`,
+  note: ({ fg }) =>
+    `<path d="M24 46V13l27-6v33" fill="none" stroke="${fg}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M24 22.500l27-6" fill="none" stroke="${fg}" stroke-width="4.2" stroke-linecap="round"/>` +
+    `<ellipse cx="17" cy="47.5" rx="8.5" ry="6.8" transform="rotate(-18 17 47.5)" fill="${fg}"/><ellipse cx="44" cy="41.5" rx="8.5" ry="6.8" transform="rotate(-18 44 41.5)" fill="${fg}"/>`,
+  wave: ({ fg }) =>
+    `<g fill="none" stroke="${fg}" stroke-linecap="round" stroke-width="4.6"><path d="M5 22c6.5-7 12-7 18 0s11.5 7 18 0 11.5-7 18 0"/><path d="M5 35c6.5-7 12-7 18 0s11.5 7 18 0 11.5-7 18 0" opacity=".8"/><path d="M5 48c6.5-7 12-7 18 0s11.5 7 18 0 11.5-7 18 0" opacity=".6"/></g>`,
+  fruit: ({ fg, ko }) =>
+    `<circle cx="32" cy="36" r="22" fill="${fg}"/>` +
+    `<path d="M32 15c0-4 1.5-7 4.5-9" fill="none" stroke="${fg}" stroke-width="3.2" stroke-linecap="round"/>` +
+    `<path d="M35.5 11.500c5-5.5 12-5.5 16.5-2-3 6-10.5 7.5-16.5 2Z" fill="${fg}"/>` +
+    `<path d="M18.5 32c1.2-5.5 4.8-9.3 9.5-10.5" fill="none" stroke="${ko}" stroke-width="2.4" stroke-linecap="round"/>`,
+  boat: ({ fg, ko }) =>
+    `<path d="M30 6v33H10.500C17 31 25 19 30 6Z" fill="${fg}"/><path d="M35 14c8 6.5 13.5 15 16.5 25H35Z" fill="${fg}"/>` +
+    `<path d="M6 44h52c-2.5 8-8 12.5-16 12.500H22C14 56.5 8.5 52 6 44Z" fill="${fg}"/>` +
+    `<path d="M15 49.500h34" fill="none" stroke="${ko}" stroke-width="1.8" stroke-linecap="round"/>`,
 }
 
 /** Inner SVG markup of an emblem (for `dangerouslySetInnerHTML` inside a 64 × 64 viewBox). */
@@ -107,6 +149,19 @@ export function emblemMask(name: Emblem): string {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">${DRAW[name]({ fg: '#fff', ko: '#000' })}</mask></defs><rect width="64" height="64" fill="#fff" mask="url(#m)"/></svg>`
     url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
     maskCache.set(name, url)
+  }
+  return url
+}
+
+const urlCache = new Map<string, string>()
+/** The emblem as a picture in one colour (a data address), for drawing on a canvas: clear where the cloth shows through. */
+export function emblemUrl(name: Emblem, colour: string): string {
+  const key = `${name}|${colour}`
+  let url = urlCache.get(key)
+  if (!url) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">${DRAW[name]({ fg: '#fff', ko: '#000' })}</mask></defs><rect width="64" height="64" fill="${colour}" mask="url(#m)"/></svg>`
+    url = `data:image/svg+xml,${encodeURIComponent(svg)}`
+    urlCache.set(key, url)
   }
   return url
 }

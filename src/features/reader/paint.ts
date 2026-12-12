@@ -1,7 +1,10 @@
 import type { CSSProperties } from 'react'
 import type { ZoneLayout } from '@/reader/zone'
 import type { Lang } from '@/i18n/config'
+import { num } from '@/i18n/helpers'
+import { typeOrnaments } from '@/reader/typeset'
 import { fontFor } from '@/ui/fonts'
+import { COVER, coverLayout, ORNAMENT, type TypeLook } from './typelook'
 
 /**
  * The look of a book page, shared by the two ways it is shown: as real DOM text at rest (PageView) and painted into
@@ -159,11 +162,70 @@ function drawSoftPath(g: CanvasRenderingContext2D, wash: { d: string; alpha: num
   g.restore()
 }
 
+/** A typographic page's look, with its motif decoded for the canvas (null until the picture of it has loaded). */
+export type TypePaint = { look: TypeLook; emblem: HTMLImageElement | null }
+
+const ready = (img: HTMLImageElement | null): img is HTMLImageElement => !!img?.complete && !!img.naturalWidth
+
+/** The paper and ornaments of a typographic page, as TypePaper draws them in the DOM (same numbers). */
+function drawTypePaper(g: CanvasRenderingContext2D, t: TypePaint, w: number, h: number, rtl: boolean, first: boolean, pageNo: number, family: string) {
+  const o = typeOrnaments(w, h, rtl, first)
+  g.save()
+  g.fillStyle = t.look.paper
+  g.fillRect(0, 0, w, h)
+  if (ready(t.emblem)) {
+    g.globalAlpha = ORNAMENT.corner
+    g.drawImage(t.emblem, o.corner.x, o.corner.y, o.corner.w, o.corner.h)
+    g.globalAlpha = first ? ORNAMENT.topFirst : ORNAMENT.top
+    g.drawImage(t.emblem, o.top.cx - o.top.size / 2, o.top.cy - o.top.size / 2, o.top.size, o.top.size)
+  }
+  g.globalAlpha = ORNAMENT.rule
+  g.fillStyle = t.look.tint
+  const rule = (x: number, y: number, len: number) => g.fillRect(x, y - 0.75, len, 1.5)
+  if (o.top.rule > 0) {
+    rule(o.top.cx - o.top.size / 2 - o.top.gap - o.top.rule, o.top.cy, o.top.rule)
+    rule(o.top.cx + o.top.size / 2 + o.top.gap, o.top.cy, o.top.rule)
+  }
+  rule(o.foot.cx - o.foot.gap - o.foot.font * 0.6 - o.foot.rule, o.foot.cy, o.foot.rule)
+  rule(o.foot.cx + o.foot.gap + o.foot.font * 0.6, o.foot.cy, o.foot.rule)
+  g.globalAlpha = ORNAMENT.folio
+  g.fillStyle = INK
+  g.font = `400 ${o.foot.font}px ${family}`
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  g.direction = 'ltr'
+  g.fillText(num(pageNo), o.foot.cx, o.foot.cy)
+  g.restore()
+}
+
+/** The designed cover of a book without pictures, as TypeCover draws it in the DOM. */
+function drawTypeCover(g: CanvasRenderingContext2D, t: TypePaint, w: number, h: number) {
+  g.save()
+  g.fillStyle = t.look.ground
+  g.fillRect(0, 0, w, h)
+  const inset = Math.round(w * COVER.frame)
+  g.globalAlpha = 0.4
+  g.strokeStyle = t.look.tint
+  g.lineWidth = 1.5
+  g.beginPath()
+  g.roundRect(inset + 0.75, inset + 0.75, w - 2 * inset - 1.5, h - 2 * inset - 1.5, 10)
+  g.stroke()
+  g.globalAlpha = 1
+  const disc = coverLayout(w, h)
+  g.fillStyle = t.look.disc
+  g.beginPath()
+  g.arc(disc.x + disc.d / 2, disc.y + disc.d / 2, disc.d / 2, 0, Math.PI * 2)
+  g.fill()
+  const e = Math.round(disc.d * COVER.emblem)
+  if (ready(t.emblem)) g.drawImage(t.emblem, disc.x + (disc.d - e) / 2, disc.y + (disc.d - e) / 2, e, e)
+  g.restore()
+}
+
 export type PaintSpec =
-  | { kind: 'story'; img: HTMLImageElement | null; layout: ZoneLayout; rtl: boolean; lang?: Lang }
-  | { kind: 'title'; img: HTMLImageElement | null; title: string; credit: string; rtl: boolean; lang?: Lang }
-  | { kind: 'end'; text: string; rtl: boolean; lang?: Lang }
-  | { kind: 'blank' }
+  | { kind: 'story'; img: HTMLImageElement | null; layout: ZoneLayout; rtl: boolean; lang?: Lang; type?: TypePaint; first?: boolean; pageNo?: number }
+  | { kind: 'title'; img: HTMLImageElement | null; title: string; credit: string; rtl: boolean; lang?: Lang; type?: TypePaint }
+  | { kind: 'end'; text: string; rtl: boolean; lang?: Lang; paper?: string }
+  | { kind: 'blank'; paper?: string }
 
 /** Paints one page at `w × h` device px; `scale` is device px per CSS px. */
 export function paintPage(spec: PaintSpec, w: number, h: number, scale: number): HTMLCanvasElement {
@@ -171,7 +233,7 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
   c.width = w
   c.height = h
   const g = c.getContext('2d')!
-  g.fillStyle = PAPER
+  g.fillStyle = (spec.kind === 'end' || spec.kind === 'blank') && spec.paper ? spec.paper : PAPER
   g.fillRect(0, 0, w, h)
   g.scale(scale, scale)
   const cw = w / scale
@@ -179,10 +241,13 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
   const lang = spec.kind === 'blank' ? undefined : spec.lang
   const family = readerFont(lang)
   if (spec.kind === 'story') {
-    if (spec.img?.complete && spec.img.naturalWidth) drawCover(g, spec.img, cw, ch)
-    else if (!spec.img) drawPlaceholder(g, cw, ch)
     const l = spec.layout
-    if (l.washes) for (const wash of l.washes) drawSoftPath(g, wash, scale)
+    if (spec.img?.complete && spec.img.naturalWidth) drawCover(g, spec.img, cw, ch)
+    else if (!spec.img && spec.type) drawTypePaper(g, spec.type, cw, ch, spec.rtl, !!spec.first, spec.pageNo ?? 0, family)
+    else if (!spec.img) drawPlaceholder(g, cw, ch)
+    if (l.layout === 'type') {
+      // A typographic page: the words sit on the paper itself.
+    } else if (l.washes) for (const wash of l.washes) drawSoftPath(g, wash, scale)
     else drawWash(g, l)
     g.fillStyle = INK
     g.font = `${lang ? textWeight(lang) : TEXT_WEIGHT} ${l.fontSize}px ${family}`
@@ -194,14 +259,18 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
     if (!l.rows) l.lines.forEach((line, i) => g.fillText(line, x, l.box.y + l.padY + i * l.lineHeight + l.lineHeight / 2))
   } else if (spec.kind === 'title') {
     // The same cover as PageView's: the picture at full strength, a soft paper band at the foot, the title on it.
+    const designed = !spec.img && !!spec.type
     if (spec.img?.complete && spec.img.naturalWidth) drawCover(g, spec.img, cw, ch)
-    const top = ch * TITLE_BAND
-    const band = g.createLinearGradient(0, top, 0, ch)
-    band.addColorStop(0, `rgba(${PAPER_RGB.map((v) => Math.round(v * 255)).join(',')},0)`)
-    band.addColorStop(0.3, PAPER)
-    band.addColorStop(1, PAPER)
-    g.fillStyle = band
-    g.fillRect(0, top, cw, ch - top)
+    else if (designed) drawTypeCover(g, spec.type!, cw, ch)
+    if (!designed) {
+      const top = ch * TITLE_BAND
+      const band = g.createLinearGradient(0, top, 0, ch)
+      band.addColorStop(0, `rgba(${PAPER_RGB.map((v) => Math.round(v * 255)).join(',')},0)`)
+      band.addColorStop(0.3, PAPER)
+      band.addColorStop(1, PAPER)
+      g.fillStyle = band
+      g.fillRect(0, top, cw, ch - top)
+    }
     g.fillStyle = INK
     g.textAlign = 'center'
     g.textBaseline = 'top'
@@ -209,7 +278,7 @@ export function paintPage(spec: PaintSpec, w: number, h: number, scale: number):
     const size = titleSize(cw)
     g.font = `600 ${size}px ${family}`
     const lines = wrapTitle(g, spec.title, cw * 0.84)
-    const y0 = ch * (TITLE_BAND + 0.1)
+    const y0 = designed ? coverLayout(cw, ch).titleTop : ch * (TITLE_BAND + 0.1)
     lines.forEach((line, i) => g.fillText(line, cw / 2, y0 + i * size * 1.25))
     g.font = `400 ${Math.max(14, Math.round(size * 0.45))}px ${family}`
     g.fillStyle = 'rgba(38,34,29,0.75)'

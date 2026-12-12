@@ -42,6 +42,7 @@ export default {
     doHint: 'פעילות משותפת',
     testRecording: 'הקלטת בדיקה: נקישות שקטות, עוד לא קול',
     noRecording: 'הקול יגיע בקרוב',
+    noPictures: 'האיורים יגיעו בקרוב',
     noFilm: 'הסרט יגיע בקרוב',
     noActivity: 'לסיפור הזה אין פעילות.',
     soonTitle: 'בדרך',

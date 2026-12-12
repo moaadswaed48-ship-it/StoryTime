@@ -42,6 +42,7 @@ export default {
     doHint: 'نشاط نقوم به معًا',
     testRecording: 'تسجيل تجريبي: نقرات خفيفة، وليس صوتًا بعد',
     noRecording: 'الصوت قادم قريبًا',
+    noPictures: 'الرسوم قادمة قريبًا',
     noFilm: 'الفيلم قادم قريبًا',
     noActivity: 'لا يوجد نشاط لهذه القصة.',
     soonTitle: 'قادم قريبًا',

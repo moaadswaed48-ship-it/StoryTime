@@ -5,6 +5,8 @@
 export type Emblem =
   | 'snow' | 'drop' | 'flower' | 'seed' | 'rainbow' | 'sun' | 'shade' | 'starfish' | 'olive' | 'bread' | 'moon'
   | 'shell' | 'rocket' | 'lantern' | 'clock' | 'book' | 'flame'
+  // Added 12 Dec 2026, so every story's cover can carry a motif that belongs to it (src/library/motifs.ts).
+  | 'bird' | 'heart' | 'cloud' | 'star' | 'hand' | 'ball' | 'house' | 'kite' | 'note' | 'wave' | 'fruit' | 'boat'
 
 export interface ShelfBook {
   /** Stable id: seeds the book's size and lean, so the shelf looks the same on every device. */
