@@ -138,7 +138,7 @@ export function Shelf({ items, index, onIndex, onOpen, rtl, reduced, label }: {
       role="group"
       aria-label={label}
       data-testid="shelf"
-      className="relative h-[clamp(320px,50dvh,540px)] cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
+      className="relative h-[clamp(320px,50dvh,540px)] cursor-grab max-sm:h-[clamp(320px,46dvh,392px)] touch-pan-y overflow-hidden select-none active:cursor-grabbing"
       style={{ perspective: `${m.persp}px`, perspectiveOrigin: `50% ${m.eyeY}px`, ['--floor' as string]: `${m.floorY}px` }}
       onPointerDown={down}
       onPointerMove={move}

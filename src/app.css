@@ -128,6 +128,21 @@
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
+  /* One pressed state for the whole site (brand pass, 12 Dec): every button and every pill or card that is a link
+     gives a little under the finger, 150 ms, ease-out, no bounce. `scale` is its own property, so it never fights a
+     control's own transform or translate. Zero specificity (:where): a control that sets its own motion keeps it.
+     Reduced motion: no movement at all (the rest state). The grey tap flash of phones is replaced by this. */
+  :where(a, button, summary, label) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(button:not(:disabled), summary, a[class*='rounded-full'], a[class*='rounded-card'], a[class*='rounded-control']) {
+      transition: scale 150ms var(--ease-calm), background-color 200ms var(--ease-calm), box-shadow 200ms var(--ease-calm), opacity 200ms var(--ease-calm);
+    }
+    :where(button:not(:disabled), summary, a[class*='rounded-full'], a[class*='rounded-card'], a[class*='rounded-control']):active {
+      scale: 0.975;
+    }
+  }
 }
 
 /* Print view (Stage 4, part C): an activity page prints only the activity (data-print-root), in black on white,

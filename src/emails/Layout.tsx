@@ -3,16 +3,26 @@ import { Body, Button, Container, Head, Heading, Hr, Html, Link, Preview, Sectio
 import { dirOf, type Lang } from '@/i18n/config'
 
 /**
- * The one frame every StoryTime email uses: neutral colours (the brand is not decided yet), one column, 16 px text,
- * one dark button, no images and no tracking pixel. Right-to-left for Arabic and Hebrew: `dir` and the text
- * alignment are set on every block, because several email apps drop the attribute on <html>.
+ * The one frame every StoryTime email uses, in the brand's colours (12 Dec 2026: warm paper, deep teal ink, golden
+ * light): one column, 16 px text, one dark button, no images and no tracking pixel. Right-to-left for Arabic and
+ * Hebrew: `dir` and the text alignment are set on every block, because several email apps drop the attribute on
+ * <html>.
+ *
+ * The brand mark in an email is the name set in the site's book face over a short golden rule, with the mark's sun
+ * as a small golden disc beside it. It is built from text and two coloured boxes, not a picture: email apps block
+ * pictures until the reader allows them, Gmail removes inline SVG, and a picture would need a public address the
+ * site does not have yet. The name stays "StoryTime" in Latin letters in every language.
  */
-const INK = '#1f1f1f'
-const MUTED = '#5a5a5a'
-const LINE = '#dedede'
-const FONT = "-apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', Arial, sans-serif"
-/** Arabic: the site's Noto Naskh Arabic first (owner's choice, 4 Dec), where the reader has it installed; email apps
- * cannot load our self-hosted font, so web-safe faces that carry Arabic follow. Never heavier than 600. */
+const INK = '#12313a'
+const MUTED = '#4a6068'
+const LINE = '#ecdcbc'
+const SUN = '#f5b63f'
+const PAPER = '#fff6e6'
+const SURFACE = '#fffdf8'
+/** The site's type family where the reader has it (email apps cannot load our self-hosted fonts), then the nearest
+ * book faces every system carries. Never heavier than 600. */
+const FONT = "'Literata', Georgia, 'Times New Roman', serif"
+const FONT_HE = "'Noto Serif Hebrew', 'Frank Ruehl', 'David', 'Times New Roman', serif"
 const FONT_AR = "'Noto Naskh Arabic', 'Geeza Pro', 'Arabic Typesetting', Tahoma, Arial, sans-serif"
 
 export type Row = { label: string; value: string; placeholder?: boolean }
@@ -45,15 +55,20 @@ export function EmailLayout(props: {
         <meta name="color-scheme" content="light only" />
         <meta name="supported-color-schemes" content="light" />
       </Head>
-      <Body style={{ backgroundColor: '#f4f4f2', fontFamily: ar ? FONT_AR : FONT, margin: 0, padding: '20px 10px' }}>
+      <Body style={{ backgroundColor: PAPER, fontFamily: ar ? FONT_AR : props.lang === 'he' ? FONT_HE : FONT, margin: 0, padding: '20px 10px' }}>
         <Preview>{props.preview}</Preview>
-        <Container dir={dir} style={{ backgroundColor: '#ffffff', border: `1px solid ${LINE}`, borderRadius: '12px', maxWidth: '560px', padding: '28px 24px' }}>
-          <Text dir={dir} style={{ ...small, fontWeight: 600, letterSpacing: dir === 'rtl' ? 'normal' : '0.02em', margin: '0 0 20px' }}>StoryTime</Text>
-          <Heading as="h1" dir={dir} style={{ color: INK, fontSize: '22px', lineHeight: ar ? '1.6' : '1.35', ...(ar ? { fontWeight: 600 } : {}), margin: '0 0 18px', textAlign: align }}>{props.heading}</Heading>
+        <Container dir={dir} style={{ backgroundColor: SURFACE, border: `1px solid ${LINE}`, borderRadius: '20px', maxWidth: '560px', padding: '28px 24px' }}>
+          {/* The brand mark: the mark's golden sun and the name in the book face, over a short golden rule. */}
+          <Text dir={dir} data-brand="" style={{ color: INK, fontFamily: FONT, fontSize: '22px', fontWeight: 600, lineHeight: '1.2', margin: '0 0 8px', textAlign: align }}>
+            <span style={{ backgroundColor: SUN, borderRadius: '50%', display: 'inline-block', height: '14px', margin: '0 4px', verticalAlign: 'baseline', width: '14px' }}>&#8203;</span>
+            <span dir="ltr" lang="en">StoryTime</span>
+          </Text>
+          <div style={{ backgroundColor: SUN, borderRadius: '2px', fontSize: 0, height: '3px', lineHeight: 0, margin: dir === 'rtl' ? '0 0 22px auto' : '0 auto 22px 0', width: '44px' }}>&nbsp;</div>
+          <Heading as="h1" dir={dir} style={{ color: INK, fontSize: '22px', fontWeight: 600, lineHeight: ar ? '1.6' : '1.35', margin: '0 0 18px', textAlign: align }}>{props.heading}</Heading>
           <Text dir={dir} style={text}>{props.greeting}</Text>
           {props.body.map((b, i) => (typeof b === 'string' ? <Text key={i} dir={dir} style={{ ...text, whiteSpace: 'pre-line' }}>{b}</Text> : <Section key={i} dir={dir}>{b}</Section>))}
           {props.rows && props.rows.length > 0 && (
-            <Section dir={dir} style={{ border: `1px solid ${LINE}`, borderRadius: '8px', margin: '4px 0 18px', padding: '6px 14px' }}>
+            <Section dir={dir} style={{ backgroundColor: '#fff9ec', border: `1px solid ${LINE}`, borderRadius: '14px', margin: '4px 0 18px', padding: '6px 14px' }}>
               {props.rows.map((r, i) => (
                 <div key={i} style={{ borderBottom: i < props.rows!.length - 1 ? `1px solid ${LINE}` : 'none', padding: '8px 0' }}>
                   <Text dir={dir} style={{ ...small, margin: 0 }}>{r.label}</Text>
@@ -67,7 +82,7 @@ export function EmailLayout(props: {
           )}
           {props.cta && (
             <Section dir={dir} style={{ margin: '8px 0 20px', textAlign: align }}>
-              <Button href={props.cta.href} style={{ backgroundColor: INK, borderRadius: '10px', boxSizing: 'border-box', color: '#ffffff', display: 'inline-block', fontSize: '16px', fontWeight: ar ? 500 : 600, padding: '14px 22px', textDecoration: 'none' }}>
+              <Button href={props.cta.href} style={{ backgroundColor: INK, borderRadius: '999px', boxSizing: 'border-box', color: PAPER, display: 'inline-block', fontSize: '16px', fontWeight: ar ? 500 : 600, padding: '14px 26px', textDecoration: 'none' }}>
                 {props.cta.label}
               </Button>
               {props.linkFallback && (

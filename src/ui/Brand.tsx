@@ -21,13 +21,13 @@ export function BrandWordmark({ className = '' }: { className?: string }) {
 }
 
 /** Symbol and word together. `name` is the site's name from the dictionary (read aloud; the pictures are silent). */
-export function BrandLockup({ name, size = 'md', onDark = false, className = '' }: { name: string; size?: 'sm' | 'md' | 'lg'; onDark?: boolean; className?: string }) {
-  const s = size === 'lg' ? ['h-12', 'h-8', 'gap-3'] : size === 'sm' ? ['h-7', 'h-[1.05rem]', 'gap-1.5'] : ['h-9', 'h-[1.45rem]', 'gap-2']
+export function BrandLockup({ name, size = 'md', onDark = false, className = '', wordClass = '' }: { name: string; size?: 'sm' | 'md' | 'lg'; onDark?: boolean; className?: string; /** Extra classes for the word alone (the header hides it on the very narrowest phones). */ wordClass?: string }) {
+  const s = size === 'lg' ? ['h-12', 'h-8', 'gap-3'] : size === 'sm' ? ['h-6', 'h-[0.95rem]', 'gap-1.5'] : ['h-9', 'h-[1.45rem]', 'gap-2']
   return (
     <span className={`inline-flex items-center ${s[2]} ${className}`} data-brand="">
       <BrandSymbol className={`${s[0]} w-auto shrink-0`} onDark={onDark} />
       {/* The word sits a touch low so its x-height centres on the symbol, not its box. */}
-      <BrandWordmark className={`${s[1]} w-auto shrink-0 translate-y-[6%]`} />
+      <BrandWordmark className={`${s[1]} w-auto shrink-0 translate-y-[6%] ${wordClass}`} />
       <bdi className="sr-only">{name}</bdi>
     </span>
   )

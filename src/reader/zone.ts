@@ -80,8 +80,9 @@ export type ZoneLayout = {
   overflow: boolean
   /** The smallest size this page was allowed to use. */
   minFont: number
-  /** The page layout in use (src/reader/layouts.ts). Absent: the classic band or column above. */
-  layout?: 'band' | 'wave' | 'corner' | 'split' | 'wrap'
+  /** The page layout in use (src/reader/layouts.ts). Absent: the classic band or column above. "type": a page with
+   *  no picture yet, set as a typographic page (src/reader/typeset.ts). */
+  layout?: 'band' | 'wave' | 'corner' | 'split' | 'wrap' | 'type'
   /**
    * The lines of a designed layout, each in its own place (page CSS px; the words start at the reading side of the
    * line's box). When present, the page is drawn from these and `box` is the rectangle around them all.

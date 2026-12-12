@@ -9,6 +9,7 @@ import { CurlEngine } from '@/reader/curl/engine'
 import { stageFor, type Stage } from '@/reader/layout'
 import { IDLE, listenStep, type ListenEvent, type ListenState } from '@/reader/listen'
 import { layoutPage } from '@/reader/layouts'
+import { layoutTypeset } from '@/reader/typeset'
 import { scriptOf, TEXT_SCALES } from '@/reader/zone'
 import { IconArrow, IconAutoFlip, IconClose, IconPause, IconPlay, IconTextLarger, IconTextSmaller } from '@/features/family/icons'
 import { usePrefs, useReducedMotion } from '@/features/family/prefs'
@@ -16,6 +17,8 @@ import { FullscreenButton } from '@/features/classroom/Classroom'
 import { clearMeasures, measureIn, paintPage, PAPER_RGB, type PaintSpec } from './paint'
 import { bookFontReady } from '@/ui/fonts'
 import { PageView, type PageModel } from './PageView'
+import { TypeMedallion } from './TypePage'
+import { typeLookOf } from './typelook'
 import { useVoice } from './useVoice'
 import './reader.css'
 
@@ -109,23 +112,32 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   const layouts = useMemo(() => {
     if (!stage) return []
     const measure = (text: string, px: number) => measureIn(lang, text, px)
-    return content.pages.map((p) =>
-      layoutPage({ pageW: stage.pageW, pageH: stage.pageH, zone: p.zone, design: p.design, pageNo: p.pageNo, rtl, group, scale: prefs.textScale, script: scriptOf(lang), text: p.display, measure, classroom }),
-    )
+    return content.pages.map((p, i) => {
+      const input = { pageW: stage.pageW, pageH: stage.pageH, zone: p.zone, rtl, group, scale: prefs.textScale, script: scriptOf(lang), text: p.display, measure, classroom }
+      // A page with no picture yet is a typographic page (src/reader/typeset.ts): the words are the page.
+      return p.pictureUrl ? layoutPage({ ...input, design: p.design, pageNo: p.pageNo }) : layoutTypeset({ ...input, first: i === 0 })
+    })
   }, [stage, content.pages, rtl, group, prefs.textScale, lang, classroom, fontsLoaded])
 
   const credit = content.credit === 'author' ? dict.stories.doors.authorCredit : dict.stories.doors.storyCredit
   const lastPicture = [...content.pages].reverse().find((p) => p.pictureUrl)?.pictureUrl ?? null
   // No recording yet: said once, on the cover, never as a pill under every page (panel 9 Dec, finding 9).
   const voiceSoonNote = !content.pages.some((p) => p.readAlong) && !import.meta.env.DEV ? dict.stories.doors.noRecording : undefined
+  // The book's own colour and motif (the same as its cover on the shelf), for its pages without a picture.
+  const look = useMemo(() => typeLookOf(content.id), [content.id])
+  // Said once, on the cover, and only while it is true: no page of this book has its picture yet.
+  const picturesSoonNote = content.pages.length && content.pages.every((p) => !p.pictureUrl) ? dict.stories.doors.noPictures : undefined
   const models: PageModel[] = useMemo(() => pages.map((p): PageModel => {
     if (p.kind === 'story') {
       const sp = content.pages[p.i]!
-      return { kind: 'story', pageNo: sp.pageNo, text: sp.display, picture: sp.pictureUrl, layout: layouts[p.i]! }
+      return { kind: 'story', pageNo: sp.pageNo, text: sp.display, picture: sp.pictureUrl, layout: layouts[p.i]!, type: sp.pictureUrl ? undefined : look, first: p.i === 0 }
     }
-    if (p.kind === 'title') return { kind: 'title', title: content.title, credit, picture: content.pages[0]?.pictureUrl ?? null, note: voiceSoonNote }
-    return p
-  }), [pages, content, layouts, credit, voiceSoonNote])
+    if (p.kind === 'title') {
+      const picture = content.pages[0]?.pictureUrl ?? null
+      return { kind: 'title', title: content.title, credit, picture, note: voiceSoonNote, type: picture ? undefined : look, picturesNote: picturesSoonNote }
+    }
+    return picturesSoonNote ? { ...p, paper: look.paper } : p
+  }), [pages, content, layouts, credit, voiceSoonNote, look, picturesSoonNote])
 
   // ---- pictures: decoded once, for the painted pages --------------------------------------------------------
   const images = useRef(new Map<string, HTMLImageElement>())
@@ -148,10 +160,12 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
 
   const specFor = useCallback((i: number): PaintSpec => {
     const m = models[i]
-    if (!m || m.kind === 'blank') return { kind: 'blank' }
-    if (m.kind === 'end') return { kind: 'end', text: t.theEnd, rtl, lang }
-    if (m.kind === 'title') return { kind: 'title', img: imageFor(m.picture), title: m.title, credit: m.credit, rtl, lang }
-    return { kind: 'story', img: imageFor(m.picture), layout: m.layout, rtl, lang }
+    if (!m) return { kind: 'blank' }
+    if (m.kind === 'blank') return { kind: 'blank', paper: m.paper }
+    if (m.kind === 'end') return { kind: 'end', text: t.theEnd, rtl, lang, paper: m.paper }
+    const type = m.type ? { look: m.type, emblem: imageFor(m.type.emblemUrl) } : undefined
+    if (m.kind === 'title') return { kind: 'title', img: imageFor(m.picture), title: m.title, credit: m.credit, rtl, lang, type }
+    return { kind: 'story', img: imageFor(m.picture), layout: m.layout, rtl, lang, type, first: m.first, pageNo: m.pageNo }
   }, [models, imageFor, rtl, t.theEnd, lang])
   const specRef = useRef(specFor)
   specRef.current = specFor
@@ -537,7 +551,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   const canForward = (aim ?? pos) < positions - 1
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[oklch(0.93_0.005_80)] text-ink" data-testid="reader" data-mode={mode ?? 'loading'} data-position={pos} data-positions={positions}
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#efe6d4] text-ink" data-testid="reader" data-mode={mode ?? 'loading'} data-position={pos} data-positions={positions}
       data-playing={playing ? 'true' : 'false'} data-autoflip={prefs.autoFlip ? 'on' : 'off'} data-spread={spread ? 'true' : 'false'} data-page-no={pageNo ?? ''} data-classroom={classroom ? 'on' : 'off'}>
       {/* Top bar: close, where we are, text size. */}
       <div className={`flex items-center gap-2 px-2 sm:px-4 ${classroom ? 'min-h-16 py-1' : 'min-h-14'}`}>
@@ -587,6 +601,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
                 // A warm close (panel 9 Dec, finding 9): the last picture in a round frame, "The end", one line, a
                 // clear "Read again", and the door to the activity. The X above is the one way to close the book.
                 <>
+                  {!lastPicture && <TypeMedallion look={look} className="size-28 shadow-[0_10px_24px_-12px_rgb(18_49_58/0.5)] ring-4 ring-white sm:size-36" />}
                   {lastPicture && <img src={lastPicture} alt="" draggable={false} className="size-28 shrink-0 rounded-full object-cover shadow-[0_10px_24px_-12px_rgb(18_49_58/0.6)] ring-4 ring-white sm:size-36" />}
                   <div className="flex flex-col items-center gap-1">
                     <p className="text-3xl font-semibold sm:text-4xl">{t.theEnd}</p>
@@ -611,7 +626,7 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
             }}>{dict.account.errors.retry}</button>
           </div>
         )}
-        {ended && <div className="absolute inset-0 z-10 grid place-items-center bg-[oklch(0.93_0.005_80/0.96)] p-6">{accessEnded}</div>}
+        {ended && <div className="absolute inset-0 z-10 grid place-items-center bg-[#efe6d4]/95 p-6">{accessEnded}</div>}
       </div>
       </div>
 

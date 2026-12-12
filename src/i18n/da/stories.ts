@@ -42,6 +42,7 @@ export default {
     doHint: 'En aktivitet sammen',
     testRecording: 'Testoptagelse: bløde klik, ikke en stemme endnu',
     noRecording: 'Stemmen kommer snart',
+    noPictures: 'Billederne kommer snart',
     noFilm: 'Filmen kommer snart',
     noActivity: 'Denne historie har ingen aktivitet.',
     soonTitle: 'På vej',

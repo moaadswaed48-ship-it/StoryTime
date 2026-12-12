@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react'
 import type { StorySummary } from '@/data/types'
-import { hashString } from '@/lib/seeded'
 import { emblemMask } from '@/library/emblems'
 import { mix } from '@/library/engine'
-import type { Emblem, ShelfBook } from '@/library/types'
+import { coverDiscColour, coverGround, coverTint } from '@/features/reader/typelook'
+import { motifOf } from '@/library/motifs'
+import type { ShelfBook } from '@/library/types'
 import { IconLock } from './icons'
 
 /**
@@ -14,36 +15,36 @@ import { IconLock } from './icons'
  * the title is real text right beside it there. Nothing on it says "no cover": it is the book's cover until a
  * painted one replaces it.
  */
-/** The cast's own colours (src/cast/cast.ts, approved 30 Nov): Sami, Lulu, Noor, Adam, Sari, Maya, Omar, Layla, Hala, Dana. */
-const CAST_COLOURS = ['#f0b63c', '#e8705a', '#3f9a8f', '#5a79c4', '#d4a03a', '#7b3a5e', '#4f8a5c', '#5f9a8c', '#c25a36', '#e48a9e']
-const PAPER = '#fff6e6'
 const INK = '#12313a'
-const EMBLEMS: Emblem[] = ['sun', 'moon', 'drop', 'flower', 'seed', 'rainbow', 'shell', 'book', 'lantern', 'starfish', 'olive', 'clock']
 
+/** The book's colours and motif for the shelf and its cover: the story's own (src/library/motifs.ts). */
 export function shelfBookOf(s: Pick<StorySummary, 'id'>): ShelfBook {
-  const h = hashString(s.id)
-  const colour = CAST_COLOURS[h % CAST_COLOURS.length]!
-  // cloth: the spine and the back on the shelf (the cast colour, a little deeper); foil: the cover's warm ground.
-  return { id: s.id, ready: true, palette: { cloth: mix(colour, '#1d2a2e', 0.12), ink: INK, foil: mix(colour, PAPER, 0.8) }, emblem: EMBLEMS[(h >>> 4) % EMBLEMS.length]! }
+  const { emblem, colour } = motifOf(s.id)
+  // cloth: the spine and the back on the shelf (the story's colour, a little deeper); foil: the cover's ground.
+  return { id: s.id, ready: true, palette: { cloth: mix(colour, '#1d2a2e', 0.12), ink: INK, foil: coverGround(colour) }, emblem }
 }
 
 export function Cover({ story, locked, className = '', style }: { story: Pick<StorySummary, 'id' | 'coverUrl'> & { title?: string }; locked?: boolean; className?: string; style?: CSSProperties }) {
   const b = shelfBookOf(story)
+  const { colour } = motifOf(story.id)
   const mask = emblemMask(b.emblem)
-  const motif = mix(b.palette.cloth, PAPER, 0.25)
+  const masked = { background: coverTint(colour), maskImage: mask, WebkitMaskImage: mask, maskSize: 'contain', WebkitMaskSize: 'contain', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskPosition: 'center', WebkitMaskPosition: 'center' } as CSSProperties
   return (
     <span className={`@container relative block overflow-hidden rounded-[6px] shadow-[0_1px_2px_rgb(0_0_0/0.14),0_8px_20px_-10px_rgb(18_49_58/0.4)] ${className}`} style={{ background: b.palette.foil, ...style }} aria-hidden="true">
       {story.coverUrl ? (
         <img src={story.coverUrl} alt="" draggable={false} className="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
       ) : (
+        // The same designed cover as the book's own first page in the reader (features/reader/TypePage.tsx): a fine
+        // frame, the story's motif on a disc of light, the title under it. On a board too small for the title at
+        // 14 px (list rows, "continue"), the motif alone, in the middle: the title is real text beside it there.
         <span className="absolute inset-0" data-testid="cover-designed">
-          {/* A warm glow from the top corner, then the emblem, large and soft, running off the board. */}
-          <span className="absolute inset-0" style={{ background: `radial-gradient(120% 70% at 85% 0%, ${mix(PAPER, '#ffffff', 0.5)}cc, transparent 60%)` }} />
-          <span className="absolute -end-[18%] bottom-[-14%] aspect-square w-[92%] opacity-55" style={{ background: motif, maskImage: mask, WebkitMaskImage: mask, maskSize: 'contain', WebkitMaskSize: 'contain', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat' } as CSSProperties} />
-          <span className="absolute start-[10%] top-[9%] h-[3px] w-[22%] rounded-full" style={{ background: b.palette.cloth }} />
+          <span className="absolute inset-[5%] rounded-[4px] border opacity-40 @[6.5rem]:rounded-[7px]" style={{ borderColor: coverTint(colour) }} />
+          <span className="absolute start-1/2 top-1/2 grid aspect-square w-[58%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full @[6.5rem]:top-[13%] @[6.5rem]:w-[50%] @[6.5rem]:translate-y-0 rtl:translate-x-1/2" style={{ background: coverDiscColour(colour) }}>
+            <span className="size-[60%]" style={masked} />
+          </span>
           {story.title && (
-            <span className="absolute inset-x-[10%] top-[15%] hidden font-semibold text-balance @[6.5rem]:line-clamp-4 @[6.5rem]:block"
-              style={{ color: INK, fontSize: 'clamp(14px, 13cqi, 26px)', lineHeight: 1.22 }}>
+            <span className="absolute inset-x-[11%] top-[55%] hidden text-center font-semibold text-balance @[6.5rem]:line-clamp-3 @[6.5rem]:block"
+              style={{ color: INK, fontSize: 'clamp(14px, 11cqi, 24px)', lineHeight: 1.22 }}>
               {story.title}
             </span>
           )}

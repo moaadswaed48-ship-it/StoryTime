@@ -45,18 +45,20 @@
 }
 
 /* ── type ─────────────────────────────────────────────────────────────── */
+/* Titles in the book face (Literata, 12 Dec): 600 is its heaviest weight here; a serif needs a little more line
+   height and less tightening than the old system sans. */
 .lp-h1 {
   font-size: clamp(2.25rem, 9.4vw, 4.6rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 .lp-h2 {
   font-size: clamp(1.85rem, 6.2vw, 3.1rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.014em;
   text-wrap: balance;
 }
 .lp-h3 {

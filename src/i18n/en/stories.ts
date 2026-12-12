@@ -42,6 +42,7 @@ export default {
     doHint: 'An activity together',
     testRecording: 'Test recording: soft ticks, not a voice yet',
     noRecording: 'Voice coming soon',
+    noPictures: 'Pictures on the way',
     noFilm: 'Film coming soon',
     noActivity: 'This story has no activity.',
     soonTitle: 'On the way',

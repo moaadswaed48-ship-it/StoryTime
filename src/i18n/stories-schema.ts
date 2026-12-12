@@ -47,6 +47,8 @@ export type StoriesDict = {
     doHint: string
     testRecording: string
     noRecording: string
+    /** On the cover of a book whose pictures are not drawn yet: said once, there only. */
+    noPictures: string
     noFilm: string
     noActivity: string
     /** The one "on the way" card of a storybook page (panel 9 Dec, finding 3). */
