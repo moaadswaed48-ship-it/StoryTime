@@ -59,7 +59,8 @@ export default function CheckoutDone() {
     return () => void (alive = false)
   }, [orderId])
 
-  if (error) return <Notice tone="error">{errorText(dict, error)}</Notice>
+  // Nothing to show (an old link, no purchase in this browser): say so, and offer the way on.
+  if (error) return <Notice tone="error" action={<ButtonLink to={localPath(lang, 'app/library')}>{dict.commerce.checkout.toLibrary}</ButtonLink>}>{errorText(dict, error)}</Notice>
   // A pass that waits for the current one to end is booked, not active yet.
   const queued = !!pass && !!now && new Date(pass.startsAt).getTime() > new Date(now).getTime() + 60_000
   return (

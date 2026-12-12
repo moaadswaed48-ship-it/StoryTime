@@ -34,25 +34,27 @@ export function SiteHeader({ variant = 'public' }: { variant?: 'public' | 'app' 
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">
         {t.skipToContent}
       </a>
-      <div className="mx-auto flex min-h-14 max-w-5xl items-center gap-2 px-4 sm:min-h-16 sm:gap-4">
+      <div className="mx-auto flex min-h-14 max-w-5xl items-center gap-0.5 px-2.5 min-[400px]:gap-2 min-[400px]:px-4 sm:min-h-16 sm:gap-4">
         <Link to={localPath(lang, variant === 'app' ? 'app/library' : '')} className="me-auto inline-flex min-h-11 shrink-0 items-center rounded-control transition-opacity duration-200 ease-out active:opacity-70 motion-reduce:transition-none" data-testid="brand">
           {/* On a narrow phone beside the language menu and two buttons, the mark is a size smaller. */}
-          <BrandLockup name={t.siteName} size="sm" className="min-[400px]:hidden" />
-          <BrandLockup name={t.siteName} className="max-[399.98px]:hidden" />
+          <BrandLockup name={t.siteName} size="sm" className="min-[440px]:hidden" wordClass={variant === 'public' && !signedIn ? 'max-[349.98px]:hidden' : ''} />
+          <BrandLockup name={t.siteName} className="max-[439.98px]:hidden" />
         </Link>
         {variant === 'app' ? (
           <AppMenu className="max-sm:hidden" />
         ) : (
           <>
-            <LanguageMenu />
+            {/* A visitor's row holds four things; on a phone the language button is its globe alone (the name is
+                still read out, and the open menu lists the four languages by name). */}
+            <LanguageMenu compact={!signedIn} />
             {signedIn ? (
               <Link to={localPath(lang, 'app/library')} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-ink px-4 font-medium text-paper" data-testid="header-library">
                 {t.nav.myLibrary}
               </Link>
             ) : (
               <nav aria-label={t.menu} className="flex shrink-0 items-center gap-1" data-testid="public-menu">
-                <Link to={localPath(lang, 'sign-in')} className="inline-flex min-h-11 items-center rounded-full px-2.5 font-medium hover:bg-sun-soft/60 sm:px-4">{t.nav.signInShort}</Link>
-                <Link to={localPath(lang, 'sign-up')} className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 font-medium text-paper">{t.nav.startTrial}</Link>
+                <Link to={localPath(lang, 'sign-in')} className="inline-flex min-h-11 items-center rounded-full px-2 font-medium whitespace-nowrap hover:bg-sun-soft/60 min-[400px]:px-2.5 sm:px-4">{t.nav.signInShort}</Link>
+                <Link to={localPath(lang, 'sign-up')} className="inline-flex min-h-11 items-center rounded-full bg-ink px-3 font-medium whitespace-nowrap text-paper min-[400px]:px-4">{t.nav.startTrial}</Link>
               </nav>
             )}
           </>
@@ -142,7 +144,7 @@ export function AppTabBar() {
  * The one language control of a public page: a button with the current language that opens the four, each in its
  * own name. Opens on tap (never on hover), closes on choosing, on Escape or on a tap elsewhere.
  */
-export function LanguageMenu() {
+export function LanguageMenu({ compact = false }: { compact?: boolean }) {
   const { lang, dict } = useLang()
   const { pathname, search } = useLocation()
   const [open, setOpen] = useState(false)
@@ -162,10 +164,10 @@ export function LanguageMenu() {
   return (
     <div ref={box} className="relative shrink-0" data-testid="language-menu">
       <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 font-medium hover:bg-sun-soft/60 aria-expanded:bg-sun-soft sm:px-3">
-        <IconGlobe className="size-5 shrink-0" />
+        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2.5 font-medium hover:bg-sun-soft/60 aria-expanded:bg-sun-soft sm:px-3">
+        <IconGlobe className={`shrink-0 ${compact ? 'size-6 min-[480px]:size-5' : 'size-5'}`} />
         <span className="sr-only">{dict.common.language}: </span>
-        <span lang={lang}>{ENDONYM[lang]}</span>
+        <span lang={lang} className={compact ? 'max-[479.98px]:sr-only' : ''}>{ENDONYM[lang]}</span>
       </button>
       <nav id={listId} aria-label={dict.common.language} hidden={!open}
         className="absolute end-0 top-full z-50 mt-2 w-48 rounded-[1.25rem] bg-surface p-2 shadow-[0_18px_40px_-18px_rgb(18_49_58/0.45)] ring-1 ring-ink/10">

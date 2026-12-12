@@ -91,7 +91,7 @@ export function PasswordField({ label, hint, error, showLabel, hideLabel, streng
           aria-describedby={[hintId, strId, errId].filter(Boolean).join(' ') || undefined}
           className={`min-h-12 min-w-0 flex-1 rounded-control border bg-surface px-4 text-base rtl:text-right ${error ? 'border-red-700' : 'border-ink/35'}`}
         />
-        <button type="button" onClick={() => setShown((v) => !v)} aria-pressed={shown} aria-controls={id} className="min-h-12 shrink-0 rounded-control border border-ink/35 bg-surface px-3 text-sm">
+        <button type="button" onClick={() => setShown((v) => !v)} aria-pressed={shown} aria-controls={id} className="min-h-12 shrink-0 rounded-full bg-surface px-4 text-sm font-medium ring-1 ring-ink/25 hover:bg-sun-soft/60">
           {shown ? hideLabel : showLabel}
         </button>
       </div>
@@ -181,7 +181,7 @@ const TONE: Record<Tone, string> = {
 /** A message card. Errors and confirmations are announced (role alert / status). */
 export function Notice({ tone = 'info', title, children, action, className = '' }: { tone?: Tone; title?: string; children?: ReactNode; action?: ReactNode; className?: string }) {
   return (
-    <div role={tone === 'error' ? 'alert' : 'status'} data-tone={tone} className={`flex flex-col gap-2 rounded-[1.25rem] p-4 sm:p-5 ${TONE[tone]} ${className}`}>
+    <div role={tone === 'error' ? 'alert' : 'status'} data-tone={tone} className={`flex flex-col gap-2 rounded-card p-4 sm:p-5 ${TONE[tone]} ${className}`}>
       {title && <p className="font-semibold">{title}</p>}
       {children && <div className="flex flex-col gap-2">{children}</div>}
       {action && <div className="flex flex-wrap gap-2 pt-1">{action}</div>}

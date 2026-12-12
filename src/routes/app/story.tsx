@@ -130,7 +130,7 @@ export default function Storybook() {
             <p className="font-semibold">{t.hintTitle}</p>
             <p className="text-ink-muted">{t.hintLead}</p>
           </div>
-          <Button variant="secondary" onClick={() => setPrefs({ hintSeen: true })}>{t.hintDismiss}</Button>
+          <Button variant="secondary" className="shrink-0 whitespace-nowrap" onClick={() => setPrefs({ hintSeen: true })}>{t.hintDismiss}</Button>
         </div>
       )}
 
