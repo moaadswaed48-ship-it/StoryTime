@@ -138,6 +138,20 @@ Not installed: the `resend` SDK. The Resend transport (`src/emails/send.ts`) cal
 |---|---|---|---|
 | `@fontsource/noto-naskh-arabic` | 5.3.0 (published July 2026) | Noto Naskh Arabic for every Arabic word on the site, self-hosted (no request to Google when a visitor opens a page) | Packed with `npm pack` and read before installing. Licence OFL-1.1 (font, `LICENSE` in the package); package metadata OFL-1.1. Contents: 30 CSS files, 40 font files (`woff`, `woff2`), 3 JSON, 2 SCSS, 1 empty type file (`export {}`), README and CHANGELOG. **No JavaScript at all, no install or postinstall scripts, no dependencies.** Every `url()` in the CSS points to a file inside the package (`./files/...`); the only web address anywhere is a GitHub issue link inside an SCSS `@warn` message (not used). Installed with `--save-exact --ignore-scripts`. We import only `arabic-400.css`, `arabic-500.css` and `arabic-600.css` (Arabic letters only, about 53 to 57 KB each as `woff2`); the Latin, math and symbol subsets and the 700 weight are never loaded. |
 
+## Hebrew and Latin fonts: `@fontsource/noto-serif-hebrew`, `@fontsource/literata` (read 12 Dec 2026)
+
+The type family chosen on 12 Dec 2026 so the three scripts read as one bookish family beside Noto Naskh Arabic.
+
+| Package | Version (pinned) | Why | What was checked |
+|---|---|---|---|
+| `@fontsource/literata` | 5.3.0 (published 19 July 2026; 5.3.1 of 6 Dec 2026 is under two weeks old, and its font files are byte-for-byte the same) | Literata, a book face made for long reading (Google's Play Books face), for every English and Danish word, and for Western digits inside Arabic and Hebrew text. Self-hosted: no request to Google. | Packed with `npm pack` and read before installing. Licence OFL-1.1 (`LICENSE` in the package: "Copyright 2017 The Literata Project Authors"); package metadata OFL-1.1. Contents: 143 CSS files, 224 font files (`woff`, `woff2`), 3 JSON, 2 SCSS, 1 empty type file (`export {}`), README, CHANGELOG. **No JavaScript at all, no install or postinstall scripts, no dependencies.** Every `url()` in the CSS points to a file inside the package (`./files/...`); the only web addresses are the project and licence links in the README and metadata and a GitHub issue link inside an SCSS `@warn` (not used). Every `@font-face` has `font-display: swap`. Installed with `--save-exact --ignore-scripts`. We import only `latin-400.css`, `latin-500.css`, `latin-600.css` (Latin letters, about 20 to 22 KB each as `woff2`); the Cyrillic, Greek, Vietnamese and extended-Latin subsets, the italics and the other weights are never loaded. |
+| `@fontsource/noto-serif-hebrew` | 5.3.0 (published 19 July 2026; same note on 5.3.1) | Noto Serif Hebrew for every Hebrew word, self-hosted | Same checks, same result: licence OFL-1.1 (the Noto Project Authors), 40 CSS files, 54 font files, 3 JSON, 2 SCSS, 1 empty type file; **no JavaScript, no scripts, no dependencies**, every `url()` inside the package, `font-display: swap`. We import only `hebrew-400.css`, `hebrew-500.css`, `hebrew-600.css` (Hebrew letters and points and the shekel sign, about 8 KB each). |
+
+- **The word-mark's outline** was taken from `literata-latin-600-normal.woff2` with `fonttools` 4.55.3 and `brotli` 1.1.0,
+  installed in a scratch Python virtualenv outside the project (`scripts/brand/wordmark.py`): a one-off drawing tool,
+  not a dependency, nothing of it ships. OFL-1.1 allows using the outlines in a logo.
+- **Preload:** each language's pages preload one file only, the 600 weight of its own script (`src/root.tsx`).
+
 ## Lemo-Opuscar film-style library (read 25 Nov 2026, trial only, not installed in the project)
 
 **What it is:** github.com/lemomo-ai/lemo-opuscar, commit `8ca0dd805e214bcc1d30714cd5b9d21cc02a454b` (version 2.0.0). A library of 99 film styles for coding agents: each style has a `STYLE.md` and a demo film drawn in code (canvas, WebGL/three.js), rendered by a headless browser and muxed with ffmpeg, with music from sample libraries or code synthesis. Cloned into the session scratch folder, never into this repository.
