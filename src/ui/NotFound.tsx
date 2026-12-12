@@ -3,6 +3,7 @@ import { useSession } from '@/features/account/session'
 import { dirOf, ENDONYM, LANGS } from '@/i18n/config'
 import { useLang } from '@/i18n/use-dict'
 import { localPath } from '@/seo/paths'
+import { BrandLockup, BrandSymbol } from './Brand'
 import { PageTitle, Shell } from './Shell'
 
 /**
@@ -31,11 +32,10 @@ export function NotFoundContent() {
   const signedIn = useSession().status === 'signed-in'
   return (
     <div data-testid="not-found" className="mx-auto flex max-w-xl flex-col items-center gap-2 py-6 text-center">
-      <svg viewBox="0 0 120 90" aria-hidden="true" className="mb-2 w-32 text-sun">
-        <path d="M10 70c18-4 30-4 50 4 20-8 32-8 50-4V22c-18-4-30-4-50 4-20-8-32-8-50-4Z" fill="var(--color-sun-soft)" stroke="var(--color-ink)" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M60 26v48" stroke="var(--color-ink)" strokeWidth="3" />
-        <circle cx="92" cy="14" r="8" fill="currentColor" />
-      </svg>
+      {/* The brand's own book and light, large and quiet, on a soft disc of the page's golden colour. */}
+      <span className="mb-3 grid size-36 place-items-center rounded-full bg-sun-soft/70 [--brand-gap:#fde9bd]" aria-hidden="true">
+        <BrandSymbol className="size-24" />
+      </span>
       <PageTitle title={t.notFound} lead={t.notFoundLead} />
       <ul className="-mt-4 flex flex-wrap justify-center gap-3">
         {signedIn && (
@@ -62,11 +62,12 @@ export function NoLanguageNotFound() {
       {/* No route meta here; the working name is the same in every language (as on the language picker). */}
       <title>404 · StoryTime</title>
       <div className="flex flex-col items-center gap-6">
-        <h1 className="text-6xl font-semibold tabular-nums text-ink-muted">404</h1>
+        <BrandLockup name="StoryTime" size="lg" className="[--brand-gap:#fff6e6]" />
+        <h1 className="text-5xl font-semibold tabular-nums text-ink-muted">404</h1>
         <ul className="flex flex-wrap justify-center gap-2">
           {LANGS.map((l) => (
             <li key={l}>
-              <Link to={localPath(l)} lang={l} dir={dirOf(l)} hrefLang={l} className="inline-flex min-h-12 items-center rounded-control border border-ink px-5 text-lg">{ENDONYM[l]}</Link>
+              <Link to={localPath(l)} lang={l} dir={dirOf(l)} hrefLang={l} className="inline-flex min-h-12 items-center rounded-full bg-surface px-6 text-lg font-medium shadow-soft transition-transform duration-200 ease-out active:scale-[0.97] motion-reduce:transition-none">{ENDONYM[l]}</Link>
             </li>
           ))}
         </ul>

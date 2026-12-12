@@ -1,0 +1,39 @@
+{
+  "name": "StoryTime",
+  "short_name": "StoryTime",
+  "description": "סיפורים לגילאי 2 עד 8 שמלמדים כבוד וטוב לב. לכל סיפור יהיו ספר מאויר, סרט קצר ופעילות משותפת.",
+  "lang": "he",
+  "dir": "rtl",
+  "id": "../he/",
+  "start_url": "../he/app/library/",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#fff6e6",
+  "theme_color": "#fffdf8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -39,12 +39,15 @@ test('every pre-rendered page: lang and dir, one self canonical, the five recipr
     expect(html, local).toContain('<meta name="robots" content="noindex, nofollow"/>')
     expect(html.match(/<title>([^<]+)<\/title>/)?.[1]?.length ?? 0, local).toBeGreaterThan(3)
     if (p !== '/') expect(html, local).toMatch(/<meta name="description" content="[^"]{20,}"/)
-    // Share previews: the page's own title, description and address (no picture until the brand exists).
+    // Share previews: the page's own title, description and address, and the language's share picture.
     if (p !== '/') {
       expect(html, local).toContain(`<meta property="og:url" content="${absoluteUrl(siteOrigin, basePath, local)}"/>`)
       expect(html, local).toMatch(/<meta property="og:title" content="[^"]{5,}"\/>/)
       expect(html, local).toMatch(/<meta property="og:description" content="[^"]{20,}"\/>/)
-      expect(html, local).not.toContain('og:image')
+      const picture = absoluteUrl(siteOrigin, basePath, `/brand/share-${lang}.jpg`)
+      expect(html, local).toContain(`<meta property="og:image" content="${picture}"/>`)
+      expect(html, local).toContain(`<meta name="twitter:image" content="${picture}"/>`)
+      expect(html, local).toContain('<meta name="twitter:card" content="summary_large_image"/>')
     }
   }
 })

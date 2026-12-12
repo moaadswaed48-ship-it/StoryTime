@@ -1,0 +1,39 @@
+{
+  "name": "StoryTime",
+  "short_name": "StoryTime",
+  "description": "حكايات للأطفال من عمر سنتين إلى 8 سنوات تعلّم الاحترام واللطف، وسيكون لكلّ حكاية كتاب مصوَّر وفيلم قصير ونشاط مشترك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "../ar/",
+  "start_url": "../ar/app/library/",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#fff6e6",
+  "theme_color": "#fffdf8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

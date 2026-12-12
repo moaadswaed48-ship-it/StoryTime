@@ -71,11 +71,13 @@
 }
 
 .rcpt__mono { font-family: var(--rcpt-mono); font-variant-numeric: tabular-nums; }
+/* The brand mark heads the slip; the line of the book's spine takes the slip's own paper colour. */
 .rcpt__brand {
-  margin: 0;
-  text-align: center;
-  font: 700 1.35rem/1.2 var(--rcpt-mono);
-  letter-spacing: 0.14em;
+  --brand-gap: var(--rcpt-paper);
+  display: flex;
+  justify-content: center;
+  margin: 0 0 0.35rem;
+  color: var(--rcpt-ink);
 }
 .rcpt__heading { margin: 0.15rem 0 0; text-align: center; font-weight: 600; }
 .rcpt__seller { margin: 0.5rem 0 0; text-align: center; font-size: 0.875rem; color: var(--rcpt-muted); }

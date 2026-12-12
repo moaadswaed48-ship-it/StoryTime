@@ -14,7 +14,7 @@ import { IconArrow, IconAutoFlip, IconClose, IconPause, IconPlay, IconTextLarger
 import { usePrefs, useReducedMotion } from '@/features/family/prefs'
 import { FullscreenButton } from '@/features/classroom/Classroom'
 import { clearMeasures, measureIn, paintPage, PAPER_RGB, type PaintSpec } from './paint'
-import { arabicFontReady } from '@/ui/fonts'
+import { bookFontReady } from '@/ui/fonts'
 import { PageView, type PageModel } from './PageView'
 import { useVoice } from './useVoice'
 import './reader.css'
@@ -90,13 +90,13 @@ export function Reader({ content, group, startPage, listen, closeTo, onPage, acc
   // page leaving: a child who presses Forward on the title page can press Back at once.
   const [aim, setAim] = useState<number | null>(null)
 
-  // An Arabic book is set in Noto Naskh Arabic (owner, 4 Dec): once its faces have loaded, the lines are measured
-  // again in it (until then they were measured in a stand-in font, and the painted pages are redrawn).
+  // A book is set in its language's own face (Literata, Noto Serif Hebrew, Noto Naskh Arabic): once the faces have
+  // loaded, the lines are measured again in them (until then they were measured in a stand-in font), and the
+  // painted pages are redrawn.
   const [fontsLoaded, setFontsLoaded] = useState(0)
   useEffect(() => {
-    if (lang !== 'ar') return
     let live = true
-    void arabicFontReady().then(() => {
+    void bookFontReady(lang).then(() => {
       if (!live) return
       clearMeasures()
       setFontsLoaded((n) => n + 1)

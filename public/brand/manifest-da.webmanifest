@@ -1,0 +1,39 @@
+{
+  "name": "StoryTime",
+  "short_name": "StoryTime",
+  "description": "Historier til børn på 2 til 8 år om respekt og venlighed. Hver historie får en billedbog, en kort film og en aktivitet, I laver sammen.",
+  "lang": "da",
+  "dir": "ltr",
+  "id": "../da/",
+  "start_url": "../da/app/library/",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#fff6e6",
+  "theme_color": "#fffdf8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

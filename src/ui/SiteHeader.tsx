@@ -6,6 +6,7 @@ import { ENDONYM, LANGS, dirOf } from '@/i18n/config'
 import { useLang } from '@/i18n/use-dict'
 import { localPath } from '@/seo/paths'
 import { TestModeBanner } from './Banners'
+import { BrandLockup } from './Brand'
 
 /**
  * The site's two headers (panel 9 Dec, finding 2: the landing and the app were mixed, and the chrome took a third
@@ -34,8 +35,10 @@ export function SiteHeader({ variant = 'public' }: { variant?: 'public' | 'app' 
         {t.skipToContent}
       </a>
       <div className="mx-auto flex min-h-14 max-w-5xl items-center gap-2 px-4 sm:min-h-16 sm:gap-4">
-        <Link to={localPath(lang, variant === 'app' ? 'app/library' : '')} className="me-auto inline-flex min-h-11 shrink-0 items-center rounded-control text-lg font-semibold tracking-tight" data-testid="brand">
-          <bdi>{t.siteName}</bdi>
+        <Link to={localPath(lang, variant === 'app' ? 'app/library' : '')} className="me-auto inline-flex min-h-11 shrink-0 items-center rounded-control transition-opacity duration-200 ease-out active:opacity-70 motion-reduce:transition-none" data-testid="brand">
+          {/* On a narrow phone beside the language menu and two buttons, the mark is a size smaller. */}
+          <BrandLockup name={t.siteName} size="sm" className="min-[400px]:hidden" />
+          <BrandLockup name={t.siteName} className="max-[399.98px]:hidden" />
         </Link>
         {variant === 'app' ? (
           <AppMenu className="max-sm:hidden" />
