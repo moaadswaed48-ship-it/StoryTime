@@ -104,10 +104,10 @@
   border-radius: 0.35rem;
   background: var(--rcpt-sun-soft);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .rcpt__total dt { color: var(--rcpt-ink); }
-.rcpt__total dd { font-weight: 700; }
+.rcpt__total dd { font-weight: 600; }
 .rcpt__foot { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.9rem; }
 .rcpt__qr { flex: none; width: 4.25rem; height: 4.25rem; color: var(--rcpt-ink); }
 .rcpt__thanks { margin: 0; font-weight: 600; }

@@ -1,0 +1,208 @@
+{
+ "ar": {
+  "links": {
+   "icon": "/StoryTime/next/brand/favicon.svg",
+   "png": "/StoryTime/next/brand/favicon-32.png",
+   "apple": "/StoryTime/next/brand/apple-touch-icon.png",
+   "manifest": "/StoryTime/next/brand/manifest-ar.webmanifest",
+   "share": "https://moaadswaed48-ship-it.github.io/StoryTime/next/brand/share-ar.jpg",
+   "card": "summary_large_image"
+  },
+  "status": {
+   "icon": 200,
+   "png": 200,
+   "apple": 200,
+   "manifest": 200,
+   "share": 200
+  },
+  "icons": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "manifest": {
+   "name": "StoryTime",
+   "lang": "ar",
+   "dir": "rtl",
+   "start_url": "../ar/app/library/"
+  },
+  "h1": {
+   "family": "\"Noto Naskh Arabic\"",
+   "weight": "600"
+  },
+  "loaded": [
+   "Noto Naskh Arabic 400",
+   "Noto Naskh Arabic 500",
+   "Noto Naskh Arabic 600",
+   "Literata 400",
+   "Literata 500",
+   "Literata 600"
+  ],
+  "mark": true,
+  "sideways": 0,
+  "book": {
+   "layout": "type",
+   "overflow": "false",
+   "font": "27.612",
+   "family": "\"Noto Naskh Arabic\"",
+   "paper": true,
+   "placeholder": 0,
+   "noteOnPage": 0
+  },
+  "errors": []
+ },
+ "en": {
+  "links": {
+   "icon": "/StoryTime/next/brand/favicon.svg",
+   "png": "/StoryTime/next/brand/favicon-32.png",
+   "apple": "/StoryTime/next/brand/apple-touch-icon.png",
+   "manifest": "/StoryTime/next/brand/manifest-en.webmanifest",
+   "share": "https://moaadswaed48-ship-it.github.io/StoryTime/next/brand/share-en.jpg",
+   "card": "summary_large_image"
+  },
+  "status": {
+   "icon": 200,
+   "png": 200,
+   "apple": 200,
+   "manifest": 200,
+   "share": 200
+  },
+  "icons": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "manifest": {
+   "name": "StoryTime",
+   "lang": "en",
+   "dir": "ltr",
+   "start_url": "../en/app/library/"
+  },
+  "h1": {
+   "family": "Literata",
+   "weight": "600"
+  },
+  "loaded": [
+   "Literata 400",
+   "Literata 500",
+   "Literata 600"
+  ],
+  "mark": true,
+  "sideways": 0,
+  "book": {
+   "layout": "type",
+   "overflow": "false",
+   "font": "27.612",
+   "family": "Literata",
+   "paper": true,
+   "placeholder": 0,
+   "noteOnPage": 0
+  },
+  "errors": []
+ },
+ "he": {
+  "links": {
+   "icon": "/StoryTime/next/brand/favicon.svg",
+   "png": "/StoryTime/next/brand/favicon-32.png",
+   "apple": "/StoryTime/next/brand/apple-touch-icon.png",
+   "manifest": "/StoryTime/next/brand/manifest-he.webmanifest",
+   "share": "https://moaadswaed48-ship-it.github.io/StoryTime/next/brand/share-he.jpg",
+   "card": "summary_large_image"
+  },
+  "status": {
+   "icon": 200,
+   "png": 200,
+   "apple": 200,
+   "manifest": 200,
+   "share": 200
+  },
+  "icons": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "manifest": {
+   "name": "StoryTime",
+   "lang": "he",
+   "dir": "rtl",
+   "start_url": "../he/app/library/"
+  },
+  "h1": {
+   "family": "\"Noto Serif Hebrew\"",
+   "weight": "700"
+  },
+  "loaded": [
+   "Literata 400",
+   "Literata 500",
+   "Literata 600",
+   "Noto Serif Hebrew 400",
+   "Noto Serif Hebrew 500",
+   "Noto Serif Hebrew 600"
+  ],
+  "mark": true,
+  "sideways": 0,
+  "book": {
+   "layout": "type",
+   "overflow": "false",
+   "font": "27.612",
+   "family": "\"Noto Serif Hebrew\"",
+   "paper": true,
+   "placeholder": 0,
+   "noteOnPage": 0
+  },
+  "errors": []
+ },
+ "da": {
+  "links": {
+   "icon": "/StoryTime/next/brand/favicon.svg",
+   "png": "/StoryTime/next/brand/favicon-32.png",
+   "apple": "/StoryTime/next/brand/apple-touch-icon.png",
+   "manifest": "/StoryTime/next/brand/manifest-da.webmanifest",
+   "share": "https://moaadswaed48-ship-it.github.io/StoryTime/next/brand/share-da.jpg",
+   "card": "summary_large_image"
+  },
+  "status": {
+   "icon": 200,
+   "png": 200,
+   "apple": 200,
+   "manifest": 200,
+   "share": 200
+  },
+  "icons": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "manifest": {
+   "name": "StoryTime",
+   "lang": "da",
+   "dir": "ltr",
+   "start_url": "../da/app/library/"
+  },
+  "h1": {
+   "family": "Literata",
+   "weight": "600"
+  },
+  "loaded": [
+   "Literata 400",
+   "Literata 500",
+   "Literata 600"
+  ],
+  "mark": true,
+  "sideways": 0,
+  "book": {
+   "layout": "type",
+   "overflow": "false",
+   "font": "27.612",
+   "family": "Literata",
+   "paper": true,
+   "placeholder": 0,
+   "noteOnPage": 0
+  },
+  "errors": []
+ }
+}

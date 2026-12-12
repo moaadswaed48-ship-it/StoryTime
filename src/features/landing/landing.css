@@ -63,12 +63,12 @@
 }
 .lp-h3 {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
 }
 .lp :lang(he) :is(.lp-h1, .lp-h2),
 .lp:lang(he) :is(.lp-h1, .lp-h2, .lp-close__title) {
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.24;
 }
 /* Arabic: Noto Naskh Arabic (owner, 4 Dec). Its marks sit high and low, so the big titles get more air; weights are
@@ -111,7 +111,7 @@
   min-height: 3.25rem;
   border-radius: 99px;
   padding-inline: 1.6rem;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--lp-ink);
   color: #fff;
   box-shadow: 0 10px 24px -12px rgb(18 49 58 / 0.7);
@@ -580,7 +580,7 @@
 .lp-sari__acts button {
   min-height: 3rem;
   border-radius: 99px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--lp-cream);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -655,7 +655,7 @@
 }
 .lp-story__title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .lp-story__line {
   flex-basis: 100%;
@@ -712,7 +712,7 @@
   border-radius: 50%;
   background: var(--lp-sun);
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .lp-excerpt {
   margin-block-start: 0.25rem;
@@ -760,7 +760,7 @@
   min-height: 2.4rem;
   border-radius: 99px;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--lp-muted);
   transition: background-color 0.3s ease, color 0.3s ease;
   min-width: 0;
@@ -856,7 +856,7 @@
   }
   .lp-inside.is-live .lp-part__txt .lp-h3 {
     font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
   .lp-inside.is-live .lp-part__n {
@@ -1048,7 +1048,7 @@
   border-radius: 50%;
   background: var(--lp-sun);
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   box-shadow: 0 10px 18px -10px rgb(245 182 63 / 0.9);
 }
 .lp-steplist li:nth-child(2) .lp-steplist__n {
@@ -1083,7 +1083,7 @@
 /* ── 8. ages ──────────────────────────────────────────────────────────── */
 .lp-age dt {
   font-size: 1.9rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -1130,7 +1130,7 @@
 }
 .lp-passes__len {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .lp-passes__price {
   display: flex;
@@ -1321,7 +1321,7 @@
 }
 .lp-close__title {
   font-size: clamp(2rem, 7.5vw, 3.75rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.02em;
   text-wrap: balance;

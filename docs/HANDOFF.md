@@ -1781,6 +1781,35 @@ without pictures are a pleasure to read now, each with its own colour and motif.
   pushed to `claude/friendly-hamilton-dsakt5`), because the launch helper was editing the main folder at the same
   time. Its `node_modules` is a hard-link copy. Remove both with `git worktree remove` when done. After pulling this
   work, run `npm ci` in the main folder (two new font packages).
+- **Checks (12 Dec, in the clean worktree):** typecheck clean; `npm test` 610 passed (54 files; 8 new in
+  `tests/typeset.test.ts`); browser tests `landing`, `reader`, `a11y`, `emails`, `receipt`: 115 passed, 3 skipped;
+  `stage4c`, `launch.spec`, `panel-9dec`, `book-layouts`, `b03-book`, `public`, `states`, `support`, `legal`,
+  `account`: 113 passed, 15 skipped. On the last run of `landing receipt a11y` one test failed once and passed when
+  run again (axe, Danish signed-in screens, desktop: the known "no h1 yet" timing, not a page touched here).
+  Screenshots, all looked at: `qa/out/brand/` (`<lang>-<width>-<page>.jpg` for ar and en at 390, 768 and 1440 px,
+  15 pages each; `header-<lang>-<width>.png` for the four languages at 320 to 1440 px; the text-only book b01:
+  `<lang>-<width>-b01-p{0,1,2,end}.jpg` for ar and en at three widths and `he-390`, `da-390`; `receipt/`).
+  **Lighthouse, mobile, median of 3, on the live preview landing:** ar 94 / 100 / 100, en 98 / 100 / 100,
+  he 98 / 100 / 100, da 98 / 100 / 100 (performance / accessibility / best practices; search reads 66 only because
+  the preview is hidden on purpose): `qa/out/brand/lighthouse-live.json`.
+  **Live** (preview republished from this work; `node scripts/qa/brand-live.mjs <preview address> qa/out/brand/live
+  --langs=ar,en,he,da` at 390 px): the mark is in the header; the icon, PNG icon, home-screen icon, manifest (in the
+  page's language, its four icons) and share picture all answer 200; headlines are set in Noto Naskh Arabic, Noto
+  Serif Hebrew and Literata at 600 and the fonts loaded; b01 opens with "Pictures on the way" once on its cover and
+  page 1 is a typographic page with no stand-in and nothing scrolling. A page caught in mid-turn at 1440 px matches
+  the resting page (`qa/out/brand/live/live-en-1440-book-mid-turn.jpg`).
+- **Weak points, honestly.** (1) A book with a sun is a familiar idea for a mark: clean and calm, not surprising.
+  (2) Emails carry the name and the mark's golden disc, not the drawn symbol (no pictures in emails yet); the bundled
+  email module for the edge functions was not rebuilt (`npm run emails:bundle` before deploying them). (3) Literata's
+  "a" and "g" are the two-storey book forms; some early-reader books prefer the one-storey forms. (4) The plum and
+  blue covers are a little dusty next to the warm ones. (5) No drop cap (see above); the opening flourish is the
+  motif between two rules. (6) Safari on a real iPhone was not run (no WebKit here): the mask-image ornaments, the
+  SVG favicon (Safari uses the PNG and the home-screen icon) and the fonts are standard, but unverified there.
+  (7) The share picture is checked as a file and as tags, not inside WhatsApp or Facebook (the preview is hidden from
+  them); the tags name the preview address until `SITE_ORIGIN` is set. (8) No fresh-context reviewer looked at this.
+  (9) Checkout and the settings page were walked but only lightly changed; the owner's area and classroom mode were
+  not walked. (10) `scripts/serve.mjs` has no `.webmanifest` type of its own unless the launch helper's change
+  covers it (it does on the branch now).
 
 ## 12 Dec 2026: launch build and launch checks (launch helper)
 Full report: `docs/reviews/launch-readiness-12dec.md`. What the next builder needs:

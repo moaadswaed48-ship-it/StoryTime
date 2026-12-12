@@ -1,0 +1,173 @@
+[
+  {
+    "url": "ar/",
+    "performance": 94,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcpMs": 2586,
+    "fcpMs": 1072,
+    "tbtMs": 23,
+    "cls": 0,
+    "kb": 1118,
+    "runs": [
+      {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      }
+    ],
+    "failed": [
+      "largest-contentful-paint",
+      "interactive",
+      "mainthread-work-breakdown",
+      "valid-source-maps",
+      "unused-javascript",
+      "is-crawlable",
+      "cache-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "bootup-time"
+    ]
+  },
+  {
+    "url": "en/",
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcpMs": 2419,
+    "fcpMs": 1079,
+    "tbtMs": 15,
+    "cls": 0.004,
+    "kb": 952,
+    "runs": [
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      }
+    ],
+    "failed": [
+      "mainthread-work-breakdown",
+      "valid-source-maps",
+      "unused-javascript",
+      "is-crawlable",
+      "cache-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "he/",
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcpMs": 2277,
+    "fcpMs": 1077,
+    "tbtMs": 43,
+    "cls": 0.001,
+    "kb": 979,
+    "runs": [
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      }
+    ],
+    "failed": [
+      "mainthread-work-breakdown",
+      "valid-source-maps",
+      "unused-javascript",
+      "is-crawlable",
+      "cache-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "da/",
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcpMs": 2419,
+    "fcpMs": 1071,
+    "tbtMs": 10,
+    "cls": 0.005,
+    "kb": 953,
+    "runs": [
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      }
+    ],
+    "failed": [
+      "valid-source-maps",
+      "unused-javascript",
+      "is-crawlable",
+      "cache-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "mainthread-work-breakdown"
+    ]
+  }
+]
