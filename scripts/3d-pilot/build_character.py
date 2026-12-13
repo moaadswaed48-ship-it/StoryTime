@@ -404,6 +404,46 @@ fit_view.count = 0
 DEBUG_DIR = None
 
 
+def share_out_uv(ob, cfg):
+    """Gives the picture's room to what the eye looks at. Curly hair unwraps into thousands of crumbs, each with its
+    own margin, which used to leave the face and the clothes a small corner of the picture. Crumbs are halved, the
+    face is enlarged, and everything is packed again with a thin margin."""
+    from bpy_extras import mesh_utils
+    me = ob.data
+    H = cfg['height']
+    uvs = me.uv_layers.active.data
+    islands = mesh_utils.mesh_linked_uv_islands(me)
+    area = [sum(me.polygons[i].area for i in isl) for isl in islands]
+    total = sum(area)
+    small = big = 0
+    for isl, a in zip(islands, area):
+        k = 1.0
+        if a < total / 3000:
+            k, small = 0.5, small + 1
+        else:
+            cen = np.mean([me.polygons[i].center[:] for i in isl], axis=0)
+            nrm = np.mean([me.polygons[i].normal[:] for i in isl], axis=0)
+            if nrm[1] < -0.55 and cfg['neck_cut_z'] * H < cen[2] < cfg['head_top_z'] * H and abs(cen[0]) < 0.12 * H and a > total / 400:
+                k, big = cfg.get('face_room', 1.5), big + 1
+        if k == 1.0:
+            continue
+        loops = [l for i in isl for l in me.polygons[i].loop_indices]
+        pts = np.array([uvs[l].uv[:] for l in loops])
+        c = pts.mean(0)
+        for l, q in zip(loops, c + (pts - c) * k):
+            uvs[l].uv = q
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    try:
+        bpy.ops.uv.select_all(action='SELECT')
+        bpy.ops.uv.pack_islands(rotate=False, margin=0.0015)
+        ok = True
+    except Exception as e:  # noqa: BLE001 (any failure here only costs sharpness)
+        ok = str(e)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    print('uv islands', len(islands), 'crumbs halved', small, 'face islands enlarged', big, 'packed', ok)
+
+
 def paint(ob, front_path, side_path, cfg, out_png):
     me = ob.data
     bpy.context.view_layer.objects.active = ob
@@ -412,6 +452,8 @@ def paint(ob, front_path, side_path, cfg, out_png):
     bpy.ops.mesh.quads_convert_to_tris()
     bpy.ops.uv.smart_project(angle_limit=math.radians(cfg['uv_angle']), island_margin=0.004)  # a wide angle keeps bumpy hair in a few big islands
     bpy.ops.object.mode_set(mode='OBJECT')
+    if cfg.get('uv_share', True):
+        share_out_uv(ob, cfg)
 
     N = cfg['tex']
     co = np.array([v.co[:] for v in me.vertices])
@@ -472,7 +514,7 @@ def paint(ob, front_path, side_path, cfg, out_png):
     Nn = nor[ys, xs].astype(np.float64)
     Nn /= np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-9)
     prt = part[ys, xs]
-    print('texels', len(P))
+    print('texels', len(P), 'share of the picture used', round(float(hit.mean()), 3))
 
     # Is each texel seen by the front camera (looking along +y)? If not, which body part does the front camera see
     # at that spot? Head texels are also tested against a side camera (looking inward along x).
@@ -551,16 +593,26 @@ def paint(ob, front_path, side_path, cfg, out_png):
         ring = cfg['torso_half'] * H * 1.15
         su_ = np.arctan2(P[:, 0], P[:, 1]) * ring * qf[0] / span[0]  # along the body's girth, in picture pixels
         sv_ = down * qf[2]
+        seen_through = sample(f_rgb, qf[0] * (P[:, 0] - lo[0]) / span[0] + qf[1], fv)
         for z_from, px_, py_, *more in cfg['back_zones']:
-            gain = more[0] if more else 1
-            half = int(more[1]) if len(more) > 1 else 26
+            more = list(more) + [None] * 4
+            gain = more[0] or 1
+            half = int(more[1] or 26)
+            strength = 1.0 if more[2] is None else more[2]  # how strongly the weave shows (0 = plain cloth)
+            soft = int(more[3] or max(3, half // 4))  # light and shade broader than this many pixels are not weave
             patch = front[py_ - half:py_ + half + 1, px_ - half:px_ + half + 1, :3].astype(np.float64)
             base = np.median(patch.reshape(-1, 3), axis=0) * gain
-            weave = np.clip(patch / np.maximum(blur(patch, half // 2), 1e-3), 0.72, 1.35) if cfg.get('weave', True) else np.ones_like(patch)
+            weave = 1 + (np.clip(patch / np.maximum(blur(patch, soft), 1e-3), 0.72, 1.35) - 1) * strength
             n = patch.shape[0]
             iu, iv = np.mod(su_.astype(int), 2 * n), np.mod(sv_.astype(int), 2 * n)
             iu, iv = np.where(iu < n, iu, 2 * n - 1 - iu), np.where(iv < n, iv, 2 * n - 1 - iv)
             pick = ~done & (zshare >= z_from)
+            if z_from == 0 and cfg.get('match_below', True):
+                # trousers and skirts: below the hips the back is the front picture seen through; the cloth laid on
+                # above takes that brightness, so no band shows where the two meet
+                band = (prt == 0) & (Nn[:, 1] > 0.5) & (P[:, 2] < cfg['torso_from_z'] * H) & (P[:, 2] > (cfg['torso_from_z'] - 0.07) * H)
+                if band.sum() > 200:
+                    base = base * np.clip(np.median(seen_through[band], axis=0) / np.maximum(base, 1e-3), 0.7, 1.45).mean() / 0.9
             flat[pick] = base * weave[iv[pick], iu[pick]]
             base_of[pick] = base
             done |= pick
@@ -568,15 +620,26 @@ def paint(ob, front_path, side_path, cfg, out_png):
         left = right = flat * shade
         k = np.zeros((len(P), 1))
         # where the arm leaves the body the cloth belongs to the sleeve, which the front picture paints by itself
-        beside = np.where(P[:, 2] > (cfg['shoulder_z'] - 0.13) * H, np.clip((cfg['shoulder_x'] * H * 1.3 - np.abs(P[:, 0])) / (cfg['shoulder_x'] * H * 0.22), 0, 1), 1.0)
+        high = P[:, 2] > (cfg['shoulder_z'] - 0.13) * H
+        beside = np.where(high, np.clip((cfg['shoulder_x'] * H * 1.3 - np.abs(P[:, 0])) / (cfg['shoulder_x'] * H * 0.22), 0, 1), 1.0)
+        # ...and that line is drawn by place, not by which bone holds a point (that border is ragged)
+        torso = ((prt == 0) | (high & (prt % 10 == 1))) & (P[:, 2] > cfg['torso_from_z'] * H)
+        push = np.clip(back * 3, 0, 1) * torso
         # the sides of the body: the front picture smears there (one column of it stretched over the whole flank), so
         # they take the cloth too, but only where the picture shows that cloth (not a braid, an apron or a hand)
         cb = sample(bleed_blur(f_rgb, 6), fu, fv)
         tone = cb.sum(1) / np.maximum(base_of.sum(1), 1e-6)
         hue = np.linalg.norm(cb / np.maximum(cb.sum(1, keepdims=True), 1e-6) - base_of / np.maximum(base_of.sum(1, keepdims=True), 1e-6), axis=1)
-        clothy = (tone > 0.5) & (tone < 1.7) & (hue < 0.07)
-        flank = clothy * np.clip((Nn[:, 1] + 0.62) / 0.3, 0, 1) * (1.0 if cfg.get('flanks', True) else 0.0)
-        push = np.maximum(push, flank * torso) * beside
+        clothy = (tone > 0.3) & (tone < 1.8) & (hue < 0.1)
+        rim = front[..., 3] > 0.5  # a spot at the very rim of the cut-out, or off it, shows paper or nothing: cloth too
+        for _ in range(4):
+            rim = rim & np.roll(rim, 1, 0) & np.roll(rim, -1, 0) & np.roll(rim, 1, 1) & np.roll(rim, -1, 1)
+        off = ~rim[np.clip(fv.astype(int), 0, rim.shape[0] - 1), np.clip(fu.astype(int), 0, rim.shape[1] - 1)]
+        flank = (clothy | off) * np.clip((Nn[:, 1] + 0.62) / 0.3, 0, 1) * (1.0 if cfg.get('flanks', True) else 0.0)
+        low = ((prt == 0) | (high & (prt % 10 == 1))) & (P[:, 2] > (cfg['torso_from_z'] - cfg.get('flank_below', 0.06)) * H)
+        push = np.maximum(push, flank * low) * beside
+    if cfg.get('back_edge') or cfg.get('back_zones'):
+        cf = cf * (1 - push[:, None]) + (left * (1 - k) + right * k) * push[:, None]
     # is the spot really on the figure in that picture? (a little way off the rim still counts: the fit is not exact)
     def on_figure(px, u, v, grow=14):
         a = px[..., 3] > 0.5
@@ -620,13 +683,19 @@ def paint(ob, front_path, side_path, cfg, out_png):
             d_s = np.linalg.norm(cs - skin_ref, axis=1)
             warm = (r_ > g_ * 1.12) & (g_ > b_ * 1.05)
             skinny = ~hairlike & warm & (d_s < cfg.get('skin_tol', 0.33))
-            lab_skin = head & skinny & in_s & (P[:, 2] < (cfg.get('brow_z', 0.85) + cfg.get('skin_above_brow', 0.035)) * H) & (P[:, 2] > cfg['neck_cut_z'] * H - 0.02 * H)
+            lab_skin = head & skinny & in_s & ((back < 0.3) | bool(cfg.get('nape_skin'))) & (P[:, 2] < (cfg.get('brow_z', 0.85) + cfg.get('skin_above_brow', 0.035)) * H) & (P[:, 2] > cfg['neck_cut_z'] * H - 0.02 * H)
             direct = np.where(skinny, 0, direct)
             print('skin colour', skin_ref.round(2), 'side-of-head skin texels', int(lab_skin.sum()))
         ws = np.where(hairlike, ws, direct)
+        if cfg.get('side_labels', True):
+            # the front picture owns everything it can see, right up to the outline (the shape was made from it, so it
+            # fits); the side picture only paints what turns away from the front. No second hairline, no second jaw.
+            ws = ws * (Nn[:, 1] > cfg.get('side_from', -0.2))
     else:
         ws = ws * hairlike
     wt = (~head) * same * (1 - facing * vis_f)
+    if cfg.get('back_zones'):
+        wt = np.maximum(wt, (~head) * push)  # cloth laid on by hand is known, whatever the front camera sees there
     if cfg['side_skin']:
         # the sheet's cream paper clings to the rim of a cut-out (between curls, along a profile): never paint a head with it
         def paper(c):
@@ -681,8 +750,20 @@ def paint(ob, front_path, side_path, cfg, out_png):
             kd.insert(P[i] * DEPTH, k)
         kd.balance()
         for i in dst:
-            near = kd.find_n(P[i] * DEPTH, 24 if pid == 3.2 else 4)
+            near = kd.find_n(P[i] * DEPTH, 24 if pid == 3.2 else 12 if pid == 3 else 4)
             col[i] = np.mean([col[src[k]] for _, k, _ in near], axis=0)
+    if lab_skin.any():
+        # the filled skin, evened out: each spot takes the mean of the filled skin around it (twice), so no blotches
+        idx = np.nonzero(lab_skin & ~known)[0]
+        if len(idx) > 50:
+            kd = KDTree(len(idx))
+            for k, i in enumerate(idx):
+                kd.insert(P[i], k)
+            kd.balance()
+            near = [[k for _, k, _ in kd.find_n(P[i], 40)] for i in idx]
+            for _ in range(2):
+                c = col[idx]
+                col[idx] = np.array([c[n].mean(0) for n in near])
     print(f'painted: front {int((wf > 0.03).sum())}, head side {int((ws > 0.03).sum())}, wrapped {int((wt > 0.03).sum())}, hidden filled {int((~known).sum())}')
 
     if cfg.get('debug') == 'source':  # red = front picture, green = side picture, blue = wrapped front, white = filled

@@ -54,16 +54,24 @@ cfg['elbow_x'] = cfg['shoulder_x'] + 0.08
 cfg['wrist_x'] = cfg['shoulder_x'] + 0.15
 cfg['hand_x'] = cfg['shoulder_x'] + 0.18
 cfg['side_skin'] = True
-# the back of each garment: [from this share of the height up, x, y of a plain patch of that cloth on the front view]
+cfg['face_slant'] = 0.15  # the front picture paints the head right round to its outline (13 Dec)
+if name == 'baba':
+    cfg['nape_skin'] = True  # short hair: the nape is skin
+# the back of each garment: [from this share of the height up, x, y of a plain patch of that cloth on the front view,
+# brightness, half-size of the patch in pixels, how strongly the weave shows, how broad a shade still counts as weave]
 cfg['back_zones'] = {
-    'sari': [[0.34, 450, 480], [0.0, 450, 720]], 'amir': [[0.338, 450, 520], [0.0, 450, 740]], 'lulu': [[0.0, 470, 610]],
-    'teta': [[0.0, 372, 825, 1.22]], 'layla': [[0.519, 450, 400], [0.0, 470, 600]], 'mama': [[0.568, 470, 400], [0.0, 470, 560]],
-    'baba': [[0.48, 470, 420], [0.0, 450, 620]], 'jiddo': [[0.442, 450, 450], [0.0, 460, 640]],
+    'sari': [[0.34, 440, 500, 1, 20], [0.0, 450, 720, 1, 26, 0.5]], 'amir': [[0.338, 520, 520], [0.0, 450, 740, 1, 26, 0.3]],
+    'lulu': [[0.0, 470, 610, 1, 26, 1, 12]], 'teta': [[0.0, 372, 825, 1.22, 10, 0.3]],
+    'layla': [[0.519, 448, 380, 1, 18], [0.0, 470, 600, 1, 26, 0.3]], 'mama': [[0.568, 470, 400, 1, 20, 0.3], [0.0, 470, 560, 1, 26, 0.3]],
+    'baba': [[0.48, 470, 420, 1, 26, 1, 8], [0.0, 450, 620, 1, 26, 0.3]], 'jiddo': [[0.442, 450, 400, 1, 24], [0.0, 460, 660, 1, 26, 0.3]],
 }[name]
 if name == 'teta':
     cfg['nape_point'], cfg['nape_all'] = [512, 150], True  # her white hair, all round the back
 if name == 'jiddo':
     cfg['nape_point'] = [444, 128]  # his white hair below the cap
+if name == 'jiddo':
+    # his walking stick, held in the hand the sheet shows it in (his left); colours measured on the sheet's stick
+    cfg['stick'] = {'hand': 'Left', 'wood': [0.48, 0.27, 0.17], 'tip': [0.26, 0.2, 0.15]}
 for kv in sys.argv[4:]:
     k, v = kv.split('=')
     cfg[k] = json.loads(v)

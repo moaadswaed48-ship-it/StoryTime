@@ -13,8 +13,11 @@ export const ACT_SECONDS: Record<FamilyAct, number> = { idle: 4, wave: 2.8, danc
 /** The moment that shows each gesture best (still pictures, reduced motion). */
 export const ACT_APEX: Record<FamilyAct, number> = { idle: 0, wave: 1.25, dance: 1.55, bow: 1.4, cheer: 1.0, clap: 1.2, hug: 1.6, jump: 0.98, peek: 0.95, spin: 1.05, think: 1.35 }
 
+/** Gestures during which a prop in the left hand is put away. */
+const PROP_AWAY: ReadonlySet<FamilyAct> = new Set(['clap', 'hug', 'peek', 'think'])
+
 type Turn = [x: number, y: number, z: number]
-export type PoseOut = { turns: Record<string, Turn>; hips: Turn; /** Height of a hop (model units). */ lift: number }
+export type PoseOut = { turns: Record<string, Turn>; hips: Turn; /** Height of a hop (model units). */ lift: number; /** Size of a prop held in the hand (Jiddo's walking stick): 1 shown, 0 tucked away. */ prop: number }
 
 const TAU = Math.PI * 2
 const io = (t: number) => t * t * (3 - 2 * t)
@@ -93,7 +96,7 @@ function arm(T: PoseOut['turns'], side: string, sg: number, w: number, fwd: numb
 }
 
 export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
-  const out: PoseOut = { turns: {}, hips: [0, 0, 0], lift: 0 }
+  const out: PoseOut = { turns: {}, hips: [0, 0, 0], lift: 0, prop: 1 }
   const T = out.turns
   // always: they breathe and their weight drifts a little
   const breath = Math.sin(t * TAU / 4)
@@ -288,6 +291,10 @@ export function poseAt(rig: Rig, act: FamilyAct, t: number): PoseOut {
     lift = 0.03 * arc(t, 2.3, 2.7)
   }
 
+  // A walking stick stays in the hand while that arm hangs or swings wide; in gestures that bring the hand to the body
+  // or the face (it would cross them) it is put away for the length of the gesture.
+  if (PROP_AWAY.has(act)) out.prop = 1 - win(t, 0.02, ACT_SECONDS[act] - 0.12, 0.22, 0.28)
+
   // the turns above are written from arms hanging by the sides; the bind pose holds them out
   T.LeftArm[2] -= rig.hang
   T.RightArm[2] += rig.hang
@@ -313,6 +320,7 @@ export function applyPose(rig: Rig, pose: PoseOut) {
     // local = rest · (W⁻¹ · D · W)
     bone.quaternion.multiply(_w.clone().invert().multiply(_d).multiply(_w))
   }
+  rig.bones.Stick?.scale.setScalar(Math.max(0.0001, pose.prop))
   // the rig object carries no turn of its own, so the hips bone moves in the model's axes
   rig.bones.Hips.position.set(rig.hipsP.x + pose.hips[0], rig.hipsP.y + pose.hips[1], rig.hipsP.z + pose.hips[2])
 }
