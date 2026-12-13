@@ -1,0 +1,1 @@
+var e=`/StoryTime/next/assets/da-BjM0OWyH.vtt`;export{e as default};

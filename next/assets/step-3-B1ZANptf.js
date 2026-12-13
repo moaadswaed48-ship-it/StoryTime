@@ -1,0 +1,1 @@
+var e=`/StoryTime/next/assets/step-3-BQWQSGa_.mp4`;export{e as default};
