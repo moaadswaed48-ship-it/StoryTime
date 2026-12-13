@@ -1810,6 +1810,43 @@ without pictures are a pleasure to read now, each with its own colour and motif.
   (9) Checkout and the settings page were walked but only lightly changed; the owner's area and classroom mode were
   not walked. (10) `scripts/serve.mjs` has no `.webmanifest` type of its own unless the launch helper's change
   covers it (it does on the branch now).
+- **13 Dec 2026, follow-up (designer): classroom, lighter fonts, checks.**
+  - **Classroom mode on a page without a picture** (`src/reader/typeset.ts`): such a page already fills itself with
+    large words, so 1.3 times larger cannot fit. The classroom now reaches for the largest size the page holds,
+    gives up the wide margins when that buys 5% or more, and never goes below the classroom floor while the words
+    fit. `e2e/classroom.spec.ts` asks a typographic page for what it asks of the long Arabic page (at least 5%
+    larger and at least the floor); picture pages still must be 1.3 times larger. New unit test in
+    `tests/typeset.test.ts`.
+  - **Fonts load lighter, the look is unchanged** (`src/fonts/fonts.css`, `src/root.tsx`, `src/app.css`,
+    `src/ui/fonts.ts`; method in `docs/SKILLS.md`). Every font file names the characters it holds, so a page fetches
+    only what it shows. Arabic loads small files first (`src/fonts/naskh-*.woff2`, 27 KB a weight instead of 55 KB,
+    made by `scripts/brand/subset-fonts.py`; the full file stays for rare characters). Latin inside Arabic text
+    (digits, full stops, a company's name) uses one Literata file for every weight (`'Literata Aside'`). An Arabic
+    page now fetches 4 font files, about 106 KB, instead of 6, about 230 KB. The landing preloads its headline
+    weight only; every other page also preloads its text weight (Arabic: plus the one Literata file), so words no
+    longer jump when the font arrives. While Literata loads, the device's own serif stands in, resized to
+    Literata's measurements (Georgia, Noto Serif, Times New Roman). Arabic and Hebrew have no such resized stand-in
+    (no published measurements for the system fonts): on a very slow phone their text can still re-flow once.
+  - **Lighthouse, launch build, phone profile, median of 3, served by `scripts/qa/serve-cloudflare.mjs`**
+    (`qa/out/brand/lighthouse-launch-13dec.json`; performance / accessibility / best practices / search):
+    en landing 92 / 100 / 96 / 100; ar landing 91 / 100 / 96 / 100; en plans 100 / 100 / 96 / 100; ar plans
+    100 / 100 / 96 / 100; en privacy 100 / 100 / 100 / 100; ar privacy 100 / 100 / 100 / 100. Layout shift 0 to
+    0.005 everywhere (privacy pages were 0.2 to 0.3). Before, same machine: 92, 88, 100, 100, 89, 88. What is left
+    on the landing is its picture arriving after the scripts (3.4 s in the simulated slow phone), not fonts.
+  - **Checks (clean worktree):** typecheck clean; `npm test` 610 passed, then 611 with the new test; full browser
+    suite (phone and desktop, with `launch-build.spec.ts` and `classroom.spec.ts`): 346 passed, 44 skipped, 2 failed:
+    the classroom test (fixed above) and the Hebrew signed-in accessibility scan, which caught the flat book's page
+    fade half-way (grey words) once. Re-run of `classroom a11y reader stage4c book-layouts` on the fixed build:
+    92 passed, 6 skipped, 0 failed.
+  - **Preview republished** (gh-pages 4532a1d, built from 4da4ba7) and checked live at 390 px in ar, en, he, da with
+    `node scripts/qa/brand-live.mjs <preview address> qa/out/brand/live --langs=ar,en,he,da`: mark, icons, manifest,
+    share picture, fonts (Arabic pages load the small files and the one Literata file), the text-only book b01
+    (cover note once, typographic page 1), B03 page 1 with its picture, and a receipt from the test checkout. All
+    passed; pictures in `qa/out/brand/live/`. The receipt pictures are taken while the slip is still sliding out.
+  - **Main folder:** `npm ci` run on 13 Dec; the installed fonts are the pinned 5.3.0.
+  - **Still open:** Safari on a real iPhone not run; no fresh-context reviewer; the accessibility scan after a page
+    turn in the flat book should wait for the fade to end (`e2e/a11y.spec.ts` line 175), it fails about once in
+    several runs.
 
 ## 12 Dec 2026: launch build and launch checks (launch helper)
 Full report: `docs/reviews/launch-readiness-12dec.md`. What the next builder needs:

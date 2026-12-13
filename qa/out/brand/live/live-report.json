@@ -35,9 +35,8 @@
    "Noto Naskh Arabic 400",
    "Noto Naskh Arabic 500",
    "Noto Naskh Arabic 600",
-   "Literata 400",
-   "Literata 500",
-   "Literata 600"
+   "Literata Aside 400 600",
+   "Literata Fallback Times 400 500"
   ],
   "mark": true,
   "sideways": 0,
@@ -49,6 +48,16 @@
    "paper": true,
    "placeholder": 0,
    "noteOnPage": 0
+  },
+  "b03": {
+   "layout": "band",
+   "overflow": "false",
+   "pictures": 2
+  },
+  "receipt": {
+   "shown": true,
+   "mark": true,
+   "sideways": false
   },
   "errors": []
  },
@@ -87,7 +96,8 @@
   "loaded": [
    "Literata 400",
    "Literata 500",
-   "Literata 600"
+   "Literata 600",
+   "Literata Fallback Times 400 500"
   ],
   "mark": true,
   "sideways": 0,
@@ -99,6 +109,16 @@
    "paper": true,
    "placeholder": 0,
    "noteOnPage": 0
+  },
+  "b03": {
+   "layout": "band",
+   "overflow": "false",
+   "pictures": 2
+  },
+  "receipt": {
+   "shown": true,
+   "mark": true,
+   "sideways": false
   },
   "errors": []
  },
@@ -132,7 +152,7 @@
   },
   "h1": {
    "family": "\"Noto Serif Hebrew\"",
-   "weight": "700"
+   "weight": "600"
   },
   "loaded": [
    "Literata 400",
@@ -140,7 +160,8 @@
    "Literata 600",
    "Noto Serif Hebrew 400",
    "Noto Serif Hebrew 500",
-   "Noto Serif Hebrew 600"
+   "Noto Serif Hebrew 600",
+   "Literata Fallback Times 400 500"
   ],
   "mark": true,
   "sideways": 0,
@@ -152,6 +173,16 @@
    "paper": true,
    "placeholder": 0,
    "noteOnPage": 0
+  },
+  "b03": {
+   "layout": "band",
+   "overflow": "false",
+   "pictures": 2
+  },
+  "receipt": {
+   "shown": true,
+   "mark": true,
+   "sideways": false
   },
   "errors": []
  },
@@ -190,7 +221,8 @@
   "loaded": [
    "Literata 400",
    "Literata 500",
-   "Literata 600"
+   "Literata 600",
+   "Literata Fallback Times 400 500"
   ],
   "mark": true,
   "sideways": 0,
@@ -202,6 +234,16 @@
    "paper": true,
    "placeholder": 0,
    "noteOnPage": 0
+  },
+  "b03": {
+   "layout": "band",
+   "overflow": "false",
+   "pictures": 2
+  },
+  "receipt": {
+   "shown": true,
+   "mark": true,
+   "sideways": false
   },
   "errors": []
  }
