@@ -1,13 +1,14 @@
 """Find the front and side figures on each sheet and cut them out (uses scripts/3d-pilot/crop_views.cut)."""
 import sys, json, os
-sys.path.insert(0, '/home/user/StoryTime/scripts/3d-pilot')
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, f'{HERE}/..')
 import cv2, numpy as np
 from scipy import ndimage as ndi
 from crop_views import cut
 out = sys.argv[1]
 boxes = {}
 for name in sys.argv[2:]:
-    bgr = cv2.imread(f'/home/user/StoryTime/docs/film/cast/{name}-sheet.jpg')
+    bgr = cv2.imread(f'{HERE}/../../../docs/film/cast/{name}-sheet.jpg')
     c = bgr.astype(np.int32)
     bg = np.median(c[:20, :20].reshape(-1, 3), axis=0)
     fg = np.sqrt(((c - bg) ** 2).sum(-1)) > 40

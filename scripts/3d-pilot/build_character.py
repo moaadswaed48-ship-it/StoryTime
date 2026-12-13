@@ -303,6 +303,24 @@ def bleed(px, rounds=40):
     return rgb
 
 
+def blur(a, r):
+    """Box blur, three passes (close to a Gaussian), edges repeated. a: (h, w, c)."""
+    r = max(1, int(r))
+    for _ in range(3):
+        for ax in (0, 1):
+            pad = [(0, 0)] * a.ndim
+            pad[ax] = (r, r)
+            c = np.cumsum(np.pad(a, pad, mode='edge'), axis=ax, dtype=np.float64)
+            hi_ = np.take(c, np.arange(2 * r, c.shape[ax]), axis=ax)
+            lo_ = np.concatenate([np.zeros_like(np.take(c, [0], axis=ax)), np.take(c, np.arange(0, c.shape[ax] - 2 * r - 1), axis=ax)], axis=ax)
+            a = (hi_ - lo_) / (2 * r + 1)
+    return a
+
+
+def bleed_blur(rgb, r):
+    return blur(rgb.astype(np.float64), r).astype(np.float32)
+
+
 def alpha_box(px):
     ys, xs = np.nonzero(px[..., 3] > 0.5)
     return xs.min(), xs.max(), ys.min(), ys.max()
@@ -522,21 +540,43 @@ def paint(ob, front_path, side_path, cfg, out_png):
         left = sample(f_rgb, qf[0] * (-hw + wob - lo[0]) / span[0] + qf[1], fv)
         right = sample(f_rgb, qf[0] * (hw + wob - lo[0]) / span[0] + qf[1], fv)
     if cfg.get('back_zones'):
-        # The back of the clothes, plainly: each garment takes its own cloth colour, picked at a point of the front
-        # picture (the middle value of a small patch). zones: [[from this share of the height up, x, y], ...], top first.
+        # The back and the sides of the clothes: each garment takes its own cloth, cut as a small plain patch from the
+        # front picture. The patch gives the colour (its middle value) and the weave (stripes, dots, knit: the patch
+        # with its light and shade divided out), laid round the body like wallpaper, mirrored at every repeat so no
+        # seam shows. zones: [[from this share of the height up, x, y, gain, half-size of the patch], ...], top first.
         zshare = (P[:, 2] - lo[2]) / span[2]
         flat = cf.copy()
+        base_of = np.zeros((len(P), 3))
         done = np.zeros(len(P), bool)
-        for z_from, px_, py_, *gain in cfg['back_zones']:
-            patch = np.median(front[py_ - 10:py_ + 11, px_ - 10:px_ + 11, :3].reshape(-1, 3), axis=0) * (gain[0] if gain else 1)
+        ring = cfg['torso_half'] * H * 1.15
+        su_ = np.arctan2(P[:, 0], P[:, 1]) * ring * qf[0] / span[0]  # along the body's girth, in picture pixels
+        sv_ = down * qf[2]
+        for z_from, px_, py_, *more in cfg['back_zones']:
+            gain = more[0] if more else 1
+            half = int(more[1]) if len(more) > 1 else 26
+            patch = front[py_ - half:py_ + half + 1, px_ - half:px_ + half + 1, :3].astype(np.float64)
+            base = np.median(patch.reshape(-1, 3), axis=0) * gain
+            weave = np.clip(patch / np.maximum(blur(patch, half // 2), 1e-3), 0.72, 1.35) if cfg.get('weave', True) else np.ones_like(patch)
+            n = patch.shape[0]
+            iu, iv = np.mod(su_.astype(int), 2 * n), np.mod(sv_.astype(int), 2 * n)
+            iu, iv = np.where(iu < n, iu, 2 * n - 1 - iu), np.where(iv < n, iv, 2 * n - 1 - iv)
             pick = ~done & (zshare >= z_from)
-            flat[pick] = patch
+            flat[pick] = base * weave[iv[pick], iu[pick]]
+            base_of[pick] = base
             done |= pick
-        shade = np.clip(0.9 + 0.1 * Nn[:, 2:3] + 0.06 * np.sin(P[:, 2:3] * 900) * 0, 0.8, 1.05)  # a touch darker under folds
+        shade = np.clip(0.9 + 0.1 * Nn[:, 2:3], 0.8, 1.05)  # a touch darker under folds
         left = right = flat * shade
         k = np.zeros((len(P), 1))
-    if cfg.get('back_edge') or cfg.get('back_zones'):
-        cf = cf * (1 - push[:, None]) + (left * (1 - k) + right * k) * push[:, None]
+        # where the arm leaves the body the cloth belongs to the sleeve, which the front picture paints by itself
+        beside = np.where(P[:, 2] > (cfg['shoulder_z'] - 0.13) * H, np.clip((cfg['shoulder_x'] * H * 1.3 - np.abs(P[:, 0])) / (cfg['shoulder_x'] * H * 0.22), 0, 1), 1.0)
+        # the sides of the body: the front picture smears there (one column of it stretched over the whole flank), so
+        # they take the cloth too, but only where the picture shows that cloth (not a braid, an apron or a hand)
+        cb = sample(bleed_blur(f_rgb, 6), fu, fv)
+        tone = cb.sum(1) / np.maximum(base_of.sum(1), 1e-6)
+        hue = np.linalg.norm(cb / np.maximum(cb.sum(1, keepdims=True), 1e-6) - base_of / np.maximum(base_of.sum(1, keepdims=True), 1e-6), axis=1)
+        clothy = (tone > 0.5) & (tone < 1.7) & (hue < 0.07)
+        flank = clothy * np.clip((Nn[:, 1] + 0.62) / 0.3, 0, 1) * (1.0 if cfg.get('flanks', True) else 0.0)
+        push = np.maximum(push, flank * torso) * beside
     # is the spot really on the figure in that picture? (a little way off the rim still counts: the fit is not exact)
     def on_figure(px, u, v, grow=14):
         a = px[..., 3] > 0.5
@@ -566,10 +606,24 @@ def paint(ob, front_path, side_path, cfg, out_png):
         hairlike = ((r_ < 0.5) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.33)) | ((g_ > r_ * 1.15) & (b_ > r_))
     else:
         hairlike = ((r_ < 0.62) & ((0.3 * r_ + 0.6 * g_ + 0.1 * b_) < 0.5)) | ((g_ > r_ * 1.15) & (b_ > r_))
+    lab_skin = np.zeros(len(P), bool)
     if cfg['side_skin']:  # trust the side picture for the whole side of the head (ear, cheek, cap), where it is seen square-on
         # only from the middle of the head backward and not round the back: further forward the two pictures disagree
         # (an eye lands on the temple), and round the back an ear would be painted twice
-        ws = np.where(hairlike, ws, head * vis_s * np.clip((np.abs(Nn[:, 0]) - 0.45) / 0.3, 0, 1) ** 2 * (P[:, 1] > head_y - 0.02 * H) * np.clip(1 - back * 3, 0, 1))
+        direct = head * vis_s * np.clip((np.abs(Nn[:, 0]) - 0.45) / 0.3, 0, 1) ** 2 * (P[:, 1] > head_y - 0.02 * H) * np.clip(1 - back * 3, 0, 1)
+        if cfg.get('side_labels', True):
+            # 13 Dec: the side picture never lines up exactly with this shape, so skin painted from it showed a second
+            # jaw line, a second ear, patches. Now it only says WHAT is at a spot. Hair and caps are still painted from
+            # it (a strand out of place does not show); skin is filled smooth from the face's own skin (step 4).
+            face = head & vis_f & (facing > 0.8) & (P[:, 2] < cfg.get('brow_z', 0.85) * H) & (np.abs(P[:, 0]) < 0.05 * H)
+            skin_ref = np.median(cf[face], axis=0) if face.sum() > 50 else np.array([0.75, 0.5, 0.36])
+            d_s = np.linalg.norm(cs - skin_ref, axis=1)
+            warm = (r_ > g_ * 1.12) & (g_ > b_ * 1.05)
+            skinny = ~hairlike & warm & (d_s < cfg.get('skin_tol', 0.33))
+            lab_skin = head & skinny & in_s & (P[:, 2] < (cfg.get('brow_z', 0.85) + cfg.get('skin_above_brow', 0.035)) * H) & (P[:, 2] > cfg['neck_cut_z'] * H - 0.02 * H)
+            direct = np.where(skinny, 0, direct)
+            print('skin colour', skin_ref.round(2), 'side-of-head skin texels', int(lab_skin.sum()))
+        ws = np.where(hairlike, ws, direct)
     else:
         ws = ws * hairlike
     wt = (~head) * same * (1 - facing * vis_f)
@@ -603,8 +657,13 @@ def paint(ob, front_path, side_path, cfg, out_png):
                 known = known & ~(head & behind_ & (back > 0.25) & (np.linalg.norm(col - ref, axis=1) > 0.3))
             hairy = known & head & (np.linalg.norm(col - ref, axis=1) < 0.24)
             up = head & ((P[:, 2] > cfg['brow_z'] * H) | (behind_ & (P[:, 2] > (cfg['neck_cut_z'] + 0.02) * H)))
+            skin_todo = ~known & lab_skin
+            up = up & ~skin_todo
             jobs = [(pid, known & (prt == pid), ~known & (prt == pid)) for pid in np.unique(prt)]
-            jobs = [(pid, ok, todo & ~up) if pid == 3 else (pid, ok, todo) for pid, ok, todo in jobs] + [(3.5, hairy, ~known & up)]
+            jobs = [(pid, ok, todo & ~up & ~skin_todo) if pid == 3 else (pid, ok, todo) for pid, ok, todo in jobs] + [(3.5, hairy, ~known & up)]
+            if skin_todo.any():  # the sides of the face, the ears, the nape: smooth skin taken from the face itself
+                skin_src = known & head & (wf > 0.5) & (np.linalg.norm(col - skin_ref, axis=1) < 0.2)
+                jobs.append((3.2, skin_src, skin_todo))
             print('face colour', ref.round(2), 'hair texels', int(hairy.sum()), 'to fill above the brows', int((~known & up).sum()))
     for pid, ok, todo in jobs:
         if pid == 3:  # never spread the shine of the lenses or the whites of the eyes over skin
@@ -622,7 +681,7 @@ def paint(ob, front_path, side_path, cfg, out_png):
             kd.insert(P[i] * DEPTH, k)
         kd.balance()
         for i in dst:
-            near = kd.find_n(P[i] * DEPTH, 4)
+            near = kd.find_n(P[i] * DEPTH, 24 if pid == 3.2 else 4)
             col[i] = np.mean([col[src[k]] for _, k, _ in near], axis=0)
     print(f'painted: front {int((wf > 0.03).sum())}, head side {int((ws > 0.03).sum())}, wrapped {int((wt > 0.03).sum())}, hidden filled {int((~known).sum())}')
 
@@ -642,6 +701,16 @@ def paint(ob, front_path, side_path, cfg, out_png):
         tex[grow] = acc[grow] / cnt[grow][:, None]
         filled |= grow
 
+    if cfg.get('stick'):  # a free corner of the picture holds the walking stick's two colours (wood, rubber tip)
+        B = 48
+        spot = next(((y, x) for y in range(8, N - B - 8, 16) for x in range(8, N - B - 8, 16) if not filled[y:y + B, x:x + B].any()), None)
+        if spot:
+            y, x = spot
+            tex[y:y + B, x:x + B // 2] = cfg['stick'].get('wood', [0.36, 0.17, 0.09])
+            tex[y:y + B, x + B // 2:x + B] = cfg['stick'].get('tip', [0.12, 0.09, 0.08])
+            cfg['_stick_uv'] = [((x + B * 0.25) / N, 1 - (y + B * 0.5) / N), ((x + B * 0.75) / N, 1 - (y + B * 0.5) / N)]
+        print('stick colours at', spot)
+
     img = bpy.data.images.new(cfg['name'] + '-colour', N, N, alpha=False)
     img.pixels = np.dstack([tex, np.ones((N, N, 1), np.float32)])[::-1].ravel()
     img.filepath_raw = out_png
@@ -657,6 +726,76 @@ def paint(ob, front_path, side_path, cfg, out_png):
     bsdf.inputs['Roughness'].default_value = 0.78
     bsdf.inputs['Metallic'].default_value = 0.0
     ob.data.materials.append(mat)
+
+
+# ───────────────────────── a prop in the hand ─────────────────────────
+
+def add_stick(ob, rig, j, cfg):
+    """Jiddo's walking stick: a separate little shape with its own bone ("Stick", child of the hand), so it follows
+    the hand rigidly and never bends with the arm. It is stood so that it is upright and touches the floor when the
+    arms hang by the sides (the gestures' rest pose, see `hang` in src/family3d/acting.ts)."""
+    if '_stick_uv' not in cfg:
+        print('stick skipped: no free corner in the picture')
+        return
+    S = cfg['stick'].get('hand', 'Left')
+    H = cfg['height']
+    sh, wrist, tip = (np.array(j[S + n]) for n in ('Arm', 'Hand', 'HandEnd'))
+    grip = wrist + (tip - wrist) * cfg['stick'].get('grip', 0.55)
+    arm = wrist - sh
+    sg = 1 if arm[0] > 0 else -1
+    hang = max(0.0, math.atan2(abs(arm[0]), -arm[2]) - 0.3) * sg  # the same sum as acting.ts
+
+    def turn(p, a):  # about the shoulder, in the plane that faces the camera
+        d = p - sh
+        return sh + np.array([d[0] * math.cos(a) - d[2] * math.sin(a), d[1], d[0] * math.sin(a) + d[2] * math.cos(a)])
+
+    rest = turn(grip, -hang)  # where the fist is when the arm hangs
+    rest[1] += cfg['stick'].get('forward', 0.0) * H
+    top, foot = rest + np.array([0, 0, 0.045 * H]), np.array([rest[0], rest[1], 0.004 * H])
+    a, b = turn(top, hang), turn(foot, hang)  # back into the pose the model is built in
+    axis = (b - a) / np.linalg.norm(b - a)
+    side = np.cross(axis, [0, 1, 0]); side /= np.linalg.norm(side)
+    fwd = np.cross(axis, side)
+    r, n = cfg['stick'].get('radius', 0.0105) * H, 10
+    L = float(np.linalg.norm(b - a))
+    # rings from the rounded knob at the top down to the rubber tip: (distance along the stick, radius, colour)
+    rings = [(-0.9 * r, 0.0, 0), (-0.6 * r, 0.95 * r, 0), (0.0, 1.25 * r, 0), (1.2 * r, 1.25 * r, 0), (2.2 * r, r, 0), (L - 4.5 * r, 0.92 * r, 0),
+             (L - 4.4 * r, 1.12 * r, 1), (L - 0.5 * r, 1.12 * r, 1), (L, 0.6 * r, 1), (L, 0.0, 1)]
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new('UVMap')
+    loops = []
+    for d, rad, c in rings:
+        loops.append(([bm.verts.new(Vector(a + axis * d + (side * math.cos(k * 2 * math.pi / n) + fwd * math.sin(k * 2 * math.pi / n)) * max(rad, 1e-5))) for k in range(n)], c))
+    for (r0, c0), (r1, c1) in zip(loops[:-1], loops[1:]):
+        for k in range(n):
+            f = bm.faces.new((r0[k], r0[(k + 1) % n], r1[(k + 1) % n], r1[k]))
+            for l in f.loops:
+                l[uvl].uv = cfg['_stick_uv'][max(c0, c1)]
+            f.smooth = True
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    me = bpy.data.meshes.new('stick')
+    bm.to_mesh(me)
+    bm.free()
+    st = bpy.data.objects.new('stick', me)
+    bpy.context.scene.collection.objects.link(st)
+    st.data.materials.append(ob.data.materials[0])
+    st.vertex_groups.new(name='Stick').add(list(range(len(me.vertices))), 1.0, 'REPLACE')
+    # its bone, added after the body was bound so that no part of the body follows it
+    bpy.ops.object.select_all(action='DESELECT')
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = rig.data.edit_bones.new('Stick')
+    eb.head, eb.tail = Vector(turn(rest, hang)), Vector(turn(rest, hang) + axis * 0.1 * H)
+    eb.parent = rig.data.edit_bones[S + 'Hand']
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.object.select_all(action='DESELECT')
+    st.select_set(True)
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.join()
+    print('stick added:', len(me.vertices) if False else n * len(rings), 'points, length', round(L, 3), 'hang', round(hang, 3))
 
 
 # ───────────────────────── checks and export ─────────────────────────
@@ -710,6 +849,8 @@ def main():
     if cfg['ponytail']:
         bind_ponytail(ob, j, cfg)
     paint(ob, front, side, cfg, os.path.join(out_dir, cfg['name'] + '-colour.png'))
+    if cfg.get('stick'):
+        add_stick(ob, rig, j, cfg)
     renders(out_dir, cfg)
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(filepath=os.path.join(out_dir, cfg['name'] + '.glb'), export_format='GLB', export_yup=True,

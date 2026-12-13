@@ -14,6 +14,9 @@ arms.json: {"centre_x": 512, "angle": 32, "grow": 4, "arm": [[x, y], ...], "shou
   right       optional {"arm", "shoulder", "cloth_edge"} for the arm on the picture's right, when it is not the mirror
               image of the left one (a braid over one shoulder, a hand on a walking stick)
   erase       optional list of outlines to rub out first (the walking stick)
+  trim        optional list of outlines rubbed out of the finished picture, on both sides (a sleeve corner over the shoulder)
+  rub         optional list of outlines rubbed out of the finished picture, as drawn (one side only)
+  no_slivers  optional width in pixels: thinner strips are rubbed out of the finished picture
   paper, drop_like [[x, y, tolerance], ...], edge_unbounded, one_piece: clean-ups used for the family (see arms/)
 """
 import json
@@ -61,6 +64,9 @@ for mirror in (False, True):
         b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
         paper = np.sqrt((r - 250) ** 2 + (g - 236) ** 2 + (b - 201) ** 2) < 30
         layer[paper & (np.mgrid[0:h, 0:w][0] > cfg['paper_below_y'])] = 0
+    if cfg.get('light_below_y'):  # the same, where the paper is lit almost white along a dark sleeve
+        b, g, r = (layer[..., i].astype(np.float32) for i in range(3))
+        layer[(r > 228) & (g > 218) & (b > 185) & (np.mgrid[0:h, 0:w][0] > cfg['light_below_y'])] = 0
     # thin slivers (a hem line, a strip of paper along the cuff) would become flaps on the 3D shape: keep only
     # the solid arm, as one piece
     solid = cv2.morphologyEx((layer[..., 3] > 128).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
@@ -83,6 +89,15 @@ for layer in layers:
     a = layer[..., 3:4].astype(np.float32) / 255
     base[..., :3] = (layer[..., :3] * a + base[..., :3] * (1 - a)).astype(np.uint8)
     base[..., 3] = np.maximum(base[..., 3], layer[..., 3])
+for outline in cfg.get('trim', []):  # a corner of the turned sleeve that sticks up over the shoulder (mirrored for the other side)
+    for pts in (outline, [[2 * cfg['centre_x'] - x, y] for x, y in outline]):
+        cv2.fillPoly(base, [np.array(pts, np.int32)], (0, 0, 0, 0))
+for outline in cfg.get('rub', []):  # a scrap left on one side only (not mirrored)
+    cv2.fillPoly(base, [np.array(outline, np.int32)], (0, 0, 0, 0))
+if cfg.get('no_slivers'):  # strips thinner than this many pixels (left along a mended edge) would hang off the 3D shape as cords
+    k = int(cfg['no_slivers'])
+    solid = cv2.morphologyEx((base[..., 3] > 128).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    base[cv2.dilate(solid, np.ones((3, 3), np.uint8)) == 0] = 0
 if cfg.get('one_piece'):  # stray slivers left behind would become crumbs on the shape
     n, lab, stats, _ = cv2.connectedComponentsWithStats((base[..., 3] > 128).astype(np.uint8))
     base[lab != 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))] = 0
