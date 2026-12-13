@@ -8,6 +8,7 @@
  *   1. the type never drops below the age group's minimum size (times the reader's chosen text size);
  *   2. it starts a step above the picture page's natural size (there is no picture to leave room for) and shrinks
  *      toward the minimum only to keep every word on the page;
+ *      A classroom holds its larger floor first, giving up the wide margins before it gives up size;
  *   3. only when the whole page at the minimum cannot hold the words does the box scroll (`overflow`).
  * Nothing mirrors by hand: the lines start at the reading side, and the corner ornament sits at the far side.
  */
@@ -47,7 +48,7 @@ export function typeOrnaments(pageW: number, pageH: number, rtl: boolean, first:
 }
 
 export function layoutTypeset(i: TypesetInput): ZoneLayout {
-  const { start, floor } = frameOf(i)
+  const { start, floor, roomFloor } = frameOf(i)
   const orn = typeOrnaments(i.pageW, i.pageH, i.rtl, !!i.first)
   // Two settings: the generous one, and a tighter one (narrower margins, the line height of a picture page) that a
   // long page on a small phone falls back to before any word would leave the page.
@@ -66,11 +67,16 @@ export function layoutTypeset(i: TypesetInput): ZoneLayout {
     const longest = Math.max(0, ...i.text.split(/\s+/).filter(Boolean).map((word) => i.measure(word, font)))
     return { f, font, lineHeight, lines, h: lines.length * lineHeight, tooWide: longest > f.w + 0.5 }
   }
+  // Each pass: a setting, and the sizes it may use. A classroom wants large words more than wide margins, so it holds
+  // its own higher floor in both settings before it goes down toward the normal floor (as on a picture page).
+  const passes: [number, number, number][] = i.classroom
+    ? [[0, start * GENEROUS, roomFloor], [1, start * GENEROUS, roomFloor], [1, roomFloor, floor]]
+    : [[0, start * GENEROUS, floor], [1, start * GENEROUS, floor]]
   let chosen: ReturnType<typeof fit> | null = null
-  for (const set of settings) {
-    const f = frame(set)
-    for (let font = Math.max(floor, start * GENEROUS); font >= floor - 0.01; font -= 0.5) {
-      const c = fit(f, Math.max(floor, font))
+  for (const [n, from, to] of passes) {
+    const f = frame(settings[n]!)
+    for (let font = Math.max(to, from); font >= to - 0.01; font -= 0.5) {
+      const c = fit(f, Math.max(to, font))
       if (c.h <= f.room && !c.tooWide) {
         chosen = c
         break

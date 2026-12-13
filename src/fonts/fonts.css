@@ -1,0 +1,166 @@
+/*
+ * The site's fonts (12 Dec 2026, loading reworked 13 Dec): one bookish family across three scripts, all self-hosted,
+ * all OFL-1.1, pinned in package.json (@fontsource/literata, noto-serif-hebrew, noto-naskh-arabic; docs/SKILLS.md).
+ *   Latin (English, Danish): Literata.  Hebrew: Noto Serif Hebrew.  Arabic: Noto Naskh Arabic (owner, 4 Dec 2026).
+ * Only the weights the site uses: 400, 500, 600. Nothing is fetched from Google.
+ *
+ * Every face names the characters it holds (unicode-range), so a browser fetches a file only when the page shows
+ * one of its characters: an English page never fetches Arabic or Hebrew files for a stray symbol, and the other way
+ * round. Space and the no-break space stay with the Arabic and Hebrew faces, as before, so word spacing is theirs.
+ *
+ * Arabic loads a small file first (src/fonts/naskh-*.woff2, made by scripts/brand/subset-fonts.py: the main Arabic
+ * block, about 27 KB a weight instead of 55 KB). The full @fontsource file stays in the same family for the rarer
+ * ranges and is fetched only if a page shows one of those characters.
+ */
+
+/* Latin: Literata. */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/literata/files/literata-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/literata/files/literata-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/literata/files/literata-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Hebrew: Noto Serif Hebrew. */
+@font-face {
+  font-family: 'Noto Serif Hebrew';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-400-normal.woff2) format('woff2');
+  unicode-range: U+0020, U+002D, U+00A0, U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Noto Serif Hebrew';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-500-normal.woff2) format('woff2');
+  unicode-range: U+0020, U+002D, U+00A0, U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Noto Serif Hebrew';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-600-normal.woff2) format('woff2');
+  unicode-range: U+0020, U+002D, U+00A0, U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+/* Arabic: Noto Naskh Arabic, the small file first. */
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./naskh-400.woff2) format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+200C-200E, U+2010, U+FDF2, U+FDFA-FDFD, U+FEFF;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./naskh-500.woff2) format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+200C-200E, U+2010, U+FDF2, U+FDFA-FDFD, U+FEFF;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./naskh-600.woff2) format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+200C-200E, U+2010, U+FDF2, U+FDFA-FDFD, U+FEFF;
+}
+
+/* Arabic, the rarer ranges: the full file, fetched only when needed. */
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+204F, U+2E41, U+FB50-FDF1, U+FDF3-FDF9, U+FDFE-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-500-normal.woff2) format('woff2');
+  unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+204F, U+2E41, U+FB50-FDF1, U+FDF3-FDF9, U+FDFE-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2');
+  unicode-range: U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+204F, U+2E41, U+FB50-FDF1, U+FDF3-FDF9, U+FDFE-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/*
+ * Latin inside Arabic text (Western digits, full stops, the word "StoryTime", an email address): one Literata file
+ * for every weight, the middle one, instead of three. An Arabic page then loads four font files, not six.
+ */
+@font-face {
+  font-family: 'Literata Aside';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 600;
+  src: url(../../node_modules/@fontsource/literata/files/literata-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Stand-ins while Literata loads: the device's own serif, resized so its lines are as long and as tall as Literata's
+ * and the text does not jump when Literata arrives. Numbers from the fonts' own tables (average letter width,
+ * ascent, descent; Georgia, Times New Roman and Noto Serif as published in @capsizecss/metrics 3.5.0, read, not
+ * installed). Georgia is on iPhone, iPad, Mac and Windows; Noto Serif on Android; Liberation Serif (the same widths
+ * as Times New Roman) on Linux. Body weights only: a 600 headline keeps the device's own bold.
+ */
+@font-face {
+  font-family: 'Literata Fallback Georgia';
+  font-weight: 400 500;
+  src: local('Georgia');
+  size-adjust: 107.67%;
+  ascent-override: 109.31%;
+  descent-override: 28.61%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Literata Fallback Noto';
+  font-weight: 400 500;
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 99.8%;
+  ascent-override: 117.94%;
+  descent-override: 30.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Literata Fallback Times';
+  font-weight: 400 500;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  size-adjust: 118.15%;
+  ascent-override: 99.62%;
+  descent-override: 26.07%;
+  line-gap-override: 0%;
+}
