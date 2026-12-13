@@ -67,22 +67,26 @@ export function layoutTypeset(i: TypesetInput): ZoneLayout {
     const longest = Math.max(0, ...i.text.split(/\s+/).filter(Boolean).map((word) => i.measure(word, font)))
     return { f, font, lineHeight, lines, h: lines.length * lineHeight, tooWide: longest > f.w + 0.5 }
   }
-  // Each pass: a setting, and the sizes it may use. A classroom wants large words more than wide margins, so it holds
-  // its own higher floor in both settings before it goes down toward the normal floor (as on a picture page).
-  const passes: [number, number, number][] = i.classroom
-    ? [[0, start * GENEROUS, roomFloor], [1, start * GENEROUS, roomFloor], [1, roomFloor, floor]]
-    : [[0, start * GENEROUS, floor], [1, start * GENEROUS, floor]]
-  let chosen: ReturnType<typeof fit> | null = null
-  for (const [n, from, to] of passes) {
+  const best = (n: number, from: number, to: number) => {
     const f = frame(settings[n]!)
     for (let font = Math.max(to, from); font >= to - 0.01; font -= 0.5) {
       const c = fit(f, Math.max(to, font))
-      if (c.h <= f.room && !c.tooWide) {
-        chosen = c
-        break
-      }
+      if (c.h <= f.room && !c.tooWide) return c
     }
-    if (chosen) break
+    return null
+  }
+  let chosen: ReturnType<typeof fit> | null = null
+  if (i.classroom) {
+    // A classroom reads from the back of the room: it wants the largest words the page can hold more than it wants
+    // wide margins. A typographic page is already set large, so the classroom reaches for 1.3 times the everyday
+    // size, takes the tighter setting when that buys visibly larger words (5% or more), holds its own higher floor
+    // in both settings, and only then goes down toward the normal floor (as on a picture page).
+    const big = Math.max(start, frameOf({ ...i, classroom: false }).start * 1.3) * GENEROUS
+    const wide = best(0, big, roomFloor)
+    const tight = best(1, big, roomFloor)
+    chosen = wide && tight ? (tight.font >= wide.font * 1.05 ? tight : wide) : (wide ?? tight ?? best(1, roomFloor, floor))
+  } else {
+    chosen = best(0, start * GENEROUS, floor) ?? best(1, start * GENEROUS, floor)
   }
   const overflow = !chosen
   if (!chosen) chosen = fit(frame(settings[1]!), floor)

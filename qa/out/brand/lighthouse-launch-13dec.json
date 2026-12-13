@@ -1,0 +1,237 @@
+[
+  {
+    "url": "en/",
+    "performance": 92,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100,
+    "lcpMs": 3393,
+    "fcpMs": 1055,
+    "tbtMs": 0,
+    "cls": 0,
+    "kb": 799,
+    "runs": [
+      {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "largest-contentful-paint",
+      "errors-in-console",
+      "mainthread-work-breakdown",
+      "unused-javascript",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "en/plans",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100,
+    "lcpMs": 904,
+    "fcpMs": 904,
+    "tbtMs": 0,
+    "cls": 0,
+    "kb": 260,
+    "runs": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "errors-in-console",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "en/legal/privacy",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 905,
+    "fcpMs": 905,
+    "tbtMs": 0,
+    "cls": 0,
+    "kb": 266,
+    "runs": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "max-potential-fid"
+    ]
+  },
+  {
+    "url": "ar/",
+    "performance": 91,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100,
+    "lcpMs": 3466,
+    "fcpMs": 1054,
+    "tbtMs": 16,
+    "cls": 0.005,
+    "kb": 842,
+    "runs": [
+      {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "largest-contentful-paint",
+      "errors-in-console",
+      "mainthread-work-breakdown",
+      "unused-javascript",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "forced-reflow-insight"
+    ]
+  },
+  {
+    "url": "ar/plans",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100,
+    "lcpMs": 902,
+    "fcpMs": 902,
+    "tbtMs": 0,
+    "cls": 0,
+    "kb": 302,
+    "runs": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "errors-in-console",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "url": "ar/legal/privacy",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 903,
+    "fcpMs": 903,
+    "tbtMs": 0,
+    "cls": 0,
+    "kb": 309,
+    "runs": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ],
+    "failed": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]
