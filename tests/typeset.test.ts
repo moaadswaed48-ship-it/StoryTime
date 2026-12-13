@@ -33,6 +33,20 @@ describe('typographic page', () => {
     expect(type.overflow).toBe(false)
   })
 
+  it('classroom mode sets the words at least as large, never below its own floor while they fit, and never off the page', () => {
+    for (const text of ['Rain drummed on the kindergarten roof. Tap, tap, tap. It was show-and-tell day. Maya had brought something small from home. She kept it hidden in her hand.', 'The end.']) {
+      for (const [pageW, pageH] of [[533, 758], [390, 700], [608, 760]] as const) {
+        const plain = layoutTypeset({ ...base, pageW, pageH, text })
+        const room = layoutTypeset({ ...base, pageW, pageH, text, classroom: true })
+        expect(room.fontSize).toBeGreaterThanOrEqual(plain.fontSize)
+        expect(room.overflow).toBe(false)
+        expect(room.box.y + room.box.h).toBeLessThanOrEqual(pageH)
+      }
+    }
+    const short = layoutTypeset({ ...base, pageW: 608, pageH: 760, text: 'The end.', classroom: true })
+    expect(short.fontSize).toBeGreaterThanOrEqual(layoutTypeset({ ...base, pageW: 608, pageH: 760, text: 'The end.' }).fontSize * 1.3 - 0.01)
+  })
+
   it('the opening flourish of the first page is larger and stands between two rules; other pages carry the small motif', () => {
     const first = typeOrnaments(390, 700, false, true)
     const later = typeOrnaments(390, 700, false, false)

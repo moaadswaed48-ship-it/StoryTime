@@ -147,6 +147,17 @@ The type family chosen on 12 Dec 2026 so the three scripts read as one bookish f
 | `@fontsource/literata` | 5.3.0 (published 19 July 2026; 5.3.1 of 6 Dec 2026 is under two weeks old, and its font files are byte-for-byte the same) | Literata, a book face made for long reading (Google's Play Books face), for every English and Danish word, and for Western digits inside Arabic and Hebrew text. Self-hosted: no request to Google. | Packed with `npm pack` and read before installing. Licence OFL-1.1 (`LICENSE` in the package: "Copyright 2017 The Literata Project Authors"); package metadata OFL-1.1. Contents: 143 CSS files, 224 font files (`woff`, `woff2`), 3 JSON, 2 SCSS, 1 empty type file (`export {}`), README, CHANGELOG. **No JavaScript at all, no install or postinstall scripts, no dependencies.** Every `url()` in the CSS points to a file inside the package (`./files/...`); the only web addresses are the project and licence links in the README and metadata and a GitHub issue link inside an SCSS `@warn` (not used). Every `@font-face` has `font-display: swap`. Installed with `--save-exact --ignore-scripts`. We import only `latin-400.css`, `latin-500.css`, `latin-600.css` (Latin letters, about 20 to 22 KB each as `woff2`); the Cyrillic, Greek, Vietnamese and extended-Latin subsets, the italics and the other weights are never loaded. |
 | `@fontsource/noto-serif-hebrew` | 5.3.0 (published 19 July 2026; same note on 5.3.1) | Noto Serif Hebrew for every Hebrew word, self-hosted | Same checks, same result: licence OFL-1.1 (the Noto Project Authors), 40 CSS files, 54 font files, 3 JSON, 2 SCSS, 1 empty type file; **no JavaScript, no scripts, no dependencies**, every `url()` inside the package, `font-display: swap`. We import only `hebrew-400.css`, `hebrew-500.css`, `hebrew-600.css` (Hebrew letters and points and the shekel sign, about 8 KB each). |
 
+**How the fonts load since 13 Dec 2026** (`src/fonts/fonts.css`; no new package): the site no longer imports the
+packages' CSS files. It names the same font files itself, each with the characters it holds, so a page fetches a file
+only when it shows one of its characters. Arabic loads a small file first, `src/fonts/naskh-{400,500,600}.woff2`
+(about 27 KB each instead of 55 KB), cut from the pinned package's own files by `scripts/brand/subset-fonts.py` with
+`fonttools` 4.55.3 and `brotli` 1.1.0 in a scratch virtualenv (not project dependencies, nothing added to
+`package.json`); the package's full file stays for the rarer ranges. Noto Naskh Arabic is OFL-1.1 with no reserved
+font name, so a subset may be served under its name. Re-run the script if the pinned version ever changes. The
+stand-in fonts' numbers (Georgia, Times New Roman, Noto Serif: average letter width, ascent, descent) were read from
+`@capsizecss/metrics` 3.5.0 (MIT), unpacked in a scratch folder with `npm pack`; it is not installed and no code of it
+is used.
+
 - **The word-mark's outline** was taken from `literata-latin-600-normal.woff2` with `fonttools` 4.55.3 and `brotli` 1.1.0,
   installed in a scratch Python virtualenv outside the project (`scripts/brand/wordmark.py`): a one-off drawing tool,
   not a dependency, nothing of it ships. OFL-1.1 allows using the outlines in a logo.

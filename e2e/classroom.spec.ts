@@ -127,7 +127,10 @@ for (const lang of ['en', 'ar'] as const) {
     // Much larger words. On a wide screen that is 1.3 times the normal size, except where the page's words cannot fit
     // at that size: B02's first Arabic page on a 900 px tall spread (Naskh needs line height 1.8 for its marks). There
     // the classroom floor holds (1.5 times the age group's minimum, src/reader/zone.ts), as on the big screen below.
-    if (wide && lang === 'ar') expect(roomFont).toBeGreaterThanOrEqual(Math.max(normalFont * 1.05, MIN_FONT['4-5'] * CLASSROOM_BOOST.min - 0.01))
+    // A page with no picture yet is a typographic page (13 Dec): its everyday words already fill the page at a large
+    // size, so 1.3 times cannot fit there either; the classroom still sets them larger and holds its floor.
+    const typeset = (await reader.locator('[data-layout="type"]').count()) > 0
+    if (wide && (lang === 'ar' || typeset)) expect(roomFont).toBeGreaterThanOrEqual(Math.max(normalFont * 1.05, MIN_FONT['4-5'] * CLASSROOM_BOOST.min - 0.01))
     else expect(roomFont).toBeGreaterThan(normalFont * (wide ? 1.3 : 1.05))
     if (wide) {
       expect(roomFont).toBeGreaterThanOrEqual(MIN_FONT['4-5'] * CLASSROOM_BOOST.min - 0.01)
