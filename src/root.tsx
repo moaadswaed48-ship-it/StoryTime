@@ -5,12 +5,21 @@ import { BOOT } from '@/i18n/boot'
 import { NoLanguageNotFound } from '@/ui/NotFound'
 import type { Route } from './+types/root'
 import './app.css'
-// The headline weight of each script, preloaded on that language's pages. The same files app.css uses.
-import naskhHeading from '@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-600-normal.woff2?url'
-import hebrewHeading from '@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-600-normal.woff2?url'
-import latinHeading from '@fontsource/literata/files/literata-latin-600-normal.woff2?url'
+// The files a page's first screen is set in, preloaded on that language's pages. The same files src/fonts/fonts.css
+// names (Vite gives both the same address).
+import naskh600 from './fonts/naskh-600.woff2?url'
+import naskh400 from './fonts/naskh-400.woff2?url'
+import hebrew600 from '@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-600-normal.woff2?url'
+import hebrew400 from '@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-400-normal.woff2?url'
+import latin600 from '@fontsource/literata/files/literata-latin-600-normal.woff2?url'
+import latin400 from '@fontsource/literata/files/literata-latin-400-normal.woff2?url'
+// Latin inside Arabic text (digits, full stops): the one Literata file Arabic pages use ('Literata Aside').
+import latinAside from '@fontsource/literata/files/literata-latin-500-normal.woff2?url'
 
-const HEADING_FONT: Record<Lang, string> = { ar: naskhHeading, he: hebrewHeading, en: latinHeading, da: latinHeading }
+const HEADING_FONT: Record<Lang, string> = { ar: naskh600, he: hebrew600, en: latin600, da: latin600 }
+const BODY_FONT: Record<Lang, string> = { ar: naskh400, he: hebrew400, en: latin400, da: latin400 }
+/** The landing page (`/ar/`): its first screen is a headline over a picture, so it preloads the headline weight only. */
+const isLanding = (pathname: string) => pathname.split('/').filter(Boolean).length <= 1
 /** Where the brand's static files are served from (public/brand/). */
 const BRAND = `${import.meta.env.BASE_URL}brand/`
 
@@ -22,7 +31,8 @@ function langOf(pathname: string): Lang {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
-  const lang = langOf(useLocation().pathname)
+  const { pathname } = useLocation()
+  const lang = langOf(pathname)
   const dir = dirOf(lang)
   // Pages served by the SPA fallback were rendered for "/": put the right language on <html> once in the browser.
   useEffect(() => {
@@ -44,10 +54,14 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="manifest" href={`${BRAND}manifest-${lang}.webmanifest`} />
         <meta name="theme-color" content="#fffdf8" />
         <meta name="apple-mobile-web-app-title" content="StoryTime" />
-        {/* Only what the first screen needs, per language: the headline weight of the page's own script. Without it
-            the headline first draws in a stand-in font and jumps when the real one arrives (a layout shift Lighthouse
-            counted, 5 Dec 2026). The other weights load when their text is first drawn (font-display: swap). */}
+        {/* Only what the first screen needs, per language: the headline weight of the page's own script, and on pages
+            that open with running text (plans, help, legal, forms) the text weight too. Without them the words first
+            draw in a stand-in font and jump when the real one arrives (a layout shift Lighthouse counted, 5 and
+            12 Dec 2026). The landing keeps to the headline, so its picture is not kept waiting. The other weights
+            load when their text is first drawn (font-display: swap). */}
         <link rel="preload" href={HEADING_FONT[lang]} as="font" type="font/woff2" crossOrigin="anonymous" />
+        {!isLanding(pathname) && <link rel="preload" href={BODY_FONT[lang]} as="font" type="font/woff2" crossOrigin="anonymous" />}
+        {!isLanding(pathname) && lang === 'ar' && <link rel="preload" href={latinAside} as="font" type="font/woff2" crossOrigin="anonymous" />}
         <Meta />
         <Links />
       </head>

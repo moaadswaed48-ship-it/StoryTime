@@ -1,20 +1,6 @@
 @import 'tailwindcss';
-/* Arabic: Noto Naskh Arabic, chosen by the owner on 4 Dec 2026. Self-hosted from @fontsource (OFL-1.1), Arabic
-   letters only (Latin letters and digits in Arabic text fall back to the stack below, so digits stay Western). Only
-   the three weights the site uses; nothing is fetched from Google. */
-@import '@fontsource/noto-naskh-arabic/arabic-400.css';
-@import '@fontsource/noto-naskh-arabic/arabic-500.css';
-@import '@fontsource/noto-naskh-arabic/arabic-600.css';
-/* The type family (12 Dec 2026): one bookish family across the three scripts, all self-hosted from @fontsource, all
-   OFL-1.1, each with only its own letters and the three weights the site uses (font-display: swap in every file).
-   Latin (English, Danish): Literata, a book face made for long reading. Hebrew: Noto Serif Hebrew. Arabic: Noto Naskh
-   Arabic (above). Western digits everywhere: in Arabic and Hebrew text the digits come from Literata. */
-@import '@fontsource/literata/latin-400.css';
-@import '@fontsource/literata/latin-500.css';
-@import '@fontsource/literata/latin-600.css';
-@import '@fontsource/noto-serif-hebrew/hebrew-400.css';
-@import '@fontsource/noto-serif-hebrew/hebrew-500.css';
-@import '@fontsource/noto-serif-hebrew/hebrew-600.css';
+/* The type family: Literata, Noto Serif Hebrew, Noto Naskh Arabic. Every face and how it loads: src/fonts/fonts.css. */
+@import './fonts/fonts.css';
 
 /*
  * One warm palette for the whole site (panel 9 Dec, finding 7): the landing's approved-look colours (warm paper,
@@ -39,9 +25,9 @@
   --shadow-soft: 0 1px 2px rgb(18 49 58 / 0.05), 0 10px 28px -14px rgb(18 49 58 / 0.22);
   /* Keep the three stacks in step with src/ui/fonts.ts (the reader paints and measures with them). The name
      "sans" is Tailwind's name for the page's default font; ours is the book face. */
-  --font-sans: 'Literata', 'Noto Serif Hebrew', 'Noto Naskh Arabic', Georgia, 'Times New Roman', serif;
-  --font-hebrew: 'Noto Serif Hebrew', 'Literata', 'Times New Roman', serif;
-  --font-arabic: 'Noto Naskh Arabic', 'Literata', 'Geeza Pro', 'Times New Roman', serif;
+  --font-sans: 'Literata', 'Noto Serif Hebrew', 'Noto Naskh Arabic', 'Literata Fallback Georgia', 'Literata Fallback Noto', 'Literata Fallback Times', Georgia, 'Times New Roman', serif;
+  --font-hebrew: 'Noto Serif Hebrew', 'Literata', 'Noto Naskh Arabic', 'Literata Fallback Georgia', 'Literata Fallback Noto', 'Literata Fallback Times', Georgia, 'Times New Roman', serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Literata Aside', 'Noto Serif Hebrew', 'Geeza Pro', 'Literata Fallback Georgia', 'Literata Fallback Noto', 'Literata Fallback Times', Georgia, 'Times New Roman', serif;
   /* Motion: calm, ease-out, 150 to 300 ms (docs/HOW-MOAAD-WORKS.md). */
   --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
   --radius-control: 1rem;
@@ -107,6 +93,14 @@
   }
   :lang(ar) :is(b, strong, th) {
     font-weight: 600;
+  }
+  /* A Latin or Hebrew word inside Arabic text (a company's name, "IP", a language's name in the menu) keeps the
+     Arabic page's fonts, where Latin is one Literata file for every weight (src/fonts/fonts.css): otherwise one
+     such word would fetch the three English files. Whole blocks in another language (a book, a quote) are not
+     touched: only the element that carries the `lang` itself, and what is inside it. */
+  html:lang(ar) :is(bdi, span, a)[lang]:not([lang='ar']),
+  html:lang(ar) :is(bdi, span, a)[lang]:not([lang='ar']) * {
+    font-family: var(--font-arabic);
   }
   body:lang(ar),
   :lang(ar) :is(p, dd, blockquote) {
